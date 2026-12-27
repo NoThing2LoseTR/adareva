@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="hoverAcar" type="Bool">
+      <label>The card opens when the pointer rests on the island</label>
+      <default>true</default>
+    </entry>
+    <entry name="acilmaGecikmesi" type="Int">
+      <label>Milliseconds the pointer rests before the card opens</label>
+      <default>250</default>
+    </entry>
+    <entry name="sekmeler" type="StringList">
+      <label>The tabs shown, in order</label>
+      <default>muzik,ara,takvim,notlar,ogeler,dosyalar,uygulamalar,gorev,sure,pano,bildirim,denetim,sistem,bakim</default>
+    </entry>
+    <entry name="ilkSekme" type="String">
+      <label>The tab the card opens on: "otomatik" or a tab's id</label>
+      <default>otomatik</default>
+    </entry>
+    <entry name="sonSekme" type="String">
+      <label>The tab last used</label>
+      <default>takvim</default>
+    </entry>
+    <entry name="yzGizli" type="StringList">
+      <label>Built-in AI assistants not shown</label>
+      <default></default>
+    </entry>
+    <entry name="port" type="Int">
+      <label>adareva-sensors' port</label>
+      <default>8642</default>
+    </entry>
+    <entry name="dil" type="String">
+      <label>The language adareva-sensors last told ("tr" or "en"), for until it answers; the choice itself is in ~/.config/adareva/sensors.conf</label>
+      <default></default>
+    </entry>
+    <entry name="sayacDakika" type="Int">
+      <label>The timer's last length, minutes</label>
+      <default>5</default>
+    </entry>
+    <entry name="ekranSuresiAcik" type="Bool">
+      <label>Screen time is counted</label>
+      <default>true</default>
+    </entry>
+    <entry name="sekmeSurumu" type="Int">
+      <label>Which tab list the settings were made for (2: Dönüştür added, Duvar kağıtları gone; 3: Dosyalar and Uygulamalar; 4: Yapay zekâ in Ara, Yapılacaklar in Notlar; 5: Bakım added); the island moves older lists on</label>
+      <default>1</default>
+    </entry>
+    <entry name="yanEkran" type="Bool">
+      <label>This island is on a side screen: same card and settings as the main island; only the main island counts screen time</label>
+      <default>false</default>
+    </entry>
+    <entry name="adaTarih" type="Bool">
+      <label>Show the date next to the time on the island</label>
+      <default>true</default>
+    </entry>
+    <entry name="adaTarihBicimi" type="String">
+      <label>How the date is written on the island: "tarih" (23 Ara Çar), "gun" (Çarşamba), "kisa" (23.12.2026) or "iso" (2026-12-23)</label>
+      <default>tarih</default>
+    </entry>
+    <entry name="adaSaatBoyutu" type="Int">
+      <label>Size of the time and date on the island, percent (100 to 150)</label>
+      <default>100</default>
+    </entry>
+    <entry name="sozler" type="Bool">
+      <label>Song lyrics on the Müzik tab, looked up at lrclib.net by the song's name</label>
+      <default>false</default>
+    </entry>
+    <entry name="adadaSoz" type="Bool">
+      <label>The line being sung on the island too, in place of the song's name</label>
+      <default>false</default>
+    </entry>
+    <entry name="muzikCizgisi" type="String">
+      <label>How the line under the song is drawn; it moves to the sound: cubuk, dalga, ekolayzir, serit, nabiz, nokta or duz (cizgi.js)</label>
+      <default>cubuk</default>
+    </entry>
+    <entry name="yzSira" type="StringList">
+      <label>The AI tiles' order: ids, and "site:address" for the user's own; the rest come after</label>
+      <default></default>
+    </entry>
+    <entry name="uygulamalar" type="StringList">
+      <label>Apps (desktop file ids) shown next to the card's tabs</label>
+      <default></default>
+    </entry>
+    <entry name="uygulamaOnerisi" type="Bool">
+      <label>The suggested apps (calculator, KDE Connect, Bitwarden, Vesktop) were offered once</label>
+      <default>false</default>
+    </entry>
+    <entry name="kisayollar" type="StringList">
+      <label>Keyboard shortcuts for tabs, as tab=keys (ara=Meta+F)</label>
+      <default></default>
+    </entry>
+    <entry name="kisayolSurumu" type="Int">
+      <label>1 once the first shortcuts (Meta+F for Ara) were set up</label>
+      <default>0</default>
+    </entry>
+    <entry name="adaSekli" type="String">
+      <label>The island's shape: "asili" (a drop hanging from the top edge, like Windows Adareva) or "yuzen" (a floating pill)</label>
+      <default>asili</default>
+    </entry>
+    <entry name="kartBoyutu" type="Int">
+      <label>The card's size, percent</label>
+      <default>100</default>
+    </entry>
+    <entry name="sekmeSimgesi" type="Int">
+      <label>Size of the tab buttons' icons, pixels</label>
+      <default>22</default>
+    </entry>
+    <entry name="dockYukseklik" type="Int">
+      <label>Height of the taskbars, pixels</label>
+      <default>44</default>
+    </entry>
+    <entry name="dockGorunum" type="String">
+      <label>Taskbar visibility: "hep" (always), "cekil" (dodges windows), "gizle" (auto-hide)</label>
+      <default>hep</default>
+    </entry>
+    <entry name="dockTepsi" type="Bool">
+      <label>The system tray is on the main taskbar</label>
+      <default>true</default>
+    </entry>
+    <entry name="yanDock" type="Bool">
+      <label>The other screens have a taskbar too</label>
+      <default>true</default>
+    </entry>
+    <entry name="dockEkranlar" type="StringList">
+      <label>Taskbar visibility on each other screen, from the second place on (the main one first, then from left to right): "hep", "cekil", "gizle", "yok" (none there); empty: as on the main screen</label>
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

@@ -1,0 +1,834 @@
+Bu dosya buradan silinemez	This file can't be deleted from here
+curl bulunamadı	curl wasn't found
+İndirilemedi: {}	Couldn't be downloaded: {}
+İndirilen dosya bir resim değil	What was downloaded isn't a picture
+Bilinmeyen veri	Unknown data
+Çok büyük	Too large
+Port 1024 ile 65535 arasında olmalı	The port must be between 1024 and 65535
+Bu bilgisayarın evdeki ağda adresi yok	This PC has no address on the network at home
+Resim ya da video değil	Not a picture or a video
+Adareva kısayolu kurulamadı	Adareva's shortcut couldn't be set
+{}. Adareva Ayarları → Kısayollar'dan başka bir tuş seçebilirsiniz.	{}. You can choose another key in Adareva Settings → Shortcuts.
+Dosya yok	No file
+Böyle bir iş yok	There is no such job
+Bu adres kullanılamaz	This address can't be used
+Rapor bulunamadı	The report wasn't found
+Bilinmeyen istek	Unknown request
+Dosya bulunamadı.	The file wasn't found.
+Dosya okunamadı: {}	The file couldn't be read: {}
+Bu dosya bir uygulama başlatıcısı değil.	This file isn't an app's launcher.
+AppImage'a çalıştırma izni verilemedi: {}	The AppImage couldn't be allowed to run: {}
+Kendi dosyanız: {}	Your own file: {}
+Eklenemedi: {}	Couldn't be added: {}
+resim	pictures
+video	videos
+ses dosyası	sound files
+PDF	PDFs
+belge	documents
+tablo	spreadsheets
+sunu	presentations
+Metin	Text
+Resimler için ImageMagick gerekli: sudo pacman -S imagemagick	Pictures need ImageMagick: sudo pacman -S imagemagick
+Resimden PDF için ImageMagick gerekli: sudo pacman -S imagemagick	A PDF from a picture needs ImageMagick: sudo pacman -S imagemagick
+Ses ve video için ffmpeg gerekli: sudo pacman -S ffmpeg	Sound and video need ffmpeg: sudo pacman -S ffmpeg
+Belgeler için LibreOffice gerekli: sudo pacman -S libreoffice-fresh	Documents need LibreOffice: sudo pacman -S libreoffice-fresh
+PDF'ten Word için LibreOffice gerekli: sudo pacman -S libreoffice-fresh	Word from a PDF needs LibreOffice: sudo pacman -S libreoffice-fresh
+Dönüştürme sonucunda dosya oluşturulamadı	The conversion made no file
+LibreOffice kurulu değil	LibreOffice isn't installed
+PDF yapılamadı	The PDF couldn't be made
+Bu dosyalar dönüştürülemiyor.	These files can't be converted.
+Bu dönüştürme yapılamıyor.	This conversion can't be done.
+ImageMagick kurulu değil	ImageMagick isn't installed
+Ev klasörü	Home folder
+GitHub'a ulaşılamadı. İnternet bağlantısını denetleyip yeniden dene.	GitHub can't be reached. Check the internet connection and try again.
+Yayın sayfasındaki dosya beklenen dosya değil; hiçbir şey kurulmadı.	The file on the release page isn't the one expected; nothing was installed.
+curl bulunamadı: sudo pacman -S curl	curl wasn't found: sudo pacman -S curl
+Adareva {} hazır	Adareva {} is ready
+Son güncelleme yarıda kalmış. Yeniden kurunca tamamlanır.	The last update was broken off. Installing it again completes it.
+Adareva Ayarları → Yedek ve durum sayfasından kurabilirsin.	You can install it in Adareva Settings → Backup and status.
+Güncelle	Update
+Güncelleme zaten sürüyor	An update is running already
+Yeni bir sürüm yok	There is no new version
+Adareva güncellenemedi	Adareva couldn't be updated
+Kurucu başlatılamadı: {}	The installer couldn't be started: {}
+bilinmeyen sebep	unknown reason
+Güncelleme tamamlanmadı. Ayrıntısı: ~/.local/share/adareva/guncelleme-gunluk.txt	The update wasn't completed. Details: ~/.local/share/adareva/guncelleme-gunluk.txt
+Bu kopyanın yayın sayfası yok	This copy has no release page
+Bilinmeyen iş	Unknown job
+Durduruldu	Stopped
+Çok uzun sürdü	It took too long
+ffmpeg kurulu değil	ffmpeg isn't installed
+Adareva'da {} sekmesini açar	Opens the {} tab of Adareva
+{} başka bir kısayolda	{} belongs to another shortcut
+KDE kısayolu kaydetmedi	KDE didn't keep the shortcut
+Tuş anlaşılmadı	The key wasn't understood
+Kapalı	Off
+Bunun için Google'ın adb aracı gerekiyor; Adareva Ayarları → Telefon paneli'ndeki Kur düğmesi kurar.	This needs Google's adb tool; the Install button in Adareva Settings → Phone panel gets it.
+Bilinmeyen paket	Unknown package
+Zaten bir şey kuruluyor	Something is being installed already
+Adareva: program kurar ({})	Adareva: installs programs ({})
+Adareva: evdeki cihazların telefon panelini açmasına izin verir	Adareva: lets devices at home open the phone panel
+Açık bir güvenlik duvarı bulunamadı	No firewall is on
+Güvenlik duvarı izin vermedi: {}	The firewall didn't let it through: {}
+Yazılamadı: {}	It couldn't be written: {}
+Kurulamadı: systemd-run çalışmadı ({}).	Not installed: systemd-run didn't work ({}).
+Başka bir paket işi sürüyor; o bitince yeniden dene.	Another package job is running; try again when it is done.
+Paket listesi eski ya da sunucusu yok. Önce Bakım'dan sistemi güncelle, sonra yeniden dene.	The list of packages is old or has no servers. Update the system in Maintenance first, then try again.
+Kurulamadı: {}	Not installed: {}
+Telefon bekleniyor (USB hata ayıklama açık olmalı)	Waiting for a phone (USB debugging must be on)
+Telefonda "USB hata ayıklamaya izin ver" sorusuna Evet deyin	Say yes to "Allow USB debugging" on the phone
+Gösteriyor: {}	Showing on: {}
+Ağ adresi bulunamadı	The network address wasn't found
+kurulum	setup
+telefon paneli	phone panel
+Değerler Linux'un kendi sensörlerinden okunur; bulunamayanlar panelde "--" görünür ya da hiç yer almaz.	The values come from Linux's own sensors; those that aren't found show as "--" on the panel, or aren't on it.
+Wi-Fi adresi	Wi-Fi address
+Adareva bulunamadı. Düzen kurulu değilse kurulum klasöründe: bash kur.sh --sadece-duzen	Adareva wasn't found. If the layout isn't installed, in the setup folder: bash kur.sh --sadece-duzen
+Adareva servisi çalışmıyor: systemctl --user restart adareva-sensors	Adareva's service isn't running: systemctl --user restart adareva-sensors
+{} açılamadı	{} couldn't be opened
+kullanım: adareva-sensors --ada SEKME   (ör. ara, takvim, gorev)	usage: adareva-sensors --ada TAB   (e.g. ara, takvim, gorev)
+Adareva servisine ulaşılamadı (systemctl --user status adareva-sensors)	Adareva's service can't be reached (systemctl --user status adareva-sensors)
+kullanım: adareva-sensors --video-hazirla KAYNAK GENİŞLİK YÜKSEKLİK	usage: adareva-sensors --video-hazirla SOURCE WIDTH HEIGHT
+Adareva Ayarları	Adareva Settings
+Adareva Bakım	Adareva Maintenance
+Pencere açılamadı: {}	The window couldn't be opened: {}
+adareva-sensors: bilinmeyen seçenek {}	adareva-sensors: unknown option {}
+yok	none
+var	yes
+Film okunamadı	The film couldn't be read
+Bu dosyada görüntü yok	This file has no picture in it
+Küçük resim yapılamadı	The thumbnail couldn't be made
+Tek PDF	One PDF
+Klasör	Folder
+Klasöre çıkar	Extract to a folder
+Arşiv klasöre çıkarılıyor	Extracting to a folder
+Dönüştürülüyor	Converting
+Dönüştürülüyor: {}	Converting: {}
+{} dosya	{} files
+Hata	Errors
+qml6 bulunamadı (qt6-declarative paketi)	qml6 wasn't found (package qt6-declarative)
+Telefonun ekranı kapanıyor	The phone's screen goes off
+dosya adı yok	there is no file name
+Çöpte bu adla çok dosya var	The trash has too many files of this name
+Bu bir Adareva yedeği değil ya da bozuk.	This isn't an Adareva backup, or it is damaged.
+Bu, Windows'taki Adareva'nın yedeği; CachyOS'ta geri yüklenemez.	This is a backup of Adareva on Windows; it can't be restored on CachyOS.
+Dosyanın yeri anlaşılamadı.	The file's place wasn't understood.
+Dosya yazılamadı: {}	The file couldn't be written: {}
+Adareva'nın (CachyOS) yedeği. Bu dosyaya sahip olan herkes içindeki notları okuyabilir.	A backup of Adareva (CachyOS). Anyone who has this file can read the notes in it.
+O adda başka bir dosya var; başka bir ad seçin.	There is another file of that name; choose another name.
+Anakartın sensör yongası okunamıyor. Bazı anakartlarda (ASUS gibi) çekirdek satırına acpi_enforce_resources=lax eklenince okunur; ayrıntısı BENIOKU.md'de.	The mainboard's sensor chip can't be read. On some boards (ASUS for one) it can once acpi_enforce_resources=lax is added to the kernel's line; README.md says more.
+İşlemcinin sıcaklık sürücüsü (coretemp ya da k10temp) yüklü değil.	The driver for the processor's temperature (coretemp or k10temp) isn't loaded.
+İşlemci sıcaklığı	Processor temperature
+En sıcak çekirdek	Hottest core
+İşlemci yükü	Processor load
+En yoğun iş parçacığı	Busiest thread
+İşlemci gücü	Processor power
+Adareva'nın güç yardımcısı (adareva-power) çalışmıyor (sudo systemctl enable --now adareva-power) ya da bu işlemci gücünü söylemiyor.	Adareva's helper for the power (adareva-power) isn't running (sudo systemctl enable --now adareva-power), or this processor doesn't tell its power.
+P çekirdek saati (en hızlısı)	P-core clock (the fastest)
+E çekirdek saati (en hızlısı)	E-core clock (the fastest)
+Bu işlemcide E çekirdek yok ya da Linux göstermiyor.	This processor has no E-cores, or Linux doesn't show them.
+İşlemci gerilimi (Vcore)	Processor voltage (Vcore)
+VRM sıcaklığı	VRM temperature
+anakart	mainboard
+Isıl kısma	Thermal throttling
+thermal_throttle sayaçları	thermal_throttle counters
+Ekran kartı değerini söylemiyor. NVIDIA'da nvidia-smi aracı (nvidia-utils), AMD'de amdgpu sürücüsü gerekir.	The graphics card doesn't tell. NVIDIA needs the tool nvidia-smi (nvidia-utils), AMD the driver amdgpu.
+Ekran kartı sıcaklığı	Graphics card temperature
+Ekran kartı yükü	Graphics card load
+Bellek denetleyicisi yükü	Memory controller load
+Ekran kartı gücü	Graphics card power
+Ekran kartı saati	Graphics card clock
+Kullanılan ekran belleği	Graphics memory used
+Ekran kartı fanı	Graphics card fan
+Ekran kartının sıcak noktası	Graphics card hot spot
+Ekran belleğinin sıcaklığı	Graphics memory temperature
+Pompa	Pump
+İşlemci	CPU
+Kasa {}	Case {}
+{} dev/dk	{} rpm
+Fanlar	Fans
+Kullanılan bellek	Memory used
+Bellek sıcaklığı (DIMM)	Memory temperature (DIMM)
+DDR5 bellekte spd5118 sürücüsü gerekiyor (yeni çekirdeklerde kendiliğinden gelir); eski belleklerin çoğu sıcaklığını söylemez.	DDR5 memory needs the driver spd5118 (newer kernels have it); most older memory doesn't tell its temperature.
+SATA disklerin sıcaklığı için drivetemp modülü gerekiyor (kurulum yükler).	The temperature of SATA disks needs the module drivetemp (the setup loads it).
+ · bu açılışta {}–{}°	 · {}–{}° since it was switched on
+Disk sıcaklığı	Disk temperature
+Yonga seti	Chipset
+Linux bu anakartta hangi girişin hangi gerilim olduğunu bilmiyor.	Linux doesn't know which input is which voltage on this mainboard.
+Ağ (indirme / yükleme)	Network (download / upload)
+çekirdek günlüğü (journalctl -k)	the kernel's log (journalctl -k)
+Donanım hataları (WHEA yerine)	Hardware errors (as WHEA)
+Çekirdek günlüğü okunamadı.	The kernel's log couldn't be read.
+tek kopya	single
+Dönüştürücü indirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.	The converter couldn't be downloaded. Check the internet connection and try again.
+Dönüştürücünün paketi açılamadı (diskte yer olmayabilir).	The converter's package couldn't be unpacked (the disk may be full).
+Dönüştürücü indiriliyor, yalnız bu seferlik ({} MB)	Downloading the converter, only this once ({} MB)
+Dönüştürücü hazırlanıyor	Preparing the converter
+Resimler	Pictures
+Belgeler	Documents
+Tablolar ve veri	Tables and data
+E-kitaplar	E-books
+Video	Video
+Ses	Sound
+Altyazılar	Subtitles
+Arşivler	Archives
+Diğer biçimler	Other formats
+Bu dosya dönüştürülemedi	This file couldn't be converted
+Klasöre yazılamadı	The folder can't be written to
+Dönüştürücü denemede başka bir dosya yaptı	The converter made another file in its trial
+Bu dosyanın parolası var	This file has a password
+Bu dosya boş	This file is empty
+Bu dosyada ses yok	This file has no sound in it
+Bu dosya o biçime çevrilemiyor	This file can't become that format
+Bu dosyada tablo yok	This file has no table in it
+Diskte yer yok	The disk is full
+Kod yanlış. Yeniden dene.	That isn't the code. Try again.
+O kodun süresi geçti. Bilgisayarda yenisi yazıyor.	That code is too old. The PC shows a new one.
+Çok fazla deneme oldu. {} dakika sonra yeniden dene.	Too many tries. Wait {} min, then try again.
+Bu cihaz bu bilgisayarın sensör ekranını ilk kez açıyor. Bilgisayarın ekranındaki 6 haneli kodu yaz.	This device opens this PC's sensor screen for the first time. Type the 6 digits that the PC shows on its screen.
+Kod	Code
+Aç	Open
+Sensör ekranı	Sensor screen
+Sensör ekranı kodu: {}	Code for the sensor screen: {}
+Wi-Fi'deki {} için	For {} on Wi-Fi
+Bunun için {} gerekiyor: sudo pacman -S {}	This needs {}: sudo pacman -S {}
+{} ve {} tane daha	{} and {} more
+Dönüştürülmedi: {}	Not converted: {}
+Dönüştürücü bu bilgisayarda çalışmadı: {}	The converter didn't run on this PC: {}
+Dönüştürücü denemeyi yapamadı: {}	The converter failed its trial: {}
+dosya	files
+{} indiriliyor, yalnız bu seferlik ({} MB)	Downloading {}, only this once ({} MB)
+{} indirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.	{} couldn't be downloaded. Check the internet connection and try again.
+Adareva: güncelleme	Adareva: update
+Film okunamadı: {}	The film couldn't be read: {}
+Dosya bulunamadı: {}	The file wasn't found: {}
+Film hazırlanamadı: {}	The film couldn't be prepared: {}
+Çöp klasörü: {}	The trash folder: {}
+Çöp: {}	The trash: {}
+Çöpe taşınamadı: {}	Couldn't be put in the trash: {}
+bilgisayar kapanıyor ya da uyuyor: telefona söylendi, cevabı beklenmedi	the PC goes off or to sleep: the phone was told, without waiting for its answer
+bilgisayar kapanıyor ya da uyuyor: telefon ekranını kapattı ({} sn)	the PC goes off or to sleep: the phone turned its screen off ({} s)
+telefon bağlandı: {}	phone connected: {}
+telefon takılı ama konuşulamıyor, bağlantısı yenileniyor	the phone is plugged in but doesn't answer; its connection is being renewed
+telefonun bilgisayara yolu kapanmıştı, yeniden açıldı	the phone's way to the PC had closed; it was opened again
+telefon cevap vermiyordu, bağlantısı yenilendi	the phone didn't answer; its connection was renewed
+  telefonun yazdığı: {}	  the phone's note: {}
+  telefondan: {}	  from the phone: {}
+ekran kendiliğinden yandı, yine kapatıldı	the screen lit up by itself and was turned off again
+bilgisayar kapanıyor ya da uyuyor: ekran kapatıldı	the PC goes off or to sleep: the screen was turned off
+bağlantı koptu	the connection was lost
+bilgisayardan $quiet saniyedir ses yok	nothing heard from the PC for $quiet seconds
+$why: ekran kapatıldı	$why: the screen was turned off
+$why: telefon kendi hâline bırakıldı	$why: the phone was left to itself
+Raporlar	Reports
+Temizlik	Clean-up
+Onarım	Repair
+Oyun ve güç ayarları	Game and power settings
+Güncelleme ve güvenlik	Updates and security
+Sorun giderme	Troubleshooting
+Yalnız bakar, hiçbir şeyi değiştirmez	Only looks, changes nothing
+Belgelerine, şifrelerine ve tarayıcı geçmişine dokunmaz	Leaves your documents, passwords and browser history alone
+Sistemin kendi onarım araçları	The system's own repair tools
+Eski değerler saklanır, tek düğmeyle geri alınır	The old values are kept; one button puts them back
+Sistem ve uygulamalar	System and apps
+Yalnız o sorunu yaşıyorsan seç	Choose one only if you have that problem
+Sağlık raporu	Health report
+Diskler, hizmetler, ayar dosyaları, imzalar; yeni BIOS ya da AUR sürümü varsa yalnız haber verir	Disks, services, config files, signatures; a newer BIOS or AUR package is only told of
+Çökme analizi	Crash analysis
+Kapanan programların, ekran kartı ve donanım hatalarının, ani kapanmaların izini arar	Looks for traces of programs that crashed, graphics and hardware errors, sudden shutdowns
+İnternet denetimi	Internet check
+Modem, DNS ve web erişimi çalışıyor mu	Whether the modem, DNS and the web work
+Sistem güncellemesi	System update
+Bütün paketler (pacman); varsa önce geri dönüş noktası alınır	All packages (pacman); a snapshot comes first where there are any
+Flatpak uygulamaları	Flatpak apps
+Flatpak ile kurulmuş uygulamaları günceller	Updates the apps installed with Flatpak
+Virüs taraması	Virus scan
+Virüs taraması (hızlı)	Virus scan (quick)
+Çalışan programlar, açılışta başlayanlar, indirilenler, masaüstü ve geçici dosyalar; bulduğunu silmez, haber verir	Running programs, what starts by itself, downloads, the desktop and temporary files; it deletes nothing, it tells you
+Virüs taraması (bütün diskler)	Virus scan (all disks)
+Bağlı disklerdeki bütün dosyalar; sürerken bilgisayarı kullanabilirsin (yaklaşık 1,5 GB bellek ister)	Every file on the mounted disks; you can use the PC meanwhile (it takes about 1.5 GB of memory)
+AUR paketlerinin denetimi	Check of the AUR packages
+Ele geçirilmiş, AUR'dan kaldırılmış ya da bakan kimsesi kalmamış paket kurulu mu	Whether a package is installed that was taken over, taken out of the AUR or that nobody looks after
+Karantinadakileri geri koy	Put back what is in quarantine
+Virüs taraması yanlış alarm verdiyse; dosyalar eski yerlerine döner	If the virus scan raised a false alarm; the files go back where they were
+Karantinayı boşalt	Empty the quarantine
+İçindeki şüpheli dosyalar kalıcı olarak silinir	The suspicious files in it are deleted for good
+Karantina	Quarantine
+Karantinadakileri geri koyma	Putting back what is in quarantine
+Karantinayı boşaltma	Emptying the quarantine
+Seçince ClamAV kurulur	Installs ClamAV when chosen
+AUR PAKETLERİ	AUR PACKAGES
+Şüpheli dosyalar karantinaya alınır: açılamaz ve çalışamaz, ama silinmez; yanlış alarmsa geri konur	The suspicious files go into quarantine: they can't be opened or run, but aren't deleted; a false alarm can be put back
+Önce sistem güncellenir, sonra ClamAV kurulup tarama yeniden başlar	The system is updated first, then ClamAV is installed and the scan starts again
+Ele geçirilmiş AUR paketi kurulu: {}. İnternetten çık, paketi kaldır ({}) ve şifrelerini başka bir cihazdan değiştir; en güvenlisi sistemi yeniden kurmak.	An AUR package that was taken over is installed: {}. Go offline, remove it ({}) and change your passwords from another device; the safest is to install the system anew.
+AUR derleme klasöründe zararlı yazılım indiren betik var: {}. O paketi kurduysan zararlı yazılım çalışmış demektir: şifrelerini başka bir cihazdan değiştir, en güvenlisi sistemi yeniden kurmak.	An AUR build folder has a script that downloads malware: {}. If you installed that package, the malware has run: change your passwords from another device; the safest is to install the system anew.
+AUR'dan yayılan zararlı yazılımın izi bulundu: {}. Bunları sen koymadıysan internetten çık, şifrelerini başka bir cihazdan değiştir ve sistemi yeniden kur.	Traces of the malware that spread through the AUR were found: {}. If you didn't put them there, go offline, change your passwords from another device and install the system anew.
+28 Temmuz – 3 Ağustos 2026 arasında AUR'daki birçok pakete zararlı yazılım konmuştu; bu paketler o günlerde derlenmiş: {}. Emin olmak için kaldırıp yeniden kur.	Between 28 July and 3 August 2026 malware was put into many AUR packages; these were built in those days: {}. To be sure, remove them and install them again.
+9–15 Haziran 2026 arasında AUR'daki birçok pakete zararlı yazılım konmuştu; bu paketler o günlerde derlenmiş, Arch'ın listesine ise şu an ulaşılamadı: {}. İnternet varken yeniden dene ya da kaldırıp yeniden kur.	Between 9 and 15 June 2026 malware was put into many AUR packages; these were built in those days, and Arch's list can't be reached now: {}. Try again with the internet on, or remove them and install them again.
+Hiçbir depoda ve AUR'da bulunmayan paketler kurulu: {}. Güncelleme almazlar; kullanmıyorsan kaldır.	Installed packages that are in no repository and not in the AUR: {}. They get no updates; remove those you don't use.
+AUR'da bakan kimsesi kalmamış paketler kurulu: {}. Böyle paketleri başkası devralıp değiştirebilir; güncellerken neyin değiştiğine bak.	Installed AUR packages that nobody looks after: {}. Somebody else can take such a package over and change it; look at what changed when you update.
+{} paket AUR'dan ya da elle kurulmuş.\n	{} package is from the AUR or was installed by hand.\n¦{} packages are from the AUR or were installed by hand.\n
+Zararlı olanlar	Harmful ones
+Zararlı betik bulunan derlemeler	Builds with a harmful script
+Zararlı yazılımın izleri	Traces of the malware
+AUR'da bulunmayanlar	Not in the AUR
+Bakan kimsesi olmayanlar	Looked after by nobody
+AUR'dan kurulmuş paket yok; zararlı yazılımın izi de yok.	No package is from the AUR, and there are no traces of the malware.
+AUR paketleri denetlendi ({} paket); bilinen zararlı yok.	The AUR packages were checked ({}); none is known to be harmful.
+AUR paketleri denetlendi ({} paket); bilinen zararlı yok. AUR'a ulaşılamadığı için kaldırılmış paketlere bakılamadı.	The AUR packages were checked ({}); none is known to be harmful. The AUR couldn't be reached, so those that were taken out of it couldn't be looked for.
+AUR paketleri denetlendi ({} paket).	The AUR packages were checked ({}).
+ClamAV'ın kullanıcısı bulunamadı	ClamAV's user wasn't found
+ClamAV açılmadı	ClamAV didn't start
+Virüs tanımları indiriliyor (yalnız ilk seferde, yaklaşık 200 MB)	Downloading the virus definitions (only the first time, about 200 MB)
+Virüs tanımları güncellenemedi: {}	The virus definitions couldn't be updated: {}
+Virüs tanımları indirilemedi, tarama yapılamadı: {}. İnternet bağlantını denetleyip yeniden dene.	The virus definitions couldn't be downloaded, so there was no scan: {}. Check your internet connection and try again.
+Virüs tanımları güncellenemedi, tarama {} günlük tanımlarla yapıldı: {}	The virus definitions couldn't be updated; the scan used some that are {} days old: {}
+Virüs taraması için yeterli boş bellek yok (yaklaşık 1,5 GB gerekir). Açık programları kapatıp yeniden dene.	There isn't enough free memory for the virus scan (it takes about 1.5 GB). Close some programs and try again.
+Virüs tanımları belleğe alınıyor	Loading the virus definitions
+Virüs taraması başlatılamadı: {}	The virus scan couldn't start: {}
+Virüs tarayıcısı ClamAV kuruluyor	Installing the virus scanner ClamAV
+Virüs tarayıcısı ClamAV kurulamadı: {}	The virus scanner ClamAV couldn't be installed: {}
+Virüs tarayıcısı ClamAV kuruldu.	The virus scanner ClamAV was installed.
+Taranacak dosyalar sayılıyor	Counting the files to scan
+Taranacak dosyalar sayılıyor: {}	Counting the files to scan: {}
+{} dosya, {} çekirdekte taranıyor	{} files, scanned on {} cores
+{} / {} dosya tarandı	{} / {} files scanned
+{}, {} şüpheli	{}, {} suspicious
+Bütün diskler tarandı: {}	All disks were scanned: {}
+Hızlı tarama: çalışan programlar, açılışta başlayanlar, indirilenler, masaüstü, AUR derlemeleri, geçici dosyalar	Quick scan: running programs, what starts by itself, downloads, the desktop, AUR builds, temporary files
+\n{} dosyaya bakıldı; 100 MB'tan büyük {} dosya atlandı, {} dosya okunamadı.\n	\n{} files were looked at; {} larger than 100 MB were left out, {} couldn't be read.\n
+Virüs taraması {} şüpheli dosya buldu (silinmedi): {}.	The virus scan found {} suspicious file, not deleted: {}.¦The virus scan found {} suspicious files, not deleted: {}.
+Virüs taraması durduruldu; {} dosyaya bakılmıştı.	The virus scan was stopped after {} file.¦The virus scan was stopped after {} files.
+Virüs taraması yarıda kaldı: ClamAV kapandı (bellek yetmemiş olabilir). {} dosyaya bakılmıştı.	The virus scan broke off after {} files: ClamAV ended (there may not have been enough memory).
+Bütün diskler virüse karşı tarandı ({} dosya); tehdit bulunmadı.	All disks were scanned for viruses ({} files); no threat was found.
+Hızlı virüs taraması yapıldı ({} dosya); tehdit bulunmadı.	The quick virus scan was done ({} files); no threat was found.
+Bütün diskler virüse karşı tarandı ({} dosya).	All disks were scanned for viruses ({} files).
+Hızlı virüs taraması yapıldı ({} dosya).	The quick virus scan was done ({} files).
+Karantinaya alınacak dosya yok.	There is no file to put in quarantine.
+{} karantinaya alınmadı: {} paketinin dosyası, yanlış alarm olabilir. Emin olmak için "Paket dosyalarının denetimi"ni çalıştır.	{} wasn't put in quarantine: it belongs to the package {}, so this may be a false alarm. To be sure, run "Check of the package files".
+{} karantinaya alınamadı: {}	{} couldn't be put in quarantine: {}
+Karantinaya alındı: {}. Artık açılamaz ve çalışamaz; yanlış alarmsa Sorun giderme bölümünden geri koyabilirsin.	Put in quarantine: {}. It can't be opened or run any more; if it was a false alarm, put it back under Troubleshooting.
+Karantinaya alınan bir program açıksa hâlâ çalışıyor olabilir; bilgisayarı yeniden başlat.	If a program in quarantine was open, it may still be running; restart the PC.
+{} dosya artık yerinde değil.	{} file is gone from its place.¦{} files are gone from their places.
+yerinde başka bir dosya var	another file is in its place
+klasörü artık yok	its folder is gone
+{} geri konamadı, karantinada duruyor: {}.	{} couldn't be put back and stays in quarantine: {}.
+Karantinadan eski yerine döndü: {}.	Put back from quarantine: {}.
+Karantina zaten boş.	The quarantine is empty already.
+Karantina boşaltılamadı: {}	The quarantine couldn't be emptied: {}
+Karantina boşaltıldı: {} dosya kalıcı olarak silindi.	The quarantine was emptied: {} file deleted for good.¦The quarantine was emptied: {} files deleted for good.
+Eski paket dosyaları	Old package files
+Her paketin son iki sürümü kalır; sorun çıkarsa eskisine dönülebilir	The last two versions of each package stay, to go back to if there is trouble
+AUR derleme kalıntıları	Leftovers of AUR builds
+paru ve yay'ın derlerken bıraktığı dosyalar; kurulu programlar kalır	What paru and yay left behind while building; installed programs stay
+Sistem günlükleri ve çökme dökümleri	System logs and crash dumps
+Son 30 günün günlükleri kalır	The logs of the last 30 days stay
+Tarayıcı önbellekleri	Browser caches
+Şifreler, geçmiş ve açık sekmeler kalır; açık olan tarayıcı atlanır	Passwords, history and open tabs stay; a browser that is open is skipped
+Discord, Steam ve uygulama önbellekleri	Discord, Steam and app caches
+Oturumlar, ayarlar ve oyunlar kalır; açık olan atlanır	You stay signed in, settings and games stay; what is open is skipped
+Dosya önizlemeleri	File previews
+Dolphin'in bir aydır bakılmayan küçük resimleri	Dolphin's thumbnails that weren't looked at for a month
+Kullanılmayan Flatpak parçaları	Unused Flatpak parts
+Hiçbir uygulamanın artık istemediği çalışma ortamları	Runtimes that no app wants any more
+Eski geri dönüş noktaları	Old snapshots
+snapper'ın kendi sınırını aşan anlık görüntüler	Those over snapper's own limit
+Sahipsiz paketler	Orphaned packages
+Hiçbir programın artık istemediği paketleri kaldırır	Removes the packages that no program wants any more
+Çöp kutusu	Trash
+İçindekiler kalıcı olarak silinir	What is in it is deleted for good
+Hizmetler ve saat	Services and clock
+Saat eşitlemesini açar, takılmış sistem hizmetlerini yeniden başlatır	Switches the clock's synchronisation on, restarts system services that failed
+Paket dosyalarının denetimi	Check of the package files
+Dosyası eksik kalmış paketi yeniden kurar	Installs a package again when files of it are missing
+Disk denetimi (btrfs scrub)	Disk check (btrfs scrub)
+Diskteki her şeyi okuyup sağlamasını yapar; bu sırada bilgisayarı kullanabilirsin	Reads and verifies everything on the disk; you can use the PC meanwhile
+SSD bakımı (TRIM)	SSD maintenance (TRIM)
+Silinmiş alanları SSD'ye bildirir, yazma hızı korunur	Tells the SSD what was deleted, which keeps writing fast
+Performans güç profili	Performance power profile
+İşlemci en hızlı tepkide kalır, biraz daha fazla elektrik harcar	The processor always answers at its fastest; takes a little more power
+Fare ivmesi kapalı	Mouse acceleration off
+Nişan alırken fare hep aynı mesafeyi gider	The mouse always goes the same distance when you aim
+Haftalık SSD bakımı açık	Weekly SSD maintenance on
+TRIM haftada bir kendiliğinden yapılır	TRIM is done once a week by itself
+Haftalık paket temizliği açık	Weekly package clean-up on
+Eski paket dosyaları kendiliğinden birikmez	Old package files don't pile up
+Takılı paket kilidini kaldır	Remove a package lock that got stuck
+Paket depolarını onar	Repair the package repositories
+Depolar ya da sunucu listesi kaybolduysa; eski hâlini geri getirir	If the repositories or the list of servers are gone; brings back how they were
+Güncelleme "veritabanı kilitlenemedi" diyorsa	If the update says "unable to lock database"
+Paket imza anahtarlarını yenile	Renew the package signing keys
+Güncelleme "imza geçersiz" diyorsa	If the update says "invalid signature"
+En hızlı indirme sunucularını seç	Choose the fastest download servers
+Paketler yavaş iniyor ya da indirilemiyorsa	If packages come slowly or can't be downloaded
+Ağ bağlantısını yeniden başlat	Restart the network connection
+İnternet takıldıysa; bağlantı birkaç saniye kopar	If the internet is stuck; the connection drops for some seconds
+Gölgelendirici önbelleğini sıfırla	Reset the shader cache
+Sürücü güncellemesinden sonra oyunlar takılıyorsa; ilk açılışları biraz uzar	If games stutter after a driver update; their first start takes a little longer
+KDE önbelleklerini sıfırla	Reset KDE's caches
+Simgeler ya da menü bozuksa; oturumu kapatıp açınca tamamlanır	If icons or the menu look wrong; it is completed by signing out and in
+Yazıcı kuyruğunu temizle	Clear the print queue
+Takılan baskı işleri için	For print jobs that are stuck
+Tam bakım	Full maintenance
+Hızlı temizlik	Quick clean-up
+Güncelleme	Update
+Sistem onarımı	System repair
+Yalnız raporlar	Reports only
+Ayarları geri alma	Putting settings back
+Düzeltmeler	Fixes
+Seçilen işler	Chosen jobs
+{} ve {}	{} and {}
+{} ve {} {} daha	{} and {} more {}
+Kaç tane olduğu öğrenilemedi	Couldn't find out how many
+Sistem güncel	All up to date
+{} paket	{} package¦{} packages
+Kurulu	Installed
+{}; açık, atlanır: {}	{}; open, skipped: {}
+Boş	Empty
+{} öğe, {}	{} item, {}¦{} items, {}
+Açık	On
+Performans	Performance
+Dengeli	Balanced
+Güç tasarrufu	Power saving
+Kilit var	There is a lock
+Kilit yok	No lock
+Yok	None
+CachyOS diski	CachyOS disk
+{} boş	{} free
+Güncellemeler	Updates
+Yeniden başlatma	Restart
+Gerekiyor	Needed
+Paket önbelleği	Package cache
+paket	packages
+program	programs
+nokta	snapshots
+Adareva: bakım	Adareva: maintenance
+Bilinmeyen bitiş	Unknown ending
+Bilinmeyen ad	Unknown name
+Zaten bir bakım sürüyor	A maintenance is running already
+Bakım başlatılamadı: systemd-run çalışmadı ({}).	The maintenance couldn't be started: systemd-run didn't run ({}).
+Düzeltilecek bir şey yok	There is nothing to put right
+Silinecek bir sonuç yok	There is no result to delete from
+Silinecek satır bulunamadı	The line to delete wasn't found
+Yönetici şifresi verilmedi; hiçbir şey yapılmadı.	The administrator password wasn't given; nothing was done.
+Önceki bakım henüz kapanmadı; birkaç saniye sonra yeniden dene.	The maintenance before is still closing; try again in a few seconds.
+Şifre penceresine cevap gelmedi; hiçbir şey yapılmadı.	The password window got no answer; nothing was done.
+Bakım başlatılamadı: {}	The maintenance couldn't be started: {}
+Bakım başlayamadı. Ayrıntısı: journalctl -u adareva-bakim	The maintenance couldn't start. Details: journalctl -u adareva-bakim
+Bakım bitti	The maintenance is done
+Bilgisayar 2 dakika sonra kapanacak. Vazgeçmek için Adareva'nın Bakım sekmesini aç.	The PC goes off in 2 minutes. To call it off, open the Maintenance tab of Adareva.
+Bilgisayar 2 dakika sonra yeniden başlayacak. Vazgeçmek için Adareva'nın Bakım sekmesini aç.	The PC restarts in 2 minutes. To call it off, open the Maintenance tab of Adareva.
+{} iş yapıldı	{} thing done¦{} things done
+, {} uyarı	, {} warning¦, {} warnings
+, {} öneri	, {} piece of advice¦, {} pieces of advice
+Bakım durduruldu	The maintenance was stopped
+. Yeniden başlatman gerekiyor	. A restart is needed
+. Yeniden başlatmadan önce Bakım penceresinden önyükleyicinin imzasını düzelt!	. Before you restart, put the boot loader's signature right in the Maintenance window!
+. {} tanesi Bakım penceresinden tek tıkla düzelir	. {} of them can be put right with one click in the Maintenance window
+{} bitti	{}: done
+Bakım başlamadı	The maintenance didn't start
+Bakım yarıda kaldı	The maintenance was broken off
+Son iş: {}	Last job: {}
+AUR paketlerini güncelle	Update the AUR packages
+Terminalde açılır; ne derleneceğini gösterip sorar	Opens in a terminal; shows what will be built and asks
+Sistemi terminalde güncelle	Update the system in a terminal
+Güncelleme bir soru soruyorsa burada cevaplanır	If the update asks something, it is answered here
+CachyOS'un kendi araçları: sürücüler, çekirdekler, düzeltmeler	CachyOS' own tools: drivers, kernels, fixes
+Geri dönüş noktaları	Snapshots
+Btrfs Assistant: anlık görüntüler, geri dönme	Btrfs Assistant: snapshots, going back to one
+Diski ne dolduruyor	What fills the disk
+Filelight: klasörlerin büyüklüğü halka halka	Filelight: the size of the folders, ring by ring
+Sistem İzleyicisi	System Monitor
+İşlemci, bellek, disk ve ağ, canlı	Processor, memory, disk and network, live
+Başlangıç uygulamaları	Startup apps
+Oturum açılınca kendiliğinden başlayanlar	What starts by itself when you sign in
+Güç yönetimi	Power management
+Uyku, ekranın kararması, güç profili	Sleep, dimming of the screen, power profile
+Ekranlar	Displays
+Çözünürlük, yenileme hızı, HDR	Resolution, refresh rate, HDR
+Bilgi Merkezi	Info Centre
+Donanım, sürücüler, disklerin sağlığı	Hardware, drivers, health of the disks
+Kapatmak için Enter: 	Press Enter to close: 
+Güç profili	Power profile
+Fare ivmesi	Mouse acceleration
+Haftalık SSD bakımı	Weekly SSD maintenance
+Haftalık paket temizliği	Weekly package clean-up
+Hiç yapılmadı	Never done
+Son bakım	Last maintenance
+{} uyarı	{} warning¦{} warnings
+Sorunsuz	No trouble
+Yarıda kaldı	Broken off
+Aylık hatırlatma	Monthly reminder
+İlk bakımdan sonra	After the first one
+Aylık bakım	Monthly maintenance
+Zamanı geldi	It is time
+Bakılıyor…	Looking…
+Son: {}	Last done: {}
+GÜNCELLENEN PAKETLER	UPDATED PACKAGES
+SAĞLIK RAPORU	HEALTH REPORT
+ÇÖKME ANALİZİ	CRASH ANALYSIS
+ÖNYÜKLEYİCİNİN İMZASI	THE BOOT LOADER'S SIGNATURE
+AYAR DOSYALARI	CONFIG FILES
+EKSİK DOSYASI OLAN PAKETLER	PACKAGES WITH MISSING FILES
+DİSK DENETİMİ	DISK CHECK
+VİRÜS TARAMASI	VIRUS SCAN
+İŞLEM GÜNLÜĞÜ	LOG OF ALL THAT WAS DONE
+YAPILANLAR	DONE
+UYARILAR	WARNINGS
+ÖNERİLER	ADVICE
+ÖNCEKİ BAKIMDAN KALANLAR	LEFT FROM THE MAINTENANCE BEFORE
+Adareva Bakım - {}\nİşlem: {}\nBu bakım yarıda kaldı: bilgisayar kapanmış ya da bakım dışarıdan sonlandırılmış.\n	Adareva Maintenance - {}\nWhat: {}\nThis maintenance was broken off: the PC went off, or the maintenance was ended from outside.\n
+Bugün	Today
+Dün	Yesterday
+{} gün	{} day¦{} days
+{} ay	{} month¦{} months
+{} gün önce	{} day ago¦{} days ago
+{} ay önce	{} month ago¦{} months ago
+Ocak	January
+Şubat	February
+Mart	March
+Nisan	April
+Mayıs	May
+Haziran	June
+Temmuz	July
+Ağustos	August
+Eylül	September
+Ekim	October
+Kasım	November
+Aralık	December
+1 dakikadan az	less than 1 minute
+{} dakika	{} minute¦{} minutes
+{} saat	{} hour¦{} hours
+Son tam bakım {} yapıldı.	The last full maintenance was {}.
+Henüz tam bakım yapılmadı.	There hasn't been a full maintenance yet.
+Aylık bakım zamanı	Time for the monthly maintenance
+{} Adareva'nın Bakım sekmesinden başlatabilirsin.	{} You can start it from the Maintenance tab of Adareva.
+Bakımı aç	Open the maintenance
+kod {}	code {}
+(silinmişti, yazılmadı) {}	(deleted earlier, not told) {}
+    (kod {})	    (code {})
+Kişisel dosyalara ait bir iş yapılamadı: {}	A job on your own files couldn't be done: {}
+Rapor tek metin yapılamadı: {}	The report couldn't be made a single text: {}
+Bakım durduruldu; {} işten {} tanesi yapıldı.	The maintenance was stopped; {2} of {1} jobs were done.
+Adareva Bakım - {}\nİşlem: {}\nToplam süre: {}\n	Adareva Maintenance - {}\nWhat: {}\nIt took: {}\n
+Açılan yer: {}\n	Room made: {}\n
+Bakım yarıda durduruldu; bilgisayar açık kaldı.\n	The maintenance was stopped before its end; the PC stayed on.\n
+YENİDEN BAŞLATMA GEREKİYOR: bazı değişiklikler bilgisayar yeniden başlatılınca tamamlanır.\n	A RESTART IS NEEDED: some changes are completed when the PC restarts.\n
+Yeniden başlatma gerekmedi; bilgisayar açık kaldı.	No restart was needed; the PC stayed on.
+Bilgisayar kendiliğinden yeniden başlatılmadı: {}	The PC wasn't restarted by itself: {}
+Bilgisayar kendiliğinden kapatılmadı: {}	The PC wasn't switched off by itself: {}
+Yeniden başlatmadan vazgeçildi; uygun bir zamanda kendin yeniden başlat.	The restart was called off; restart the PC yourself when it suits you.
+Kapatmadan vazgeçildi; bilgisayar açık kaldı.	Switching off was called off; the PC stayed on.
+Başta seçildiği gibi bilgisayar yeniden başlatıldı.	The PC was restarted, as chosen at the start.
+Başta seçildiği gibi bilgisayar kapatıldı.	The PC was switched off, as chosen at the start.
+Bilgisayar yeniden başlatılamadı; kendin yapabilirsin. ({})	The PC couldn't be restarted; you can do it yourself. ({})
+Bilgisayar kapatılamadı; kendin yapabilirsin. ({})	The PC couldn't be switched off; you can do it yourself. ({})
+Bakım sürüyor	A maintenance is running
+Geri dönüş noktası	Snapshot
+Sağlık raporu (bakım öncesi durum)	Health report (before the maintenance)
+Paket kilidi	Package lock
+Paket imza anahtarları	Package signing keys
+İndirme sunucuları	Download servers
+Paket depoları	Package repositories
+Çöken programlar	Programs that crashed
+Ayar dosyaları	Config files
+Disk sağlığı programı	Program for the disks' health
+Takılmış geri dönüş noktaları	Stuck snapshots
+Kullanıcı hizmetleri	User services
+Ani kapanmalar	Sudden shutdowns
+Önyükleyicinin imzası	The boot loader's signature
+Haftalık SSD bakımı (TRIM) açıldı.	Weekly SSD maintenance (TRIM) was switched on.
+Haftalık paket temizliği açıldı.	Weekly package clean-up was switched on.
+Gölgelendirici önbelleği	Shader cache
+KDE önbellekleri	KDE caches
+Yazıcı kuyruğu	Print queue
+Ağ bağlantısı	Network connection
+snapper kurulu ya da ayarlı değil; paketler geri dönüş noktası olmadan değişiyor.	snapper isn't installed or set up; packages change without a snapshot.
+snap-pac her paket işleminden önce kendisi geri dönüş noktası alıyor.	snap-pac takes a snapshot itself before packages change.
+Adareva bakımı öncesi	Before Adareva's maintenance
+Geri dönüş noktası alındı (snapper).	A snapshot was taken (snapper).
+Geri dönüş noktası alınamadı: {}	A snapshot couldn't be taken: {}
+Disklere bakılıyor	Looking at the disks
+Hizmetlere ve ayar dosyalarına bakılıyor	Looking at services and config files
+Çökmüş sistem hizmeti var: {}.	System services failed: {}.
+Çökmüş kullanıcı hizmeti var: {}.	User services failed: {}.
+Güncellemeyle yenisi gelmiş ayar dosyaları birleştirilmeyi bekliyor: {}.	Config files that an update brought anew wait to be merged: {}.
+Çekirdek güncellenmiş ama bilgisayar yeniden başlatılmamış; yeni takılan aygıtlar çalışmayabilir.	The kernel was updated but the PC hasn't restarted; devices plugged in now may not work.
+Aygıt yazılımlarına bakılıyor	Looking for new firmware
+AUR paketlerine bakılıyor	Looking at the AUR packages
+AUR'dan kurulmuş {} paketin yenisi var: {}. Bakım penceresinde Araçlar > AUR paketlerini güncelle.	{} package from the AUR has a newer version: {}. In the Maintenance window: Tools > Update the AUR packages.¦{} packages from the AUR have a newer version: {}. In the Maintenance window: Tools > Update the AUR packages.
+Sağlık raporu hazırlandı ({} disk, hizmetler, ayar dosyaları, imzalar).	The health report is ready ({} disk, services, config files, signatures).¦The health report is ready ({} disks, services, config files, signatures).
+Disklerde yer:\n{}	Room on the disks:\n{}
+CachyOS diskinde yer azalmış: {} boş ({} içinde).	The CachyOS disk is running out of room: {} free of {}.
+{} diskinde yer azalmış: {} boş ({} içinde).	The disk {} is running out of room: {} free of {}.
+Disklerin kendi sağlık kaydı okunamadı: smartmontools kurulu değil.	The disks' own health records couldn't be read: smartmontools isn't installed.
+Disklerin kendi sağlık kaydı:\n{}	The disks' own health records:\n{}
+Dosya sisteminin saydığı hatalar ({}): {}	Errors the file system has counted ({}): {}
+btrfs bu diskte hata saymış: {}. Sayı büyürse diski yedekle.	btrfs has counted errors on this disk: {}. If the number grows, back the disk up.
+  {} ({}): {}, {} boş	  {} ({}): {}, {} free
+disk kendi sağlık denetiminden geçemiyor; içindekileri hemen yedekle.	the disk fails its own health test; back up what is on it at once.
+sağlam	sound
+ARIZALI	FAILING
+sağlık kaydı okunamadı	its health record couldn't be read
+çok sıcak ({} °C).	very hot ({} °C).
+%{} yıpranmış	{}% worn
+ömrünün %{} kadarı kullanılmış; yedeğini al.	about {}% of its life is used up; make a backup.
+{} kez okuma hatası saymış.	it has counted {} read error.¦it has counted {} read errors.
+{} bozuk bölüm yedekleriyle değiştirilmiş; sayı büyüyorsa diski yedekle.	bad sectors replaced by spare ones: {}; if the number grows, back the disk up.
+{} bölüm okunamıyor olabilir (bekleyen); diski yedekle.	sectors that may be unreadable (pending): {}; back the disk up.
+{} bölüm okunamıyor; diski yedekle.	unreadable sectors: {}; back the disk up.
+SSD ömrünün sonuna yaklaşmış (%{} kalmış); yedeğini al.	the SSD is near the end of its life ({}% left); make a backup.
+yazma	write
+okuma	read
+boşaltma	flush
+bozulma	corruption
+eski kalma	generation
+{}: {} {} hatası	{}: {} {} error¦{}: {} {} errors
+Secure Boot açık ama önyükleyicide imzasız dosya var: {}. Düzeltmeden yeniden başlatma, bilgisayar açılmayabilir.	Secure Boot is on, but the boot loader has files that aren't signed: {}. Don't restart before that is put right; the PC may not start.
+Önyükleyicinin imzası (Secure Boot açık):\n{}	The boot loader's signature (Secure Boot is on):\n{}
+  {}: böyle bir dosya artık yok (zararsız, eski kayıt)	  {}: there is no such file any more (harmless, an old record)
+  {}: imzalı	  {}: signed
+  {}: Windows'un dosyası, Microsoft imzalı	  {}: Windows' own, signed by Microsoft
+  {}: imzasız	  {}: not signed
+{} ({} sn)	{} ({} s)
+Açılış {} saniye sürüyor; en çok bekletenler: {}.	The PC takes {} seconds to start; what takes longest: {}.
+önyükleyici	boot loader
+çekirdek	kernel
+ilk sistem	first system
+hizmetler	services
+Son açılış {} saniye sürdü: {}.	The last start took {} seconds: {}.
+Yeni BIOS ya da aygıt yazılımı var: {}. Adareva bunu kurmaz; hazır olunca Konsole'da: sudo fwupdmgr update	There is a newer BIOS or firmware: {}. Adareva doesn't install it; when you are ready, in Konsole: sudo fwupdmgr update
+Son 30 günün kayıtlarına bakılıyor	Looking at the records of the last 30 days
+{} ({} kez{})	{} (once{3})¦{} ({} times{})
+, son {} {}	, last {} {}
+Son 30 günde beklenmedik kapanan programlar:\n{}	Programs that crashed in the last 30 days:\n{}
+Son 30 günde beklenmedik kapanan programlar: {}.{}	Programs that crashed in the last 30 days: {}.{}
+ Arada bir olması olağandır.	 It is normal for that to happen now and then.
+Çekirdeğin günlüğündeki hatalar:\n{}	Errors in the kernel's log:\n{}
+Düzgün kapanmadan giden açılış: {}, sonuncusu {}	Times the PC went off without being shut down: {}, the last one {}
+Son 30 günde bilgisayar {} kez düzgün kapanmadan gitmiş (elektrik kesilmesi, donma ya da düğmeden kapatma).	In the last 30 days the PC went off once without being shut down (a power cut, a freeze, or its button).¦In the last 30 days the PC went off {} times without being shut down (a power cut, a freeze, or its button).
+Çökme analizi: yeni iz yok (düzeltilenler ve silinenler sayılmadı).	Crash analysis: nothing new (what was fixed or deleted isn't counted).
+Çökme analizi: son 30 günde iz yok.	Crash analysis: nothing in the last 30 days.
+Çökme analizi hazırlandı.	The crash analysis is ready.
+Ekran kartıyla bağlantı kopmuş (Xid 79): güç kablosunu, sıcaklığı ve varsa hız aşırtmayı denetle.	The connection to the graphics card was lost (Xid 79): check the power cable, the temperature and any overclocking.
+{} ({} kez)	{} (once)¦{} ({} times)
+Ekran kartı sürücüsü hata vermiş; NVIDIA'nın kodları (Xid): {}. Oyunlar takılıyor ya da kapanıyorsa sebebi bu olabilir.	The graphics driver reported errors; NVIDIA's codes (Xid): {}. If games freeze or close, this may be why.
+İşlemci ya da bellek donanım hatası bildirmiş ({} satır). BIOS'un güncel olduğuna bak; hız aşırtma varsa kapatıp dene.	The processor or the memory reported a hardware error ({} line). See that the BIOS is up to date; if anything is overclocked, try without.¦The processor or the memory reported hardware errors ({} lines). See that the BIOS is up to date; if anything is overclocked, try without.
+Bellek yetmediği için kapatılan programlar olmuş: {}.	Programs were closed because the memory ran out: {}.
+Dosya sistemi (btrfs) {} kez hata bildirmiş; "Disk denetimi" işini çalıştır.	The file system (btrfs) reported an error once; run the job "Disk check".¦The file system (btrfs) reported errors {} times; run the job "Disk check".
+Okuma ya da yazma hatası veren disk var: {}. Kablosunu denetle ve yedeğini al.	A disk gives read or write errors: {}. Check its cable and make a backup.
+Bir SATA diskin bağlantısı ara sıra kopuyor; kablosunu denetle.	A SATA disk loses its connection now and then; check its cable.
+Bilgisayar bir ağa bağlı değil.	The PC isn't connected to a network.
+ (modem {} ms)	 (modem {} ms)
+İnternet çalışıyor{}.	The internet works{}.
+Modeme ulaşılamıyor: kabloyu ya da Wi-Fi'ı denetle, modemi kapatıp aç.	The modem can't be reached: check the cable or Wi-Fi, switch the modem off and on.
+Modeme ulaşılıyor ama site adları bulunamıyor (DNS).	The modem can be reached, but the names of sites aren't found (DNS).
+Modeme ulaşılıyor ama web'e çıkılamıyor; sorun internet sağlayıcısında olabilir.	The modem can be reached, but not the web; the trouble may be with the internet provider.
+Paketleri şu anda başka bir program değiştiriyor ({}); bu iş atlandı.	Another program is changing packages right now ({}); this job was skipped.
+Paket veritabanı kilitli kalmış; bu iş atlandı.	The package database was left locked; this job was skipped.
+Paket kilidi takılı değil; bir şey yapmaya gerek yok.	No package lock is stuck; there is nothing to do.
+Kilit kullanımda ({} çalışıyor); kaldırılmadı.	The lock is in use ({} is running); it wasn't removed.
+Takılı kalan paket kilidi kaldırıldı.	The stuck package lock was removed.
+Paket imza anahtarları yenileniyor	Renewing the package signing keys
+Paketlerin imza anahtarları yenilendi.	The package signing keys were renewed.
+İmza anahtarları yenilenemedi: {}	The signing keys couldn't be renewed: {}
+Sunucu seçme aracı (cachyos-rate-mirrors) kurulu değil.	The tool that chooses servers (cachyos-rate-mirrors) isn't installed.
+Sunucu seçme aracı listeyi boş bıraktı; önceki liste geri kondu.	The tool that picks the servers left the list empty; the list from before was put back.
+Sunucuların hızı ölçülüyor	Measuring how fast the servers are
+En hızlı indirme sunucuları seçildi.	The fastest download servers were chosen.
+İndirme sunucuları seçilemedi: {}	The download servers couldn't be chosen: {}
+{} paket güncellenecek	{} package will be updated¦{} packages will be updated
+Paket listesi alınıyor: {}	Fetching the package list: {}
+İndiriliyor: {}	Downloading: {}
+Kuruluyor: {}	Installing: {}
+Diskte güncelleme için yeterli yer yok ({} boş).	There isn't enough room on the disk for the update ({} free).
+Paket listeleri alınıyor	Fetching the package lists
+Sistem güncellenemedi: {}	The system couldn't be updated: {}
+Sistem güncel; yeni paket yok.	The system is up to date; there are no new packages.
+{} paket güncellendi: {}.	{} package was updated: {}.¦{} packages were updated: {}.
+Paketlerin imza anahtarları eskimiş olabilir.	The package signing keys may be out of date.
+İnternet bağlantına bak; çalışıyorsa sorun indirme sunucusundadır.	Look at your internet connection; if it works, the trouble is with the download server.
+Güncellemenin koyacağı bir dosya zaten var; hangisi olduğu rapor klasöründeki günlükte yazıyor. Hiçbir pakete ait değilse (pacman -Qo DOSYA) silip yeniden denenebilir.	A file that the update brings is there already; the log in the report says which. If it belongs to no package (pacman -Qo FILE), delete it and try again.
+Diskte yer açmak gerekiyor.	Room has to be made on the disk.
+Güncelleme bir karar bekliyor olabilir: Araçlar > Sistemi terminalde güncelle ile sorusunu oku.	The update may be waiting for a decision: read its question with Tools > Update the system in a terminal.
+Masaüstü güncellendi; oturumu kapatıp açınca yeni sürüme geçer.	The desktop was updated; the new version starts once you sign out and in.
+önyükleyicinin imzası doğrulanamadı.	the boot loader's signature couldn't be confirmed.
+Flatpak kurulu değil.	Flatpak isn't installed.
+Flatpak uygulamaları güncelleniyor	Updating the Flatpak apps
+Sistemdeki Flatpak uygulamaları güncel.	The system's Flatpak apps are up to date.
+{} Flatpak parçası güncellendi.	{} Flatpak part was updated.¦{} Flatpak parts were updated.
+Flatpak uygulamaları güncellenemedi: {}	The Flatpak apps couldn't be updated: {}
+Kullanılmayan Flatpak parçası yok.	There are no unused Flatpak parts.
+Kullanılmayan {} Flatpak parçası kaldırıldı.	{} unused Flatpak part was removed.¦{} unused Flatpak parts were removed.
+Kullanılmayan Flatpak parçaları kaldırılamadı: {}	The unused Flatpak parts couldn't be removed: {}
+Paket veritabanı denetleniyor	Checking the package database
+Paket veritabanında tutarsızlık var: {}	The package database doesn't agree with itself: {}
+Bütün paketlerin dosyaları denetleniyor	Checking the files of all packages
+Paketlerin bütün dosyaları yerinde.	All files of the packages are in place.
+{}: {} dosya eksik	{}: {} file missing¦{}: {} files missing
+{} pakette eksik dosya var; bu kadar çoğu çoğunlukla bilerek silinmiş dil ya da belge dosyalarıdır. Liste rapor klasöründe.	{} packages have files missing; that many are mostly language files or documents that were deleted on purpose. The report has the list.
+Eksik dosyası olan paketler: {}. Önce sistemin güncellenmesi gerekiyor.	Packages with missing files: {}. The system has to be updated first.
+Eksik dosyası olan paketler yeniden kuruluyor	Installing the packages with missing files again
+Dosyası eksik {} paket yeniden kuruldu: {}.	{} package with missing files was installed again: {}.¦{} packages with missing files were installed again: {}.
+Dosyaları yeniden kurulunca da gelmeyenler (bilerek dışarıda bırakılmış olabilir): {}	Those whose files didn't come back that way either (they may be left out on purpose): {}
+Eksik dosyası olan paketler yeniden kurulamadı: {}	The packages with missing files couldn't be installed again: {}
+AUR'dan kurulmuş bu paketlerin eksik dosyası var; yeniden derlemek gerekir: {}.	These packages from the AUR have files missing and have to be built again: {}.
+Sahipsiz paket yok.	There are no orphaned packages.
+{} sahipsiz paket kaldırıldı: {}.	{} orphaned package was removed: {}.¦{} orphaned packages were removed: {}.
+Sahipsiz paketler kaldırılamadı: {}	The orphaned packages couldn't be removed: {}
+Eski paket dosyası yok (önbellek {}).	There are no old package files (the cache has {}).
+Eski paket dosyaları silindi: {} (kalan {}).	Old package files deleted: {} ({} are left).
+Günlüklerde silinecek eski kayıt yok ({}).	The logs have nothing old to delete ({}).
+Eski günlükler ve çökme dökümleri silindi: {} (kalan {}).	Old logs and crash dumps deleted: {} ({} are left).
+Günlükler temizlenemedi: {}	The logs couldn't be cleaned up: {}
+snapper kurulu ya da ayarlı değil.	snapper isn't installed or set up.
+Sınırı aşan eski geri dönüş noktası yok.	There are no snapshots over the limit.
+{} eski geri dönüş noktası silindi.	{} old snapshot was deleted.¦{} old snapshots were deleted.
+Eski geri dönüş noktalarının bir kısmı silinemedi: {}	Some of the old snapshots couldn't be deleted: {}
+Saatin internetten eşitlenmesi kapalıydı; açıldı.	Setting the clock by the internet was off; it was switched on.
+Saatin internetten eşitlenmesi açılamadı.	Setting the clock by the internet couldn't be switched on.
+{} yeniden başlatılıyor	Restarting {}
+{} yine çalışmadı{}	{} failed again{}
+Çökmüş hizmetler yeniden başlatıldı: {}.	Services that had failed were restarted: {}.
+Sistem hizmetleri çalışıyor, saat eşitleniyor.	The system's services run, and the clock is set by the internet.
+Boş alanlar SSD'ye bildiriliyor	Telling the SSD what is free
+SSD bakımı yapıldı: {} boş alan bildirildi.	The SSD maintenance is done: it was told of {} that are free.
+TRIM isteyen bir disk yok.	No disk wants TRIM.
+SSD bakımı yapılamadı: {}	The SSD maintenance couldn't be done: {}
+{} okundu, hata yok	{} read, no errors
+{} okundu, {} sürdü, hata yok	{} read in {}, no errors
+btrfs ile biçimlenmiş disk yok.	There is no disk with btrfs.
+Diskteki bütün dosyalar okunup sağlaması yapılıyor	Reading and verifying all files on the disk
+{} baştan sona okundu, bozuk dosya yok.	{}: read from beginning to end, no damaged files.
+{} okunurken {} hata bulundu ve düzeltildi. Yine olursa diskin sağlığına bak, yedeğini al.	{}: {} error was found and put right. If it happens again, look at the disk's health and make a backup.¦{}: {} errors were found and put right. If it happens again, look at the disk's health and make a backup.
+{} okunurken düzeltilemeyen {} hata bulundu; hangi dosyalar olduğu günlükte. Yedeğini al.	{}: {} error was found that can't be put right; the log says which file. Make a backup.¦{}: {} errors were found that can't be put right; the log says which files. Make a backup.
+{} denetlenemedi: {}	{} couldn't be checked: {}
+Yarı boş kalmış bölümler toplanıyor	Putting half-empty pieces together
+{}: yarı boş kalmış bölümler toplandı, yazacak yer açıldı.	{}: half-empty pieces were put together, which made room to write.
+Virüs tanımları güncelleniyor	Updating the virus definitions
+Güç profili hizmeti kurulu değil.	The service for power profiles isn't installed.
+Performans profiline geçilemedi: {}	The performance profile couldn't be chosen: {}
+Güç profili: performans.	Power profile: performance.
+{} bu bilgisayarda yok.	This PC has no {}.
+{} açılamadı: {}	{} couldn't be switched on: {}
+Değiştirilmiş kayıtlı bir ayar yok.	No changed setting is on record.
+{} ayar, bakımdan önceki hâline döndü.	{} setting is as it was before the maintenance.¦{} settings are as they were before the maintenance.
+{} ayar geri alınamadı; saklandı, sonra yeniden deneyebilirsin.	{} setting couldn't be put back; it is kept, and you can try again later.¦{} settings couldn't be put back; they are kept, and you can try again later.
+Yazıcı hizmeti (CUPS) kurulu değil.	The printing service (CUPS) isn't installed.
+Yazıcı kuyruğu temizlendi.	The print queue was cleared.
+Yazıcı hizmeti yeniden başlatılamadı: {}	The printing service couldn't be restarted: {}
+Ağ hizmeti yeniden başlatılamadı: {}	The network service couldn't be restarted: {}
+Bağlantının gelmesi bekleniyor	Waiting for the connection
+Ağ bağlantısı yeniden kuruldu.	The network connection was made anew.
+Ağ hizmeti yeniden başladı ama bağlantı henüz gelmedi; kabloyu ya da Wi-Fi'ı denetle.	The network service was restarted, but there is no connection yet; check the cable or Wi-Fi.
+Bazı değişiklikler yeniden başlatınca tamamlanır.	Some changes are completed by a restart.
+Önyükleyici ve çekirdekler kendi anahtarınla (sbctl) yeniden imzalanır, sonra denetlenir	The boot loader and the kernels are signed again with your own key (sbctl), then checked
+Silinmeyi engelleyen geri dönüş noktası bulunur, eskiler yeniden silinir	The snapshot that is in the way is found, and the old ones are deleted again
+Yenilikler senin ayarlarınla birleşir; ikisi de değişmişse seninki kalır, eski hâlleri saklanır	What is new is merged with your settings; where both changed, yours stay, and the old files are kept
+Programların paketi denetlenir, bozuksa yeniden kurulur; önbellekleri temizlenir	The programs' packages are checked and installed again if damaged; their caches are cleared
+Dosya sistemi hata var mı diye denetlenir; bu kapanmalar bir daha sayılmaz	The file system is checked for errors; these shutdowns aren't counted again
+Çöken hizmetler yeniden başlatılır	The services that failed are restarted
+Eski paketler, günlükler, önbellekler ve eski geri dönüş noktaları silinir	Old packages, logs, caches and old snapshots are deleted
+Disk baştan sona okunur, düzeltilebilen hatalar düzeltilir	The disk is read from beginning to end, and errors that can be put right are
+Disklerin sağlığını okuyan program (smartmontools) kurulur	The program that reads the disks' health (smartmontools) is installed
+Ağ bağlantısı yeniden başlatılır; birkaç saniye kopar	The network connection is restarted; it drops for some seconds
+Takılı kilit kaldırılır, güncelleme yeniden denenir	The stuck lock is removed and the update tried again
+Depolar, sunucular ve boşalan ayarlar eski hâline getirilir; şimdikiler saklanır	The repositories, servers and emptied settings are put back as they were; the current ones are kept
+Paket imza anahtarları yenilenir, güncelleme yeniden denenir	The package signing keys are renewed and the update tried again
+En hızlı indirme sunucuları seçilir, güncelleme yeniden denenir	The fastest download servers are chosen and the update tried again
+Önce yer açılır, sonra güncelleme yeniden denenir	Room is made first, then the update is tried again
+Önce sistem güncellenir, sonra eksik dosyalı paketler yeniden kurulur	The system is updated first, then the packages with missing files are installed again
+Secure Boot kapalı ya da sbctl kurulu değil; önyükleyicinin imzaya ihtiyacı yok.	Secure Boot is off or sbctl isn't installed; the boot loader needs no signature.
+Önyükleyici imzalanamadı: {}{}. Bu düzelmeden bilgisayarı yeniden başlatma.	The boot loader couldn't be signed: {}{}. Don't restart the PC before this is put right.
+Önyükleyici zaten imzalıydı; yeniden başlatmak güvenli.	The boot loader was signed already; it is safe to restart.
+Önyükleyici imzalandı ve denetlendi: {}. Yeniden başlatmak güvenli.	The boot loader was signed and checked: {}. It is safe to restart.
+Geri dönüş noktası kullanılmıyor; silinecek bir şey yok.	Snapshots aren't in use; there is nothing to delete.
+{} ayarı okunamadı	the settings of {} couldn't be read
+Birikmiş {} eski geri dönüş noktası silindi.	{} old snapshot that had piled up was deleted.¦{} old snapshots that had piled up were deleted.
+Geri dönüş noktaları yerinde; silinecek eskisi kalmamış.	The snapshots are in order; there are no old ones left to delete.
+Silinemeyen geri dönüş noktası temizliğin dışında bırakıldı, öbürlerini artık engellemez: {}.	Snapshots that can't be deleted were left out of the clean-up and no longer block the others: {}.
+Geri dönüş noktaları temizlenemedi: {}	The snapshots couldn't be cleaned up: {}
+Çöken program kaydı yok.	No crashed programs are on record.
+{} denetleniyor	Checking {}
+Dosyaları bozulmuş paket yeniden kuruldu: {}.	Packages with damaged files were installed again: {}.
+Çöken programların paketleri sağlam: {}. Bundan sonra yalnız yeni çökmeler sayılır.	The packages of the programs that crashed are sound: {}. From now on only new crashes count.
+kscreen-doctor'ı Adareva'nın eski sürümü çökertiyordu: ekranları oturumun bilgisi olmadan soruyordu. Bu sürümde düzeldi.	kscreen-doctor was crashed by an earlier version of Adareva, which asked for the screens without knowing the session. This version doesn't.
+Bu paketlerin dosyaları bozuk ama yeniden kurulamadı: {}.	These packages have damaged files, but couldn't be installed again: {}.
+Ani kapanmalar dosya sisteminde iz bırakmamış. Bundan sonra yalnız yenileri sayılır.	The sudden shutdowns left no trace in the file system. From now on only new ones count.
+Dosya sistemi hata saymış: {}.	The file system has counted errors: {}.
+Disklerin sağlığını okuyan program zaten kurulu.	The program that reads the disks' health is installed already.
+smartmontools kuruldu; disklerin sağlığı bundan sonraki raporda.	smartmontools was installed; the next report has the disks' health.
+smartmontools kurulamadı: {}	smartmontools couldn't be installed: {}
+ Açık olduğu için atlananlar: {}.	 Skipped because they are open: {}.
+{}: silinecek bir şey yok.{}	{}: nothing to delete.{}
+{} temizlendi: {}.{}	{} cleared: {}.{}
+Uygulama önbellekleri	App caches
+Önbelleği temizlendi: {} ({}).	Caches cleared: {} ({}).
+{} açık olduğu için önbelleğine dokunulmadı; kapatıp Discord, Steam ve uygulama önbellekleri işini çalıştırabilirsin.	The caches of {} weren't touched because it is open; close it and run the job Discord, Steam and app caches.
+Çökmüş kullanıcı hizmeti kalmamış.	No user services are left that failed.
+Çökmüş kullanıcı hizmetleri toparlandı: {}.	User services that had failed run again: {}.
+Yine çalışmayan kullanıcı hizmeti: {}. Ayrıntısı: journalctl --user -u {}	User services that failed again: {}. Details: journalctl --user -u {}
+Eski dosya önizlemeleri	Old file previews
+Şu anda AUR'dan bir paket kuruluyor; derleme kalıntılarına dokunulmadı.	A package from the AUR is being installed right now; the build leftovers weren't touched.
+Yalnız sana kurulu {} Flatpak parçası güncellendi.	{} Flatpak part installed only for you was updated.¦{} Flatpak parts installed only for you were updated.
+Yalnız sana kurulu, kullanılmayan {} Flatpak parçası kaldırıldı.	{} unused Flatpak part installed only for you was removed.¦{} unused Flatpak parts installed only for you were removed.
+Çöp kutusu boşaltıldı (zaten boştu).	The trash was emptied (it was empty already).
+Çöp kutusu boşaltıldı: {} öğe, {}.	The trash was emptied: {} item, {}.¦The trash was emptied: {} items, {}.
+KDE'nin simge, menü ve tema önbellekleri sıfırlandı ({} dosya).	KDE's caches for icons, menus and themes were reset ({} file).¦KDE's caches for icons, menus and themes were reset ({} files).
+Bozuk görünen simgeler oturumu kapatıp açınca düzelir.	Icons that look wrong are right again once you sign out and in.
+Fare ayarı yapılamadı: KDE bu oturumda bir fare bildirmiyor.	The mouse couldn't be set: KDE tells of no mouse in this session.
+Fare ivmesi kapatılamadı.	Mouse acceleration couldn't be switched off.
+Fare ivmesi kapalı.	Mouse acceleration is off.
+Fare ayarı geri alınamadı: KDE bu oturumda bir fare bildirmiyor.	The mouse's setting couldn't be put back: KDE tells of no mouse in this session.
+Fare ayarı geri alınamadı: {}	The mouse's setting couldn't be put back: {}
+oturum açmayı etkiler	it has to do with signing in
+bu dosyada hep seninki geçerli	yours always counts for this file
+olağan bir dosya değil	it isn't an ordinary file
+okunamadı	it couldn't be read
+eski sürümü bulunamadı, karşılaştırılamadı	its old version wasn't found, so nothing could be compared
+çok büyük	it is too large
+birleşmiş hâli denetimden geçmedi	the merged file didn't pass the check
+yazılamadı	it couldn't be written
+Birleştirilmeyi bekleyen ayar dosyası yok.	No config files wait to be merged.
+Ayar dosyaları birleştirilmedi: eskilerini saklayacak yer açılamadı.	The config files weren't merged: there was no place to keep the old ones.
+{}: yenilikler senin ayarlarınla birleşti	{}: what is new was merged with your settings
+{}: birleşti; {} yerde ikisi de değişmişti, seninki kaldı	{}: merged; in {} place both had changed and yours stayed¦{}: merged; in {} places both had changed and yours stayed
+{}: seninki aynen kaldı ({})	{}: yours stayed as it is ({})
+{}: dokunulmadı ({})	{}: not touched ({})
+{} dosyada yenilikler senin ayarlarınla birleşti	{} file was merged with your settings¦{} files were merged with your settings
+{} dosyada seninki aynen kaldı	{} file stayed as yours is¦{} files stayed as yours are
+Ayar dosyaları toparlandı: {}. Eski hâlleri {} klasöründe; hangisinde ne olduğu raporda.	The config files were sorted out: {}. The old ones are in {}; the report says what happened to which.
+Şu ayar dosyalarına dokunulmadı, seninkiler geçerli; bir şey yapman gerekmez: {}.	These config files were left alone, yours hold; there is nothing for you to do: {}.
+paket depoları ayarda yok	the package repositories are missing from the settings
+indirme sunucusu yok ({})	no download server ({})
+depo	repositories
+dil	languages
+dil listesinde açık dil yok	no language is on in the list of languages
+elle onarılmış, öbür ayarlara daha bakılmamış	repaired by hand, the other settings not looked at yet
+Sağlam	Sound
+Paket ayarı bozulmuş: {}. Böyleyken program kurulamaz, sistem güncellenemez.	The package settings are broken: {}. Like this nothing can be installed or updated.
+Bazı ayar dosyaları paketin ilk hâline dönmüş: {}.	Some config files are back to how their package brings them: {}.
+CachyOS'un paket depoları ayarda yok. Sen çıkarmadıysan geri getirilebilir.	CachyOS' package repositories are missing from the settings. If you didn't take them out, they can be put back.
+Paket depolarına ve sunucu listelerine bakılıyor	Looking at the package repositories and the lists of servers
+Paket depoları ve sunucu listeleri yerinde.	The package repositories and the lists of servers are in place.
+Paket ayarı onarılmadı: eskisini saklayacak yer açılamadı.	The package settings weren't repaired: there was no place to keep the old ones.
+Paket ayarı geri geldi ({} numaralı geri dönüş noktasındaki hâli).	The package settings are back (as they were in restore point {}).
+Paket ayarı geri geldi ({} dosyasındaki hâli).	The package settings are back (as they were in {}).
+Paket ayarına CachyOS'un depoları yeniden yazıldı.	CachyOS' repositories were written into the package settings again.
+Sunucu listesi geri geldi: {} ({} sunucu).	The list of servers is back: {} ({} servers).
+Dil listesinde açık olan diller geri geldi: {}.	The languages that were on in the list are back: {}.
+Paketin ilk hâline dönmüş {} ayar dosyası da eski hâline geldi: {}.	Config files that had gone back to how their package brings them are as they were again ({}): {}.
+Şunlar da paketin ilk hâline dönmüş, ama oturum açmayı etkileyebileceği için dokunulmadı: {}.	These too are back to how their package brings them, but were left alone, as signing in may depend on them: {}.
+Paket ayarı tam onarılamadı: {}.	The package settings couldn't be repaired completely: {}.
+Bundan önceki hâlleri {} klasöründe duruyor.	How they were before this is in {}.
+Araçlar	Tools
+Adareva	Adareva
+Ada ve pencereler	The island and the windows
+Adareva'nın servisi	Adareva's service
+Hizmetler	Services
+Son güncelleme	The last update
+Sensörler	Sensors
+Adareva {} · kayıtlar	Adareva {} · records
+Adınız, bilgisayarın adı, ağ adresleri ve dosyalarınızın adları çıkarıldı.	Your name, the PC's name, network addresses and the names of your files were taken out.
+Bu iş yönetici olarak çalışır; kendin çalıştırma.	This runs as the administrator; do not run it yourself.
+İlk adımlar	First steps

@@ -1,0 +1,30 @@
+name: Something doesn't work · Bir şey çalışmıyor
+description: What went wrong on your PC · Bilgisayarında ne oldu
+labels: [bug]
+body:
+  - type: dropdown
+    id: system
+    attributes:
+      label: System · Sistem
+      options:
+        - Windows 11
+        - Windows 10
+        - CachyOS
+        - Other Linux with KDE Plasma 6 · KDE Plasma 6'lı başka bir Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Adareva version · Adareva sürümü
+      description: "Windows: Settings › Data & about. CachyOS: Settings › Backup and status."
+      placeholder: "0.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · Ne oldu, ne olmasını bekliyordun?
+      description: A screenshot helps; look first that nothing private is in it. · Ekran görüntüsü işe yarar; önce içinde özel bir şey olmadığına bak.
+    validations:
+      required: true

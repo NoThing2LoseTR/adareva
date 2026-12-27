@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NoThing2LoseTR"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Adareva's island: the clock, the music that plays and notifications; the card that opens under the pointer has the calendar, tools, notes, AI, a file shelf, quick controls and the PC's sensors.",
+        "Description[tr]": "Adareva'nın adası: saat, çalan müzik ve bildirimler; üzerine gelince açılan kartta takvim, araçlar, notlar, yapay zekâ, dosya rafı, hızlı denetimler ve bilgisayarın sensörleri.",
+        "Icon": "adareva",
+        "Id": "org.adareva.island",
+        "License": "MIT",
+        "Name": "Adareva",
+        "Name[tr]": "Adareva",
+        "Version": "0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

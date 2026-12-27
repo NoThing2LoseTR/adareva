@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva Settings
+Name[tr]=Adareva Ayarları
+Comment=KDE knows the open settings window by this file (its name and icon)
+Comment[tr]=Açık olan ayar penceresini KDE bu dosyayla tanır (adı ve simgesi)
+Exec=/usr/local/bin/adareva-sensors --ayarlar
+Icon=adareva
+Terminal=false
+NoDisplay=true

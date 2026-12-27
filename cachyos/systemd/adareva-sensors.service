@@ -1,0 +1,14 @@
+[Unit]
+Description=Adareva: the island's service and the phone's sensor panel
+Documentation=file:///usr/local/share/adareva/README.md
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/adareva-sensors
+ExecStop=/usr/local/bin/adareva-sensors --rest
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

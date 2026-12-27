@@ -1,0 +1,95 @@
+theme = "mine"
+look_version = 2
+panels = ["search", "music", "notifications", "tasks", "upkeep"]
+panels_version = 5
+
+[themes.mine]
+accent = "#ff8800"
+
+[general]
+follow = "fixed"
+fixed_monitor = '\\.\DISPLAY2'
+language = "tr"
+updates = false
+
+[island]
+opacity = 70
+collapsed_w = 230
+collapsed_h = 36
+expanded_w = 700
+expanded_h = 330
+radius_collapsed = 12
+radius_expanded = 20
+top_offset = 9
+collapse_delay_ms = 700
+hover_delay_ms = 90
+slim_w = 180
+slim_h = 7
+
+[popups]
+duration_ms = 3100
+
+[music]
+player = "Spotify.exe"
+
+[clipboard]
+max_items = 77
+skip_apps = ["KeePass.exe", "x.exe"]
+
+[notifications]
+muted_apps = ["com.squirrel.Discord.Discord"]
+
+[taskmgr]
+rows = 7
+
+[taskbar]
+pinned = ['C:\Windows\explorer.exe', "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"]
+windows_pins = []
+tray_order = ["b", "a"]
+status_order = ["clock", "sound", "mic"]
+height = 61
+gap = 11
+icons = 110
+autohide = false
+monitors = "primary"
+
+[widgets]
+place = "Ankara"
+units = "fahrenheit"
+
+[wallpapers]
+daily = true
+from = "space"
+
+[search]
+new_window = ["notepad.exe"]
+
+[ai]
+hidden = ["grok"]
+order = ["claude", "gemini"]
+apps = [{ name = "Benim", target = "https://ornek.example/ai", icon = "" }]
+
+[apps]
+list = [{ name = "Vesktop", target = 'C:\Araçlar\vesktop.vbs', icon = 'C:\Araçlar\vesktop.exe' }]
+suggested = true
+
+[saver]
+wait_min = 9
+lock_screen = false
+
+[sensors]
+enabled = true
+wifi = true
+usb = false
+port = 9000
+
+[sensors.pc]
+psu = 1000
+cpu_max = 253
+gpu_max = 320
+light = [60, 75]
+ram = "DDR5-6400 CL32"
+names = [{ of = "CPU", name = "Radyatör" }, { of = "DIMM [#1]", name = "Sol" }]
+
+[upkeep]
+remind = false

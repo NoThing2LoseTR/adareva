@@ -1,0 +1,46 @@
+{
+  "windows": {
+    "version": "0.0",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip",
+    "size": 8377334,
+    "sha256": "4b512f47f99ef9a74d71d8131f0d1e5ca89c2eb084684fb2b9edc60e6ee32d86",
+    "notes": {
+      "tr": [
+        "İlk sürüm: Windows 11 ve CachyOS (KDE Plasma 6) için.",
+        "Ekranın üstünde ada: müzik, arama, notlar, takvim, dosyalar, hızlı denetimler, görev yöneticisi, bakım ve daha fazlası.",
+        "Altta görev çubuğu, her ekrana ayrı video duvar kâğıdı.",
+        "Telefonda ya da tablette sensör ekranı: karekodu okutunca açılır, yalnız gösterir.",
+        "Kendini günceller; yeni sürüm bilgisayarında çalışmazsa önceki kendiliğinden geri gelir."
+      ],
+      "en": [
+        "The first release: for Windows 11 and CachyOS (KDE Plasma 6).",
+        "An island atop the screen: music, search, notes, calendar, files, quick controls, task manager, maintenance and more.",
+        "A dock below, and a different video wallpaper on each monitor.",
+        "A sensor screen on a phone or tablet: scan the QR code and it opens; it can only look.",
+        "Updates itself; if a new version doesn't work on your PC, the one before comes back by itself."
+      ]
+    }
+  },
+  "cachyos": {
+    "version": "0.0",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz",
+    "size": 7173568,
+    "sha256": "5c0c55d9366e21839bde42b2090af6324abb5633027996694403c209297ab8ea",
+    "notes": {
+      "tr": [
+        "İlk sürüm: Windows 11 ve CachyOS (KDE Plasma 6) için.",
+        "Ekranın üstünde ada: müzik, arama, notlar, takvim, dosyalar, hızlı denetimler, görev yöneticisi, bakım ve daha fazlası.",
+        "Altta görev çubuğu, her ekrana ayrı video duvar kâğıdı.",
+        "Telefonda ya da tablette sensör ekranı: karekodu okutunca açılır, yalnız gösterir.",
+        "Kendini günceller; yeni sürüm bilgisayarında çalışmazsa önceki kendiliğinden geri gelir."
+      ],
+      "en": [
+        "The first release: for Windows 11 and CachyOS (KDE Plasma 6).",
+        "An island atop the screen: music, search, notes, calendar, files, quick controls, task manager, maintenance and more.",
+        "A dock below, and a different video wallpaper on each monitor.",
+        "A sensor screen on a phone or tablet: scan the QR code and it opens; it can only look.",
+        "Updates itself; if a new version doesn't work on your PC, the one before comes back by itself."
+      ]
+    }
+  }
+}

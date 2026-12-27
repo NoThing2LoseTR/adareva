@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HWiNFO paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03051a;--pan:8 11 40;--pan2:13 17 54;--line:#1d2360;--ink:#eef0ff;--mut:#9aa2d8;--warm:#ffb347;--hot:#ff5a4f;--lav:#cdd2ff;--num:"Saira Condensed","DejaVu Sans Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+.yok{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:500 14px/1.3 Saira,"DejaVu Sans",Arial,sans-serif}
+#yer{position:fixed;left:0;top:0;right:0;bottom:0;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#wrap{position:relative;flex:none;width:1280px;height:720px}
+#stage{--acc:84 92 255;--accT:164 170 255;--glow:7 9 150;--glowA:1;position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+#stage[data-tarz=klasik]{width:1067px;height:600px}
+.tarz{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:1}
+#stage[data-tarz=kadran] #tKadran,#stage[data-tarz=kutu] #tKutu,#stage[data-tarz=odak] #tOdak{display:block}
+#tKlasik{padding:10px 12px;grid-template-rows:42px minmax(0,1fr);gap:10px}
+#stage[data-tarz=klasik] #tKlasik{display:grid}
+#stage[data-isik=yesil]{--acc:46 224 110;--accT:134 242 174;--glow:46 224 110;--glowA:.2}
+#stage[data-isik=sari]{--acc:255 206 58;--accT:255 226 124;--glow:255 206 58;--glowA:.17}
+#stage[data-isik=kirmizi]{--acc:255 64 64;--accT:255 146 136;--glow:255 64 64;--glowA:.2}
+#stage.det #vSade,#stage:not(.det) #vDet{display:none}
+#sky{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity 1.5s}
+#stage:not([data-isik=gece]) #sky{opacity:0}
+.aura{position:absolute;inset:0;pointer-events:none;color:rgb(var(--glow));transition:color 1.5s,opacity 1.5s}
+.aura.t{opacity:var(--glowA);background:radial-gradient(80% 62% at 50% -14%,currentColor 0%,transparent 72%)}
+.aura.b{opacity:calc(var(--glowA) * .55);background:radial-gradient(70% 45% at 50% 118%,currentColor 0%,transparent 70%)}
+header,#vSade,#vDet{position:relative;z-index:1}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+#stage .warm{color:var(--warm)}#stage .hot{color:var(--hot)}#stage .acc{color:rgb(var(--accT))}
+.box{background:linear-gradient(180deg,rgb(var(--pan2) / .88),rgb(var(--pan) / .9));border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 0 24px -12px rgb(var(--acc) / .5);transition:box-shadow 1.5s}
+.box::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:rgb(var(--acc));opacity:.8;box-shadow:0 0 12px 2px rgb(var(--acc) / .55);transition:background-color 1.5s,box-shadow 1.5s}
+.track{height:8px;border-radius:4px;background:#050720;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,rgb(0 0 0 / .4),rgb(0 0 0 / 0)),rgb(var(--acc));transition:width .8s ease,background-color 1.2s}
+.fill.warm{background-color:var(--warm)}.fill.hot{background-color:var(--hot)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-fan" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".45"/>
+    <g fill="currentColor"><path id="bl" d="M12 12C11 8.2 12.4 4.3 15.5 3.7 17.9 3.2 18.8 5.8 17 7.6 15.6 9 13.9 10.6 12 12Z"/><use href="#bl" transform="rotate(90 12 12)"/><use href="#bl" transform="rotate(180 12 12)"/><use href="#bl" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="2.3"/></g>
+  </symbol>
+  <symbol id="ico-pump" viewBox="0 0 24 24">
+    <path d="M12 2.8C9.3 6.4 6.3 10.2 6.3 13.9a5.7 5.7 0 0 0 11.4 0C17.7 10.2 14.7 6.4 12 2.8Z" fill="currentColor"/>
+    <path d="M9.4 14.3a2.8 2.8 0 0 0 2.4 2.8" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+</svg>
+<div id="yer"><div id="wrap"><div id="stage" class="det" data-isik="gece" data-tarz="kadran">
+<canvas id="sky" width="1280" height="720" aria-hidden="true"></canvas>
+<div class="aura t"></div><div class="aura b"></div>
+
+<div class="tarz" id="tKlasik">
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:0 4px}
+header>svg{width:32px;height:32px;flex:none;color:rgb(var(--acc));transition:color 1.5s}
+header h1{margin:0;font:700 28px/1 var(--num);letter-spacing:.3px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;margin-left:auto;flex:none}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 11px;flex:none;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--mut);background:rgb(7 10 38 / .85);white-space:nowrap}
+.chip b{font:600 18px/1 var(--num);color:var(--ink)}
+.chip.bad{border-color:var(--hot);background:#2a0f14}.chip.bad b{color:var(--hot)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.live{color:var(--ink)}.live .dot{background:#2ee06e;box-shadow:0 0 0 3px rgb(46 224 110 / .2)}
+.chip.bad .dot{background:var(--hot)}
+.ldot{width:9px;height:9px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 8px 2px rgb(var(--acc) / .7);transition:background-color 1.5s,box-shadow 1.5s}
+#cLight{color:var(--ink)}
+#stage:not(.det) #cWhea:not(.bad),#stage:not(.det) #cThr:not(.bad){display:none}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgb(7 10 38 / .85)}
+.seg button{font:600 15px/1 Saira,sans-serif;color:var(--mut);background:none;border:0;padding:8px 12px;cursor:pointer}
+.seg button.on{background:#1b2160;color:var(--ink)}
+.seg button:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:-2px}
+.kmb{width:36px;height:36px}
+.clock{margin-left:2px;text-align:right;flex:none}
+.clock .t{font:600 28px/1 var(--num)}
+.clock .d{font-size:14px;line-height:1.1;color:var(--mut);white-space:nowrap}
+.dik #tKlasik{grid-template-rows:auto minmax(0,1fr)}
+.dik header{flex-wrap:wrap;row-gap:8px}
+.dik header h1{flex:1 1 auto}
+.dik header .chips{order:1;width:100%;margin:0;flex-wrap:wrap}
+</style>
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="currentColor"/><path d="M11 2v4M16 2v4M21 2v4M11 26v4M16 26v4M21 26v4M2 11h4M2 16h4M2 21h4M26 11h4M26 16h4M26 21h4" stroke="#9aa2d8" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>Bilgisayar</h1>
+  <div class="chips">
+    <span class="chip" id="cBat" data-if="bat">Pil <b id="bat">--</b></span>
+    <span class="chip" id="cWhea" data-if="whea">WHEA <b id="whea">0</b></span>
+    <span class="chip" id="cThr" data-if="thr">Isıl kısma <b id="thr">yok</b></span>
+    <span class="chip" id="cMode"><span class="dot"></span><span id="mode">Örnek veri</span></span>
+    <span class="chip" id="cLight"><span class="ldot"></span><span id="lightTxt">Yıldızlı gece</span></span>
+  </div>
+  <div class="seg" role="group" aria-label="Görünüm"><button id="bSade" type="button">Sade</button><button id="bDet" type="button" class="on">Detaylı</button></div>
+  <button class="mb kmb" type="button" aria-label="Görünümü değiştir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+  <div class="clock"><div class="t n" id="time">--:--:--</div><div class="d" id="date"></div></div>
+</header>
+
+<style>
+#vSade{display:grid;grid-template-rows:minmax(0,1fr) 128px;gap:10px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pan{padding:12px 20px 10px;display:grid;grid-template-rows:30px 218px minmax(0,1fr);gap:8px}
+.pan h2,.blk h2{margin:0;font:700 24px/28px var(--num);display:flex;gap:10px;align-items:baseline;white-space:nowrap}
+.pan h2 small,.blk h2 small{font:500 14px Saira,sans-serif;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.body{display:grid;grid-template-columns:218px minmax(0,1fr);gap:22px;align-items:center}
+.gauge{position:relative;width:218px;height:218px}
+.gauge svg{width:100%;height:100%;display:block}
+.arc{fill:none;stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke 1.2s}
+.val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6px}
+.val b{font:700 78px/1 var(--num);transition:color 1.2s}
+.val b sup{font-size:30px;vertical-align:top;margin-left:2px}
+.val>span{font-size:15px;color:var(--mut);margin-top:4px}
+.ends{position:absolute;bottom:10px;font:500 15px var(--num);color:var(--mut)}
+.rows{display:grid;gap:24px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mut);margin-bottom:3px;white-space:nowrap}
+.lab b{color:var(--ink);font:600 23px/1 var(--num)}
+.lab b small{font-size:15px;color:var(--mut)}
+#vSade .lab{font-size:19px;margin-bottom:8px}
+#vSade .lab b{font-size:40px}
+#vSade .lab b small{font-size:19px}
+.minis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px}
+.mini{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:4px;font-size:15px;line-height:1.2;color:var(--mut);white-space:nowrap;overflow:hidden}
+.mini b{font:600 24px/1 var(--num);color:var(--ink)}
+.mini b small{font-size:15px;color:var(--mut)}
+.sw{position:relative}
+.spark{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sw p{position:absolute;left:0;top:2px;margin:0;font-size:15px;color:var(--mut)}
+.low{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rows .minis:empty{display:none}
+.card{padding:14px 18px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.card h3{margin:0;font:600 20px/24px var(--num);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3 .u{font:500 14px Saira,sans-serif;color:var(--mut);margin-left:6px}
+.big{font:700 46px/1 var(--num)}
+.big small{font:600 20px var(--num);color:var(--mut)}
+.li{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mut);white-space:nowrap}
+.li b{font:600 24px/1 var(--num);color:var(--ink)}
+.li b small{font-size:15px;color:var(--mut)}
+.thin{height:5px;margin-top:-3px}
+.card .sw{flex:1}
+.dik #vSade{grid-template-rows:minmax(0,1fr) 270px}
+.dik .main{grid-template-columns:minmax(0,1fr)!important}
+.dik .low{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+</style>
+<div id="vSade">
+<section class="main">
+  <div class="box pan">
+    <h2>İşlemci <small data-n="cpu"></small></h2>
+    <div class="body">
+      <div class="gauge" id="gCpu"><div class="val"><b class="n"><span id="cpuT">--</span><sup data-n="cpuU">°</sup></b><span data-n="cpuB">Paket sıcaklığı</span></div><span class="ends" style="left:22px" data-n="cpuLo">20</span><span class="ends" style="right:16px">100</span></div>
+      <div class="rows">
+        <div data-if="cpuT|cpuX"><div class="lab"><span data-n="cpuLn">Kullanım</span> <b class="n"><span id="cpuL">--</span> <small>%</small></b></div><div class="track"><div class="fill" id="cpuLb"></div></div></div>
+        <div data-if="cpuP"><div class="lab">Güç <b class="n"><span id="cpuP">--</span> <small data-n="cpuW">W</small></b></div><div class="track"><div class="fill" id="cpuPb"></div></div></div>
+      </div>
+    </div>
+    <div class="sw"><svg class="spark" id="sCpu" preserveAspectRatio="none"></svg><p>Son 2 dakika · en yüksek <b class="n" id="cpuMax">--</b></p></div>
+  </div>
+  <div class="box pan">
+    <h2>Ekran kartı <small data-n="gpu"></small></h2>
+    <div class="body">
+      <div class="gauge" id="gGpu"><div class="val"><b class="n"><span id="gpuT">--</span><sup data-n="gpuU">°</sup></b><span data-n="gpuB">Çekirdek sıcaklığı</span></div><span class="ends" style="left:22px" data-n="gpuLo">20</span><span class="ends" style="right:16px" data-n="gpuHi">90</span></div>
+      <div class="rows">
+        <div data-if="gpuT|gpuX"><div class="lab"><span data-n="gpuLn">Kullanım</span> <b class="n"><span id="gpuL">--</span> <small>%</small></b></div><div class="track"><div class="fill" id="gpuLb"></div></div></div>
+        <div data-if="gpuP"><div class="lab">Güç <b class="n"><span id="gpuP">--</span> <small data-n="gpuW">W</small></b></div><div class="track"><div class="fill" id="gpuPb"></div></div></div>
+      </div>
+    </div>
+    <div class="sw"><svg class="spark" id="sGpu" preserveAspectRatio="none"></svg><p>Son 2 dakika · en yüksek <b class="n" id="gpuMax">--</b></p></div>
+  </div>
+</section>
+<section class="low" data-cols>
+  <div class="box card g1"><h3>Kare hızı</h3><div class="big n acc"><span id="sFps">--</span> <small>FPS</small></div></div>
+  <div class="box card"><h3>Bellek</h3><div class="big n"><span id="ramU">--</span> <small data-n="ramT">GB</small></div><div class="track"><div class="fill" id="ramB"></div></div></div>
+  <div class="box card" data-if="q0"><h3 data-n="a0"></h3><div class="big n"><span id="sA0">--</span> <small>dev/dk</small></div></div>
+  <div class="box card" data-if="q1"><h3 data-n="a1"></h3><div class="big n"><span id="sA1">--</span> <small>dev/dk</small></div></div>
+  <div class="box card" data-if="!q0&k0"><h3 data-n="k0"></h3><div class="big n" id="k0">--</div></div>
+  <div class="box card" data-if="!q0&k1"><h3 data-n="k1"></h3><div class="big n" id="k1">--</div></div>
+</section>
+</div>
+
+<style>
+#vDet{display:grid;grid-template-rows:264px 100px minmax(0,1fr);gap:7px}
+.rowA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.blk{padding:8px 12px;display:grid;grid-template-rows:26px minmax(0,1fr);gap:6px}
+.blk h2{font-size:23px;line-height:26px}
+.two{display:grid;grid-template-columns:138px minmax(0,1fr);gap:14px}
+.gs{width:138px;height:138px}
+.gs .val b{font-size:50px}
+.gs .val b sup{font-size:20px}
+.gs .ends{bottom:6px}
+.vleds{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px}
+.led{display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--mut);padding:0 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;background:rgb(5 7 32 / .5)}
+.led::before{content:"";width:7px;height:7px;border-radius:50%;background:#2a3070}
+.led.on{color:var(--ink);border-color:var(--warm);background:#2b210d}.led.on::before{background:var(--warm)}
+.led.on.bad{border-color:var(--hot);background:#2a0f14}.led.on.bad::before{background:var(--hot)}
+.rows1{display:grid;gap:5px;align-content:start}
+.ubs{display:grid;gap:4px}
+.ub{display:grid;grid-template-columns:142px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:15px;color:var(--mut);height:19px;white-space:nowrap}
+.ub b{font:600 20px/1 var(--num);color:var(--ink);text-align:right}
+.ub b small{font-size:14px;color:var(--mut)}
+.ub b.msg{font-size:17px}
+.ub .track{height:6px}
+.rowB{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:8px}
+.chartBox{padding:0}
+.chartBox svg{display:block;width:100%;height:100%}
+.chd{position:absolute;left:12px;right:12px;top:6px;display:flex;justify-content:space-between;font-size:15px;color:var(--mut);pointer-events:none}
+.lg{display:flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-left:10px;transition:background-color 1.5s}
+.pw{padding:6px 14px;display:flex;flex-direction:column;gap:2px}
+.pw .k{font-size:15px;color:var(--mut)}
+.pw .r{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+.pw .r2{display:flex;align-items:center}
+.pw .r2 .stack{flex:1;margin-left:14px}
+.pw .big{font-size:32px;line-height:1}
+.pw .pct{text-align:right;font-size:14px;color:var(--mut)}
+.pw .pct b{font:600 21px/1 var(--num);color:var(--ink)}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#050720;border:1px solid var(--line)}
+.stack span{height:100%;transition:width .8s,background-color 1.5s}
+.rowC{display:grid;grid-template-columns:172px 216px 160px 298px minmax(0,1fr);gap:8px}
+.tc{padding:7px 10px;display:flex;flex-direction:column;gap:3px}
+.tc h3{margin:0 0 1px;font:700 20px/22px var(--num);white-space:nowrap}
+.tc h3 small{font:500 14px Saira,sans-serif;color:var(--mut);margin-left:6px}
+.tc h3 small[data-n=ramS]{font-size:13px;margin-left:3px}
+.tc .li b{font-size:20px}
+.tc .big{font-size:30px;white-space:nowrap}
+.tc .big small{font-size:17px}
+.tc .note{font-size:14px;color:var(--mut);margin-top:auto}
+.tc .li b.msg{font-size:17px}
+.fans{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}
+.fan{border:1px solid var(--line);border-radius:9px;background:rgb(5 7 32 / .55);padding:3px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.fan .fr{display:flex;align-items:center;gap:5px}
+.fan .fi{width:18px;height:18px;flex:none;color:rgb(var(--acc));transition:color 1.5s}
+.fan .fi.spin{animation:spin 1s linear infinite}
+.dik #vDet{grid-template-rows:536px 236px minmax(0,1fr)}
+.dik .rowA{grid-template-columns:minmax(0,1fr)!important}
+.dik .rowB{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 96px}
+.dik .rowC{display:flex!important;flex-wrap:wrap;margin:-4px}
+.dik .rowC>*{flex:1 1 40%;margin:4px}
+.fan b{font:600 20px/1.15 var(--num);color:var(--ink)}
+.fan .fl{font:500 14px/1.15 var(--num);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fan.bad{border-color:var(--hot);background:#2a0f14}.fan.bad b{color:var(--hot)}
+</style>
+<div id="vDet">
+<section class="rowA">
+  <div class="box blk">
+    <h2>İşlemci <small data-n="cpu"></small></h2>
+    <div class="two">
+      <div>
+        <div class="gauge gs" id="g1c"><div class="val"><b class="n"><span id="xcT">--</span><sup data-n="cpuU">°</sup></b><span data-n="cpuB2">Paket</span></div><span class="ends" style="left:16px" data-n="cpuLo">20</span><span class="ends" style="right:10px">100</span></div>
+        <div class="vleds" data-if="cpuLim"><span class="led" id="lTh">Isıl kısma</span><span class="led" data-if="limP" id="lPw">Güç sınırı</span><span class="led" data-if="limC" id="lCu">Akım sınırı</span></div>
+      </div>
+      <div class="rows1">
+        <div data-if="cpuP"><div class="lab">Güç <b class="n"><span id="xcP">--</span> <small data-n="cpuW">W</small></b></div><div class="track"><div class="fill" id="xcPb"></div></div></div>
+        <div class="ubs">
+          <div class="ub" data-if="cpuT">Toplam yük<div class="track"><div class="fill" id="xcL"></div></div><b class="n" id="xcLv">--</b></div>
+          <div class="ub" data-if="cpuX">En yoğun çekirdek<div class="track"><div class="fill" id="xcM"></div></div><b class="n" id="xcMv">--</b></div>
+          <div class="ub" data-if="cpuC">Saat hızı<div class="track"><div class="fill" id="xcC"></div></div><b class="n" id="xcCv">--</b></div>
+        </div>
+        <div class="minis">
+          <div class="mini" data-if="cpuH">En sıcak çekirdek <b class="n" id="xcH">--</b></div>
+          <div class="mini" data-if="cpuVrm">VRM <b class="n" id="xcV">--</b></div>
+          <div class="mini" data-if="cpuV">Çekirdek voltajı <b class="n"><span id="xcVc">--</span> <small>V</small></b></div>
+          <div class="mini" data-if="cpuE">E çekirdek saati <b class="n"><span id="xcE">--</span> <small>GHz</small></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="box blk">
+    <h2>Ekran kartı <small data-n="gpu"></small></h2>
+    <div class="two">
+      <div>
+        <div class="gauge gs" id="g1g"><div class="val"><b class="n"><span id="xgT">--</span><sup data-n="gpuU">°</sup></b><span data-n="gpuB2">Çekirdek</span></div><span class="ends" style="left:16px" data-n="gpuLo">20</span><span class="ends" style="right:12px" data-n="gpuHi">90</span></div>
+        <div class="vleds" data-if="gpuLim"><span class="led" id="lGp">Güç sınırı</span><span class="led" id="lGt">Isı sınırı</span><span class="led" data-if="limV" id="lGv">Voltaj sınırı</span></div>
+      </div>
+      <div class="rows1">
+        <div data-if="gpuP"><div class="lab">Güç <b class="n"><span id="xgP">--</span> <small data-n="gpuW">W</small></b></div><div class="track"><div class="fill" id="xgPb"></div></div></div>
+        <div class="ubs">
+          <div class="ub" data-if="gpuT">Çekirdek yükü<div class="track"><div class="fill" id="xgL"></div></div><b class="n" id="xgLv">--</b></div>
+          <div class="ub" data-if="gpuX">Bellek yükü<div class="track"><div class="fill" id="xgM"></div></div><b class="n" id="xgMv">--</b></div>
+          <div class="ub" data-if="gpuF">Fan hızı<div class="track"><div class="fill" id="xgF"></div></div><b class="n" id="xgFv">--</b></div>
+        </div>
+        <div class="minis">
+          <div class="mini" data-if="gpuH">Sıcak nokta <b class="n" id="xgH">--</b></div>
+          <div class="mini" data-if="gpuM">Bellek sıcaklığı <b class="n" id="xgMt">--</b></div>
+          <div class="mini" data-if="gpuC">Saat hızı <b class="n"><span id="xgC">--</span> <small>MHz</small></b></div>
+          <div class="mini" data-if="gpuR">VRAM <b class="n"><span id="xgR">--</span> <small data-n="vramT">GB</small></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="rowB" data-cols>
+  <div class="box chartBox" data-w="743">
+    <div class="chd"><span><span>Son 5 dakika</span> · <span data-n="grafik">sıcaklık</span></span><span class="lg"><i style="background:rgb(var(--acc))"></i>İşlemci<i style="background:var(--lav)"></i>Ekran kartı</span></div>
+    <svg id="chart"></svg>
+  </div>
+  <div class="box pw" data-w="316" data-if="cpuP|gpuP">
+    <div class="r"><span class="k">İşlemci + ekran kartı</span><span class="pct" data-if="psu" id="pPct"></span></div>
+    <div class="r2"><div class="big n"><span id="pT">--</span> <small>W</small></div><div class="stack"><span id="pC" style="background:rgb(var(--acc))"></span><span id="pG" style="background:var(--lav)"></span></div></div>
+    <div class="li" data-if="v12">Ekran kartı 12 V girişi <b class="n" id="v16">--</b></div>
+  </div>
+</section>
+<section class="rowC" data-cols>
+  <div class="box tc" data-w="172">
+    <h3>Bellek <small data-n="ramS"></small></h3>
+    <div class="big n"><span id="xRam">--</span> <small data-n="ramT">GB</small></div>
+    <div class="track"><div class="fill" id="xRamB"></div></div>
+    <div class="li" data-if="d0"><span data-n="d0"></span> <b class="n" id="xdA">--</b></div>
+    <div class="li" data-if="d1"><span data-n="d1"></span> <b class="n" id="xdB">--</b></div>
+    <div class="li" data-if="!d0">Boş <b class="n"><span id="xRamF">--</span> <small>GB</small></b></div>
+  </div>
+  <div class="box tc" data-w="216" data-if="j0">
+    <h3>Diskler <small data-n="diskS"></small></h3>
+    <div class="li" data-if="j0"><span data-n="j0"></span> <b class="n" id="xk0">--</b></div>
+    <div class="li" data-if="j1"><span data-n="j1"></span> <b class="n" id="xk1">--</b></div>
+    <div class="li" data-if="j2"><span data-n="j2"></span> <b class="n" id="xk2">--</b></div>
+    <div class="li" data-if="j3"><span data-n="j3"></span> <b class="n" id="xk3">--</b></div>
+  </div>
+  <div class="box tc" data-w="160" data-if="mb">
+    <h3>Anakart</h3>
+    <div class="li" data-if="pch">Yonga seti <b class="n" id="mPch">--</b></div>
+    <div class="li" data-if="m12">+12 V <b class="n" id="m12">--</b></div>
+    <div class="li" data-if="m5">+5 V <b class="n" id="m5">--</b></div>
+    <div class="li" data-if="m33">+3,3 V <b class="n" id="m33">--</b></div>
+  </div>
+  <div class="box tc" data-w="298" data-if="f0">
+    <h3>Fanlar <small>devir/dakika</small></h3>
+    <div class="fans">
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+      <div class="fan"><div class="fr"><svg class="fi" viewBox="0 0 24 24"><use href="#ico-fan"/></svg><b class="n">--</b></div><span class="fl">--</span></div>
+    </div>
+  </div>
+  <div class="box tc" data-w="189">
+    <h3>Ağ <small>Mbps</small></h3>
+    <div class="big n"><span id="xnD">--</span> <small>indirme</small></div>
+    <div class="li">Yükleme <b class="n" id="xnU">--</b></div>
+    <div class="li">İndirilen <b class="n" id="xnTD">--</b></div>
+    <div class="li">Yüklenen <b class="n" id="xnTU">--</b></div>
+  </div>
+</section>
+</div>
+</div>
+
+<style>
+.nv{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;font:400 20px/1.2 Inter,Saira,"DejaVu Sans",Arial,sans-serif;color:#f2f4ff}
+#stage.det .nv.vs,#stage:not(.det) .nv.vd{display:none}
+#stage:not(.kare) .g1,#stage.kare .g0{display:none!important}
+.nv b{font-weight:700}
+.nv .num,.nv b{font-variant-numeric:tabular-nums}
+.nv .mut{color:#b9c0ee}
+.fr{display:flex;align-items:center}
+.fc{display:flex;flex-direction:column}
+.fr>*+*{margin-left:var(--g)}
+.fc>*+*{margin-top:var(--g)}
+.fr>.ilk{margin-left:0}.fc>.ilk{margin-top:0}
+.nv .warm{color:var(--warm)}.nv .hot{color:var(--hot)}.nv .okc{color:#7ff0b0}
+.ac{color:rgb(var(--accT));transition:color 1.5s}
+.cd{border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(150,160,255,.2);border-top:5px solid rgb(var(--acc));transition:border-color 1.5s}
+.cd.lo{background:rgba(255,255,255,.04);border:1px solid rgba(150,160,255,.16)}
+.ttl{font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.cap{font-weight:700;letter-spacing:.06em;color:#b9c0ee;white-space:nowrap}
+.hd{display:flex;align-items:center;justify-content:space-between;flex:none}
+.hd .tm{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hd .dt{color:#b9c0ee;white-space:nowrap}
+.chp{display:flex;align-items:center;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(150,160,255,.22);color:#b9c0ee;white-space:nowrap}
+.chp b{color:#f2f4ff;margin-left:.3em}
+.chp.on{color:#f2f4ff;font-weight:600}
+.chp.bad{border-color:var(--hot);background:#2a0f14;color:#ffb3ad}.chp.bad b{color:var(--hot)}
+.ld{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:rgb(var(--acc));margin-right:.45em;flex:none;box-shadow:0 0 8px 2px rgb(var(--acc) / .55);transition:background-color 1.5s,box-shadow 1.5s}
+.fpsP{display:flex;align-items:baseline;border-radius:999px;background:rgba(255,255,255,.06);border:3px solid rgb(var(--acc));color:rgb(var(--accT));white-space:nowrap;transition:border-color 1.5s,color 1.5s}
+.mb{flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(150,160,255,.26);color:#b9c0ee;cursor:pointer}
+.mb svg{display:block;fill:currentColor}
+.mb:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:2px}
+.ft{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(150,160,255,.18);color:#b9c0ee;white-space:nowrap}
+.ft b{color:#f2f4ff}
+.fc>.ft,.fc>.end{margin-top:auto}
+.rg{position:relative;flex:none}
+.rg svg{position:absolute;left:0;top:0;display:block}
+.rg .rk{fill:none;stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke 1.2s}
+.rv{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kv{display:flex;flex-direction:column;white-space:nowrap;min-width:0}
+.kv>span{color:#b9c0ee}
+.ln{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+.ln>span{color:#b9c0ee}
+.tr2{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.tr2 i{display:block;height:100%;width:0;border-radius:5px;background:rgb(var(--acc));transition:width .8s ease,background-color 1.2s}
+.tr2 i.warm{background:var(--warm)}.tr2 i.hot{background:var(--hot)}
+.lgd{display:flex;align-items:center;white-space:nowrap;font-weight:600}
+.lgd i{display:inline-block;width:26px;height:6px;border-radius:3px;margin-right:10px;flex:none}
+.oc{display:block;overflow:visible}
+.ckS{display:none}
+.kD .kv>span,.tD .ln>span{font-size:20px}
+.kD .kv b{font-size:34px;line-height:1.15}
+.kD .kv b.msg{font-size:26px;line-height:1.5}
+:root:not([lang="tr"]) #tKutu .vs .lo b:not(.sa){font-size:72px!important}
+[data-n^="k"],[data-n^="j"]{min-width:0;margin-right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem{justify-content:space-between}.nodimm .mem{justify-content:flex-start}
+.dk span{font-size:21px}.dk b{font-size:32px}
+.disk4 .dk span{font-size:19px}.disk4 .dk b{font-size:26px}
+.oD .kv>span{font-size:19px}
+.oD .kv b{font-size:30px;line-height:1.2}
+.nv .az .kv>span{font-size:24px}
+.nv .az .kv b{font-size:42px;line-height:1.15}.oD .az .kv b{font-size:36px}
+.dik .hd{height:auto!important}
+.dik .hd .dt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dik .chp[data-chip]:not(.bad):not([data-chip=bat]){display:none}
+.dik .vs .hd>.fr:first-child{flex-direction:column;align-items:flex-start!important}
+.dik .vs .hd>.fr:first-child>*+*{margin-left:0}
+.dik .nv>.fr:not(.cd){flex-direction:column;flex:1 1 0!important;height:auto!important}
+.dik .nv>.fr:not(.cd)>*+*{margin-left:0;margin-top:var(--g)}
+.dik #tKadran .vs>.cd{height:auto!important;padding:20px 34px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.dik #tKadran .fr>.rg{margin-right:26px}
+.dik #tKadran .vd>[data-cols]{flex:.86 1 0!important}
+.dik #tKadran .vd>[data-cols],.dik #tKutu .nv>.fc{display:flex!important;flex-flow:row wrap;margin-left:-8px;margin-right:-8px;margin-bottom:-8px;margin-top:calc(var(--g) - 8px)}
+.dik #tKadran .vd>[data-cols]>*,.dik #tKutu .nv>.fc>*>*{flex:1 1 40%;margin:8px}
+.dik #tKutu .nv>.fc>*{display:contents!important}
+.dik #tKutu .vs .cd:not(.lo)>b{margin:auto 0}
+.dik #tKutu .vs .lo{justify-content:space-around}
+.dik #tOdak .nv>.fr:not(.cd){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);grid-gap:16px}
+.dik #tOdak .nv>.fr:not(.cd)>*{margin:0!important;width:auto!important}
+.dik #tOdak .nv>.fr:not(.cd)>:not(.cd){grid-column:1/-1;order:-1}
+.dik #tOdak .nv>.fr:last-child{flex:none!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+</style>
+
+<div class="tarz" id="tKadran">
+<div class="nv vs fc" style="padding:28px 36px;--g:22px">
+  <div class="hd" style="height:84px">
+    <div class="fr" style="--g:18px;align-items:baseline"><span class="tm ckT" style="font-size:66px">--:--</span><span class="dt ckD" style="font-size:30px"></span></div>
+    <div class="fr" style="--g:12px">
+      <span class="chp" data-st style="font-size:24px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:26px">Pil <b data-k="bat">–</b></span>
+      <span class="fpsP g1" style="padding:6px 28px"><b data-k="fps" style="font-size:58px;font-weight:800">–</b><span style="font-size:32px;font-weight:700;margin-left:10px">FPS</span></span>
+      <span class="chp on g0" style="font-size:28px;padding:8px 22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:64px;height:64px"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fr" style="flex:1;min-height:0;--g:24px;align-items:stretch">
+    <div class="cd fc" style="flex:1;padding:22px 30px;border-radius:30px;--g:10px">
+      <div class="ttl" style="font-size:32px">İŞLEMCİ</div>
+      <div class="fr" style="flex:1;--g:34px">
+        <div class="rg" data-ring="cpuA" data-min="0" data-max="1" data-size="316" data-r="138" data-w="23" data-arc="270"><div class="rv"><b data-k="cpuA" data-fs="108" data-fw="214" style="font-size:108px;font-weight:800;line-height:1">–</b><span class="mut" data-n="cpuA" style="font-size:26px;margin-top:6px">sıcaklık</span></div></div>
+        <div class="fc" style="--g:30px">
+          <div class="kv" data-if="cpuT"><span style="font-size:28px">Yük</span><b data-k="cpuL" style="font-size:64px;line-height:1.05">–</b></div>
+          <div class="kv" data-if="!cpuT&cpuC"><span style="font-size:28px">Saat</span><b data-k="cpuC" style="font-size:52px;line-height:1.15">–</b></div>
+          <div class="kv" data-if="cpuP"><span style="font-size:28px">Güç</span><b data-k="cpuP" style="font-size:64px;line-height:1.05">–</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="cd fc" style="flex:1;padding:22px 30px;border-radius:30px;--g:10px">
+      <div class="ttl" style="font-size:32px">EKRAN KARTI</div>
+      <div class="fr" style="flex:1;--g:34px">
+        <div class="rg" data-ring="gpuA" data-min="0" data-max="1" data-size="316" data-r="138" data-w="23" data-arc="270"><div class="rv"><b data-k="gpuA" data-fs="108" data-fw="214" style="font-size:108px;font-weight:800;line-height:1">–</b><span class="mut" data-n="gpuA" style="font-size:26px;margin-top:6px">sıcaklık</span></div></div>
+        <div class="fc" style="--g:30px">
+          <div class="kv" data-if="gpuT"><span style="font-size:28px">Yük</span><b data-k="gpuL" style="font-size:64px;line-height:1.05">–</b></div>
+          <div class="kv" data-if="!gpuT&gpuC"><span style="font-size:28px">Saat</span><b data-k="gpuC" style="font-size:52px;line-height:1.15">–</b></div>
+          <div class="kv" data-if="gpuP"><span style="font-size:28px">Güç</span><b data-k="gpuP" style="font-size:64px;line-height:1.05">–</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cd lo" data-cols style="height:92px;flex:none;padding:0 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:20px;align-items:center">
+    <div class="fr" data-if="q0" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" data-n="a0" style="font-size:28px"></span><b data-k="a0" style="font-size:40px">–</b></div>
+    <div class="fr" data-if="q1" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" data-n="a1" style="font-size:28px"></span><b data-k="a1" style="font-size:40px">–</b></div>
+    <div class="fr" data-if="!q0&k0" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" data-n="k0" style="font-size:28px"></span><b data-k="k0" style="font-size:40px">–</b></div>
+    <div class="fr" data-if="!q0&k1" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" data-n="k1" style="font-size:28px"></span><b data-k="k1" style="font-size:40px">–</b></div>
+    <div class="fr" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-size:28px">Bellek</span><b data-k="ramR" style="font-size:40px">–</b></div>
+    <div class="fr" data-if="!q0&!k0" style="--g:14px;align-items:baseline;white-space:nowrap"><span class="mut" style="font-size:28px">İndirme</span><b data-k="nD" style="font-size:40px">–</b><span class="mut" style="font-size:24px;margin-left:8px">Mbps</span></div>
+  </div>
+</div>
+
+<div class="nv vd fc kD" style="padding:20px 28px;--g:14px">
+  <div class="hd" style="height:54px">
+    <div class="fr" style="--g:14px;align-items:baseline"><span class="tm ckT" style="font-size:46px">--:--</span><span class="dt ckD" style="font-size:24px"></span></div>
+    <div class="fr" style="--g:10px">
+      <span class="chp" data-st style="font-size:22px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:22px">Pil <b data-k="bat">–</b></span>
+      <span class="chp" data-chip="whea" data-if="whea" style="font-size:22px">WHEA <b data-k="whea">–</b></span>
+      <span class="chp" data-chip="thr" data-if="thr" style="font-size:22px">Isıl kısma <b data-k="thr">–</b></span>
+      <span class="fpsP g1" style="padding:4px 18px;border-width:2px"><b data-k="fpsP" style="font-size:30px;font-weight:800">–</b></span>
+      <span class="chp on g0" style="font-size:22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:50px;height:50px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fr" style="height:322px;flex:none;--g:16px;align-items:stretch">
+    <div class="cd fc" style="flex:1;padding:16px 24px;--g:8px">
+      <div class="ln"><span class="ttl" style="font-size:26px;color:#f2f4ff">İŞLEMCİ</span><span data-n="cpuS" data-big="20" data-fit="20"></span></div>
+      <div class="fr" style="--g:22px">
+        <div class="rg" data-ring="cpuA" data-min="0" data-max="1" data-size="200" data-r="86" data-w="16" data-arc="270"><div class="rv"><b data-k="cpuA" data-fs="70" data-fw="134" style="font-size:70px;font-weight:800;line-height:1">–</b><span class="mut" data-n="cpuA" style="font-size:20px;margin-top:4px">sıcaklık</span></div></div>
+        <div class="g2" data-spread style="flex:1;grid-row-gap:8px;grid-column-gap:14px">
+          <div class="kv" data-if="cpuT"><span>Yük</span><b data-k="cpuL">–</b></div>
+          <div class="kv" data-if="cpuP"><span>Güç</span><b data-k="cpuP">–</b></div>
+          <div class="kv" data-if="cpuC"><span>Saat</span><b data-k="cpuC">–</b></div>
+          <div class="kv" data-if="cpuV"><span>Voltaj</span><b data-k="cpuVc">–</b></div>
+          <div class="kv" data-if="cpuVrm"><span>VRM</span><b data-k="cpuVrm">–</b></div>
+          <div class="kv" data-if="!cpuT&cpuE"><span>E çekirdek</span><b data-k="cpuE">–</b></div>
+          <div class="kv" data-if="cpuLim"><span>Sınırlar</span><b data-k="cpuLim">–</b></div>
+        </div>
+      </div>
+      <div class="ft" data-if="cpuH" style="font-size:24px;padding-top:8px"><span>En sıcak çekirdek</span><b data-k="cpuH">–</b></div>
+      <div class="ft" data-if="!cpuH&cpuX" style="font-size:24px;padding-top:8px"><span>En yoğun çekirdek</span><b data-k="cpuX">–</b></div>
+    </div>
+    <div class="cd fc" style="flex:1;padding:16px 24px;--g:8px">
+      <div class="ln"><span class="ttl" style="font-size:26px;color:#f2f4ff">EKRAN KARTI</span><span data-n="gpuS" data-big="20" data-fit="20"></span></div>
+      <div class="fr" style="--g:22px">
+        <div class="rg" data-ring="gpuA" data-min="0" data-max="1" data-size="200" data-r="86" data-w="16" data-arc="270"><div class="rv"><b data-k="gpuA" data-fs="70" data-fw="134" style="font-size:70px;font-weight:800;line-height:1">–</b><span class="mut" data-n="gpuA" style="font-size:20px;margin-top:4px">sıcaklık</span></div></div>
+        <div class="g2" data-spread style="flex:1;grid-row-gap:8px;grid-column-gap:14px">
+          <div class="kv" data-if="gpuT"><span>Yük</span><b data-k="gpuL">–</b></div>
+          <div class="kv" data-if="gpuP"><span>Güç</span><b data-k="gpuP">–</b></div>
+          <div class="kv" data-if="gpuC"><span>Saat</span><b data-k="gpuC">–</b></div>
+          <div class="kv" data-if="gpuR"><span>VRAM</span><b data-k="gpuR">–</b></div>
+          <div class="kv" data-if="gpuM"><span>Bellek</span><b data-k="gpuM">–</b></div>
+          <div class="kv" data-if="gpuF"><span>Fan</span><b data-k="gpuF">–</b></div>
+        </div>
+      </div>
+      <div class="ft" data-if="gpuH" style="font-size:24px;padding-top:8px"><span>Sıcak nokta</span><b data-k="gpuH">–</b></div>
+      <div class="ft" data-if="!gpuH&gpuX" style="font-size:24px;padding-top:8px"><span>Bellek yükü</span><b data-k="gpuX">–</b></div>
+    </div>
+  </div>
+  <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:16px">
+    <div class="cd lo fc" data-if="f0" style="padding:14px 20px;--g:8px">
+      <span class="cap" style="font-size:20px">FANLAR · dev/dk</span>
+      <div class="g2" style="grid-row-gap:6px;grid-column-gap:10px">
+        <div class="kv" data-if="f0"><span data-k="fn0" style="font-size:18px">–</span><b data-k="fv0" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="f1"><span data-k="fn1" style="font-size:18px">–</span><b data-k="fv1" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="f2"><span data-k="fn2" style="font-size:18px">–</span><b data-k="fv2" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="f3"><span data-k="fn3" style="font-size:18px">–</span><b data-k="fv3" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="f4"><span data-k="fn4" style="font-size:18px">–</span><b data-k="fv4" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="f5"><span data-k="fn5" style="font-size:18px">–</span><b data-k="fv5" style="font-size:28px">–</b></div>
+      </div>
+    </div>
+    <div class="cd lo fc mem" style="padding:14px 20px;--g:10px">
+      <span class="cap" style="font-size:20px">BELLEK</span>
+      <div class="fr" style="--g:8px;align-items:baseline"><b data-k="ram" style="font-size:50px;line-height:1">–</b><span class="mut" data-n="ramT" style="font-size:24px">GB</span></div>
+      <div class="tr2"><i data-bar="ram"></i></div>
+      <div class="ln" data-if="d0" style="font-size:22px"><span data-n="d0"></span><b data-k="dA">–</b></div>
+      <div class="ln" data-if="d1" style="font-size:22px"><span data-n="d1"></span><b data-k="dB">–</b></div>
+      <div class="ln" data-if="!d0&ramS" style="font-size:22px"><span>Hız</span><b data-n="ramS"></b></div>
+      <div class="ln" data-if="!d0" style="font-size:22px"><span>Boş</span><b data-k="ramF">–</b></div>
+    </div>
+    <div class="cd lo fc" data-if="k0" style="padding:14px 20px;--g:12px">
+      <span class="cap" style="font-size:20px">DİSKLER</span>
+      <div class="ln" data-if="k0"><span data-n="k0" style="font-size:22px"></span><b data-k="k0" style="font-size:32px">–</b></div>
+      <div class="ln" data-if="k1"><span data-n="k1" style="font-size:22px"></span><b data-k="k1" style="font-size:32px">–</b></div>
+      <div class="ln" data-if="k2"><span data-n="k2" style="font-size:22px"></span><b data-k="k2" style="font-size:32px">–</b></div>
+      <div class="ln" data-if="k3"><span data-n="k3" style="font-size:22px"></span><b data-k="k3" style="font-size:32px">–</b></div>
+      <div class="ln" data-if="l0" style="font-size:22px"><span data-n="l0"></span><b data-k="l0">–</b></div>
+      <div class="ln" data-if="l1" style="font-size:22px"><span data-n="l1"></span><b data-k="l1">–</b></div>
+    </div>
+    <div class="cd lo fc" style="padding:14px 20px;--g:10px">
+      <span class="cap" style="font-size:20px">AĞ · Mbps</span>
+      <div class="ln"><span style="font-size:22px">İndirme</span><b data-k="nD" style="font-size:44px;line-height:1">–</b></div>
+      <div class="ln"><span style="font-size:22px">Yükleme</span><b data-k="nU" style="font-size:32px;line-height:1">–</b></div>
+      <div class="ln" style="font-size:21px"><span>Toplam ↓</span><b data-k="tD">–</b></div>
+      <div class="ln" style="font-size:21px"><span>Toplam ↑</span><b data-k="tU">–</b></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tarz" id="tKutu">
+<div class="nv vs fc" style="padding:24px 30px;--g:18px">
+  <div class="hd" style="height:64px">
+    <div class="fr g1" style="--g:16px;align-items:baseline"><span class="tm ckT" style="font-size:56px">--:--</span><span class="dt ckD" style="font-size:28px"></span></div>
+    <div class="g0"></div>
+    <div class="fr" style="--g:12px">
+      <span class="chp" data-st style="font-size:24px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:26px">Pil <b data-k="bat">–</b></span>
+      <span class="chp on" style="font-size:28px;padding:8px 22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:60px;height:60px"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fc" style="flex:1;min-height:0;--g:20px">
+    <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-gap:20px">
+      <div class="cd fc" style="padding:20px 26px;border-radius:28px;border-top-width:6px;--g:22px">
+        <div class="ttl" style="font-size:30px">İŞLEMCİ</div>
+        <b data-k="cpuA" data-fs="172" data-fw="336" style="font-size:172px;font-weight:800;line-height:.9">–</b>
+      </div>
+      <div class="cd fc" style="padding:20px 26px;border-radius:28px;border-top-width:6px;--g:22px">
+        <div class="ttl" style="font-size:30px">EKRAN KARTI</div>
+        <b data-k="gpuA" data-fs="172" data-fw="336" style="font-size:172px;font-weight:800;line-height:.9">–</b>
+      </div>
+      <div class="cd fc g1" style="padding:20px 26px;border-radius:28px;border-top-width:6px;--g:22px">
+        <div class="ttl" style="font-size:30px">FPS</div>
+        <b class="ac" data-k="fps" style="font-size:172px;font-weight:800;line-height:.9">–</b>
+      </div>
+      <div class="cd fc g0" style="padding:20px 26px;border-radius:28px;border-top-width:6px;--g:22px">
+        <div class="ttl" style="font-size:30px">SAAT</div>
+        <b class="ckT" style="font-size:112px;font-weight:800;line-height:1">--:--</b>
+        <div class="ln" style="font-size:28px"><span class="ckD"></span></div>
+      </div>
+    </div>
+    <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-gap:20px">
+      <div class="cd lo fc" style="padding:18px 26px;border-radius:28px;--g:4px">
+        <div class="cap" style="font-size:24px;font-weight:600">İŞLEMCİ</div>
+        <div class="ln" data-if="cpuT"><span style="font-size:30px">Yük</span><b data-k="cpuL" style="font-size:80px;line-height:1.05">–</b></div>
+        <div class="ln" data-if="!cpuT&cpuC"><span style="font-size:30px">Saat</span><b class="sa" data-k="cpuC" style="font-size:48px;line-height:1.75">–</b></div>
+        <div class="ln" data-if="cpuP"><span style="font-size:30px">Güç</span><b data-k="cpuP" style="font-size:80px;line-height:1.05">–</b></div>
+      </div>
+      <div class="cd lo fc" data-if="gpuT|gpuC|gpuP" style="padding:18px 26px;border-radius:28px;--g:4px">
+        <div class="cap" style="font-size:24px;font-weight:600">EKRAN KARTI</div>
+        <div class="ln" data-if="gpuT"><span style="font-size:30px">Yük</span><b data-k="gpuL" style="font-size:80px;line-height:1.05">–</b></div>
+        <div class="ln" data-if="!gpuT&gpuC"><span style="font-size:30px">Saat</span><b class="sa" data-k="gpuC" style="font-size:48px;line-height:1.75">–</b></div>
+        <div class="ln" data-if="gpuP"><span style="font-size:30px">Güç</span><b data-k="gpuP" style="font-size:80px;line-height:1.05">–</b></div>
+      </div>
+      <div class="cd lo fc" style="padding:18px 26px;border-radius:28px;--g:2px">
+        <div class="cap" data-if="q0" style="font-size:24px;font-weight:600">SOĞUTMA · BELLEK</div>
+        <div class="cap" data-if="!q0&k0" style="font-size:24px;font-weight:600">DİSKLER · BELLEK</div>
+        <div class="cap" data-if="!q0&!k0" style="font-size:24px;font-weight:600">BELLEK · AĞ</div>
+        <div class="ln" data-if="q0"><span data-n="q0" style="font-size:30px"></span><b class="sa" data-k="a0" style="font-size:62px;line-height:1.1">–</b></div>
+        <div class="ln" data-if="q1"><span data-n="q1" style="font-size:30px"></span><b class="sa" data-k="a1" style="font-size:62px;line-height:1.1">–</b></div>
+        <div class="ln" data-if="!q0&k0"><span data-n="k0" style="font-size:26px"></span><b class="sa" data-k="k0" style="font-size:62px;line-height:1.1">–</b></div>
+        <div class="ln" data-if="!q0&k1"><span data-n="k1" style="font-size:26px"></span><b class="sa" data-k="k1" style="font-size:62px;line-height:1.1">–</b></div>
+        <div class="ln"><span style="font-size:30px">Bellek</span><b class="sa" data-k="ramR" style="font-size:62px;line-height:1.1">–</b></div>
+        <div class="ln" data-if="!q0&!k0"><span style="font-size:30px">Mbps ↓</span><b class="sa" data-k="nD" style="font-size:62px;line-height:1.1">–</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nv vd fc tD" style="padding:20px 26px;--g:14px">
+  <div class="hd" style="height:54px">
+    <div class="fr g1" style="--g:14px;align-items:baseline"><span class="tm ckT" style="font-size:46px">--:--</span><span class="dt ckD" style="font-size:24px"></span></div>
+    <div class="g0"></div>
+    <div class="fr" style="--g:10px">
+      <span class="chp" data-st style="font-size:22px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:22px">Pil <b data-k="bat">–</b></span>
+      <span class="chp" data-chip="whea" data-if="whea" style="font-size:22px">WHEA <b data-k="whea">–</b></span>
+      <span class="chp" data-chip="thr" data-if="thr" style="font-size:22px">Isıl kısma <b data-k="thr">–</b></span>
+      <span class="chp on" style="font-size:22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:50px;height:50px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fc" style="flex:1;min-height:0;--g:14px">
+    <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-gap:14px">
+      <div class="cd fc" style="padding:14px 20px;border-radius:24px;justify-content:space-between">
+        <div class="ttl" style="font-size:22px">İŞLEMCİ</div>
+        <b data-k="cpuA" data-fs="88" data-fw="250" style="font-size:88px;font-weight:800;line-height:1">–</b>
+        <div class="ln" data-if="cpuH" style="font-size:20px"><span>En sıcak çekirdek</span><b data-k="cpuH">–</b></div>
+        <div class="ln" data-if="!cpuH&cpuX" style="font-size:20px"><span>En yoğun çekirdek</span><b data-k="cpuX">–</b></div>
+      </div>
+      <div class="cd fc" style="padding:14px 20px;border-radius:24px;justify-content:space-between">
+        <div class="ttl" style="font-size:22px">EKRAN KARTI</div>
+        <b data-k="gpuA" data-fs="88" data-fw="250" style="font-size:88px;font-weight:800;line-height:1">–</b>
+        <div class="ln" data-if="gpuH" style="font-size:20px"><span>Sıcak nokta</span><b data-k="gpuH">–</b></div>
+        <div class="ln" data-if="!gpuH&gpuX" style="font-size:20px"><span>Bellek yükü</span><b data-k="gpuX">–</b></div>
+        <div class="ln" data-if="!gpuH&!gpuX&gpuR" style="font-size:20px"><span>Ekran belleği</span><b data-k="gpuR">–</b></div>
+      </div>
+      <div class="cd fc g1" style="padding:14px 20px;border-radius:24px;justify-content:space-between">
+        <div class="ttl" style="font-size:22px">FPS</div>
+        <b class="ac" data-k="fps" style="font-size:88px;font-weight:800;line-height:1">–</b>
+        <div class="ln" style="font-size:20px"><span>Kare süresi</span><b data-k="ft">–</b></div>
+      </div>
+      <div class="cd fc g0" style="padding:14px 20px;border-radius:24px;justify-content:space-between">
+        <div class="ttl" style="font-size:22px">SAAT</div>
+        <b class="ckT" style="font-size:80px;font-weight:800;line-height:1">--:--</b>
+        <div class="ln" style="font-size:20px"><span class="ckD"></span></div>
+      </div>
+      <div class="cd fc" data-if="cpuP|gpuP" style="padding:14px 20px;border-radius:24px;justify-content:space-between">
+        <div class="ttl" style="font-size:22px">TOPLAM GÜÇ</div>
+        <b data-k="totP" style="font-size:72px;font-weight:800;line-height:1">–</b>
+        <div class="ln" data-if="!psu" style="font-size:20px"><span data-n="gucler"></span></div>
+        <div class="ln" data-if="psu" style="font-size:20px"><span>Güç kaynağı yükü</span><b data-k="psu">–</b></div>
+      </div>
+    </div>
+    <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-gap:14px">
+      <div class="cd lo fc" data-if="cpuT|cpuP|cpuC" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">İŞLEMCİ</div>
+        <div class="ln" data-if="cpuT"><span style="font-size:21px">Yük</span><b data-k="cpuL" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="cpuP"><span style="font-size:21px">Güç</span><b data-k="cpuP" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="cpuC"><span style="font-size:21px">Saat</span><b data-k="cpuC" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="!cpuT&cpuE"><span style="font-size:21px">E çekirdek</span><b data-k="cpuE" style="font-size:32px">–</b></div>
+      </div>
+      <div class="cd lo fc" data-if="gpuT|gpuP|gpuC" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">EKRAN KARTI</div>
+        <div class="ln" data-if="gpuT"><span style="font-size:21px">Yük</span><b data-k="gpuL" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="gpuP"><span style="font-size:21px">Güç</span><b data-k="gpuP" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="gpuC"><span style="font-size:21px">Saat</span><b data-k="gpuC" style="font-size:32px">–</b></div>
+      </div>
+      <div class="cd lo fc" data-if="cpuVrm|cpuV|cpuLim" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">İŞLEMCİ · DİĞER</div>
+        <div class="ln" data-if="cpuVrm"><span style="font-size:21px">VRM</span><b data-k="cpuVrm" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="cpuV"><span style="font-size:21px">Voltaj</span><b data-k="cpuVc" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="cpuLim"><span style="font-size:21px">Sınırlar</span><b data-k="cpuLim" style="font-size:32px">–</b></div>
+      </div>
+      <div class="cd lo fc" data-if="gpuM|gpuR|gpuF" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">EKRAN KARTI · DİĞER</div>
+        <div class="ln" data-if="gpuM"><span style="font-size:21px">Bellek</span><b data-k="gpuM" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="gpuR"><span style="font-size:21px">VRAM</span><b data-k="gpuR" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="gpuF"><span style="font-size:21px">Fan</span><b data-k="gpuF" style="font-size:32px">–</b></div>
+      </div>
+    </div>
+    <div data-cols style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-gap:14px">
+      <div class="cd lo fc" data-if="c0" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">FANLAR · dev/dk</div>
+        <div class="ln" data-if="c0"><span data-n="s0" style="font-size:21px"></span><b data-k="c0" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="c1"><span data-n="s1" style="font-size:21px"></span><b data-k="c1" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="c2"><span data-n="s2" style="font-size:21px"></span><b data-k="c2" style="font-size:32px">–</b></div>
+      </div>
+      <div class="cd lo fc" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">BELLEK</div>
+        <div class="ln"><span style="font-size:21px">Dolu</span><b data-k="ramG" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="d0"><span data-n="d0" style="font-size:21px"></span><b data-k="dA" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="d1"><span data-n="d1" style="font-size:21px"></span><b data-k="dB" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="!d0"><span style="font-size:21px">Boş</span><b data-k="ramF" style="font-size:32px">–</b></div>
+        <div class="ln" data-if="!d0&ramS"><span style="font-size:21px">Hız</span><b data-n="ramS" style="font-size:28px"></b></div>
+      </div>
+      <div class="cd lo fc" data-if="k0" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">DİSKLER</div>
+        <div class="ln dk" data-if="k0"><span data-n="k0"></span><b data-k="k0">–</b></div>
+        <div class="ln dk" data-if="k1"><span data-n="k1"></span><b data-k="k1">–</b></div>
+        <div class="ln dk" data-if="k2"><span data-n="k2"></span><b data-k="k2">–</b></div>
+        <div class="ln dk" data-if="k3"><span data-n="k3"></span><b data-k="k3">–</b></div>
+        <div class="ln dk" data-if="l0"><span data-n="l0"></span><b data-k="l0" style="font-size:28px">–</b></div>
+      </div>
+      <div class="cd lo fc" style="padding:12px 20px;border-radius:24px;--g:4px">
+        <div class="cap" style="font-size:19px;margin-bottom:2px">AĞ</div>
+        <div class="ln"><span style="font-size:21px">İndirme</span><b data-k="nDm" style="font-size:32px">–</b></div>
+        <div class="ln"><span style="font-size:21px">Yükleme</span><b data-k="nUm" style="font-size:32px">–</b></div>
+        <div class="ln"><span style="font-size:21px">Toplam ↓</span><b data-k="tD" style="font-size:32px">–</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="tarz" id="tOdak">
+<div class="nv vs fc" style="padding:24px 32px;--g:16px">
+  <div class="hd" style="height:56px">
+    <div class="fr g1" style="--g:16px;align-items:baseline"><span class="tm ckT" style="font-size:50px">--:--</span><span class="dt ckD" style="font-size:28px"></span></div>
+    <div class="g0"></div>
+    <div class="fr" style="--g:12px">
+      <span class="chp" data-st style="font-size:24px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:26px">Pil <b data-k="bat">–</b></span>
+      <span class="chp on" style="font-size:28px;padding:6px 22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:56px;height:56px"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fr" style="flex:1;min-height:0;--g:20px;align-items:stretch">
+    <div class="cd fc" style="width:340px;flex:none;padding:20px 26px;border-radius:28px;border-top-width:6px;--g:8px">
+      <div class="ttl" style="font-size:30px">İŞLEMCİ</div>
+      <b data-k="cpuA" data-fs="124" data-fw="284" style="font-size:124px;font-weight:800;line-height:1">–</b>
+      <div class="ln" data-if="cpuT" style="margin-top:auto"><span style="font-size:30px">Yük</span><b data-k="cpuL" style="font-size:58px">–</b></div>
+      <div class="ln" data-if="!cpuT&cpuC" style="margin-top:auto"><span style="font-size:30px">Saat</span><b data-k="cpuC" style="font-size:44px;line-height:1.35">–</b></div>
+      <div class="ln" data-if="cpuP"><span style="font-size:30px">Güç</span><b data-k="cpuP" style="font-size:58px">–</b></div>
+    </div>
+    <div class="fr" style="flex:1;--g:0;justify-content:center">
+      <div class="rg" data-ring="fps" data-min="0" data-max="240" data-size="400" data-r="184" data-w="14" data-arc="360">
+        <div class="rv g1"><b class="ac" data-k="fps" style="font-size:148px;font-weight:800;line-height:1">–</b><span style="font-size:40px;font-weight:700;letter-spacing:.1em;margin-top:4px">FPS</span></div>
+        <div class="rv g0"><b class="ckT" style="font-size:100px;font-weight:800;line-height:1">--:--</b><span class="mut ckD" style="font-size:30px;margin-top:12px"></span></div>
+      </div>
+    </div>
+    <div class="cd fc" style="width:340px;flex:none;padding:20px 26px;border-radius:28px;border-top-width:6px;--g:8px">
+      <div class="ttl" style="font-size:30px">EKRAN KARTI</div>
+      <b data-k="gpuA" data-fs="124" data-fw="284" style="font-size:124px;font-weight:800;line-height:1">–</b>
+      <div class="ln" data-if="gpuT" style="margin-top:auto"><span style="font-size:30px">Yük</span><b data-k="gpuL" style="font-size:58px">–</b></div>
+      <div class="ln" data-if="!gpuT&gpuC" style="margin-top:auto"><span style="font-size:30px">Saat</span><b data-k="gpuC" style="font-size:44px;line-height:1.35">–</b></div>
+      <div class="ln" data-if="gpuP"><span style="font-size:30px">Güç</span><b data-k="gpuP" style="font-size:58px">–</b></div>
+    </div>
+  </div>
+  <div class="fr" style="height:150px;flex:none;--g:20px;align-items:stretch">
+    <div class="cd lo fr" style="flex:1;padding:18px 26px;--g:30px">
+      <div class="fc" style="width:210px;flex:none;--g:8px">
+        <span class="mut" style="font-size:22px;white-space:nowrap"><span>Son 2 dakika</span> · <span data-n="grafik">sıcaklık</span></span>
+        <span class="lgd" style="font-size:28px"><i style="background:rgb(var(--acc))"></i>İşlemci</span>
+        <span class="lgd" style="font-size:28px"><i style="background:#9aa4ff"></i>Ekran kartı</span>
+      </div>
+      <svg class="oc" data-chart="60" style="flex:1;height:104px" role="img" aria-label="Son 2 dakikanın işlemci ve ekran kartı sıcaklığı"></svg>
+    </div>
+    <div class="cd lo fc" style="width:340px;flex:none;margin-left:20px;padding:12px 26px;--g:0;justify-content:space-around">
+      <div class="ln"><span style="font-size:24px">Bellek</span><b data-k="ramG" style="font-size:32px;line-height:1.15">–</b></div>
+      <div class="ln" data-if="q0"><span data-n="a0" style="font-size:24px"></span><b data-k="a0" style="font-size:32px;line-height:1.15">–</b></div>
+      <div class="ln" data-if="q1"><span data-n="a1" style="font-size:24px"></span><b data-k="a1" style="font-size:32px;line-height:1.15">–</b></div>
+      <div class="ln" data-if="!q0&k0"><span data-n="k0" style="font-size:24px"></span><b data-k="k0" style="font-size:32px;line-height:1.15">–</b></div>
+      <div class="ln" data-if="!q0&k1"><span data-n="k1" style="font-size:24px"></span><b data-k="k1" style="font-size:32px;line-height:1.15">–</b></div>
+      <div class="ln" data-if="!q0&!k0"><span style="font-size:24px">İndirme</span><b data-k="nDm" style="font-size:32px;line-height:1.15">–</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="nv vd fc oD" style="padding:20px 28px;--g:14px">
+  <div class="hd" style="height:54px">
+    <div class="fr g1" style="--g:14px;align-items:baseline"><span class="tm ckT" style="font-size:46px">--:--</span><span class="dt ckD" style="font-size:24px"></span></div>
+    <div class="g0"></div>
+    <div class="fr" style="--g:10px">
+      <span class="chp" data-st style="font-size:22px;display:none"></span>
+      <span class="chp" data-chip="bat" data-if="bat" style="font-size:22px">Pil <b data-k="bat">–</b></span>
+      <span class="chp" data-chip="whea" data-if="whea" style="font-size:22px">WHEA <b data-k="whea">–</b></span>
+      <span class="chp" data-chip="thr" data-if="thr" style="font-size:22px">Isıl kısma <b data-k="thr">–</b></span>
+      <span class="chp on" style="font-size:22px"><i class="ld"></i><span data-k="mod">Yıldızlı gece</span></span>
+      <button class="mb" type="button" aria-label="Görünümü değiştir" style="width:50px;height:50px"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="fr" style="flex:1;min-height:0;--g:16px;align-items:stretch">
+    <div class="cd fc" style="width:384px;flex:none;padding:16px 22px;--g:10px">
+      <div class="ln"><span class="ttl" style="font-size:26px;color:#f2f4ff">İŞLEMCİ</span><span data-n="cpuS" data-big="19" data-fit="12"></span></div>
+      <div class="ln" style="align-items:center">
+        <b data-k="cpuA" data-fs="104" data-fw="182" style="font-size:104px;font-weight:800;line-height:1">–</b>
+        <div class="fc" style="width:132px;flex:none;--g:6px"><div class="kv" data-if="cpuT"><span>Yük</span><b data-k="cpuL" style="font-size:36px">–</b></div><div class="kv" data-if="!cpuT&cpuX"><span>En yoğun</span><b data-k="cpuX" style="font-size:36px">–</b></div><div class="kv" data-if="cpuP"><span>Güç</span><b data-k="cpuP" style="font-size:36px">–</b></div></div>
+      </div>
+      <div class="g2" data-spread style="grid-row-gap:8px;grid-column-gap:12px">
+        <div class="kv" data-if="cpuC"><span>Saat</span><b data-k="cpuC">–</b></div>
+        <div class="kv" data-if="cpuE"><span>E çekirdek</span><b data-k="cpuE">–</b></div>
+        <div class="kv" data-if="cpuV"><span>Voltaj</span><b data-k="cpuVc">–</b></div>
+        <div class="kv" data-if="cpuVrm"><span>VRM</span><b data-k="cpuVrm">–</b></div>
+      </div>
+      <div class="ft" data-if="cpuH" style="font-size:24px;padding-top:8px"><span>En sıcak çekirdek</span><b data-k="cpuH">–</b></div>
+      <div class="ft" data-if="cpuT&!cpuH&cpuX" style="font-size:24px;padding-top:8px"><span>En yoğun çekirdek</span><b data-k="cpuX">–</b></div>
+    </div>
+    <div class="fc" style="flex:1;--g:10px;align-items:center;justify-content:center">
+      <div class="rg" data-ring="fps" data-min="0" data-max="240" data-size="296" data-r="138" data-w="12" data-arc="360">
+        <div class="rv g1"><b class="ac" data-k="fps" style="font-size:116px;font-weight:800;line-height:1">–</b><span style="font-size:32px;font-weight:700;letter-spacing:.1em;margin-top:2px">FPS</span></div>
+        <div class="rv g0"><b class="ckT" style="font-size:80px;font-weight:800;line-height:1">--:--</b><span class="mut" style="font-size:24px;margin-top:8px">saat</span></div>
+      </div>
+      <div class="g1" style="font-size:26px;color:#b9c0ee;white-space:nowrap">Kare süresi <b data-k="ft" style="color:#f2f4ff">–</b></div>
+      <div class="g0 ckD" style="font-size:26px;color:#b9c0ee;white-space:nowrap"></div>
+      <div data-if="cpuP|gpuP" style="font-size:26px;color:#b9c0ee;white-space:nowrap">Toplam güç <b data-k="totP" style="color:#f2f4ff">–</b></div>
+    </div>
+    <div class="cd fc" style="width:384px;flex:none;padding:16px 22px;--g:10px">
+      <div class="ln"><span class="ttl" style="font-size:26px;color:#f2f4ff">EKRAN KARTI</span><span data-n="gpuS" data-big="19" data-fit="12"></span></div>
+      <div class="ln" style="align-items:center">
+        <b data-k="gpuA" data-fs="104" data-fw="182" style="font-size:104px;font-weight:800;line-height:1">–</b>
+        <div class="fc" style="width:132px;flex:none;--g:6px"><div class="kv" data-if="gpuT"><span>Yük</span><b data-k="gpuL" style="font-size:36px">–</b></div><div class="kv" data-if="!gpuT&gpuC"><span>Saat</span><b data-k="gpuC" style="font-size:32px;line-height:1.3">–</b></div><div class="kv" data-if="gpuP"><span>Güç</span><b data-k="gpuP" style="font-size:36px">–</b></div></div>
+      </div>
+      <div class="g2" data-spread style="grid-row-gap:8px;grid-column-gap:12px">
+        <div class="kv" data-if="gpuT&gpuC"><span>Saat</span><b data-k="gpuC">–</b></div>
+        <div class="kv" data-if="gpuR"><span>VRAM</span><b data-k="gpuR">–</b></div>
+        <div class="kv" data-if="gpuM"><span>Bellek</span><b data-k="gpuM">–</b></div>
+        <div class="kv" data-if="gpuF"><span>Fan</span><b data-k="gpuF">–</b></div>
+      </div>
+      <div class="ft" data-if="gpuH" style="font-size:24px;padding-top:8px"><span>Sıcak nokta</span><b data-k="gpuH">–</b></div>
+      <div class="ft" data-if="!gpuH&gpuX" style="font-size:24px;padding-top:8px"><span>Bellek yükü</span><b data-k="gpuX">–</b></div>
+    </div>
+  </div>
+  <div class="fr" style="height:170px;flex:none;--g:16px;align-items:stretch">
+    <div class="cd lo fc" style="flex:1;min-width:0;padding:14px 20px;border-radius:24px;--g:8px">
+      <div class="fr" style="--g:24px;font-size:21px"><span class="mut"><span>Son 5 dakika</span> · <span data-n="grafik">sıcaklık</span></span><span class="lgd"><i style="background:rgb(var(--acc))"></i>İşlemci</span><span class="lgd"><i style="background:#9aa4ff"></i>Ekran kartı</span></div>
+      <svg class="oc" data-chart="150" style="width:100%;height:92px" role="img" aria-label="Son 5 dakikanın işlemci ve ekran kartı sıcaklığı"></svg>
+    </div>
+    <div class="cd lo fc" style="width:380px;flex:none;padding:12px 22px;border-radius:24px;--g:6px">
+      <span class="cap" style="font-size:19px">SİSTEM</span>
+      <div class="g2" style="grid-row-gap:6px;grid-column-gap:12px">
+        <div class="kv" data-if="q0"><span data-n="b0" style="font-size:18px"></span><b data-k="a0" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="!q0&k0"><span data-n="k0" style="font-size:18px"></span><b data-k="k0" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="q1"><span data-n="b1" style="font-size:18px"></span><b data-k="a1" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="!q0&k1"><span data-n="k1" style="font-size:18px"></span><b data-k="k1" style="font-size:28px">–</b></div>
+        <div class="kv"><span style="font-size:18px">Bellek · GB</span><b data-k="ram" style="font-size:28px">–</b></div>
+        <div class="kv"><span style="font-size:18px">İndirme · Mbps</span><b data-k="nD" style="font-size:28px">–</b></div>
+        <div class="kv" data-if="!q0&!k0"><span style="font-size:18px">Yükleme · Mbps</span><b data-k="nU" style="font-size:28px">–</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<style>
+#menu{position:fixed;left:0;top:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(2,3,16,.62)}
+#menu[hidden]{display:none}
+#menu .mbox{min-width:62vw;max-width:94vw;padding:3.2vmin 3.2vw;border-radius:3vmin;background:#0b0f3a;border:1px solid #2a3170;box-shadow:0 2vmin 6vmin rgba(0,0,0,.6);font-family:Inter,Saira,"DejaVu Sans",Arial,sans-serif;color:#f2f4ff}
+#menu .mh{margin:0 0 1.8vmin;font-size:4.8vmin;font-weight:700}
+#menu .ms{margin:2.2vmin 0 1.2vmin;font-size:3.4vmin;color:#b9c0ee}
+#menu .mr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:1.6vmin}
+#menu .mr.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#menu .mr.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#menu button{font:600 4.4vmin/1.15 Inter,Saira,"DejaVu Sans",Arial,sans-serif;color:#dfe3ff;background:#141a52;border:2px solid #2a3170;border-radius:2vmin;padding:2.6vmin 1vmin;cursor:pointer}
+#menu button.on{background:#4a52e8;border-color:#a3a8ff;color:#ffffff}
+#menu button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#menu.dar .mr:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}#menu.dar .mbox{min-width:80vw}
+#menu.don .mbox{min-width:62vh;max-width:94vh;transform:rotate(90deg)}#menu.don.dar .mbox{min-width:80vh}#menu.don.ters .mbox{transform:rotate(-90deg)}
+#wrap.don{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}#wrap.don.ters{transform:translate(-50%,-50%) rotate(-90deg)}
+</style>
+
+</div></div>
+<style>
+#cap{margin:14px 16px 0;max-width:680px;text-align:center;font-size:13px;color:var(--mut);display:none}
+#cap p{margin:0}
+</style>
+<div id="cap"><p>Telefon ekranı küçültülmüş olarak gösteriliyor. Değerler örnektir: panel önce yıldızlı gece temasında durur, sonra oyun açılmış gibi işlemci ısındıkça yeşil, sarı ve kırmızıya geçer. Dört kareli düğme tarzı (Kadranlar, Büyük kutular, Odak, Klasik) ve ayrıntıyı (Sade, Detaylı) seçer; boşluk tuşu sade ile detaylı arasında, ok tuşları tarzlar arasında geçer.</p></div>
+</div>
+<div id="menu" hidden>
+  <div class="mbox" role="dialog" aria-label="Görünüm">
+    <p class="mh">Görünüm</p>
+    <div class="mr"><button type="button" data-tarz="kadran">Kadranlar</button><button type="button" data-tarz="kutu">Büyük kutular</button><button type="button" data-tarz="odak">Odak</button><button type="button" data-tarz="klasik">Klasik</button></div>
+    <p class="ms">Ayrıntı</p>
+    <div class="mr two"><button type="button" data-view="sade">Sade</button><button type="button" data-view="detay">Detaylı</button></div>
+    <p class="ms">Yön <span id="tersMi" hidden>· ters duruyorsa bir daha bas</span></p>
+    <div class="mr three"><button type="button" data-yon="oto">Otomatik</button><button type="button" data-yon="dikey">Dikey</button><button type="button" data-yon="yatay">Yatay</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+
+const TR = document.documentElement.lang === 'tr';
+const EN = {
+  'İşlemci': 'Processor', 'Ekran kartı': 'Graphics card', 'İŞLEMCİ': 'PROCESSOR', 'EKRAN KARTI': 'GRAPHICS', 'Paket sıcaklığı': 'Package', 'Çekirdek sıcaklığı': 'Core',
+  'Kullanım': 'Usage', 'Güç': 'Power', 'Saat hızı': 'Clock', 'En sıcak çekirdek': 'Hottest core', 'Çekirdek voltajı': 'Core voltage', 'Sıcak nokta': 'Hot spot', 'Bellek sıcaklığı': 'Memory temp.',
+  'Son 2 dakika · en yüksek': 'Last 2 minutes · highest', 'Bellek': 'Memory', 'Diskler': 'Disks', 'Soğutma': 'Cooling', 'devir/dakika': 'rpm', 'Ekran kartı fanı': 'Graphics card fan',
+  'Ağ': 'Network', 'Mbps indirme': 'Mbps down', 'indirme': 'down', 'Yükleme': 'Up', 'İndirme': 'Down', 'İndirilen': 'Total ↓', 'Yüklenen': 'Total ↑', 'Bilgi yok': 'No data', 'Paket': 'Package', 'Çekirdek': 'Core',
+  'Isıl kısma': 'Throttling', 'Güç sınırı': 'Power limit', 'Akım sınırı': 'Current limit', 'Isı sınırı': 'Heat limit', 'Voltaj sınırı': 'Voltage limit', 'Toplam yük': 'Total load', 'En yoğun çekirdek': 'Busiest core',
+  'E çekirdek saati': 'E-core clock', 'E çekirdek': 'E-core', 'Çekirdek yükü': 'Core load', 'Bellek yükü': 'Memory load', 'Fan hızı': 'Fan speed', 'Son 5 dakika · sıcaklık': 'Last 5 minutes · temperature',
+  'İşlemci + ekran kartı': 'Processor + graphics', 'Ekran kartı 12 V girişi': 'Graphics card 12 V', 'Anakart': 'Mainboard', 'Yonga seti': 'Chipset', '+3,3 V': '+3.3 V', 'Fanlar': 'Fans',
+  'sıcaklık': 'temperature', 'Yük': 'Load', 'Saat': 'Clock', 'Voltaj': 'Voltage', 'Sınırlar': 'Limits', 'FANLAR · dev/dk': 'FANS · rpm', 'BELLEK': 'MEMORY', 'DİSKLER': 'DISKS', 'AĞ · Mbps': 'NETWORK · Mbps', 'AĞ': 'NETWORK',
+  'Toplam ↓': 'Total ↓', 'Toplam ↑': 'Total ↑', 'Kare süresi': 'Frame time', 'SAAT': 'TIME', 'saat': 'time', 'SOĞUTMA · dev/dk': 'COOLING · rpm', 'TOPLAM GÜÇ': 'TOTAL POWER', 'Güç kaynağı yükü': 'Power supply load',
+  'İŞLEMCİ · DİĞER': 'PROCESSOR · MORE', 'EKRAN KARTI · DİĞER': 'GRAPHICS · MORE', 'Dolu': 'In use', 'Son 2 dakika': 'Last 2 minutes', 'Son 5 dakika': 'Last 5 minutes', 'Toplam güç': 'Total power', 'SİSTEM': 'SYSTEM',
+  'Bellek · GB': 'Memory · GB', 'İndirme · Mbps': 'Down · Mbps', 'Yıldızlı gece': 'Starry night', 'Oyunda': 'In a game', 'Oyun modu': 'Game mode', 'Görünüm': 'View', 'Ayrıntı': 'Detail', 'Kadranlar': 'Dials',
+  'Büyük kutular': 'Big boxes', 'Odak': 'Focus', 'Klasik': 'Classic', 'Sade': 'Simple', 'Detaylı': 'Detailed', 'Görünümü değiştir': 'Change the view', 'Pompa': 'Pump', 'İşlemci fanı': 'CPU fan', 'Radyatör': 'Radiator',
+  'Radyatör fanları': 'Radiator fans', 'Kasa fanları': 'Case fans', 'Sıvı soğutma pompası': 'Liquid cooling pump', 'Kasa ort.': 'Case avg.', 'Kasa': 'Case', 'Canlı': 'Live', 'Örnek veri': 'Sample data', 'Bağlantı yok': 'No connection',
+  'HWiNFO kapalı': 'HWiNFO is closed', 'HWiNFO bekliyor': 'HWiNFO is waiting', 'HWiNFO durdu': 'HWiNFO stopped', 'Durdu': 'Stopped', 'Duruyor': 'Off', 'SMART uyarısı': 'SMART warning', 'Yok': 'None', 'var': 'yes', 'yok': 'no',
+  '% kalan ömür': '% life left', 'dev/dk': 'rpm', 'Hata': 'Errors', 'Bilgisayar': 'PC', 'yük': 'load', 'kalan ömür': 'life left', 'En yoğun': 'Busiest', 'Ekran belleği': 'Video memory', 'BELLEK · AĞ': 'MEMORY · NETWORK',
+  'Yön': 'Orientation', '· ters duruyorsa bir daha bas': '· upside down? press again', 'Otomatik': 'Automatic', 'Dikey': 'Portrait', 'Yatay': 'Landscape',
+  'SOĞUTMA · BELLEK': 'COOLING · MEMORY', 'DİSKLER · BELLEK': 'DISKS · MEMORY', 'Kare hızı': 'Frame rate',
+  'Hız': 'Speed', 'Pil': 'Battery', 'Boş': 'Free', 'Yükleme · Mbps': 'Up · Mbps'
+};
+const T = w => TR ? w : (EN[w] || w);
+if (!TR) {
+  const all = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = all.nextNode(); n; n = all.nextNode()) {
+    const w = n.nodeValue.trim();
+    if (EN[w] && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(w, EN[w]);
+  }
+  document.querySelectorAll('[aria-label]').forEach(el => el.setAttribute('aria-label', T(el.getAttribute('aria-label'))));
+}
+const SRC = Q.get('src');
+const FORCE = ['gece', 'yesil', 'sari', 'kirmizi'].includes(Q.get('isik')) ? Q.get('isik') : null;
+
+const TARZ = ['kadran', 'kutu', 'odak', 'klasik'], YON = ['oto', 'dikey', 'yatay'];
+const KEEP = 'adareva-panel';
+function fromHash() {
+  const o = {};
+  location.hash.slice(1).split('-').forEach(w => { if (TARZ.indexOf(w) >= 0) o.tarz = w; else if (w === 'sade' || w === 'detay') o.view = w; else if (YON.indexOf(w) >= 0) o.yon = w; });
+  return o;
+}
+function kept() { try { return JSON.parse(localStorage.getItem(KEEP) || '{}') || {}; } catch (e) { return {}; } }
+const H0 = fromHash(), K0 = kept();
+let tarz = H0.tarz || (TARZ.indexOf(K0.tarz) >= 0 ? K0.tarz : 'kadran');
+let view = H0.view || (K0.view === 'sade' || K0.view === 'detay' ? K0.view : 'detay');
+let yon = H0.yon || (YON.indexOf(K0.yon) >= 0 ? K0.yon : 'oto'), ters = !!K0.ters, donuk = false;
+
+const DIK = { kadran: { sade: [720, 1290], detay: [740, 1340] }, kutu: { sade: [900, 1060], detay: [720, 1330] }, odak: { sade: [760, 1100], detay: [840, 1240] }, klasik: { sade: [660, 1130], detay: [660, 1390] } };
+const yer = $('yer'), wrap = $('wrap'), stage = $('stage'), cap = $('cap'), menu = $('menu');
+let SW = 1280, SH = 720, fitted = '';
+function sizeOf(W, H) {
+  const klasik = tarz === 'klasik', w0 = klasik ? 1067 : 1280, h0 = klasik ? 600 : 720, r = W / H;
+  if (r >= 1.15) return r > w0 / h0 ? [Math.round(Math.min(h0 * r, w0 * 1.45)), h0, false] : [w0, Math.round(Math.min(w0 / r, h0 * 1.5)), false];
+  const need = DIK[tarz][view], w = Math.max(need[0], need[1] * r);
+  return [Math.round(w), Math.round(Math.min(w / r, need[1] * 1.5)), true];
+}
+function fit() {
+  let W = yer.clientWidth, H = yer.clientHeight;
+  if (!W || !H || fitted === [W, H, tarz, view, yon, ters].join()) return;
+  fitted = [W, H, tarz, view, yon, ters].join();
+  donuk = yon === 'yatay' ? W < H : yon === 'dikey' && W > H;
+  if (donuk) [W, H] = [H, W];
+  const room = !SRC && !donuk && W > 900 && H > 660;
+  const sz = sizeOf(W, room ? H - 110 : H), s = Math.min(W / sz[0], (room ? H - 110 : H) / sz[1]), other = sz[0] !== SW || sz[1] !== SH;
+  SW = sz[0]; SH = sz[1];
+  cap.style.display = room ? 'block' : 'none';
+  wrap.style.width = (SW * s) + 'px';
+  wrap.style.height = (SH * s) + 'px';
+  stage.style.width = SW + 'px'; stage.style.height = SH + 'px';
+  stage.style.transform = 'scale(' + s + ')';
+  stage.classList.toggle('dik', sz[2]);
+  [wrap, menu].forEach(el => { el.classList.toggle('don', donuk); el.classList.toggle('ters', ters); });
+  menu.classList.toggle('dar', sz[2]);
+  if (other && ready) { sizeSky(); draw(); }
+}
+let ready = false;
+['resize', 'orientationchange', 'pageshow'].forEach(e => addEventListener(e, fit));
+if (window.ResizeObserver) { const fitObs = new ResizeObserver(fit); fitObs.observe(yer); }
+stage.dataset.tarz = tarz; stage.classList.toggle('det', view === 'detay');
+fit();
+
+const ok = v => typeof v === 'number' && isFinite(v);
+const tr = (v, d) => ok(v) ? Number(v).toLocaleString(TR ? 'tr-TR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '--';
+const int = v => ok(v) ? Math.round(v) : '--';
+const pct = v => ok(v) ? Math.round(v) + '%' : '--';
+const tone = (v, w, h) => !ok(v) ? '' : v >= h ? 'hot' : v >= w ? 'warm' : 'cool';
+const toneLow = (v, w, h) => !ok(v) ? '' : v <= h ? 'hot' : v <= w ? 'warm' : 'cool';
+function paint(el, cls) { el.classList.remove('cool', 'warm', 'hot', 'acc'); if (cls) el.classList.add(cls); }
+function set(id, txt) { $(id).textContent = txt; }
+function temp(id, v, w, h) { const el = $(id); el.textContent = ok(v) ? Math.round(v) + '°' : '--'; paint(el, tone(v, w, h)); }
+function bar(id, frac, cls) { const el = $(id); el.style.width = (ok(frac) ? Math.max(0, Math.min(100, frac * 100)) : 0) + '%'; paint(el, cls); }
+function ubar(id, v) { bar(id, v / 100); set(id + 'v', pct(v)); }
+function volt(id, v, nom, d) { const el = $(id); el.textContent = ok(v) ? tr(v, d) + ' V' : '--'; const dev = ok(v) ? Math.abs(v - nom) / nom : 0; paint(el, ok(v) ? (dev > 0.05 ? 'hot' : dev > 0.03 ? 'warm' : 'cool') : ''); }
+function led(id, on, bad) { const el = $(id); el.classList.toggle('on', !!on); el.classList.toggle('bad', !!on && !!bad); }
+function ek(n) {
+  n = Math.round(Math.abs(n));
+  if (n === 0) return "'ı";
+  if (n % 100 === 0) return "'ü";
+  const b = n % 10, o = Math.floor(n / 10) % 10;
+  if (b) return ['', "'i", "'si", "'ü", "'ü", "'i", "'sı", "'si", "'i", "'u"][b];
+  return ['', "'u", "'si", "'u", "'ı", "'si", "'ı", "'i", "'i", "'ı"][o];
+}
+const yuzde = v => TR ? '%' + Math.round(v) : Math.round(v) + '%';
+const maxOf = (a, heat) => !a.length ? '--' : heat ? Math.round(Math.max(...a)) + '°' : yuzde(Math.max(...a));
+const gb = v => !ok(v) ? '--' : v < 100 ? tr(v, 1) + ' <small>GB</small>' : v < 1000 ? tr(v, 0) + ' <small>GB</small>' : tr(v / 1000, 1) + ' <small>TB</small>';
+
+const seen = { cpu: 0, gpu: 0, clock: 0 };
+let L = { cpu: 125, gpu: 200, clock: 5, cpuKnown: false, gpuKnown: false, ram: null, vram: null, psu: null, light: [70, 85] };
+function limits(d) {
+  const pc = d.pc || {}, p = d.cpu || {}, q = d.gpu || {}, most = (k, v) => { if (ok(v) && v > seen[k]) seen[k] = v; return seen[k]; };
+  L = { cpu: pc.cpuMax || Math.max(125, most('cpu', p.power) * 1.05), gpu: pc.gpuMax || Math.max(200, most('gpu', q.power) * 1.05), clock: Math.max(5, most('clock', p.clock) * 1.02),
+    cpuKnown: !!pc.cpuMax, gpuKnown: !!pc.gpuMax, ram: pc.ram || null, vram: pc.vram || null, psu: pc.psu || null, light: Array.isArray(pc.light) && pc.light.length === 2 ? pc.light : [70, 85] };
+}
+const cpuW = v => L.cpuKnown ? tone(v, L.cpu * 0.8, L.cpu * 0.95) : ok(v) ? 'cool' : '';
+const gpuW = v => L.gpuKnown ? tone(v, L.gpu * 0.9, L.gpu * 0.98) : ok(v) ? 'cool' : '';
+const ramFull = v => ok(v) && L.ram ? v / L.ram : null;
+const ramTone = v => tone(ramFull(v), 0.8, 0.92);
+const pil = d => { const p = d.pc || {}; return ok(p.bat) ? yuzde(p.bat) + (p.plug ? ' ↑' : '') : '--'; };
+const pilAz = d => { const p = d.pc || {}; return ok(p.bat) && !p.plug && p.bat <= 15; };
+function sticks(d) {
+  const all = ((d.ram || {}).dimm || []).filter(x => x && ok(x.t));
+  if (all.length <= 2) return all;
+  const half = Math.ceil(all.length / 2), of = (a, i) => ({ n: 'DIMM ' + (i + 1) + '–' + (i + a.length), t: Math.max(...a.map(x => x.t)) });
+  return [of(all.slice(0, half), 0), of(all.slice(half), half)];
+}
+const hotOf = x => x.hdd ? [45, 55] : [60, 70];
+const listed = t => (Array.isArray(t) ? t : [t]).filter(ok);
+const hottest = t => listed(t).length ? Math.max(...listed(t)) : null;
+const degs = t => listed(t).length ? listed(t).map(x => Math.round(x) + '°').join(' · ') : '--';
+function eachDisk(d) {
+  const ds = d.disks || [], rows = [];
+  ds.forEach(x => { if (Array.isArray(x.t)) x.t.forEach((t, i) => rows.push(Object.assign({}, x, { n: x.n.replace(/ (RAID|×).*$/, '') + ' · SSD ' + (i + 1), t }))); else rows.push(x); });
+  return rows.length <= 4 ? rows : ds;
+}
+function cooling(d) {
+  const c = d.cool || {}, out = [];
+  if (ok(c.pump)) out.push({ n: 'Sıvı soğutma pompası', s: 'Pompa', v: c.pump });
+  if (ok(c.cpu)) out.push(ok(c.pump) ? { n: 'Radyatör fanları', s: 'Radyatör', v: c.cpu } : { n: 'İşlemci fanı', s: 'İşlemci fanı', v: c.cpu });
+  if (ok(c.case)) out.push({ n: 'Kasa fanları', s: 'Kasa ort.', v: c.case });
+  return out;
+}
+function coolTwo(d) {
+  const all = cooling(d), a = all[0], b = all.length > 1 ? all[all.length - 1] : null;
+  const name = x => !x ? '' : x.s === 'Kasa ort.' ? 'Kasa' : x.s;
+  return [a, b].map(x => ({ n: name(x), v: x && x.v }));
+}
+const VAR = 'adareva-panel-var', KAL = 15, ILK = 4;
+let olcum = 0, enSon = {}, listeler = {}, onceki = null, kayitli = '';
+try { onceki = JSON.parse(localStorage.getItem(VAR)); } catch (e) {}
+let on = {};
+function present(d) {
+  const p = d.cpu || {}, q = d.gpu || {}, m = d.mb || {}, l = p.lim || {}, g = q.lim || {}, b = v => typeof v === 'boolean';
+  return { cpuT: ok(p.temp), cpuH: ok(p.hot), cpuX: ok(p.thread), cpuP: ok(p.power), cpuC: ok(p.clock), cpuE: ok(p.eClock), cpuV: ok(p.vcore), cpuVrm: ok(p.vrm),
+    cpuLim: b(l.thermal) || b(l.power) || b(l.current), limP: b(l.power), limC: b(l.current), thr: b(l.thermal) || !!d.throttle,
+    gpuT: ok(q.temp), gpuH: ok(q.hot), gpuM: ok(q.mem), gpuX: ok(q.memLoad), gpuP: ok(q.power), gpuC: ok(q.clock), gpuR: ok(q.vram), gpuF: ok(q.fan), v12: ok(q.v12),
+    gpuLim: b(g.power) || b(g.thermal) || b(g.voltage), limV: b(g.voltage),
+    whea: ok(d.whea), bat: ok((d.pc || {}).bat), pch: ok(m.pch), m12: ok(m.v12), m5: ok(m.v5), m33: ok(m.v33), mb: ok(m.pch) || ok(m.v12) || ok(m.v5) || ok(m.v33),
+    fans: !!(d.fans || []).length, disks: !!(d.disks || []).length, dimm: !!((d.ram || {}).dimm || []).length };
+}
+function known(d) {
+  olcum++;
+  const now = present(d), out = {};
+  for (const k in now) {
+    if (now[k]) enSon[k] = olcum;
+    out[k] = k in enSon ? olcum - enSon[k] <= KAL : olcum < ILK && (onceki ? !!onceki[k] : k !== 'bat');
+  }
+  if (olcum >= ILK) {
+    const w = JSON.stringify(out);
+    if (w !== kayitli) { kayitli = w; try { localStorage.setItem(VAR, w); } catch (e) {} }
+  }
+  return out;
+}
+function steady(d) {
+  const keep = (k, list, empty) => {
+    if (list && list.length) { listeler[k] = list; return list; }
+    return on[k] && listeler[k] ? listeler[k].map(x => Object.assign({}, x, empty)) : [];
+  };
+  const ram = Object.assign({}, d.ram, { dimm: keep('dimm', (d.ram || {}).dimm, { t: null }) });
+  return Object.assign({}, d, { ram, fans: keep('fans', d.fans, { rpm: null }), disks: keep('disks', d.disks, { t: null, life: null, bad: false }), cool: d.cool || (on.fans && listeler.cool) || {} });
+}
+
+let partsWas = '';
+function says(when, on) { return when.split('|').some(all => all.split('&').every(k => k[0] === '!' ? !on[k.slice(1)] : !!on[k])); }
+function parts(d) {
+  const pc = d.pc || {}, n = {}, has = (k, v) => { on[k] = v; };
+  n.cpu = pc.cpu; n.gpu = pc.gpu; n.cpuS = pc.cpuS || pc.cpu; n.gpuS = pc.gpuS || pc.gpu; n.ramS = pc.ramS;
+  n.cpuW = L.cpuKnown ? 'W / ' + L.cpu : 'W'; n.gpuW = L.gpuKnown ? 'W / ' + L.gpu : 'W';
+  n.ramT = L.ram ? '/ ' + L.ram + ' GB' : 'GB'; n.vramT = L.vram ? '/ ' + L.vram + ' GB' : 'GB';
+  for (const c of ['cpu', 'gpu']) {
+    const heat = on[c + 'T'];
+    n[c + 'A'] = T(heat ? 'sıcaklık' : 'yük'); n[c + 'U'] = heat ? '°' : '%'; n[c + 'Lo'] = heat ? '20' : '0';
+    n[c + 'B'] = T(!heat ? 'Kullanım' : c === 'cpu' ? 'Paket sıcaklığı' : 'Çekirdek sıcaklığı'); n[c + 'B2'] = T(!heat ? 'Yük' : c === 'cpu' ? 'Paket' : 'Çekirdek');
+    n[c + 'Ln'] = T(heat ? 'Kullanım' : c === 'cpu' ? 'En yoğun çekirdek' : 'Bellek yükü');
+  }
+  n.gucler = on.cpuP && on.gpuP ? T('İşlemci + ekran kartı') : T(on.cpuP ? 'İşlemci' : 'Ekran kartı');
+  n.gpuHi = on.gpuT ? '90' : '100'; n.grafik = T(on.cpuT || !ok((d.cpu || {}).load) ? 'sıcaklık' : 'yük');
+  const st = sticks(d), ds = d.disks || [], rows = eachDisk(d), co = cooling(d), two = coolTwo(d), fans = Array.isArray(d.fans) ? d.fans : [];
+  for (let i = 0; i < 2; i++) { n['d' + i] = (st[i] || {}).n; has('d' + i, !!st[i]); n['a' + i] = T(two[i].n); has('q' + i, !!two[i].n);
+    n['q' + i] = two[i].n === 'İşlemci fanı' ? (TR ? 'İşlemci' : 'CPU') : T(two[i].n); n['b' + i] = two[i].n ? n['q' + i] + ' · ' + T('dev/dk') : ''; }
+  for (let i = 0; i < 4; i++) { n['k' + i] = (rows[i] || {}).n; has('k' + i, !!rows[i]); n['j' + i] = (ds[i] || {}).n; has('j' + i, !!ds[i]); }
+  for (let i = 0; i < 3; i++) { n['c' + i] = co[i] ? T(co[i].n) : ''; n['s' + i] = co[i] ? T(co[i].s) : ''; has('c' + i, !!co[i]); }
+  for (let i = 0; i < 6; i++) has('f' + i, !!fans[i]);
+  for (let i = 0; i < 2; i++) { const x = ds[i] || {}; has('l' + i, rows.length <= 2 && ok(x.life)); n['l' + i] = (x.n || '').split(':')[0] + (/^[A-Z]:/.test(x.n || '') ? ': ' : ' · ') + T('kalan ömür'); }
+  n.diskS = ds.some(x => ok(x.life)) ? T('% kalan ömür') : '';
+  has('psu', !!L.psu && (on.cpuP || on.gpuP)); has('ramS', !!pc.ramS); has('kare', kare);
+  const now = JSON.stringify([n, on, tarz, view]);
+  if (now === partsWas) return;
+  partsWas = now;
+  document.querySelectorAll('[data-n]').forEach(el => {
+    const w = n[el.dataset.n] || '', big = Number(el.dataset.big);
+    el.textContent = w;
+    if (big) el.style.fontSize = Math.min(big, big * el.dataset.fit / w.length) + 'px';
+  });
+  document.querySelectorAll('[data-if]').forEach(el => { el.classList.toggle('yok', !says(el.dataset.if, on)); });
+  stage.classList.toggle('disk4', rows.length > 3); stage.classList.toggle('nodimm', !st.length);
+  arrange();
+}
+const shown = el => !el.classList.contains('yok') && !(el.classList.contains('g1') && !kare) && !(el.classList.contains('g0') && kare);
+function arrange() {
+  document.querySelectorAll('[data-cols]').forEach(el => {
+    const all = [].filter.call(el.children, shown);
+    el.style.gridTemplateColumns = all.map(c => 'minmax(0,' + (c.dataset.w || 1) + 'fr)').join(' ');
+  });
+  document.querySelectorAll('.nv .fc,.nv .fr').forEach(el => {
+    let first = true;
+    [].forEach.call(el.children, c => { const s = shown(c); c.classList.toggle('ilk', s && first); if (s) first = false; });
+  });
+  document.querySelectorAll('[data-spread]').forEach(el => {
+    const rows = Math.ceil([].filter.call(el.children, shown).length / 2);
+    el.style.gridRowGap = rows < 3 ? '26px' : '8px'; el.classList.toggle('az', rows < 2);
+  });
+}
+
+let game = false, gOn = 0, gOff = 0, light = 'gece';
+let kare = false, kareSon = -99;
+function caseLight(t, cur, lim) {
+  const y = lim[0], k = lim[1];
+  if (t >= k || (cur === 'kirmizi' && t >= k - 1)) return 'kirmizi';
+  if (t >= y || (cur !== 'yesil' && cur !== 'gece' && t >= y - 1)) return 'sari';
+  return 'yesil';
+}
+function updateLight(d) {
+  const p = d.cpu || {}, q = d.gpu || {}, f = d.fps || {};
+  const want = typeof d.game === 'boolean' ? d.game : ((ok(f.rate) && f.rate > 0 && ok(q.load) && q.load >= 30) || (ok(q.load) && q.load >= 60));
+  if (want) { gOn++; gOff = 0; if (gOn >= 2) game = true; } else { gOff++; gOn = 0; if (gOff >= 5) game = false; }
+  let now = game ? (ok(p.temp) ? caseLight(p.temp, light, L.light) : ok(q.temp) ? caseLight(q.temp, light, [75, 83]) : 'yesil') : 'gece';
+  if (FORCE) { now = FORCE; game = now !== 'gece'; }
+  if (now !== light) { light = now; stage.dataset.isik = now; }
+  stage.classList.toggle('oyun', game);
+  const fr = ok(f.rate) && f.rate > 0 ? Math.round(f.rate) : 0;
+  if (fr) kareSon = olcum;
+  kare = game && olcum - kareSon <= KAL;
+  stage.classList.toggle('kare', kare);
+  set('lightTxt', game ? (fr ? (TR ? 'Oyun · ' : 'Game · ') + fr + ' FPS' : T('Oyun modu')) : T('Yıldızlı gece'));
+}
+
+const sky = $('sky'), cx = sky.getContext('2d');
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.3, b: 0.3 + Math.random() * 0.6, s: 0.3 + Math.random() * 1.4, p: Math.random() * 6.283, w: Math.random() < 0.25 }));
+let shot = null, nextShot = 6000 + Math.random() * 10000, lastDraw = -1e9;
+function drawSky(t) {
+  cx.clearRect(0, 0, SW, SH);
+  for (const s of stars) {
+    cx.globalAlpha = RM ? s.b : s.b * (0.5 + 0.5 * Math.sin(t / 1000 * s.s + s.p));
+    cx.fillStyle = s.w ? '#e4e6ff' : '#6d74ff';
+    cx.beginPath(); cx.arc(s.x * SW, s.y * SH, s.r, 0, 6.283); cx.fill();
+  }
+  if (shot) {
+    const q = (t - shot.t0) / 900;
+    if (q >= 1) shot = null;
+    else {
+      const x = shot.x * SW - q * 260, y = shot.y * SH + q * 120, gr = cx.createLinearGradient(x, y, x + 90, y - 42);
+      gr.addColorStop(0, 'rgba(228,230,255,.95)'); gr.addColorStop(1, 'rgba(109,116,255,0)');
+      cx.globalAlpha = 1 - q * q; cx.strokeStyle = gr; cx.lineWidth = 1.6;
+      cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 90, y - 42); cx.stroke();
+    }
+  }
+  cx.globalAlpha = 1;
+}
+function sizeSky() { sky.width = SW; sky.height = SH; drawSky(performance.now()); }
+function skyLoop(t) {
+  requestAnimationFrame(skyLoop);
+  if (light !== 'gece' || document.hidden) return;
+  if (!shot && t > nextShot) { shot = { x: (380 + Math.random() * 600) / 1024, y: (20 + Math.random() * 200) / 600, t0: t }; nextShot = t + 20000 + Math.random() * 25000; }
+  if (shot || t - lastDraw > 125) { lastDraw = t; drawSky(t); }
+}
+if (RM) drawSky(0); else requestAnimationFrame(skyLoop);
+
+const NS = 'http://www.w3.org/2000/svg';
+function gauge(host, min, max) {
+  const R = 72, C = 2 * Math.PI * R, A = C * 0.75;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 178 178');
+  let ticks = '';
+  for (let i = 0; i <= 10; i++) {
+    const a = (135 + i * 27) * Math.PI / 180, r1 = i % 5 ? 83 : 80, r2 = 88;
+    ticks += '<line x1="' + (89 + r1 * Math.cos(a)).toFixed(1) + '" y1="' + (89 + r1 * Math.sin(a)).toFixed(1) +
+      '" x2="' + (89 + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (89 + r2 * Math.sin(a)).toFixed(1) +
+      '" stroke="#2a3170" stroke-width="2" stroke-linecap="round"/>';
+  }
+  const ring = (w, extra) => '<circle cx="89" cy="89" r="' + R + '" stroke-width="' + w + '" stroke-dasharray="' + A.toFixed(2) + ' ' + C.toFixed(2) + '" ' + extra + '/>';
+  svg.innerHTML = ticks + '<g transform="rotate(135 89 89)">' +
+    ring(14, 'class="arc" stroke="#070a26" stroke-dashoffset="0"') +
+    ring(26, 'class="arc glow" style="stroke:rgb(var(--acc))" stroke-opacity=".16" stroke-dashoffset="' + A.toFixed(2) + '"') +
+    ring(14, 'class="arc main" style="stroke:rgb(var(--acc))" stroke-dashoffset="' + A.toFixed(2) + '"') + '</g>';
+  host.prepend(svg);
+  const arcs = svg.querySelectorAll('.glow,.main');
+  return (v, cls) => {
+    const f = ok(v) ? Math.max(0, Math.min(1, (v - min) / (max - min))) : 0;
+    const col = cls === 'warm' || cls === 'hot' ? 'var(--' + cls + ')' : 'rgb(var(--acc))';
+    arcs.forEach(a => { a.setAttribute('stroke-dashoffset', (A * (1 - f)).toFixed(2)); a.style.stroke = col; });
+  };
+}
+const G = { sc: gauge($('gCpu'), 20, 100), sg: gauge($('gGpu'), 20, 90), c: gauge($('g1c'), 20, 100), g: gauge($('g1g'), 20, 90) };
+function big(id, v, cls, g) { set(id, int(v)); paint($(id).parentNode, cls === 'cool' ? '' : cls); g(v, cls); }
+function mainBig(id, k, part, cls, g) {
+  if (on[k + 'T']) { big(id, part.temp, cls, g); return; }
+  const lo = 20, hi = k === 'cpu' ? 100 : 90;
+  set(id, int(part.load)); paint($(id).parentNode, ''); g(ok(part.load) ? lo + part.load / 100 * (hi - lo) : null, '');
+}
+const cpuCls = v => game ? 'acc' : tone(v, 70, 85);
+
+function spark(id) {
+  const svg = $(id);
+  svg.innerHTML = '<defs><linearGradient id="g' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--acc));stop-opacity:.35"/><stop offset="1" style="stop-color:rgb(var(--acc));stop-opacity:0"/></linearGradient></defs>' +
+    '<path fill="url(#g' + id + ')"/><path fill="none" style="stroke:rgb(var(--acc))" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  const [area, line] = svg.querySelectorAll('path');
+  return (data, lo, hi) => {
+    const w = svg.parentNode.clientWidth || 300, h = svg.parentNode.clientHeight || 60;
+    if (!data.length || !w) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    const top = 20, n = 60;
+    const pts = data.slice(-n).map((v, i, a) => [(w * (i + n - a.length)) / (n - 1), top + (h - top - 2) * (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo))]);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    line.setAttribute('d', d);
+    area.setAttribute('d', d + 'L' + pts[pts.length - 1][0].toFixed(1) + ' ' + h + 'L' + pts[0][0].toFixed(1) + ' ' + h + 'Z');
+  };
+}
+const S = { cpu: spark('sCpu'), gpu: spark('sGpu') };
+
+const hist = { cpu: [], gpu: [], cpuL: [], gpuL: [] };
+const byLoad = () => !on.cpuT && hist.cpuL.length > 0;
+const pair = n => (byLoad() ? [hist.cpuL, hist.gpuL] : [hist.cpu, hist.gpu]).map(a => a.slice(-n));
+const push = (a, v, n) => { if (ok(v)) { a.push(v); if (a.length > n) a.shift(); } };
+
+function chart() {
+  const svg = $('chart'), box = svg.parentNode;
+  const w = box.clientWidth, h = box.clientHeight;
+  const both = pair(150), c = both[0], g = both[1], load = byLoad(), U = load ? '%' : '°';
+  if (!w || !h) return;
+  const N = 150, L = load ? 46 : 36, R = 46, T = 28, B = 8, lo = load ? 0 : 30, hi = 100;
+  const X = i => L + (w - L - R) * i / (N - 1), Y = v => T + (h - T - B) * (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
+  const path = a => a.map((v, i) => (i ? 'L' : 'M') + X(i + N - a.length).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  let s = '';
+  (load ? [25, 50, 75] : [40, 60, 80]).forEach(v => { s += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1d2360" stroke-dasharray="3 5"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" fill="#9aa2d8" font-size="15" text-anchor="end">' + v + U + '</text>'; });
+  const end = (a, col) => {
+    if (!a.length) return { s: '', y: null };
+    const v = a[a.length - 1];
+    return { s: '<path d="' + path(a) + '" fill="none" style="stroke:' + col + '" stroke-width="2.2" stroke-linejoin="round"/><circle cx="' + X(N - 1) + '" cy="' + Y(v) + '" r="3.5" style="fill:' + col + '"/>', y: Y(v), v };
+  };
+  const lg = end(g, 'var(--lav)'), lc = end(c, 'rgb(var(--acc))');
+  s += lg.s + lc.s;
+  let yc = lc.y, yg = lg.y;
+  if (yc !== null && yg !== null && Math.abs(yc - yg) < 16) { const m = (yc + yg) / 2; if (yc <= yg) { yc = m - 8; yg = m + 8; } else { yc = m + 8; yg = m - 8; } }
+  const low = Math.max(yc === null ? 0 : yc, yg === null ? 0 : yg) - (h - 12);
+  if (low > 0) { if (yc !== null) yc -= low; if (yg !== null) yg -= low; }
+  const lab = (y, v, col) => y === null ? '' : '<text x="' + (w - R + 8) + '" y="' + (Math.max(T + 4, Math.min(h - 10, y)) + 5).toFixed(1) + '" style="fill:' + col + '" font-size="17" font-weight="600">' + Math.round(v) + U + '</text>';
+  s += lab(yg, lg.v, 'var(--lav)') + lab(yc, lc.v, 'rgb(var(--accT))');
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  svg.innerHTML = s;
+}
+
+const fanEls = [...document.querySelectorAll('.fan')];
+function renderFans(d) {
+  const list = Array.isArray(d.fans) ? d.fans : [];
+  fanEls.forEach((el, i) => {
+    const f = list[i];
+    el.style.visibility = f ? '' : 'hidden';
+    if (!f) return;
+    const b = el.querySelector('b'), ic = el.querySelector('.fi'), use = ic.querySelector('use');
+    el.querySelector('.fl').textContent = f.n || '';
+    const want = f.pump ? '#ico-pump' : '#ico-fan';
+    if (use.getAttribute('href') !== want) use.setAttribute('href', want);
+    const rpm = f.rpm, stopped = ok(rpm) && rpm <= 0;
+    b.textContent = !ok(rpm) ? '--' : stopped ? T('Durdu') : tr(rpm, 0);
+    el.classList.toggle('bad', stopped);
+    if (f.pump || !ok(rpm) || stopped) { ic.classList.remove('spin'); return; }
+    const dur = Math.max(0.3, Math.min(4, 1500 / rpm)), cur = parseFloat(ic.dataset.d || '0');
+    if (!cur || Math.abs(cur - dur) / dur > 0.08) { ic.style.animationDuration = dur.toFixed(2) + 's'; ic.dataset.d = dur; }
+    ic.classList.add('spin');
+  });
+}
+
+let k = Number(Q.get('faz')) || 0, mem = 12.2, totD = 12.4, totU = 1.1, ctS = 38, gtS = 34;
+function demo() {
+  k++;
+  const r = () => Math.random() - 0.5;
+  const ph = k % 75, inGame = ph >= 12 && ph < 63, ramp = inGame ? Math.min(1, (ph - 12) / 30) : 0;
+  const g = inGame ? Math.max(0.55, Math.min(0.98, 0.82 + 0.1 * Math.sin(k / 4) + r() * 0.08)) : 0.04 + Math.random() * 0.05;
+  const c = inGame ? 0.32 + 0.16 * ramp + r() * 0.08 : 0.05 + Math.random() * 0.05;
+  ctS += ((inGame ? 47 + 24 * ramp + 2.5 * Math.sin(k / 5) : 37 + c * 20) - ctS) * 0.35;
+  gtS += ((inGame ? 52 + 16 * Math.min(1, (ph - 12) / 18) : 34) - gtS) * 0.2;
+  const ct = ctS + r() * 1.2, gt = gtS + r() * 0.6;
+  mem += ((inGame ? 22 : 12) - mem) * 0.15 + r() * 0.3;
+  const down = Math.random() < 0.2 ? 20 + Math.random() * 180 : Math.random() * 8, up = Math.random() * 3;
+  totD += down / 4000; totU += up / 4000;
+  const cpuPow = 24 + c * 150, gpuPow = 18 + g * 180, gfan = gt < 50 ? 0 : 28 + (gt - 50) * 1.8;
+  const rate = inGame ? Math.max(40, 175 - g * 60 + r() * 14) : 0;
+  const pump = 2620 + Math.random() * 60, rad = 760 + ct * 8 + Math.random() * 30, front = 700 + gt * 4;
+  return {
+    pc: { cpu: 'AMD Ryzen 7 7800X3D', cpuS: 'Ryzen 7 7800X3D', gpu: 'NVIDIA GeForce RTX 4070', gpuS: 'RTX 4070', ram: 32, vram: 12, psu: 750, light: [55, 65] },
+    cpu: { temp: ct, hot: ct + 4 + Math.random() * 5, load: c * 100, thread: Math.min(100, 25 + c * 110 + Math.random() * 10), power: cpuPow,
+      clock: inGame ? 4.8 + Math.random() * 0.2 : 4.4 + Math.random() * 0.6, vrm: 38 + c * 40, vcore: 1.12 + c * 0.3,
+      lim: { thermal: false, power: cpuPow > 120, current: false } },
+    gpu: { temp: gt, hot: gt + 11 + Math.random() * 2, mem: gt + 8 + Math.random() * 2, load: g * 100, memLoad: g * 55 + Math.random() * 5, power: gpuPow,
+      clock: g > 0.15 ? 2580 + g * 230 : 210 + Math.random() * 80, vram: 1.6 + g * 10, fan: gfan, v12: 12.1 - g * 0.12 + Math.random() * 0.02,
+      lim: { power: gpuPow > 193, thermal: false, voltage: g > 0.75 && Math.random() < 0.4 } },
+    fps: { rate, time: rate ? 1000 / rate : null },
+    fans: [{ n: T('Pompa'), rpm: pump, pump: true }, { n: TR ? 'İşlemci' : 'CPU', rpm: rad }, { n: T('Kasa') + ' 1', rpm: front + Math.random() * 20 },
+      { n: T('Kasa') + ' 2', rpm: front + 14 + Math.random() * 20 }, { n: T('Kasa') + ' 3', rpm: front + 40 + Math.random() * 20 }],
+    cool: { pump, cpu: rad, case: front + 10 },
+    ram: { used: mem, dimm: [{ n: 'DIMM 1', t: 41 + g * 9 + Math.random() }, { n: 'DIMM 2', t: 39 + g * 8 + Math.random() }] },
+    disks: [{ n: 'C: Windows', t: 38 + c * 6 + Math.random(), life: 97 }, { n: TR ? 'D: Oyunlar' : 'D: Games', t: 40 + g * 14 + Math.random(), life: 99 }, { n: TR ? 'E: Arşiv' : 'E: Archive', t: 34 + Math.random() * 2, hdd: true }],
+    mb: { pch: 44 + g * 6 + Math.random(), v12: 12.08 + r() * 0.04, v5: 5.04 + r() * 0.02, v33: 3.34 + r() * 0.01 },
+    net: { down, up, totDown: totD, totUp: totU },
+    whea: 0, throttle: false
+  };
+}
+
+function renderSade(d) {
+  const p = d.cpu || {}, q = d.gpu || {}, ram = d.ram || {}, f = d.fps || {};
+  mainBig('cpuT', 'cpu', p, cpuCls(p.temp), G.sc);
+  const cl = on.cpuT ? p.load : p.thread; set('cpuL', int(cl)); bar('cpuLb', cl / 100);
+  set('cpuP', int(p.power)); bar('cpuPb', p.power / L.cpu, cpuW(p.power));
+  mainBig('gpuT', 'gpu', q, tone(q.temp, 75, 83), G.sg);
+  const gl = on.gpuT ? q.load : q.memLoad; set('gpuL', int(gl)); bar('gpuLb', gl / 100);
+  set('gpuP', int(q.power)); bar('gpuPb', q.power / L.gpu, gpuW(q.power));
+  set('sFps', ok(f.rate) && f.rate > 0 ? Math.round(f.rate) : '--');
+  set('ramU', tr(ram.used, 1)); bar('ramB', ramFull(ram.used), ramTone(ram.used));
+  coolTwo(d).forEach((x, i) => { set('sA' + i, ok(x.v) ? tr(x.v, 0) : '--'); paint($('sA' + i), ok(x.v) && x.v <= 0 ? 'hot' : ''); });
+  eachDisk(d).slice(0, 2).forEach((x, i) => { const h = hotOf(x), t = hottest(x.t); set('k' + i, t === null ? '--' : Math.round(t) + '°'); paint($('k' + i), x.bad ? 'hot' : tone(t, h[0], h[1])); });
+  const hc = on.cpuT ? hist.cpu : hist.cpuL, hg = on.gpuT ? hist.gpu : hist.gpuL;
+  S.cpu(hc, on.cpuT ? 20 : 0, 100); S.gpu(hg, on.gpuT ? 20 : 0, on.gpuT ? 90 : 100);
+  set('cpuMax', maxOf(hc.slice(-60), on.cpuT)); set('gpuMax', maxOf(hg.slice(-60), on.gpuT));
+}
+
+function renderDet(d) {
+  const p = d.cpu || {}, q = d.gpu || {}, ram = d.ram || {}, mb = d.mb || {}, nt = d.net || {};
+  const pl = p.lim || {}, gl = q.lim || {};
+  mainBig('xcT', 'cpu', p, cpuCls(p.temp), G.c);
+  led('lTh', pl.thermal, true); led('lPw', pl.power); led('lCu', pl.current);
+  set('xcP', int(p.power)); bar('xcPb', p.power / L.cpu, cpuW(p.power));
+  ubar('xcL', p.load); ubar('xcM', p.thread);
+  bar('xcC', p.clock / L.clock); $('xcCv').innerHTML = ok(p.clock) ? tr(p.clock, 1) + '<small> GHz</small>' : '--';
+  temp('xcH', p.hot, 80, 90); temp('xcV', p.vrm, 80, 95); set('xcVc', tr(p.vcore, 3)); set('xcE', tr(p.eClock, 1));
+  mainBig('xgT', 'gpu', q, tone(q.temp, 75, 83), G.g);
+  led('lGp', gl.power); led('lGt', gl.thermal, true); led('lGv', gl.voltage);
+  set('xgP', int(q.power)); bar('xgPb', q.power / L.gpu, gpuW(q.power));
+  ubar('xgL', q.load); ubar('xgM', q.memLoad);
+  bar('xgF', q.fan / 100); set('xgFv', !ok(q.fan) ? '--' : q.fan > 0 ? Math.round(q.fan) + '%' : T('Duruyor')); $('xgFv').classList.toggle('msg', ok(q.fan) && q.fan <= 0);
+  temp('xgH', q.hot, 85, 95); temp('xgMt', q.mem, 85, 95); set('xgC', tr(q.clock, 0)); set('xgR', tr(q.vram, 1));
+  const tot = (ok(p.power) ? p.power : 0) + (ok(q.power) ? q.power : 0);
+  set('pT', tot ? Math.round(tot) : '--');
+  const full = L.psu || (L.cpu + L.gpu) * 1.25;
+  $('pC').style.width = (ok(p.power) ? p.power / full * 100 : 0) + '%'; $('pG').style.width = (ok(q.power) ? q.power / full * 100 : 0) + '%';
+  if (L.psu) { const of = Math.round(tot / L.psu * 100), n = tot ? of : null; $('pPct').innerHTML = TR ? L.psu + ' W\'ın <b class="n">' + (n === null ? '--' : '%' + n + ek(n)) + '</b>' : '<b class="n">' + (n === null ? '--' : n + '%') + '</b> of ' + L.psu + ' W'; }
+  { const el = $('v16'); el.textContent = ok(q.v12) ? tr(q.v12, 2) + ' V' : '--'; paint(el, toneLow(q.v12, 11.8, 11.6)); }
+  set('xRamF', ok(ram.used) && L.ram ? tr(Math.max(0, L.ram - ram.used), 1) : '--');
+  set('xRam', tr(ram.used, 1)); bar('xRamB', ramFull(ram.used), ramTone(ram.used));
+  const dm = sticks(d).map(x => x.t); temp('xdA', dm[0], 50, 55); temp('xdB', dm[1], 50, 55);
+  (d.disks || []).slice(0, 4).forEach((x, i) => {
+    const el = $('xk' + i), h = hotOf(x);
+    el.classList.toggle('msg', !!x.bad);
+    if (x.bad) el.textContent = T('SMART uyarısı');
+    else el.innerHTML = degs(x.t) + (ok(x.life) ? ' <small>· ' + yuzde(x.life) + '</small>' : '');
+    paint(el, x.bad || (ok(x.life) && x.life < 30) ? 'hot' : tone(hottest(x.t), h[0], h[1]));
+  });
+  temp('mPch', mb.pch, 60, 70);
+  volt('m12', mb.v12, 12, 2); volt('m5', mb.v5, 5, 2); volt('m33', mb.v33, 3.3, 3);
+  renderFans(d);
+  set('xnD', tr(nt.down, nt.down < 10 ? 1 : 0)); set('xnU', tr(nt.up, 1)); $('xnTD').innerHTML = gb(nt.totDown); $('xnTU').innerHTML = gb(nt.totUp);
+  chart();
+}
+
+const TINTS = ['cool', 'warm', 'hot', 'okc', 'msg'];
+function tint(el, cls) { TINTS.forEach(c => el.classList.remove(c)); if (cls) cls.split(' ').forEach(c => { if (c && c !== 'cool') el.classList.add(c); }); }
+
+function rings(root) {
+  root.querySelectorAll('[data-ring]').forEach(host => {
+    const S = +host.dataset.size, R = +host.dataset.r, Wd = +host.dataset.w, arc = +host.dataset.arc;
+    const C = 2 * Math.PI * R, A = C * Math.min(arc, 360) / 360, c = S / 2;
+    const rot = arc >= 360 ? -90 : 90 + (360 - arc) / 2;
+    host.style.width = S + 'px'; host.style.height = S + 'px';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', S); svg.setAttribute('height', S); svg.setAttribute('viewBox', '0 0 ' + S + ' ' + S); svg.setAttribute('aria-hidden', 'true');
+    const ring = (cls, more) => '<circle class="' + cls + '" cx="' + c + '" cy="' + c + '" r="' + R + '" stroke-width="' + Wd + '" stroke-dasharray="' + A.toFixed(2) + ' ' + C.toFixed(2) + '" ' + more + '/>';
+    svg.innerHTML = '<g transform="rotate(' + rot + ' ' + c + ' ' + c + ')">' +
+      ring('rk', 'stroke="rgba(255,255,255,.1)" stroke-dashoffset="0"') +
+      ring('rk rvl', 'style="stroke:rgb(var(--acc))" stroke-dashoffset="' + A.toFixed(2) + '"') + '</g>';
+    host.insertBefore(svg, host.firstChild);
+    const val = svg.querySelector('.rvl'), lo = +host.dataset.min, hi = +host.dataset.max;
+    host._set = (v, cls) => {
+      const f = ok(v) ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 0;
+      val.setAttribute('stroke-dashoffset', (A * (1 - f)).toFixed(2));
+      val.style.stroke = cls === 'warm' || cls === 'hot' ? 'var(--' + cls + ')' : 'rgb(var(--acc))';
+      val.style.opacity = f > 0.002 ? 1 : 0;
+    };
+  });
+}
+
+const fanName = n => String(n || '–').replace(/\s*×\s*\d+$/, '').replace(/\s+fan$/i, '');
+
+function vm(d) {
+  const p = d.cpu || {}, q = d.gpu || {}, f = d.fps || {}, ram = d.ram || {}, nt = d.net || {};
+  const v = {}, t = {}, r = {}, rc = {}, b = {}, bt = {}, bad = {}, NA = '–';
+  const deg = x => ok(x) ? Math.round(x) + '°' : NA;
+  const wat = x => ok(x) ? Math.round(x) + ' W' : NA;
+  const yuz = x => ok(x) ? yuzde(x) : NA;
+  const rpm = x => !ok(x) ? NA : x <= 0 ? T('Durdu') : tr(x, 0);
+  const mbps = x => ok(x) ? tr(x, x < 10 ? 1 : 0) : NA;
+  const gbs = x => !ok(x) ? NA : x < 100 ? tr(x, 1) + ' GB' : x < 1000 ? tr(x, 0) + ' GB' : tr(x / 1000, 1) + ' TB';
+  v.cpuT = deg(p.temp); t.cpuT = tone(p.temp, 85, 95); r.cpuT = p.temp; rc.cpuT = game ? '' : tone(p.temp, 70, 85);
+  v.cpuH = deg(p.hot); t.cpuH = tone(p.hot, 80, 90);
+  v.cpuL = yuz(p.load); v.cpuX = yuz(p.thread);
+  const main = (k, part, lo, hi) => {
+    if (on[k + 'T']) { v[k + 'A'] = v[k + 'T']; t[k + 'A'] = t[k + 'T']; r[k + 'A'] = ok(part.temp) ? (part.temp - lo) / (hi - lo) : null; rc[k + 'A'] = rc[k + 'T']; }
+    else { v[k + 'A'] = yuz(part.load); t[k + 'A'] = ''; r[k + 'A'] = ok(part.load) ? part.load / 100 : null; rc[k + 'A'] = ''; }
+    v[k + 'G'] = byLoad() ? yuz(part.load) : v[k + 'T'];
+  };
+  main('cpu', p, 20, 100);
+  v.cpuP = wat(p.power); t.cpuP = cpuW(p.power);
+  v.cpuC = ok(p.clock) ? tr(p.clock, 1) + ' GHz' : NA;
+  v.cpuE = ok(p.eClock) ? tr(p.eClock, 1) + ' GHz' : NA;
+  v.cpuVc = ok(p.vcore) ? tr(p.vcore, 2) + ' V' : NA;
+  v.cpuVrm = deg(p.vrm); t.cpuVrm = tone(p.vrm, 80, 95);
+  const pl = p.lim;
+  v.cpuLim = !pl ? NA : pl.thermal ? T('Isıl kısma') : pl.power ? T('Güç sınırı') : pl.current ? T('Akım sınırı') : T('Yok');
+  t.cpuLim = !pl ? '' : pl.thermal ? 'hot msg' : pl.power || pl.current ? 'warm msg' : 'okc';
+  v.gpuT = deg(q.temp); t.gpuT = tone(q.temp, 75, 83); r.gpuT = q.temp; rc.gpuT = tone(q.temp, 75, 83);
+  v.gpuH = deg(q.hot); t.gpuH = tone(q.hot, 85, 95);
+  v.gpuM = deg(q.mem); t.gpuM = tone(q.mem, 85, 95);
+  v.gpuL = yuz(q.load); v.gpuX = yuz(q.memLoad);
+  main('gpu', q, 20, 90);
+  v.gpuP = wat(q.power); t.gpuP = gpuW(q.power);
+  v.gpuC = ok(q.clock) ? tr(q.clock / 1000, 1) + ' GHz' : NA;
+  v.gpuR = ok(q.vram) ? tr(q.vram, 1) + ' GB' : NA;
+  v.gpuF = !ok(q.fan) ? NA : q.fan > 0 ? yuzde(q.fan) : T('Duruyor');
+  const rate = ok(f.rate) && f.rate > 0 ? Math.round(f.rate) : 0;
+  v.fps = rate ? String(rate) : NA; v.fpsP = (rate ? rate : NA) + ' FPS';
+  v.ft = rate && ok(f.time) ? tr(f.time, 1) + ' ms' : NA;
+  r.fps = kare ? rate : 240;
+  v.mod = game ? T('Oyunda') : T('Yıldızlı gece');
+  const tot = (ok(p.power) ? p.power : 0) + (ok(q.power) ? q.power : 0);
+  v.totP = tot ? Math.round(tot) + ' W' : NA;
+  v.psu = tot && L.psu ? yuzde(tot / L.psu * 100) : NA;
+  const stop = x => ok(x) && x <= 0 ? 'hot' : '';
+  coolTwo(d).forEach((x, i) => { v['a' + i] = x.n ? rpm(x.v) : ''; t['a' + i] = stop(x.v); });
+  const co = cooling(d);
+  for (let i = 0; i < 3; i++) { v['c' + i] = co[i] ? rpm(co[i].v) : NA; t['c' + i] = co[i] ? stop(co[i].v) : ''; }
+  const list = Array.isArray(d.fans) ? d.fans : [];
+  for (let i = 0; i < 6; i++) {
+    const fa = list[i];
+    v['fn' + i] = fa ? fanName(fa.n) : NA;
+    v['fv' + i] = fa ? rpm(fa.rpm) : NA;
+    t['fv' + i] = fa && ok(fa.rpm) && fa.rpm <= 0 ? 'hot' : '';
+  }
+  v.ram = ok(ram.used) ? tr(ram.used, 1) : NA; t.ram = ramTone(ram.used);
+  v.ramG = ok(ram.used) ? tr(ram.used, 1) + ' GB' : NA; t.ramG = t.ram;
+  v.ramR = ok(ram.used) ? Math.round(ram.used) + ' GB' : NA; t.ramR = t.ram;
+  v.ramF = ok(ram.used) && L.ram ? tr(Math.max(0, L.ram - ram.used), 1) + ' GB' : NA;
+  b.ram = ramFull(ram.used); bt.ram = ramTone(ram.used);
+  const dm = sticks(d).map(x => x.t);
+  v.dA = deg(dm[0]); t.dA = tone(dm[0], 50, 55); v.dB = deg(dm[1]); t.dB = tone(dm[1], 50, 55);
+  eachDisk(d).slice(0, 4).forEach((x, i) => { const h = hotOf(x); v['k' + i] = deg(hottest(x.t)); t['k' + i] = x.bad ? 'hot' : tone(hottest(x.t), h[0], h[1]); });
+  (d.disks || []).slice(0, 2).forEach((x, i) => { v['l' + i] = yuz(x.life); t['l' + i] = ok(x.life) && x.life < 30 ? 'hot' : ''; });
+  v.nD = mbps(nt.down); v.nU = mbps(nt.up);
+  v.nDm = ok(nt.down) ? mbps(nt.down) + ' Mbps' : NA; v.nUm = ok(nt.up) ? mbps(nt.up) + ' Mbps' : NA;
+  v.tD = gbs(nt.totDown); v.tU = gbs(nt.totUp);
+  v.whea = ok(d.whea) ? String(d.whea) : NA; bad.whea = d.whea > 0;
+  v.bat = pil(d); bad.bat = pilAz(d);
+  v.thr = d.throttle ? T('var') : T('yok'); bad.thr = !!d.throttle;
+  return { v, t, r, rc, b, bt, bad };
+}
+
+function chart2(svg, n) {
+  const w = svg.clientWidth, h = svg.clientHeight;
+  if (!w || !h) return;
+  const both = pair(n), c = both[0], g = both[1], load = byLoad();
+  const R = 58, T = 14, B = 6, lo = load ? 0 : 30, hi = load ? 100 : 90;
+  const X = i => (w - R) * i / (n - 1), Y = v => T + (h - T - B) * (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo));
+  const path = a => a.map((v, i) => (i ? 'L' : 'M') + X(i + n - a.length).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+  let s = '';
+  (load ? [50, 100] : [40, 60, 80]).forEach(v => {
+    const y = Y(v).toFixed(1);
+    s += '<line x1="0" x2="' + (w - R) + '" y1="' + y + '" y2="' + y + '" stroke="#262c6e" stroke-dasharray="4 6"/>' +
+      '<text x="' + (w - R + 12) + '" y="' + (Y(v) + 7).toFixed(1) + '" fill="#b9c0ee" font-size="20" font-family="Inter,Saira,sans-serif">' + (load ? yuzde(v) : v + '°') + '</text>';
+  });
+  if (g.length > 1) s += '<path d="' + path(g) + '" fill="none" stroke="#9aa4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+  if (c.length > 1) s += '<path d="' + path(c) + '" fill="none" style="stroke:rgb(var(--acc))" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  svg.innerHTML = s;
+}
+
+function stNow(root) {
+  const txt = $('mode').textContent, cm = $('cMode').classList, good = cm.contains('live');
+  root.querySelectorAll('[data-st]').forEach(el => {
+    el.style.display = good ? 'none' : '';
+    if (el.textContent !== txt) el.textContent = txt;
+    el.classList.toggle('bad', cm.contains('bad'));
+  });
+}
+
+function activeNew() {
+  const box = { kadran: 'tKadran', kutu: 'tKutu', odak: 'tOdak' }[tarz];
+  return box ? $(box).querySelector(view === 'detay' ? '.vd' : '.vs') : null;
+}
+const pen = document.createElement('canvas').getContext('2d');
+function fitText(el) {
+  const size = +el.dataset.fs;
+  pen.font = '800 ' + size + 'px Inter,Saira,sans-serif';
+  const w = pen.measureText(el.textContent).width;
+  el.style.fontSize = Math.min(size, size * el.dataset.fw / Math.max(1, w)).toFixed(1) + 'px';
+}
+function renderNew(d) {
+  const root = activeNew();
+  if (!root) return;
+  const m = vm(d);
+  root.querySelectorAll('[data-k]').forEach(el => {
+    const k = el.dataset.k;
+    if (!(k in m.v)) return;
+    if (el.textContent !== m.v[k]) { el.textContent = m.v[k]; if (el.dataset.fs) fitText(el); }
+    tint(el, m.t[k]);
+  });
+  root.querySelectorAll('[data-ring]').forEach(el => { if (el._set) el._set(m.r[el.dataset.ring], m.rc[el.dataset.ring]); });
+  root.querySelectorAll('[data-bar]').forEach(el => {
+    const f = m.b[el.dataset.bar];
+    el.style.width = (ok(f) ? Math.max(0, Math.min(100, f * 100)) : 0) + '%';
+    tint(el, m.bt[el.dataset.bar]);
+  });
+  root.querySelectorAll('[data-chip]').forEach(el => el.classList.toggle('bad', !!m.bad[el.dataset.chip]));
+  root.querySelectorAll('[data-chart]').forEach(el => chart2(el, +el.dataset.chart));
+  stNow(root);
+}
+
+let menuT = 0;
+function marks() {
+  menu.querySelectorAll('[data-tarz]').forEach(b => b.classList.toggle('on', b.dataset.tarz === tarz));
+  menu.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  menu.querySelectorAll('[data-yon]').forEach(b => b.classList.toggle('on', b.dataset.yon === yon));
+  $('tersMi').hidden = !donuk;
+}
+function closeMenu() { menu.hidden = true; clearTimeout(menuT); }
+function openMenu(ms) { marks(); menu.hidden = false; clearTimeout(menuT); menuT = setTimeout(closeMenu, ms || 12000); }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.mb')) openMenu(); });
+menu.addEventListener('click', e => {
+  const t = e.target.closest('[data-tarz]'), w = e.target.closest('[data-view]'), y = e.target.closest('[data-yon]');
+  if (t) { setTarz(t.dataset.tarz); openMenu(3500); }
+  else if (w) { setView(w.dataset.view); openMenu(3500); }
+  else if (y) { setYon(y.dataset.yon); openMenu(6000); }
+  else if (!e.target.closest('.mbox')) closeMenu();
+});
+
+function keep() {
+  try { localStorage.setItem(KEEP, JSON.stringify({ tarz, view, yon, ters })); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search + '#' + tarz + '-' + view + (yon === 'oto' ? '' : '-' + yon)); } catch (e) {}
+}
+function setTarz(t) {
+  if (TARZ.indexOf(t) < 0) return;
+  tarz = t; stage.dataset.tarz = t;
+  fit(); keep(); marks(); draw();
+}
+
+function setYon(y) {
+  if (YON.indexOf(y) < 0) return;
+  ters = y === yon && donuk ? !ters : false;
+  yon = y;
+  fit(); keep(); marks(); draw();
+}
+
+let last = null;
+function render(d, live) {
+  on = known(d); d = steady(d); if (d.cool && (d.fans || []).length) listeler.cool = d.cool;
+  last = d;
+  limits(d); updateLight(d); parts(d);
+  push(hist.cpu, (d.cpu || {}).temp, 150); push(hist.gpu, (d.gpu || {}).temp, 150);
+  push(hist.cpuL, (d.cpu || {}).load, 150); push(hist.gpuL, (d.gpu || {}).load, 150);
+  set('whea', ok(d.whea) ? d.whea : '--'); $('cWhea').classList.toggle('bad', d.whea > 0);
+  set('bat', pil(d)); $('cBat').classList.toggle('bad', pilAz(d));
+  set('thr', d.throttle ? T('var') : T('yok')); $('cThr').classList.toggle('bad', !!d.throttle);
+  const hw = live && d.hwinfo && d.hwinfo !== 'none' ? d.hwinfo : 'ok';
+  set('mode', T(!live ? 'Örnek veri' : hw === 'closed' ? 'HWiNFO kapalı' : hw === 'waiting' ? 'HWiNFO bekliyor' : hw === 'stale' ? 'HWiNFO durdu' : 'Canlı'));
+  $('cMode').classList.toggle('live', live && hw === 'ok'); $('cMode').classList.toggle('bad', live && hw !== 'ok');
+  draw();
+}
+function draw() { if (!last) return; parts(last); if (tarz !== 'klasik') renderNew(last); else if (view === 'detay') renderDet(last); else renderSade(last); }
+
+function setView(v) {
+  view = v;
+  stage.classList.toggle('det', v === 'detay');
+  $('bDet').classList.toggle('on', v === 'detay'); $('bSade').classList.toggle('on', v === 'sade');
+  fit();
+  keep(); marks();
+  draw();
+}
+$('bSade').addEventListener('click', () => setView('sade'));
+$('bDet').addEventListener('click', () => setView('detay'));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); return; }
+  if (e.target.closest && e.target.closest('button')) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setView(view === 'detay' ? 'sade' : 'detay'); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const i = TARZ.indexOf(tarz), n = TARZ.length; setTarz(TARZ[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n]); }
+});
+addEventListener('hashchange', () => { const h = fromHash(); if (h.yon && h.yon !== yon) setYon(h.yon); if (h.tarz && h.tarz !== tarz) setTarz(h.tarz); if (h.view && h.view !== view) setView(h.view); });
+const rot = Number(Q.get('dongu')) || 0;
+if (rot >= 5) setInterval(() => setView(view === 'detay' ? 'sade' : 'detay'), rot * 1000);
+
+async function tick() {
+  if (!SRC) { render(demo(), false); return; }
+  try { const res = await fetch(SRC, { cache: 'no-store', credentials: 'same-origin' }); if (res.status === 401) { location.replace('/'); return; } render(await res.json(), true); }
+  catch (e) { set('mode', T('Bağlantı yok')); $('cMode').classList.remove('live'); $('cMode').classList.add('bad'); const nr = activeNew(); if (nr) stNow(nr); }
+}
+
+const AY = TR ? ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+  : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const GUN = TR ? ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const gunAdi = t => TR ? t.getDate() + ' ' + AY[t.getMonth()] + ' ' + GUN[t.getDay()] : GUN[t.getDay()] + ', ' + t.getDate() + ' ' + AY[t.getMonth()];
+function clock() {
+  const t = new Date(), z = x => String(x).padStart(2, '0');
+  set('time', z(t.getHours()) + ':' + z(t.getMinutes()) + ':' + z(t.getSeconds()));
+  set('date', gunAdi(t));
+  fit();
+  const hm = z(t.getHours()) + ':' + z(t.getMinutes()), ds = gunAdi(t);
+  document.querySelectorAll('.ckT').forEach(el => { if (el.textContent !== hm) el.textContent = hm; });
+  document.querySelectorAll('.ckD').forEach(el => { if (el.textContent !== ds) el.textContent = ds; });
+}
+clock(); setInterval(clock, 1000);
+if (!SRC) for (let i = 0; i < 149; i++) { const d = demo(); limits(d); push(hist.cpu, d.cpu.temp, 150); push(hist.gpu, d.gpu.temp, 150); push(hist.cpuL, d.cpu.load, 150); push(hist.gpuL, d.gpu.load, 150); updateLight(d); }
+rings(document); ready = true; sizeSky(); fit();
+setView(view);
+tick(); setInterval(tick, 2000);
+}
+
+(function () {
+  var ad = document.querySelector('header h1'), rozetler = document.querySelector('header .chips');
+  function sigdir() {
+    var px = 28;
+    ad.style.fontSize = '';
+    while (px > 14 && ad.scrollWidth > ad.clientWidth) ad.style.fontSize = --px + 'px';
+  }
+  if (window.ResizeObserver) new ResizeObserver(sigdir).observe(rozetler);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+})();
+</script>
+</body>
+</html>

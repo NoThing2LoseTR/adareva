@@ -1,0 +1,430 @@
+use std::sync::Once;
+
+use windows::Foundation::Numerics::Vector2;
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::Graphics::Dwm::{DWMWA_USE_HOSTBACKDROPBRUSH, DwmSetWindowAttribute};
+use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
+use windows::Win32::UI::WindowsAndMessaging::{
+    CS_DBLCLKS, CreateWindowExW, DefWindowProcW, DestroyWindow, HWND_TOPMOST, IDC_ARROW, LoadCursorW, PostMessageW, RegisterClassExW,
+    SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SetForegroundWindow, SetWindowPos, WA_INACTIVE, WM_ACTIVATE, WM_CLOSE, WM_KEYDOWN, WNDCLASSEXW,
+    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
+};
+use windows::core::{BOOL, PCWSTR, Result, w};
+
+use super::geometry::{self, Side};
+use super::tray::parse::TrayId;
+use crate::config::{Rgba, Theme};
+use crate::layout::{RectF, RectI};
+use crate::monitors::MonitorInfo;
+use crate::render::device::RenderDevice;
+use crate::render::island::IslandVisual;
+use crate::ui::painter::{Painter, TextCache, draw_on};
+
+pub const CLASS: PCWSTR = w!("AdarevaFlyout");
+
+const RADIUS: f32 = 12.0;
+const GAP: f32 = 8.0;
+const REOPEN_MS: u64 = 300;
+pub const PAD: f32 = 6.0;
+pub const ROW_H: f32 = 36.0;
+pub const CLOSE_W: f32 = 32.0;
+pub const LIST_W: f32 = 280.0;
+pub const FADE_MS: u32 = 160;
+pub const MENU_W: f32 = 220.0;
+pub const MENU_TASK_W: f32 = 260.0;
+pub const MENU_ROW_H: f32 = 32.0;
+pub const MENU_HEADER_H: f32 = 26.0;
+pub const MENU_SEP_H: f32 = 9.0;
+const HOVER_RADIUS: f32 = 8.0;
+const HOVER_ALPHA: u8 = 0x24;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum FlyoutKind {
+    Windows(String),
+    Menu(MenuOf),
+    TrayOverflow,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum MenuOf {
+    Task(String),
+    More,
+    Dock,
+    Tray(TrayId),
+    Lang,
+}
+
+pub fn should_reopen(last_close: Option<(&FlyoutKind, u64)>, kind: &FlyoutKind, now_ms: u64) -> bool {
+    !matches!(last_close, Some((k, t)) if k == kind && now_ms.saturating_sub(t) < REOPEN_MS)
+}
+
+pub fn row_rects(n: usize, w: f32) -> Vec<RectF> {
+    (0..n).map(|i| RectF { x: PAD, y: PAD + i as f32 * ROW_H, w: w - 2.0 * PAD, h: ROW_H }).collect()
+}
+
+pub fn list_height(n: usize) -> f32 {
+    2.0 * PAD + n as f32 * ROW_H
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MenuRowKind {
+    Item,
+    Header,
+    Separator,
+}
+
+impl MenuRowKind {
+    pub fn height(self) -> f32 {
+        match self {
+            MenuRowKind::Item => MENU_ROW_H,
+            MenuRowKind::Header => MENU_HEADER_H,
+            MenuRowKind::Separator => MENU_SEP_H,
+        }
+    }
+}
+
+pub fn menu_rows(n: usize) -> Vec<RectF> {
+    (0..n).map(|i| RectF { x: PAD, y: PAD + i as f32 * MENU_ROW_H, w: MENU_W - 2.0 * PAD, h: MENU_ROW_H }).collect()
+}
+
+pub fn menu_size(n: usize) -> (f32, f32) {
+    (MENU_W, 2.0 * PAD + n as f32 * MENU_ROW_H)
+}
+
+pub fn menu_layout(kinds: &[MenuRowKind], width: f32) -> (Vec<RectF>, (f32, f32)) {
+    let mut rects = Vec::with_capacity(kinds.len());
+    let mut y = PAD;
+    let w = width - 2.0 * PAD;
+    for kind in kinds {
+        let h = kind.height();
+        rects.push(RectF { x: PAD, y, w, h });
+        y += h;
+    }
+    (rects, (width, y + PAD))
+}
+
+pub fn menu_hit_kinds(rows: &[RectF], kinds: &[MenuRowKind], x: f32, y: f32) -> Option<usize> {
+    rows.iter()
+        .zip(kinds)
+        .position(|(r, k)| *k == MenuRowKind::Item && r.contains(x, y))
+}
+
+pub fn menu_max_height(anchor: RectI, monitor: RectI, scale: f32, side: Side) -> f32 {
+    let px = match side {
+        Side::Bottom => anchor.top - monitor.top,
+        Side::Top => monitor.bottom - anchor.bottom,
+        Side::Left | Side::Right => monitor.bottom - monitor.top,
+    };
+    (px as f32 / scale - 2.0 * GAP).max(0.0)
+}
+
+pub fn fit_jump_sections(sections: &[(usize, bool, bool)], fixed_items: usize, max_h: f32) -> Vec<usize> {
+    let mut keep: Vec<usize> = sections.iter().map(|s| s.0).collect();
+    let total_h = |k: &[usize]| -> f32 {
+        let mut jump_h = 0.0;
+        for (i, &n) in k.iter().enumerate() {
+            if n > 0 {
+                jump_h += MENU_SEP_H + if sections[i].2 { MENU_HEADER_H } else { 0.0 } + n as f32 * MENU_ROW_H;
+            }
+        }
+        2.0 * PAD + fixed_items as f32 * MENU_ROW_H + jump_h
+    };
+    while total_h(&keep) > max_h {
+        let longest = |tasks: bool| {
+            (0..keep.len())
+                .filter(|&i| sections[i].1 == tasks && keep[i] > 0)
+                .max_by_key(|&i| (keep[i], i))
+        };
+        let Some(i) = longest(false).or_else(|| longest(true)) else { break };
+        keep[i] -= 1;
+    }
+    keep
+}
+
+pub const OVERFLOW_COLS: usize = 5;
+pub const OVERFLOW_CELL: f32 = 36.0;
+
+pub fn overflow_cells(n: usize) -> Vec<RectF> {
+    (0..n)
+        .map(|i| {
+            let (col, row) = ((i % OVERFLOW_COLS) as f32, (i / OVERFLOW_COLS) as f32);
+            RectF { x: PAD + col * OVERFLOW_CELL, y: PAD + row * OVERFLOW_CELL, w: OVERFLOW_CELL, h: OVERFLOW_CELL }
+        })
+        .collect()
+}
+
+pub fn overflow_size(n: usize) -> (f32, f32) {
+    let cols = n.clamp(1, OVERFLOW_COLS) as f32;
+    let rows = n.div_ceil(OVERFLOW_COLS).max(1) as f32;
+    (2.0 * PAD + cols * OVERFLOW_CELL, 2.0 * PAD + rows * OVERFLOW_CELL)
+}
+
+pub fn menu_hit(rows: &[RectF], x: f32, y: f32) -> Option<usize> {
+    rows.iter().position(|r| r.contains(x, y))
+}
+
+pub fn pop_origin(flyout: RectI, anchor: RectI) -> (f32, f32) {
+    let cx = (anchor.left + anchor.right) as f32 / 2.0 - flyout.left as f32;
+    let cy = (anchor.top + anchor.bottom) as f32 / 2.0 - flyout.top as f32;
+    (cx.clamp(0.0, flyout.width() as f32), cy.clamp(0.0, flyout.height() as f32))
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RowHit {
+    Open(usize),
+    Close(usize),
+}
+
+pub fn row_hit(rows: &[RectF], x: f32, y: f32) -> Option<RowHit> {
+    let i = rows.iter().position(|r| r.contains(x, y))?;
+    let r = rows[i];
+    Some(if x >= r.x + r.w - CLOSE_W { RowHit::Close(i) } else { RowHit::Open(i) })
+}
+
+pub fn hit_rect(rows: &[RectF], h: RowHit) -> Option<RectF> {
+    match h {
+        RowHit::Open(i) => rows.get(i).map(|r| RectF { w: r.w - CLOSE_W, ..*r }),
+        RowHit::Close(i) => rows.get(i).map(|r| RectF { x: r.x + r.w - CLOSE_W, w: CLOSE_W, ..*r }),
+    }
+}
+
+fn register_class() {
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| unsafe {
+        let Ok(instance) = GetModuleHandleW(None) else { return };
+        let wc = WNDCLASSEXW {
+            cbSize: size_of::<WNDCLASSEXW>() as u32,
+            style: CS_DBLCLKS,
+            lpfnWndProc: Some(wndproc),
+            hInstance: instance.into(),
+            hCursor: LoadCursorW(None, IDC_ARROW).unwrap_or_default(),
+            lpszClassName: CLASS,
+            ..Default::default()
+        };
+        RegisterClassExW(&wc);
+    });
+}
+
+unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
+    let close = match msg {
+        WM_ACTIVATE => (wp.0 & 0xFFFF) as u32 == WA_INACTIVE,
+        WM_KEYDOWN => wp.0 as u16 == VK_ESCAPE.0,
+        _ => false,
+    };
+    if close {
+        unsafe {
+            let _ = PostMessageW(Some(hwnd), WM_CLOSE, WPARAM(0), LPARAM(0));
+        }
+        return LRESULT(0);
+    }
+    if let Some(r) = super::route(hwnd, msg, wp, lp) {
+        return r;
+    }
+    if msg == WM_CLOSE {
+        return LRESULT(0);
+    }
+    unsafe { DefWindowProcW(hwnd, msg, wp, lp) }
+}
+
+pub struct Flyout {
+    pub hwnd: HWND,
+    pub kind: FlyoutKind,
+    visual: IslandVisual,
+    scale: f32,
+    pub size: (f32, f32),
+    origin: Vector2,
+}
+
+impl Flyout {
+    pub fn open(dev: &RenderDevice, theme: &Theme, kind: FlyoutKind, anchor: RectI, mon: &MonitorInfo, side: Side, size_dip: (f32, f32)) -> Result<Flyout> {
+        register_class();
+        let s = mon.scale;
+        let (w, h) = ((size_dip.0 * s).round() as i32, (size_dip.1 * s).round() as i32);
+        let gap = (GAP * s).round() as i32;
+        let r = if matches!(kind, FlyoutKind::Menu(MenuOf::Task(_))) {
+            geometry::beside(anchor, w, h, mon.rect, gap, side)
+        } else {
+            geometry::flyout_rect(anchor, w, h, mon.rect, gap, side)
+        };
+        let (ox, oy) = pop_origin(r, anchor);
+        let hwnd = unsafe {
+            CreateWindowExW(
+                WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOREDIRECTIONBITMAP,
+                CLASS,
+                w!("Adareva flyout"),
+                WS_POPUP,
+                r.left,
+                r.top,
+                w,
+                h,
+                None,
+                None,
+                Some(GetModuleHandleW(None)?.into()),
+                None,
+            )?
+        };
+        let built = (|| {
+            let on = BOOL(1);
+            unsafe {
+                let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_HOSTBACKDROPBRUSH, (&on as *const BOOL).cast(), size_of::<BOOL>() as u32);
+            }
+            let mut visual = IslandVisual::new(dev, hwnd)?;
+            visual.set_pace(super::pace());
+            visual.set_theme(theme)?;
+            visual.resize_content(dev, w as f32, h as f32)?;
+            let size = Vector2 { x: w as f32, y: h as f32 };
+            visual.set_shape(size, Vector2 { x: 0.0, y: 0.0 }, RADIUS * s, None, 0.0, false)?;
+            Ok(visual)
+        })();
+        match built {
+            Ok(visual) => Ok(Flyout { hwnd, kind, visual, scale: s, size: size_dip, origin: Vector2 { x: ox, y: oy } }),
+            Err(e) => {
+                unsafe {
+                    let _ = DestroyWindow(hwnd);
+                }
+                Err(e)
+            }
+        }
+    }
+
+    pub fn draw(&self, dev: &RenderDevice, text: &TextCache, theme: &Theme, f: impl FnOnce(&mut Painter)) -> Result<()> {
+        draw_on(self.visual.content_surface(), &dev.dwrite, text, theme, self.scale, f)
+    }
+
+    pub fn show(&self) {
+        if let Err(e) = self.visual.pop(self.origin, true) {
+            crate::log::debug(&format!("taskbar flyout animation failed: {e}"));
+        }
+        unsafe {
+            let _ = SetWindowPos(self.hwnd, Some(HWND_TOPMOST), 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+            let _ = SetForegroundWindow(self.hwnd);
+        }
+    }
+
+    pub fn fade_out(&self) {
+        if let Err(e) = self.visual.pop(self.origin, false) {
+            crate::log::debug(&format!("taskbar flyout animation failed: {e}"));
+        }
+    }
+
+    pub fn show_hover(&mut self, r: Option<RectF>, theme: &Theme) {
+        let s = self.scale;
+        let px = r.map(|r| RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s });
+        let c = Rgba(theme.text.0, theme.text.1, theme.text.2, HOVER_ALPHA);
+        if let Err(e) = self.visual.set_highlight_now(px, HOVER_RADIUS * s, c) {
+            crate::log::debug(&format!("taskbar flyout hover failed: {e}"));
+        }
+    }
+
+    pub fn scale(&self) -> f32 {
+        self.scale
+    }
+
+    pub fn to_dip(&self, x: i32, y: i32) -> (f32, f32) {
+        (x as f32 / self.scale, y as f32 / self.scale)
+    }
+}
+
+impl Drop for Flyout {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = DestroyWindow(self.hwnd);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn flyout_reopens_only_after_a_real_close() {
+        let k = FlyoutKind::TrayOverflow;
+        assert!(should_reopen(None, &k, 1_000));
+        assert!(!should_reopen(Some((&k, 900)), &k, 1_000));
+        assert!(should_reopen(Some((&k, 500)), &k, 1_000));
+        assert!(should_reopen(Some((&FlyoutKind::Windows("a".into()), 900)), &k, 1_000));
+    }
+
+    #[test]
+    fn menu_rows_stack_inside_the_padding() {
+        let rows = menu_rows(2);
+        assert_eq!(rows[1], RectF { x: 6.0, y: 38.0, w: 208.0, h: 32.0 });
+        assert_eq!(menu_size(2), (220.0, 76.0));
+        assert_eq!(menu_hit(&rows, 20.0, 40.0), Some(1));
+        assert_eq!(menu_hit(&rows, 2.0, 40.0), None);
+        assert_eq!(menu_hit(&rows, 20.0, 71.0), None);
+    }
+
+    #[test]
+    fn mixed_menu_layout_sizes_and_skips_headers_and_separators_on_hit() {
+        let kinds = [MenuRowKind::Header, MenuRowKind::Item, MenuRowKind::Separator, MenuRowKind::Item];
+        let (rows, size) = menu_layout(&kinds, MENU_TASK_W);
+        assert_eq!(size, (MENU_TASK_W, 6.0 + 26.0 + 32.0 + 9.0 + 32.0 + 6.0));
+        assert_eq!(rows[0], RectF { x: 6.0, y: 6.0, w: 248.0, h: 26.0 });
+        assert_eq!(rows[1], RectF { x: 6.0, y: 32.0, w: 248.0, h: 32.0 });
+        assert_eq!(rows[2], RectF { x: 6.0, y: 64.0, w: 248.0, h: 9.0 });
+        assert_eq!(rows[3], RectF { x: 6.0, y: 73.0, w: 248.0, h: 32.0 });
+        assert_eq!(menu_hit_kinds(&rows, &kinds, 20.0, 15.0), None, "header ignored");
+        assert_eq!(menu_hit_kinds(&rows, &kinds, 20.0, 42.0), Some(1));
+        assert_eq!(menu_hit_kinds(&rows, &kinds, 20.0, 68.0), None, "separator ignored");
+        assert_eq!(menu_hit_kinds(&rows, &kinds, 20.0, 82.0), Some(3));
+    }
+
+    #[test]
+    fn menu_max_height_respects_anchor_edge_and_scale() {
+        let screen = RectI { left: 0, top: 0, right: 1920, bottom: 1080 };
+        let bottom = RectI { left: 900, top: 1032, right: 948, bottom: 1080 };
+        assert_eq!(menu_max_height(bottom, screen, 1.0, Side::Bottom), 1016.0);
+        assert_eq!(menu_max_height(bottom, screen, 1.5, Side::Bottom), 672.0);
+        let top = RectI { left: 900, top: 0, right: 948, bottom: 48 };
+        assert_eq!(menu_max_height(top, screen, 1.0, Side::Top), 1016.0);
+    }
+
+    #[test]
+    fn fit_jump_sections_drops_longest_non_tasks_first_and_tasks_last() {
+        let sections = [(5, false, true), (5, false, true), (2, true, true)];
+        assert_eq!(fit_jump_sections(&sections, 3, 600.0), vec![5, 5, 2], "fits");
+        assert_eq!(fit_jump_sections(&sections, 3, 505.0), vec![4, 3, 2], "lower longest non-tasks trimmed first");
+        assert_eq!(fit_jump_sections(&sections, 3, 210.0), vec![0, 0, 2], "tasks kept until last");
+        assert_eq!(fit_jump_sections(&sections, 3, 180.0), vec![0, 0, 1], "tasks trimmed if still too tall");
+        assert_eq!(fit_jump_sections(&sections, 3, 100.0), vec![0, 0, 0], "all trimmed on tiny space");
+
+        let headerless = [(2, false, false)];
+        assert_eq!(fit_jump_sections(&headerless, 3, 181.0), vec![2], "headerless height skips header row");
+        assert_eq!(fit_jump_sections(&headerless, 3, 180.0), vec![1]);
+    }
+
+    #[test]
+    fn the_overflow_is_a_grid_of_five_columns() {
+        let c = overflow_cells(7);
+        assert_eq!(c.len(), 7);
+        assert_eq!(c[0], RectF { x: 6.0, y: 6.0, w: 36.0, h: 36.0 });
+        assert_eq!(c[5], RectF { x: 6.0, y: 42.0, w: 36.0, h: 36.0 });
+        assert_eq!(c[6], RectF { x: 42.0, y: 42.0, w: 36.0, h: 36.0 });
+        assert_eq!(overflow_size(7), (192.0, 84.0));
+        assert_eq!(overflow_size(3), (120.0, 48.0));
+        assert_eq!(menu_hit(&c, 50.0, 50.0), Some(6));
+    }
+
+    #[test]
+    fn a_flyout_springs_out_of_the_button_that_opened_it() {
+        let r = |left, top, right, bottom| RectI { left, top, right, bottom };
+        assert_eq!(pop_origin(r(100, 300, 320, 420), r(0, 380, 60, 425)), (0.0, 102.5));
+        assert_eq!(pop_origin(r(400, 880, 620, 1000), r(500, 1020, 545, 1080)), (122.5, 120.0));
+    }
+
+    #[test]
+    fn window_rows_stack_and_tell_open_from_close() {
+        let rows = row_rects(3, 280.0);
+        assert_eq!(rows.len(), 3);
+        assert_eq!(rows[1], RectF { x: 6.0, y: 42.0, w: 268.0, h: 36.0 });
+        assert_eq!(list_height(3), 120.0);
+        assert_eq!(row_hit(&rows, 20.0, 50.0), Some(RowHit::Open(1)));
+        assert_eq!(row_hit(&rows, 260.0, 10.0), Some(RowHit::Close(0)));
+        assert_eq!(row_hit(&rows, 2.0, 2.0), None);
+        assert_eq!(row_hit(&rows, 20.0, 119.0), None);
+        assert_eq!(hit_rect(&rows, RowHit::Close(0)), Some(RectF { x: 242.0, y: 6.0, w: 32.0, h: 36.0 }));
+    }
+}

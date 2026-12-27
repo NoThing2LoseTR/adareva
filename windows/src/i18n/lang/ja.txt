@@ -1,0 +1,1310 @@
++{} background	+{} バックグラウンド
++{} more	+{} 件
+0 min	0 分
+1 event	1 件の予定
+1 item, {}	1 項目、{}
+1–4 h, depending on how full the disks are	1～4 時間（ディスクの使用量によります）
+7 days	7 日間
+A disk shared with Linux may be damaged while it is on	オンの間、Linux と共有しているディスクが壊れることがあります
+A few GB	数 GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows はここで動画を再生しないため、動画の 1 コマを表示します。オフにすると元の画像に戻ります。
+A graphics card for each game, Auto HDR	ゲームごとのグラフィックス カード、Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	メンテナンスの実行中です。キャンセルするとこのまま続きます。終わったら再起動できます。
+A new device is asked for a code. It then stands here and on the island.	新しいデバイスにはコードを尋ねます。コードはこことアイランドに表示されます。
+A new device sees the sensor screen	新しいデバイスがセンサー画面を見ています
+A note before events	予定の前に通知
+A restart is needed	再起動が必要です
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	細い線ならタブを隠しません。ウィンドウをアイランドの下から始めることもでき、その場合は横の帯が空きます。
+A thin strip at the end of the dock	ドックの端にある細いバー
+AI	AI
+AI apps on this PC, a website, or any program	この PC の AI アプリ、Web サイト、または任意のプログラム
+About this PC	バージョン情報
+Accent colour	アクセントカラー
+Accessibility	アクセシビリティ
+Activation	ライセンス認証
+Adareva Maintenance	Adareva メンテナンス
+Adareva Settings	Adareva の設定
+Adareva Setup	Adareva セットアップ
+Adareva can fix one of them	そのうち 1 件は Adareva が直せます
+Adareva can fix {} of them	そのうち {} 件は Adareva が直せます
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva がバックグラウンドでコンバーターをダウンロードしています。今回だけです ({} MB)。
+Adareva is removed	Adareva を削除しました
+Adareva is still in use: {}	Adareva はまだ使用中です：{}
+Adareva is still running and couldn't be closed: {}	Adareva はまだ実行中で、閉じられませんでした：{}
+Adareva isn't in that folder any more	Adareva はそのフォルダーにありません
+Adareva needs Windows 11.	Adareva には Windows 11 が必要です。
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva はここで動画の壁紙を再生します。動画はアイランドの 壁紙 › 動画 で選び、その他は Adareva の 設定 › 全般 にあります。
+Adareva {} didn't work here. The version before it is back.	Adareva {} はこの PC で動作しなかったため、前のバージョンに戻しました。
+Adareva {} is running	Adareva {} は実行中です
+Adareva's controls on the island, or Windows' quick settings	アイランドの Adareva コントロール、または Windows のクイック設定
+Adareva's own dock	Adareva 独自のドック
+Add a reminder, e.g. Meeting 15:30	リマインダーを追加 (例: 会議 15:30)
+Add a task, e.g. Pay rent friday	タスクを追加 (例: 家賃を払う 18:00)
+Add a time, like 6pm or tomorrow	6pm や tomorrow のように時刻を追加してください
+Add an app	アプリを追加
+Add your own	自分で追加
+Addresses	アドレス
+Ads and suggestions	広告とおすすめ
+Ads, suggestions and telemetry off	広告、おすすめ、テレメトリをオフ
+Advertising ID	広告 ID
+Advice	アドバイス
+Advice: {}	アドバイス: {}
+After the first one	初回のあと
+Afterwards:	終わったら:
+Airplane mode	機内モード
+All	すべて
+All apps	すべてのアプリ
+All day	終日
+All files	すべてのファイル
+All off	すべてオフ
+All set	準備完了
+All up to date	すべて最新です
+All {}	すべて ({})
+Allow USB debugging on the phone's screen	スマートフォンの画面で USB デバッグを許可してください
+Allow it in Windows Settings › Privacy & security › Notifications	Windows の設定 › プライバシーとセキュリティ › 通知 で許可してください
+Alt+Space	Alt+Space
+Alt+`	Alt+`
+Always	常に
+An earlier version of the maintenance tool had turned them off	以前のメンテナンス ツールがオフにしていました
+An update is waiting	更新が待機しています
+Animation speed	アニメーションの速度
+Anime	アニメ
+Another format	別の形式
+App	アプリ
+App buttons without names	アプリのボタンに名前を出さない
+App, file, setting or sum (e.g. 12*7+3)	アプリ、ファイル、設定、計算 (例: 12*7+3)
+Appearance	外観
+Apps	アプリ
+Apps not kept	除外するアプリ
+Apps on each screen	各画面のアプリ
+Apps show up here once they play something.	何かを再生するとアプリがここに表示されます。
+Apps, Windows settings and your files, by name	アプリ、Windows の設定、ファイルを名前で検索
+Archives	アーカイブ
+Area	範囲
+As Windows ({})	Windows と同じ ({})
+As it is	そのまま
+As it was before	元に戻す
+As the panel shows them. An empty field keeps the name that was found.	パネルに表示される名前です。空欄なら見つかった名前のままです。
+Assistants	アシスタント
+Auto	自動
+Automatic	自動
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自動では高性能なほうを休ませます。省電力: {}。高性能: {}。
+Back	戻る
+Background	背景
+Backup	バックアップ
+Battery opens	バッテリーのクリックで開く
+Begin	開始
+Behaviour	動作
+Best performance when plugged in	電源接続時は最高のパフォーマンス
+Better restart first	先に再起動することをおすすめします
+Between the floating island and the screen's edge	浮いているアイランドと画面の端との間
+Black	ブラック
+Blue screen dumps	ブルー スクリーンのダンプ
+Blue screen dumps on	ブルー スクリーンのダンプをオン
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth とデバイス
+Bluetooth devices	Bluetooth デバイス
+Bluetooth devices disconnecting	Bluetooth デバイスの切断
+Bluetooth is off	Bluetooth はオフです
+Bottom	下
+Brightness	明るさ
+Brightness can't be changed on this screen	この画面では明るさを変更できません
+Bring back	元に戻す
+Bring back transparency and animations	透明効果とアニメーションを元に戻す
+Broken off	中断
+Browser	ブラウザー
+Browser caches	ブラウザーのキャッシュ
+Browser cookies	ブラウザーの Cookie
+Built-in screen	内蔵ディスプレイ
+Busy	予定あり
+By USB or Wi-Fi, laid out by itself for what this PC has	USB または Wi-Fi で。この PC にあるものに合わせて自動で並びます
+Calendar	カレンダー
+Call it off, stay on	取りやめて、つけたままにする
+Calling it off…	取りやめています…
+Calm	ゆったり
+Camera	カメラ
+Can't be read	読み取れません
+Cancel	キャンセル
+Caps Lock	Caps Lock
+Cast	キャスト
+Centred	中央
+Change	変更
+Change anything later	後から変更するには
+Changing…	変更中…
+Check for updates	更新の確認
+Checking the link…	リンクを確認中…
+Checks the file system; you can use the PC meanwhile	ファイル システムを確認します。その間も PC を使えます
+Choose a file	ファイルを選択
+Choose a video	動画を選ぶ
+Choose files	ファイルを選択
+Choose one only if you have that problem	その問題があるときだけ選んでください
+Choose the parts	使う機能を選ぶ
+Choosing the values the panel shows…	パネルに表示する値を選んでいます…
+Chosen jobs	選んだ作業
+City	都市
+Clean-up	掃除
+Cleaning, repairs, settings and a virus scan, chosen in a window	掃除、修復、設定、ウイルススキャンをウィンドウで選択
+Clear	クリア
+Clear all	すべてクリア
+Clear all?	すべてクリア？
+Clear sky	快晴
+Clear the print queue	印刷キューを空にする
+Clear unpinned?	固定以外をクリア？
+Clear?	クリア？
+Clears temporary files by itself once a month	月に一度、一時ファイルを自動で消します
+Click	クリック
+Click one to show or hide it in Search	アシスタントをクリックすると検索での表示と非表示が切り替わります
+Click to add	クリックして追加
+Clicking an item also pastes it where you were typing	項目をクリックすると、入力中の場所にも貼り付けます
+Clipboard	クリップボード
+Clipboard history	クリップボードの履歴
+Clipboard history, screenshots and wallpapers	クリップボードの履歴、スクリーンショット、壁紙
+Clipboard settings	クリップボードの設定
+Clock	時計
+Clock on the dock	ドックの時計
+Clock on the other screens	ほかの画面に時計
+Clock size	時計のサイズ
+Clock while music plays	音楽再生中も時計を表示
+Close	閉じる
+Close after leaving	離れてから閉じるまで
+Close all windows	すべてのウィンドウを閉じる
+Close window	ウィンドウを閉じる
+Closed	閉じています
+Closed by mistake	前回の異常終了
+Closed corners	閉じたときの角
+Closed height	閉じたときの高さ
+Closed width	閉じたときの幅
+Closing…	閉じています…
+Cloudy	くもり
+Code for the new device:	新しいデバイス用のコード:
+Code for the sensor screen	センサー画面のコード
+Color filters	カラー フィルター
+Colors	色
+Colours of the island	アイランドの色
+Connect	接続
+Connected	接続済み
+Connected, secured	接続済み、セキュリティ保護あり
+Constant recording in the background is turned off too	バックグラウンドでの常時録画もオフになります
+Convert	変換
+Convert a file	ファイルを変換する
+Converted	変換しました
+Converting: {}	変換中: {}
+Copied	コピーしました
+Copied, and kept in the Files tab	コピーしました。ファイル タブにも保存されています
+Copy	コピー
+Copy screenshots	スクリーンショットをコピー
+Copy text, links, pictures or files and they show up here	テキスト、リンク、画像、ファイルをコピーするとここに表示されます
+Copy the ICS link, then press Paste link.	ICS リンクをコピーして、[リンクを貼り付け] を押します。
+Copy the link, then press Paste link.	リンクをコピーして、[リンクを貼り付け] を押します。
+Copy “Secret address in iCal format”, then press Paste link.	「iCal 形式の非公開 URL」をコピーして、[リンクを貼り付け] を押します。
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	コア分離。Battlefield 6 などのゲームのチート対策がオンを求めます
+Couldn't be opened	開けませんでした
+Couldn't find out how many	件数を調べられませんでした
+Couldn't keep a copy of your own wallpaper, so nothing was changed	元の壁紙のコピーを保存できなかったため、何も変更していません
+Couldn't save the picture	画像を保存できませんでした
+Couldn't save the picture: {}	画像を保存できませんでした：{}
+Counts an app's new notifications on its icon	アプリのアイコンに新しい通知の数を表示
+Cover	ジャケット
+Cover and title	ジャケットと曲名
+Crash analysis	クラッシュの分析
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Ctrl+Space	Ctrl+Space
+DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation に必要です。再起動が必要です
+DNS and icon caches	DNS とアイコンのキャッシュ
+Daily	毎日
+Data & about	データと情報
+Data folder	データ フォルダー
+Data usage	データ使用状況
+Date and time	日付と時刻
+Date on the island's clock	アイランドの時計の日付
+Day and month	日と月
+Default apps	既定のアプリ
+Delete all	すべて削除
+Delete it?	削除しますか？
+Delete settings and history too	設定と履歴も削除する
+Deletes old versions that are no longer needed; frees space	不要になった古いバージョンを削除し、空きを増やします
+Desktop PCs only	デスクトップ PC のみ
+Device Manager	デバイス マネージャー
+Devices on Wi-Fi	Wi-Fi のデバイス
+Disconnect	切断
+Disconnected	切断されました
+Disk	ディスク
+Disk Cleanup	ディスク クリーンアップ
+Disk Management	ディスクの管理
+Disk check (CHKDSK)	ディスクの確認 (CHKDSK)
+Disks	ディスク
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	ディスク、温度、メモリ、ドライバー、スタートアップ。新しい BIOS は知らせるだけです
+Display	ディスプレイ
+Do not disturb	応答不可
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	同じ通知が 2 回出ますか？Windows でそのアプリのバナーをオフにして、これをオンにすると、アイランドだけに表示されます。
+Dock	ドック
+Documents	ドキュメント
+Done	完了
+Done: {}	完了: {}
+Down and up beside the icon, every second	アイコンの横に下りと上りを毎秒表示
+Download and convert	ダウンロードして変換
+Drag all	すべてドラッグ
+Drag files over the island to keep them here, then drag them out anywhere	ファイルをアイランドにドラッグするとここに置けます。あとでどこへでもドラッグして取り出せます
+Drag it onto the island and pick a format	アイランドにドラッグして形式を選びます
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	範囲をドラッグするか、ウィンドウをクリック  ·  Enter で全体  ·  Esc
+Drive optimisation	ドライブの最適化
+Drive {}	ドライブ {}
+Driver updates	ドライバーの更新
+Drives	ドライブ
+Drizzle	霧雨
+Drop files here	ここにファイルをドロップ
+Drop it on what it should become	変換したい形式の上にドロップ
+Dumps are turned on, so that the cause of a crash can be found afterwards	クラッシュの原因を後で調べられるように、ダンプをオンにします
+Duplicate	複製
+Dynamic Island and dock	Dynamic Island とドック
+E-books	電子書籍
+Each app's volume is in Adareva's Quick Controls	アプリごとの音量は Adareva のクイック コントロールにあります
+Each gives a code once that only this PC shows. All of them can only look.	この PC だけに表示されるコードを、それぞれ一度入力します。どれも見るだけです。
+Earlier reports	以前のレポート
+Empty	空です
+Empty pill	空のピル
+End	終了
+End task	タスクの終了
+Energy saver	省エネ機能
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter で開く  ·  Ctrl+Enter でフォルダーを表示  ·  Esc で閉じる
+Environment variables	環境変数
+Equaliser	イコライザー
+Events from the calendars you use	使っているカレンダーの予定
+Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva の各部を画像と矢印で説明します。PDF で開きます
+Every screen	すべての画面
+Export	エクスポート
+Extend	拡張
+Fans	ファン
+Fast Startup	高速スタートアップ
+Fast Startup is turned off	高速スタートアップをオフにします
+Fast Startup off	高速スタートアップをオフ
+Fetched from LRCLIB using only the song title and artist	曲名とアーティスト名だけで LRCLIB から取得
+Fetches damaged parts of Windows anew from the internet	壊れた Windows の部品をインターネットから取り直します
+File shelf	ファイル シェルフ
+Files	ファイル
+Files left over from installed updates	インストール済みの更新が残したファイル
+Files that can be converted	変換できるファイル
+Files to convert	変換するファイル
+Find an app	アプリを検索
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	「カレンダー購読 URL」（またはプロジェクトの「プロジェクト カレンダー フィード」）を探します。
+Finish	完了
+First steps	はじめに
+Fit	合わせる
+Fitted to its apps, or along the whole edge like Windows' taskbar	アプリに合わせるか、Windows のタスクバーのように端全体に広げます
+Fix	直す
+Fix all	すべて直す
+Fixed	直したもの
+Fixes	修正
+Floating	フローティング
+Fog	霧
+Folder	フォルダー
+Folder with 1 item	フォルダー（1 個の項目）
+Folder with 10,000 items or more	フォルダー（10,000 個以上の項目）
+Folder with {} items	フォルダー（{} 個の項目）
+Follow mouse	マウスに追従
+Fonts	フォント
+For one device, {} more	1 台用、残り {}
+For print jobs that are stuck	止まった印刷ジョブのため
+For sites that don't open and icons that look wrong	開かないサイトや表示のおかしいアイコンのため
+For the weather in the Widgets tab	ウィジェット タブの天気用
+For {} on Wi-Fi	Wi-Fi の {} 用
+Force end	強制終了
+Forest	フォレスト
+Found 1 event in {} ✓	{} で 1 件の予定が見つかりました ✓
+Found by itself, now and whenever something changes	今も、何かが変わったときも、自動で見つけます
+Found {} events in {} ✓	{1} で {0} 件の予定が見つかりました ✓
+Four short steps. Everything here can be changed later in Settings.	短い 4 つのステップです。どれも後から設定で変更できます。
+Frequent	よく使う
+From the section you switch "Daily" on for in the Wallpapers tab	壁紙タブで「毎日」をオンにしたカテゴリから
+From the top	上から
+Full maintenance	フル メンテナンス
+Full over maximised windows	最大化ウィンドウ上で全幅
+Full width	全幅
+GPU scheduling	GPU スケジューリング
+Game Mode	ゲーム モード
+Game Mode is turned on	ゲーム モードをオンにします
+Game Mode on	ゲーム モードをオン
+Game and power settings	ゲームと電源の設定
+Game launcher and Discord caches	ゲーム ランチャーと Discord のキャッシュ
+Game recording	ゲームの録画
+Game, power and privacy settings	ゲーム、電源、プライバシーの設定
+Gap from edge	端からの間隔
+Gap from top	上端からの間隔
+General	全般
+Getting it ready… {}%	準備中… {}%
+Getting ready	準備中
+Getting the converter, only this once ({} MB)	コンバーターをダウンロード中、今回だけです ({} MB)
+Getting today's pictures…	今日の画像を取得中…
+Getting {}, only this once ({} MB)	{} をダウンロード中、今回だけです ({} MB)
+Ghibli	ジブリ
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub へのサインインが必要です。アカウントは無料です。誰でも読めるので、個人的なことは書かないでください。
+GitHub couldn't be asked	GitHub に問い合わせできませんでした
+Glass	ガラス
+Google Calendar, Outlook or Todoist, by their secret link	Google カレンダー、Outlook、Todoist を非公開リンクで追加
+Google's adb tool is needed for a phone on USB	USB でつなぐスマートフォンには Google の adb ツールが必要です
+Graphics card	グラフィックス カード
+Graphics card, at most	グラフィックス カード、上限
+Graphics settings	グラフィックスの設定
+Graphite	グラファイト
+Group Policy	グループ ポリシー
+Guide	ガイド
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	HWiNFO を閉じられませんでした。自分で閉じて（時計の横のアイコンを右クリックして Exit）、もう一度押してください。
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO からしばらく新しい値が来ていません。ボタンで起動し直します。
+HWiNFO is as it was before Adareva set it up.	HWiNFO は Adareva が設定する前の状態に戻りました。
+HWiNFO is being closed…	HWiNFO を閉じています…
+HWiNFO is set up; its values come in a moment.	HWiNFO を設定しました。値はまもなく届きます。
+HWiNFO isn't installed on this PC.	この PC に HWiNFO はインストールされていません。
+HWiNFO matching	HWiNFO の対応付け
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO は開きましたが、すぐに閉じました。一度自分で開いて表示を確認してから、もう一度押してください。
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO は開きましたが、センサーが表示されませんでした。ウィンドウが何か尋ねているかもしれません。答えてからもう一度押してください。
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO は別の Windows アカウントで動いていて、値を読み取れません。
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO は動いていますが、センサーのウィンドウが開いていないか、返事を待っています。ボタンがすべて直します。
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO は動いていますが、送る値にチェックがありません。ボタンが必要な値にチェックを付けます。
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO は動いていますが、「Enable reporting to Gadget」がオフです。ボタンでオンにします。
+HWiNFO sends nothing to the panel	HWiNFO がパネルに何も送っていません
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	パネル用に選んだ値の一部しか届いていません（{} / {}）。HWiNFO の更新後は、ボタンで選び直せます。
+HWiNFO starts again; waiting for its values…	HWiNFO を開き直し、値を待っています…
+HWiNFO's page	HWiNFO のページ
+Had been turned off	オフにされていました
+Hang from the edge like the notch, or float above it	ノッチのように端に付けるか、端から浮かせるか
+Hanging	吊り下げ
+Hanging joins the top edge like a laptop notch	吊り下げはノート PC のノッチのように上端につながります
+Hardware	ハードウェア
+Hardware-accelerated GPU scheduling on	ハードウェア アクセラレータによる GPU スケジューリングをオン
+Has stopped sending	送信が止まりました
+Health report	状態レポート
+Heartbeat	鼓動
+Heavy rain	大雨
+Hidden	非表示
+Hidden (password). Click to copy it again.	非表示（パスワード）。クリックすると再度コピーします。
+Hidden on screen and encrypted for your Windows account	画面には表示せず、Windows アカウント用に暗号化します
+Hides	隠す
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	オンの間は Windows のタスクバーを隠します。ドックを右クリックすると [Windows タスクバーを表示] を選べます。
+Hold it and drag it where you want it	つかんで好きな場所へドラッグ
+Hold it down and drag	押したままドラッグ
+Hopping dots	はねる点
+Hover	ホバー
+How fast the dock moves	ドックが動く速さ
+How large the app icons are	アプリ アイコンの大きさ
+How long the pointer rests before it opens	開くまでポインターを置いておく時間
+How long volume, caps lock… popups stay	音量や Caps Lock などのポップアップの表示時間
+How many Hz the screens run at	画面が何 Hz で動いているか
+How quickly the island opens and closes	アイランドが開閉する速さ
+How round the corners of the large island are. It opens as you move this.	大きいアイランドの角の丸みです。動かすと開きます。
+How round the small island is	小さいアイランドの丸み
+How thick the dock is	ドックの太さ
+How thick the line is over maximised windows	最大化ウィンドウ上での線の太さ
+How to plug in a phone	スマートフォンのつなぎ方
+IME mode	IME モード
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	手入力した IP と DNS も消えます。その後、再起動が必要です
+Icon size	アイコンのサイズ
+Icon zoom	アイコンの拡大
+Icons grow under the pointer	ポインターの下のアイコンが大きくなります
+Icons on a side dock	サイドのDockのアイコン
+If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK がエラーを見つけたら、次に PC が起動するときに直します
+If Start's search doesn't find things; some results may be missing for a few hours	スタートの検索で見つからないとき。数時間は結果が欠けることがあります
+If games stutter after a driver update; close the games first	ドライバーの更新後にゲームがカクつくとき。先にゲームを閉じてください
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	インターネットが戻らないとき。手入力した IP と DNS、一部の VPN 設定が消えます
+If the same happens again, the next maintenance tells it with its date.	同じことがまた起きたら、次のメンテナンスが日付とともに知らせます。
+If updates keep failing; takes a restart	更新が何度も失敗するとき。再起動が必要です
+If you downloaded a newer one, open that file instead.	新しいものをダウンロードした場合は、そのファイルを開いてください。
+Images	画像
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	エクスプローラーとデスクトップで。矢印キーで次へ、Space または Esc で閉じる
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	家のスマートフォンのブラウザーで、コードを入力して開きます。Windows が Adareva の通信を許可するか確認することがあります。
+In the browser	ブラウザーで開く
+In the island's Wallpapers tab, one for each screen	アイランドの「壁紙」タブで、画面ごとに設定できます
+In use	使用中
+In {} days	{} 日後
+Install	インストール
+Install adb	adb をインストール
+Install again	もう一度インストール
+Install and restart	インストールして再起動
+Install and set up HWiNFO	HWiNFO をインストールして設定
+Install anyway	それでもインストール
+Install update	更新をインストール
+Installed apps	インストールされているアプリ
+Installed. Looking for the phone…	インストールしました。スマートフォンを探しています…
+Installing FFmpeg…	FFmpeg をインストール中…
+Installing, then removing the others. Windows may ask for your permission…	インストール後、他のアプリを削除します。Windows から許可を求められる場合があります…
+Installing. Windows asks for your permission for notifications…	インストール中です。Windows から通知の許可を求められます…
+Installing…	インストール中…
+Installing… Windows may ask for permission.	インストール中… Windows から許可を求められる場合があります。
+Internet check	インターネットの確認
+Island	アイランド
+Island in the music's colour	アイランドを音楽の色に
+It couldn't be put in that folder: {}	そのフォルダーに配置できませんでした：{}
+It couldn't be saved	スクリーンショットを保存できませんでした
+It couldn't be started: {}	起動できませんでした：{}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	うまくいきませんでした。HWiNFO は元の設定に戻しました。手動のやり方はガイドにあります。
+It is completed by a restart.	再起動すると完了します。
+It is downloaded once ({} MB); after that it is there.	ダウンロードは一度だけです ({} MB)。次からはすぐに使えます。
+It is in Search already.	このアシスタントはすでに検索にあります。
+It is in {}	場所：{}
+It is on the Apps tab now	アプリ タブに追加しました
+It is time	時期です
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	PCで鳴っている音に合わせて動きます。Adarevaが聞くのは音楽タブを開いている間だけで、何も保存しません。
+It starts with Windows, for this account only.	このアカウントでのみ、Windows と一緒に起動します。
+It stays on your PC. Off in Settings, Tabs.	データはこの PC にのみ保存されます。記録は [設定] › [タブ] でオフにできます。
+It stops when the job it is at is done.	今の作業が終わると止まります。
+It stops when the job it is at is done; the PC stays on.	今の作業が終わると止まります。PC はつけたままです。
+It took too long	時間がかかりすぎました
+It was installed, but isn't found. Restart Adareva.	インストールされましたが、見つかりません。Adareva を再起動してください。
+Items to keep	保持する項目数
+Its converter is inside Adareva: drag files onto the island	変換機能は Adareva に入っています。ファイルをアイランドへドラッグ
+Its level; a click opens the volume, the wheel over it turns it	音量を表示。クリックで音量を開き、上でホイールを回すと変わります
+Its port is taken. Looking for a free one…	ポートが使用中です。空いているポートを探しています…
+Its settings and history are gone too.	設定と履歴も削除されました。
+Its settings are kept for the next time.	設定は次回のために残してあります。
+Jobs: {} · {}	作業: {} · {}
+Just before that	その直前
+Keep on the shelf	シェルフに置く
+Keep password copies	コピーしたパスワードを保持
+Keep the apps you use most here	よく使うアプリをここに置きましょう
+Keep what you copy	コピーした内容を保持
+Kept in the Files tab	ファイル タブに保存しました
+Keyboard language	キーボードの言語
+Language	言語
+Language and region	言語と地域
+Last done	前回
+Last full maintenance: {}	前回のフル メンテナンス: {}
+Last job: {}	最後の作業: {}
+Last maintenance	前回のメンテナンス
+Last time: {}.	前回: {}。
+Last: {}	前回：{}
+Last: {} · {}	前回：{} · {}
+Latest records	最新の記録
+Leaves alone what was used in the last 24 hours	過去 24 時間に使ったものには触れません
+Leaves your documents, passwords and browser history alone	ドキュメント、パスワード、閲覧履歴には触れません
+Left	左
+Left from the maintenance before	前のメンテナンスの残り
+Length	長さ
+Less delay in windowed and borderless games	ウィンドウ表示や枠なしのゲームの遅延が減ります
+Let devices through the firewall	ファイアウォールでデバイスを許可
+LibreOffice couldn't convert that file	LibreOffice でそのファイルを変換できませんでした
+LibreOffice isn't there any more	LibreOffice が見つからなくなりました
+LibreOffice took too long	LibreOffice の処理に時間がかかりすぎました
+Light	ライト
+Limits	上限
+Line on Show desktop	デスクトップの表示の線
+Line under the song	曲の下のライン
+Lines deleted from the results: {}	結果から削除した行: {}
+Lines deleted: {}	削除した行: {}
+Links	リンク
+Live captions	ライブ キャプション
+Loading controls…	コントロールを読み込み中…
+Local Security Policy	ローカル セキュリティ ポリシー
+Location	位置情報
+Lock and permission screens	ロック画面と許可の画面
+Lock screen	ロック画面
+Lock the screen	画面をロック
+Lock when it ends	終了時にロック
+Looking at what this PC measures. It takes a minute…	この PC が測っているものを調べています。1 分ほどかかります…
+Looking for apps on this PC…	この PC のアプリを探しています…
+Looking outside…	天気を取得中…
+Looking…	検索中…
+Looking… Windows may ask for your location first	検索中… 先に Windows から位置情報を求められる場合があります
+Looks for what may be behind blue screens, freezes and games that crash	ブルー スクリーン、フリーズ、ゲームのクラッシュの原因になりそうなものを探します
+Looks once a day, and puts it in place when nobody is at the PC	1日1回確認し、PCを使っていないときにインストールします
+Lower shows more of what is behind the island and the dock	下げるほど、アイランドとドックの後ろがよく見えます
+Lyrics and colours while something plays	再生中の歌詞と色
+Lyrics on closed island	閉じたアイランドに歌詞を表示
+Magnifier	拡大鏡
+Main screen	メイン画面
+Maintenance	メンテナンス
+Maximised windows fill the whole screen, and the dock lies over them	最大化したウィンドウが画面全体に広がり、ドックはその上に重なります
+Measuring…	測定中…
+Memory	メモリ
+Memory integrity	メモリ整合性
+Memory speed	メモリの速度
+Memory test	メモリのテスト
+Menu delay	メニューの遅延
+Menus without delay	メニューの遅延なし
+Microphone	マイク
+Microphone in use	マイク使用中
+Microphone is muted	マイクはミュート中
+Microphone mute	マイクのミュート
+Microphone on the dock	ドックのマイク
+Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender のフル スキャン。接続中の USB ディスクも対象です
+Microsoft Store cache	Microsoft Store のキャッシュ
+Minimal	ミニマル
+Minutes before it starts	開始までの分数
+Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
+Mobile hotspot	モバイル ホットスポット
+Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
+Mono	モノクロ
+Mono audio	モノラル オーディオ
+Monthly maintenance	毎月のメンテナンス
+Monthly reminder	毎月の通知
+More Bluetooth settings	その他の Bluetooth 設定
+More Wi-Fi settings	その他の Wi-Fi 設定
+More accessibility settings	その他のアクセシビリティ設定
+More apps	その他のアプリ
+More display settings	その他のディスプレイ設定
+More files	その他のファイル
+More tools	その他のツール
+Mostly clear	おおむね晴れ
+Mouse	マウス
+Mouse acceleration	マウスの加速
+Mouse acceleration off	マウスの加速をオフ
+Move	移動
+Multitasking	マルチタスク
+Music	音楽
+Muted	ミュート
+Muted apps	ミュートしたアプリ
+My own choice	自分で選択
+NPU	NPU
+Names and order	名前と順番
+Narrator	ナレーター
+Nature	自然
+Nearby sharing	近距離共有
+Needs a password: opening Windows' Wi-Fi list	パスワードが必要です：Windows の Wi-Fi 一覧を開きます
+Network	ネットワーク
+Network and internet	ネットワークとインターネット
+Network connections	ネットワーク接続
+Network on the dock	ドックにネットワーク
+Network repair	ネットワークの修復
+Network speed always shown	ネットワーク速度を常に表示
+Never	表示しない
+Never done	まだなし
+Never scanned in full	フル スキャンはまだありません
+New note	新しいメモ
+New notifications drop down from the island	新しい通知がアイランドから表示されます
+New notifications from your apps show up here	アプリからの新しい通知がここに表示されます
+New wallpaper every day	毎日新しい壁紙
+Next	次へ
+Next to the original, which is unchanged	元のファイルの隣に保存（元のファイルはそのまま）
+Next: {}	次：{}
+Night light	夜間モード
+Night light can't be changed on this Windows build	この Windows ビルドでは夜間モードを変更できません
+No AI apps found on this PC.	この PC に AI アプリは見つかりませんでした。
+No Wi-Fi adapter	Wi-Fi アダプターがありません
+No app matches	一致するアプリはありません
+No cookies to delete	削除する Cookie はありません
+No dock here	ここにはドックを出さない
+No job is chosen	作業が選ばれていません
+No lyrics for this track	この曲の歌詞はありません
+No matches	一致する項目はありません
+No more fit	いっぱいです
+No network address found	ネットワーク アドレスが見つかりません
+No networks found	ネットワークが見つかりません
+No output device	出力デバイスがありません
+No paired devices	ペアリングされたデバイスはありません
+No phone. Turn on USB debugging on it and plug it in	スマートフォンがありません。USB デバッグをオンにして接続してください
+No place by that name	その名前の場所は見つかりません
+No problems	問題なし
+No screenshot	スクリーンショットの撮影に失敗
+No setting is saved that the maintenance changed	メンテナンスが変えた設定は保存されていません
+No sound device	サウンド デバイスがありません
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	値が届きませんでした。HWiNFO は元の設定に戻しました。手動のやり方はガイドにあります。
+No wireless displays found	ワイヤレス ディスプレイが見つかりません
+None yet. Open the Wi-Fi address on a phone or tablet.	まだありません。スマートフォンやタブレットで Wi-Fi のアドレスを開いてください。
+None. Use the bell-off button on a notification to mute its app.	ありません。通知のベル オフ ボタンで、そのアプリをミュートできます。
+None. Use the button on a clipboard item to skip its app.	なし。クリップボードの項目にあるボタンで、コピー元のアプリを除外できます。
+Normal	標準
+Not all converted	一部を変換できませんでした
+Not at all	隠さない
+Not available	利用できません
+Not connected	接続されていません
+Not converted	変換できませんでした
+Not converted: {}	変換できませんでした：{}
+Not converted: {} and {} more	変換できませんでした：{} ほか {} 件
+Not on this PC	この PC にありません
+Not read yet	まだ読み込まれていません
+Not saved. Adareva can't write to its folder: {}	保存できませんでした。Adareva のフォルダーに書き込めません: {}
+Not saved. There is a mistake in config.toml.	保存できませんでした。config.toml に誤りがあります。
+Not set	未設定
+Not set up	未設定
+Not supported on this Windows build	この Windows ビルドではサポートされていません
+Not there now	元の場所にありません
+Notch	ノッチ
+Notes	メモ
+Notes & tasks	メモと ToDo
+Nothing came out of that file	変換後のファイルが生成されませんでした
+Nothing copied yet	まだ何もコピーしていません
+Nothing counted here yet	スクリーン タイムはまだ記録されていません
+Nothing is sent before you send it yourself.	自分で送るまで何も送信されません。
+Nothing on this day	この日の予定はありません
+Nothing playing	再生していません
+Nothing to do	やることはありません
+Notification access is off	通知へのアクセスはオフです
+Notifications	通知
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	通知は設定されていません：{}。後で通知タブから設定できます。
+Notifications couldn't be set up: {}	通知を設定できませんでした：{}
+Notifications in the island	アイランドの通知
+Notifications need your permission	通知には許可が必要です
+Notifications: not set up yet: see the Notifications tab	通知：未設定です。通知タブを確認してください
+Notifications: set up	通知：設定済み
+Now	現在
+OK	OK
+Ocean	オーシャン
+Of the time on the small island	小さいアイランドの時刻の大きさ
+Of the words in the island, the dock and Settings	アイランド、ドック、設定の表示言語
+Off	オフ
+Off, with background recording	オフ、バックグラウンド録画あり
+Off: nothing is counted. It never leaves your PC.	オフにするとスクリーン タイムの記録が停止します。データは PC 内にのみ保存されます。
+Off: the Windows key still opens Start	オフ: Windows キーでスタートは引き続き開きます
+Off: they wait for the charger, and the battery lasts longer	オフ：充電器をつなぐまで止まり、バッテリーが長持ちします
+Office couldn't be started	Office を起動できませんでした
+Office couldn't convert that file	Office でそのファイルを変換できませんでした
+Office took too long	Office の処理に時間がかかりすぎました
+Old update components	古い更新コンポーネント
+On	オン
+On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
+On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
+On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
+On, with background recording	オン、バックグラウンド録画あり
+On: {}	オン: {}
+One PDF	1 つの PDF
+One moment	お待ちください
+One-click maintenance	ワンクリック メンテナンス
+Only its clock stays	時計だけ残す
+Only looks, changes nothing	見るだけで、何も変えません
+Only open apps	開いているアプリのみ
+Only read: Adareva never changes your calendar.	読み取りのみ：Adareva がカレンダーを変更することはありません。
+Only that screen's	その画面のアプリのみ
+Opacity	不透明度
+Open	開く
+Open Adareva when you sign in	サインイン時に Adareva を開く
+Open Google Calendar's settings with the button below.	下のボタンで Google カレンダーの設定を開きます。
+Open Outlook's shared calendar settings with the button below.	下のボタンで Outlook の共有カレンダーの設定を開きます。
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Outlook を開く：設定（歯車）→ 予定表 → 共有の予定表。見つからないときはブラウザーで。
+Open Todoist's integration settings with the button below.	下のボタンで Todoist の連携設定を開きます。
+Open after hovering	ホバーしてから開くまで
+Open config file	構成ファイルを開く
+Open corners	開いたときの角
+Open data folder	データ フォルダーを開く
+Open height	開いたときの高さ
+Open island	アイランドを開く
+Open island key	アイランドを開くキー
+Open network	オープン ネットワーク
+Open ones are closed, updated and opened again; save your work first	開いているものは閉じて更新し、また開きます。先に作業を保存してください
+Open the Maintenance window	メンテナンスのウィンドウを開く
+Open the panel	パネルを開く
+Open the report	レポートを開く
+Open the window	ウィンドウを開く
+Open the {} app	{} アプリを開く
+Open width	開いたときの幅
+Open {}	{} を開く
+Open, so skipped: {}	開いているため対象外: {}
+Opens Windows' own pages	Windows のページを開きます
+Opens Windows' search	Windows の検索を開きます
+Opens or closes the island from any app	どのアプリからでもアイランドを開閉します
+Opens the Search tab from any app	どのアプリからでも検索タブを開きます
+Optimisations for windowed games	ウィンドウ ゲームの最適化
+Optimisations for windowed games on	ウィンドウ ゲームの最適化をオン
+Or copy a website's link or a program's path, then press Paste link.	または Web サイトのリンクかプログラムのパスをコピーして「リンクを貼り付け」を押してください。
+Other	その他
+Other files	別のファイル
+Other formats	その他の形式
+Other screen	別の画面
+Other settings	その他の設定
+Over USB	USB で
+Over Wi-Fi	Wi-Fi で
+PC screen only	PC 画面のみ
+Paired	ペアリング済み
+Partly cloudy	晴れ時々くもり
+Passwords, history and open tabs stay; a browser that is open is skipped	パスワード、履歴、開いているタブは残ります。開いているブラウザーは対象外です
+Paste link	リンクを貼り付け
+Paste on click	クリックで貼り付け
+Pause notch	ノッチを一時停止
+Paused	一時停止中
+Performance settings	パフォーマンスの設定
+Permission wasn't given	許可されませんでした
+Permission wasn't given; nothing was done.	許可されなかったため、何もしていません。
+Phone sensor screen	スマートフォンのセンサー画面
+Photos	写真
+Pick an app there to turn its banners off: the boxes at the bottom right	そこでアプリを選び、右下に出るバナーをオフにします
+Pick an area or a window, from any app	どのアプリからでも範囲やウィンドウを選択
+Pick the colours	色を選ぶ
+Pictures	画像
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	画像、音声、動画、ドキュメント、アーカイブなど。新しいファイルは元のファイルの隣に保存されます。
+Pin to taskbar	タスクバーにピン留めする
+Pinned	ピン留め済み
+Pinned items are always kept	ピン留めした項目は常に保持されます
+Plain line	シンプルな線
+Play	再生
+Play the videos as the screen saver	動画をスクリーン セーバーとして再生
+Player doesn't report progress	プレーヤーが再生位置を報告していません
+Player to follow	優先するプレーヤー
+Point at the closed island, or click it	閉じているアイランドにカーソルを合わせるか、クリックしてください
+Point the phone's camera here	スマホのカメラをここに向けてください
+Pointer gone	ポインターが離れたとき
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	ポインターが離れたとき：ポインターを端に押し当てるまで隠れます。最大化したとき：ウィンドウが画面いっぱいの間だけ隠れます。
+Popup time	ポップアップの表示時間
+Popups	ポップアップ
+Power	電源
+Power and battery	電源とバッテリー
+Power mode	電源モード
+Power plan	電源プラン
+Power plans	電源プラン
+Power supply	電源ユニット
+Press Enter to save	Enter で保存
+Preview files with Space	Space でファイルをプレビュー
+Print Screen	Print Screen
+Printers	プリンター
+Printers and scanners	プリンターとスキャナー
+Privacy and security	プライバシーとセキュリティ
+Processor	プロセッサ
+Processor, at most	プロセッサ、上限
+Program updates	プログラムの更新
+Programs and Features	プログラムと機能
+Programs and scripts	プログラムとスクリプト
+Programs that start with the PC by themselves	PC と一緒に自動で起動するプログラム
+Project	投影
+Project page	プロジェクト ページ
+Put back	戻す
+Put settings back	設定を戻す
+Puts the PC to sleep	PC をスリープにします
+Putting settings back	設定を戻しています
+QR code	QR コード
+Quick	速い
+Quick Controls	クイック コントロール
+Quick clean-up	クイック掃除
+Quick settings	クイック設定
+Quick settings button	クイック設定ボタン
+Quietly; a program may close for a moment while it is updated	静かに行います。更新中にプログラムが少し閉じることがあります
+Quit	終了
+Rain	雨
+Ready choices	用意された選択
+Ready to paste; each one is saved in your Screenshots folder too	すぐに貼り付け可能。スクリーンショット フォルダーにも保存されます
+Rebuild the search index	検索インデックスの再構築
+Recent	最近
+Recording in the background is turned off; recording by hand still works	バックグラウンド録画をオフにします。手動の録画は使えます
+Recovery	回復
+Recycle Bin	ごみ箱
+Red light from	赤色になる値
+Refresh rate	リフレッシュ レート
+Reliability history	信頼性履歴
+Remind me monthly	毎月知らせる
+Reminder	リマインダー
+Remote Desktop	リモート デスクトップ
+Remove	削除
+Remove Adareva	Adareva を削除
+Remove Adareva from this PC?	この PC から Adareva を削除しますか？
+Remove {}	{} を削除
+Removed: {}.	削除しました: {}。
+Removing. Windows may ask for your permission…	削除しています。Windows から許可を求められる場合があります…
+Repair	修復
+Repair disk errors at the next start	次の起動時にディスクのエラーを修復
+Repairs it if the same error keeps coming back; else leaves it alone	同じエラーが続くときだけ修復し、なければ触れません
+Replaces damaged system files with good ones	壊れたシステム ファイルを正常なものに置き換えます
+Report a problem	問題を報告
+Reports	レポート
+Reports only	レポートのみ
+Reset	リセット
+Reset Windows Update	Windows Update をリセット
+Reset the network settings	ネットワーク設定をリセット
+Reset the shader cache	シェーダー キャッシュをリセット
+Resets it if the Store doesn't open; then the Store opens	Store が開かないときにリセットします。その後 Store が開きます
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	画面上部のアイランドにポインターを置くと開きます。Windows と一緒に起動します。これを含むすべての項目は設定にあります。
+Restart	再起動
+Restart if needed	必要なら再起動
+Restart…	再起動…
+Restore	復元
+Restore and restart	復元して再起動
+Ribbon of light	光のリボン
+Right	右
+Right-click menus and submenus open at once; they look the same	右クリック メニューとサブメニューがすぐ開きます。見た目は同じです
+Right-click the island, then Settings	アイランドを右クリックして「設定」
+Rose	ローズ
+Runs, but sends nothing	動作中ですが、何も送っていません
+Same as Windows	Windows と同じ
+Save your open files, or call it off below.	開いているファイルを保存するか、下で取りやめてください。
+Save your open files, or call it off.	開いているファイルを保存するか、取りやめてください。
+Saved as {}	{} として保存しました
+Saved just now	たった今保存しました
+Saved {} ago	{}前に保存しました
+Saved. Anyone who has the file can read the notes in it.	保存しました。このファイルを持っている人は中のメモを読めます。
+Say Yes when Windows asks	Windows から確認されたら [はい] を選んでください
+Scanned today	今日スキャン済み
+Scanned yesterday	昨日スキャン済み
+Scanned {} days ago	{} 日前にスキャン済み
+Screen	画面
+Screen layout	画面の配置
+Screen time	スクリーン タイム
+Screen {}	ディスプレイ {}
+Screens	複数の画面
+Screenshot	スクリーンショット
+Screenshot key	スクリーンショットのキー
+Screenshot taken	スクリーンショットを撮りました
+Scroll over the dock to turn the volume	ドックの上でスクロールして音量を変えます
+Search	検索
+Search & AI	検索と AI
+Search has room for no more: hide one to add another.	検索にはこれ以上入りません。追加するには、別のアシスタントを非表示にしてください。
+Search key	検索のキー
+Search on the dock	ドックの検索
+Search the web for “{}”	「{}」を Web で検索
+Second screen only	セカンド スクリーンのみ
+Secured	セキュリティ保護あり
+See what others reported	ほかの人の報告を見る
+Sends its readings	値を送信中
+Sensor screen	センサー画面
+Set HWiNFO up	HWiNFO を設定
+Set up	設定する
+Setting up	設定中
+Settings	設定
+Settings and clipboard history live here	設定とクリップボードの履歴がここに保存されます
+Settings error	設定エラー
+Settings › Sensor screen › Set HWiNFO up	設定 › センサー画面 › HWiNFO を設定
+Settings, notes, tasks and reminders in one file	設定、メモ、タスク、リマインダーを 1 つのファイルに
+Shape	形状
+Show Windows taskbar	Windows タスクバーを表示
+Show Windows' taskbar	Windows のタスクバーを表示
+Show desktop	デスクトップの表示
+Show hidden icons	隠れているインジケーターを表示
+Show it	ファイルを表示
+Show notch	ノッチを表示
+Show notifications	通知を表示
+Show the current line on the closed island while playing	再生中に現在の行を閉じたアイランドに表示します
+Show the file in its folder	ファイルの場所を開く
+Show the records	記録を見る
+Show the result	結果を表示
+Show tray icon	トレイアイコンを表示
+Show what Windows doesn't pop up	Windows が表示しない通知を表示
+Showers	にわか雨
+Showing on {}	{} に表示中
+Shown beside the time; Windows means your short date	時刻の横に表示。Windows は短い日付の形式です
+Shown when you have more than one; a click switches	キーボードの言語が複数あるときに表示し、クリックで言語を切り替えます
+Shows crashes and errors day by day	クラッシュとエラーを日ごとに表示します
+Shows when it's muted or in use; a click opens its settings	マイクのミュート中や使用中に表示し、クリックでマイクの設定を開きます
+Shut down	シャットダウン
+Side	位置
+Sign-in options	サインイン オプション
+Sign-ins, settings and games stay; what is open is skipped	サインイン、設定、ゲームは残ります。開いているものは対象外です
+Signs you out of every site; you have to sign in again	すべてのサイトからサインアウトします。サインインし直す必要があります
+Size	サイズ
+Sleep	スリープ
+Snow	雪
+So that the cause of a crash can be found afterwards	クラッシュの原因を後で調べられるようにするため
+Solid when closed	閉じたときは不透明
+Some changes are completed when the PC restarts.	一部の変更は PC の再起動で完了します。
+Some changes need a restart.	一部の変更には再起動が必要です。
+Some files are still in use: {}	一部のファイルはまだ使用中です：{}
+Something doesn't work? A form on the project's page takes it	うまく動きませんか？プロジェクトのページにフォームがあります
+Something else	別のものにする
+Something unexpected went wrong	予期しない問題が起きました
+Sound	サウンド
+Sound devices	サウンド デバイス
+Sound on the dock	ドックのサウンド
+Sound output	サウンド出力
+Sound wave	音の波
+Space	宇宙
+Space between an island dock and the screen edge	アイランド型ドックと画面端の間隔
+Speakers	スピーカー
+Start	スタート
+Start HWiNFO	HWiNFO を起動
+Start at the top and add below, or centred along the side	上から並べて下に追加、またはサイドに沿って中央に配置
+Start button	スタート ボタン
+Start on the dock	ドックにスタート
+Start settings	スタートの設定
+Start with Windows	Windows と一緒に起動
+Started at {}, {} so far	{} に開始、経過 {}
+Startup and where the island shows	起動とアイランドの表示場所
+Startup apps	スタートアップ アプリ
+Stay on	つけたままにする
+Stays	そのまま表示
+Step by step, for sound, network, printer and other problems	サウンド、ネットワーク、プリンターなどの問題を順に確認します
+Sticky keys	固定キー
+Sticky keys aren't available	固定キーは利用できません
+Stop	停止
+Stopped; the rest wasn't converted	停止しました。残りは変換されていません
+Stopping…	停止中…
+Storage	ストレージ
+Storage Sense	ストレージ センサー
+Storage Sense on	ストレージ センサーをオン
+Subtitles	字幕
+Sunset	サンセット
+Switch on what you want. The rest stays out of the way.	必要なものをオンにします。ほかは邪魔になりません。
+Synced lyrics	同期歌詞
+System	システム
+System Restore	システムの復元
+System file repair (SFC)	システム ファイルの修復 (SFC)
+System properties	システムのプロパティ
+System repair	システムの修復
+System sounds	システム音
+TRIM for an SSD; a hard disk is defragmented if it needs it	SSD には TRIM、ハード ディスクは必要なら最適化します
+Tables and data	表とデータ
+Tabs	タブ
+Takes the PC back to a restore point	PC を復元ポイントに戻します
+Task Manager	タスク マネージャー
+Task Manager order	タスク マネージャーの並び順
+Taskbar	タスクバー
+Taskbar settings	タスクバーの設定
+Tasks	タスク
+Telemetry service	テレメトリ サービス
+Temperature	温度
+Temporary files	一時ファイル
+Temporary files, caches and old update files are deleted	一時ファイル、キャッシュ、古い更新ファイルを削除します
+Tests the RAM; runs when the PC restarts	RAM をテストします。PC の再起動時に実行されます
+Text	テキスト
+Text size	テキストのサイズ
+That PDF can't be read	その PDF を読み取れません
+That calendar is here already.	そのカレンダーは追加済みです。
+That device can only be connected from Windows' Bluetooth settings	そのデバイスは Windows の Bluetooth 設定からのみ接続できます
+That didn't work	うまくいきませんでした
+That file can't be read	そのファイルを読み取れません
+That file has a password	そのファイルにはパスワードがかかっています
+That file has no name	そのファイルには名前がありません
+That file is empty	そのファイルは空です
+That folder can't be written to	そのフォルダーに書き込めません
+That isn't a calendar link: copy the link first, then press Paste link.	カレンダーのリンクではありません。先にリンクをコピーしてから [リンクを貼り付け] を押してください。
+That kind of file can't be converted	その種類のファイルは変換できません
+That link gives a web page, not a calendar: copy the secret (iCal) address.	そのリンクはカレンダーではなく Web ページです。非公開（iCal）アドレスをコピーしてください。
+That picture couldn't be written	その画像を書き込めませんでした
+That time is over	その時刻は過ぎています
+The PC restarts in {}	{} 後に PC が再起動します
+The PC shuts down in {}	{} 後に PC の電源が切れます
+The PC went off, or the maintenance was ended from outside.	PC の電源が切れたか、メンテナンスが外から終了されました。
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	PC の電源が切れたか、メンテナンスが外から終了されました。最後の作業: {}。もう一度開始できます。済んだ作業はそのままです。
+The Windows logo in your accent colour, or in Windows' blue	Windows ロゴをアクセントカラーまたは Windows の青で表示
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	アプリのフォルダーを移動できなかったため、何も変更されていません。フォルダー内で開いているものを閉じて、もう一度お試しください：{}
+The backup couldn't be restored. Nothing was changed.	バックアップを復元できませんでした。何も変更されていません。
+The backup couldn't be saved.	バックアップを保存できませんでした。
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	このボタンはパネルに表示する値だけにチェックを付けるので、HWiNFO はそれ以上送りません。元の状態にも戻せます。
+The clipboard has no link or program path.	クリップボードにリンクやプログラムのパスがありません。
+The converter couldn't be downloaded. Check the internet connection and try again.	コンバーターをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。
+The converter couldn't be unpacked	コンバーターを展開できませんでした
+The crash logs are read, and likely causes told	クラッシュの記録を読み、考えられる原因を知らせます
+The disk is checked again, and its repair planned for the next start	ディスクをもう一度確認し、修復を次の起動時に予定します
+The dock sits in the middle of this edge	ドックはこの端の中央に配置されます
+The file couldn't be opened. Was it moved or deleted?	ファイルを開けませんでした。移動または削除されていませんか?
+The first time, the converter is downloaded once: {} MB	初回のみコンバーターをダウンロードします: {} MB
+The fix didn't start	修正を開始できませんでした
+The form opens with this and the program's latest records.	フォームはこの内容とプログラムの最新の記録が入った状態で開きます。
+The island	アイランド
+The island changes at once	アイランドにすぐ反映されます
+The island in fullscreen	全画面表示のときのアイランド
+The island over maximised windows	最大化したウィンドウの上のアイランド
+The jobs that take longest	時間のかかる作業
+The keys, and a few things to try first	キーと、最初に試したいこと
+The language, the parts, the colours and the keys, one after another	言語、機能、色、キーを順番に設定します
+The large island that opens under the pointer. It opens as you move this, to show what changes.	ポインターの下で開く大きいアイランドです。動かすと開き、変化をすぐに確認できます。
+The last full scan was broken off	前回のフル スキャンは中断されました
+The last ones show here	最近のスクリーンショットがここに表示されます
+The link didn't answer: check the internet connection, or copy it again.	リンクから応答がありません。インターネット接続を確認するか、もう一度コピーしてください。
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	メンテナンスを開始できませんでした（コード {}）。この PC では PowerShell がブロックされているかもしれません。
+The maintenance didn't start	メンテナンスを開始できませんでした
+The maintenance ended before it began.	メンテナンスは始まる前に終わりました。
+The maintenance ended with an error	メンテナンスはエラーで終わりました
+The maintenance is done	メンテナンスが終わりました
+The maintenance is starting	メンテナンスを始めています
+The maintenance was broken off	メンテナンスは中断されました
+The maintenance was stopped	メンテナンスを停止しました
+The new file is saved beside the old one, which stays as it is	新しいファイルは元のファイルの隣に保存され、元のファイルは変わりません
+The notch already shows the time when nothing is playing	何も再生していないときは、ノッチに時刻が表示されます
+The offline scan is under Scan options	オフライン スキャンは［スキャンのオプション］にあります
+The old values are kept; one button puts them back	元の値は保存され、ボタン一つで戻せます
+The one playing	再生中のアプリ
+The panel opens with no code to type.	コードを入力せずにパネルが開きます。
+The picture service didn't answer	画像サービスから応答がありません
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	画面上部のカプセルです。ポイントすると音楽、カレンダー、メモ、検索などが開きます。
+The previous Windows (Windows.old)	以前の Windows (Windows.old)
+The processor stays at its quickest; uses a little more electricity	プロセッサが常に最速で応答します。電気を少し多く使います
+The same move of the mouse always goes the same distance	同じマウスの動きが、いつも同じ距離になります
+The saving one	省電力のほう
+The shelf is full	シェルフがいっぱいです
+The small island, as it rests at the top of the screen while music plays	音楽の再生中に画面の上部にある小さいアイランド
+The strong one	高性能なほう
+The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
+The update is being fetched again	更新を再取得しています
+The video can't be read	動画を読み込めません
+The video couldn't be saved	動画を保存できませんでした
+The weather service didn't answer	天気サービスから応答がありません
+The window couldn't be opened.	ウィンドウを開けませんでした。
+Their copies stay out of the history	これらのアプリからコピーした内容は履歴に残りません。
+Theme	テーマ
+Theme, shape and size of the island	アイランドのテーマ、形状、サイズ
+Themes	テーマ
+Themes without an accent of their own use it, and follow when it changes	独自のアクセントを持たないテーマはこの色を使い、変更にも追従します
+There are no tables in that file	そのファイルに表はありません
+There is no room for the converter	コンバーターを保存する空き容量がありません
+There is no room for the pictures	画像を保存する空き容量がありません
+There is no room to work in	一時フォルダーを作成できませんでした
+There is no sound in that file	そのファイルに音声はありません
+There is no update	更新はありません
+There is no wallpaper of your own to go back to	戻せる元の壁紙がありません
+There was no full maintenance yet	フル メンテナンスはまだありません
+These never pop up	これらのアプリの通知はアイランドにポップアップしません
+They appear here once something reads them.	何かが値を読み取ると、ここに表示されます。
+They aren't told again unless they happen again.	また起きないかぎり、もう知らせません。
+They begin below	下から始める
+Thin line	細い線
+Thin line thickness	細い線の太さ
+This PC	この PC
+This PC doesn't measure: {}.	この PC が測っていないもの: {}。
+This PC has no winget	この PC には winget がありません
+This PC's temperatures, load and fans on a phone or tablet	この PC の温度、負荷、ファンをスマートフォンやタブレットに表示
+This file can't be made into that format	このファイルはその形式に変換できません
+This file can't be read: {}	このファイルを読み取れません：{}
+This file couldn't be converted	このファイルを変換できませんでした
+This file isn't whole ({} names)	このファイルは不完全です（名前 {} 個）
+This is Adareva {}	Adareva {} です
+This is no Adareva backup, or it is damaged.	Adareva のバックアップではないか、壊れています。
+This is the newest	最新バージョンです
+This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffice が必要です
+This replaces your settings, notes, tasks and reminders.	現在の設定、メモ、タスク、リマインダーが置き換えられます。
+Thunderstorm	雷雨
+Time for a full maintenance	フル メンテナンスの時期です
+Time for the monthly maintenance	毎月のメンテナンスの時期です
+Time's up	時間です
+Timer	タイマー
+To a wireless screen	ワイヤレス ディスプレイへ
+To drag out again anywhere	どこにでもドラッグして取り出せます
+Today	今日
+Today {} to {}	今日 {}～{}
+Today's	今日の
+Todo	ToDo
+Tomorrow	明日
+Tools	ツール
+Top	上
+Touchpad	タッチパッド
+Town or city	市区町村
+Tray icons	トレイアイコン
+Troubleshoot	トラブルシューティング
+Troubleshooting	トラブルシューティング
+Try again	再試行
+Try another word, or another tab	別の言葉か、別のタブで試してください
+Turn auto-hide off	自動的に隠すをオフ
+Turn auto-hide on	自動的に隠すをオン
+Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
+Turns update services back on that were turned off, and sets the clock	オフにされた更新サービスをオンに戻し、時計を合わせます
+Type your town to see it here	市区町村を入力するとここに表示されます
+Typing	入力
+Ultimate Performance power plan	電源プラン「究極のパフォーマンス」
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	「予定表を公開する」で予定表と「すべての詳細を閲覧可能」を選び、[公開] を押します。
+Unknown title	不明なタイトル
+Unpack	展開
+Unpacking the archive	アーカイブを展開中
+Unpacking the converter	コンバーターを準備中
+Unpin from taskbar	タスクバーからピン留めを外す
+Unread badges	未読バッジ
+Until {}	{} まで
+Untitled window	無題のウィンドウ
+Up to 8 calendars can be followed.	フォローできるカレンダーは最大 8 個です。
+Update	更新
+Update by itself	自動で更新
+Update programs (winget)	プログラムを更新 (winget)
+Update ready	更新の準備ができました
+Updated	更新しました
+Updates	更新
+Updates and security	更新とセキュリティ
+Updates: {}	更新: {}
+Use Adareva's taskbar	Adareva のタスクバーを使う
+User guide	使い方ガイド
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	メンテナンスが変えた値のうち元に戻るもの: {}。消したファイルは戻りません
+Version	バージョン
+Version {}	バージョン {}
+Version {}. It is on this PC already	バージョン {}。この PC にはすでに入っています
+Version {}. On this PC: {}	バージョン {}。この PC には {}
+Version {}. This PC has a newer one: {}	バージョン {}。この PC にはより新しい {} があります
+Video	動画
+Video wallpapers	動画の壁紙
+Video wallpapers can't be shown on this PC	この PC では動画の壁紙を表示できません
+Video wallpapers can't be shown on this desktop	このデスクトップでは動画の壁紙を表示できません
+Videos	動画
+Videos as wallpaper	動画を壁紙に
+Videos on the battery too	バッテリー駆動中も動画を再生
+Videos on the desktop, on the lock screen and as the screen saver	デスクトップ、ロック画面、スクリーン セーバーに動画を
+Violet	バイオレット
+Virus & threat protection	ウイルスと脅威の防止
+Virus scan	ウイルススキャン
+Virus scan (all disks)	ウイルススキャン（全ディスク）
+Voice access	音声アクセス
+Volume	音量
+Volume mixer	音量ミキサー
+Volume with the wheel	ホイールで音量調節
+Volume, Wi-Fi and more in one click	音量、Wi-Fi などをワンクリックで
+Wait for this one first	この処理が終わるまでお待ちください
+Wallpaper	壁紙
+Wallpapers	壁紙
+Warnings	警告
+Warnings: {}	警告: {}
+Wavy line	波線
+Weather	天気
+Web results in Start	スタートの Web 検索結果
+Web results in Start's search too; Xbox and Game Pass aren't affected	スタートの検索の Web 結果も。Xbox と Game Pass には影響しません
+Website	Web サイト
+Weekday	曜日
+Welcome to Adareva	Adareva へようこそ
+What drops down from the island	アイランドから表示するもの
+What fills the disk, Storage Sense	ディスクを占めているもの、ストレージ センサー
+What goes along	添えられる内容
+What goes back	元に戻るもの
+What is in it is deleted for good	中身は完全に削除されます
+What the closed island shows	閉じたアイランドに表示するもの
+What will be done is written under each. Windows asks for an administrator's permission once.	行う内容はそれぞれの下に書いてあります。Windows が一度だけ管理者の許可を求めます。
+What you copy, kept for later	コピーした内容を後で使えるよう保持
+Whatever you start shows up here	起動したものがここに表示されます
+When a network connects or disconnects	ネットワークの接続時と切断時
+When nothing is playing	何も再生していないとき
+When several apps have music, the island shows this one	複数のアプリで音楽を再生しているときに、アイランドに表示するプレーヤーを選びます
+When the dock hides	ドックを隠すとき
+Where Adareva goes	Adareva のインストール先
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	バーが満ちる値と、色が変わる値です。灰色の数字は自動で見つかった値で、空欄の間はそれが使われます。電源の値はどのプログラムにも読めません。ラベルに書いてあります。
+Where the island is. On every screen, it opens on the one you point at.	アイランドの場所です。すべての画面では、ポイントした画面で開きます。
+Where things are kept, and the version	データの保存場所とバージョン
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	中国語、日本語、韓国語のキーボードが母語の文字と英字のどちらを入力するか
+Whether the router, DNS and the web work	ルーター、DNS、Web が動いているか
+Which assistants Search shows above its field	検索欄の上に表示するアシスタント
+Which one?	どの場所ですか？
+Which tabs the open island has, and their keys	開いたアイランドのタブとそのキー
+While a game or a video fills its screen	ゲームや動画がその画面いっぱいに表示されている間
+While music plays	音楽の再生中
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	何も再生していないとき、音楽タブにはプレーヤーを開くボタンがあります。オンにするとアイコンだけになります。再生中はこのボタンは表示されません。
+While something plays	再生中
+While the island is on one screen, the others show the time at the top	アイランドが 1 つの画面にあるとき、ほかの画面の上部に時刻を表示します
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi はオフです
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi または有線の接続を表示し、クリックで通信速度を表示します
+Widgets	ウィジェット
+Window maximised	最大化したとき
+Windows	Windows
+Windows Firewall keeps other devices out.	Windows ファイアウォールがほかのデバイスを通していません。
+Windows Security	Windows セキュリティ
+Windows Update	Windows Update
+Windows Update check	Windows Update の確認
+Windows Update is reset; a restart is needed afterwards	Windows Update をリセットします。その後、再起動が必要です
+Windows Update repair	Windows Update の修復
+Windows Update's download cache	Windows Update のダウンロード キャッシュ
+Windows Update's optional updates	Windows Update のオプションの更新
+Windows accent colour	Windows のアクセントカラー
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows が管理者の許可を求めています。［はい］でメンテナンスが始まり、［いいえ］なら何もしません。
+Windows asks for permission	Windows が許可を求めています
+Windows asks for permission: say Yes.	Windows が許可を求めています。「はい」を選んでください。
+Windows asks for your PIN or password when you come back	戻ったときに Windows が PIN またはパスワードを求めます
+Windows asks for your permission once	Windows から一度だけ許可を求められます
+Windows asks once; Adareva then restarts	Windows で一度確認された後、Adareva が再起動します
+Windows behind don't show through; music colours still do	背後のウィンドウは透けません。音楽の色は表示されます
+Windows blocked a part of the converter	Windows がコンバーターの一部をブロックしました
+Windows blue	Windows の青
+Windows can't read that picture	Windows でその画像を読み取れません
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows はこの動画を読み込めません。ここを押すと、読み込める FFmpeg をインストールします (1 回だけ、約 100 MB)
+Windows couldn't join {}	Windows は {} に接続できませんでした
+Windows couldn't list Wi-Fi networks	Windows で Wi-Fi ネットワークを一覧表示できませんでした
+Windows couldn't make the video smaller	Windows は動画を小さくできませんでした
+Windows couldn't play this video	Windows はこの動画を再生できませんでした
+Windows couldn't start the maintenance.	Windows がメンテナンスを開始できませんでした。
+Windows couldn't start the maintenance: {}	Windows がメンテナンスを開始できませんでした: {}
+Windows couldn't switch the display mode	Windows で表示モードを切り替えられませんでした
+Windows didn't allow it just now	今は Windows に許可されませんでした
+Windows didn't change the mobile hotspot	Windows でモバイル ホットスポットを変更できませんでした
+Windows didn't take the certificate	Windows に証明書が受け入れられませんでした
+Windows didn't take the picture	Windows に画像が受け入れられませんでした
+Windows didn't turn {} on	Windows で {} をオンにできませんでした
+Windows features	Windows の機能
+Windows go under the dock	ウィンドウをドックの下まで広げる
+Windows has no support for this file's format	Windows はこのファイル形式をサポートしていません
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows で Bluetooth デバイスが見つかりません。Windows の Bluetooth ページでも検索が続く場合は、Windows で問題を調べることができます。
+Windows image repair (DISM)	Windows イメージの修復 (DISM)
+Windows kept {} on	Windows で {} がオンのままです
+Windows notifications in the island	アイランドに Windows の通知
+Windows refused the change	Windows に変更を拒否されました
+Windows refused the change ({})	Windows に変更を拒否されました（{}）
+Windows services and clock	Windows のサービスと時計
+Windows settings	Windows の設定
+Windows starts it when the PC is idle: each screen's video, with the clock on top	PC がアイドル状態になると Windows が開始します。各画面の動画の上に時計を表示します
+Windows tool	Windows ツール
+Windows troubleshooters	Windows のトラブルシューティング ツール
+Windows' disk	Windows のディスク
+Windows' folder wasn't found	Windows フォルダーが見つかりません
+Windows' notification settings	Windows の通知の設定
+Windows' own repair tools	Windows の修復ツール
+Windows' own tool; leaves the Downloads folder alone	Windows のツールです。ダウンロード フォルダーには触れません
+Windows' picture support is missing	Windows の画像サポートがありません
+Windows' search isn't running, so files are left out	Windows Search が実行されていないため、ファイルは含まれません
+Wired	有線
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	USB デバッグがオンなら、パネルがスマートフォンで自動的に開き、画面も消えません
+With Yes it starts.	［はい］で始まります。
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	ない場合、パネルは Windows が知らせる値を表示します。あるとプロセッサの温度、ファン、電圧、フレーム レートが加わります。
+Without it you can't go back to the earlier version of Windows	これがないと以前のバージョンの Windows に戻れません
+Without it, right-click the island for Settings and Quit	オフのときは、アイランドを右クリックして設定と終了
+Without it, the strip lights up only under the pointer	オフにすると、ポインターを合わせたときだけ光ります
+Without the mouse or the keyboard	マウスとキーボードを使わない時間
+Working on it…	処理中…
+Write something down…	何か書き留めましょう…
+Write the report	報告を書く
+W{}	第 {} 週
+Yellow light from	黄色になる値
+Yes, restart now	はい、今すぐ再起動
+Yesterday	昨日
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	このウィンドウを閉じてもメンテナンスは続きます。進み具合はアイランドの［メンテナンス］タブで見られます。
+You're all caught up	すべて確認済みです
+Your calendars	カレンダー
+Your info	ユーザーの情報
+Your name, the PC's name, network addresses and the names of your files are left out.	あなたの名前、PC の名前、ネットワークアドレス、ファイル名は取り除かれます。
+Your {} minute timer	{} 分のタイマー
+Yours	自分の
+at most {} min	最大 {} 分
+ffmpeg couldn't make the video smaller	ffmpeg は動画を小さくできませんでした
+min	分
+needs one more download	追加のダウンロードが必要
+no room for it on the panel	パネルに入る場所がありません
+none	なし
+not on this PC yet	この PC にはまだありません
+now	今
+permission wasn't given	許可されませんでした
+since {}	{} から
+suggestions	おすすめ
+telemetry	テレメトリ
+there is no app to update	更新するアプリがありません
+took {}	所要 {}
+under 1 min	1 分未満
+up to {} W	最大 {} W
+web results	Web 検索結果
+winget couldn't install it ({}). Is there an internet connection?	winget でインストールできませんでした ({})。インターネットに接続していますか？
+{} GB	{} GB
+{} GB memory	メモリ {} GB
+{} GB/s	{} GB/秒
+{} KB/s	{} KB/秒
+{} MB	{} MB
+{} MB/s	{} MB/秒
+{} PDFs	{} 個の PDF
+{} a day	1 日 {}
+{} bytes	{} バイト
+{} couldn't be downloaded. Check the internet connection and try again.	{} をダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	{} を削除できませんでした。Windows の設定の「インストールされているアプリ」から削除できます。
+{} days	{} 日
+{} days ago	{} 日前
+{} documents	{} 個のドキュメント
+{} done	完了 {} 件
+{} events	{} 件の予定
+{} files	{} 個のファイル
+{} files saved	{} 個のファイルを保存しました
+{} free	空き {}
+{} freed	{} の空きが増えました
+{} h	{} 時間
+{} h {} min	{} 時間 {} 分
+{} is done	{}が終わりました
+{} is needed for it	これには {} が必要です
+{} is out of range	{} は範囲外です
+{} is ready	{} の準備ができました
+{} is running	{}を実行中
+{} is still there: permission wasn't given.	{} はまだ残っています。許可されませんでした。
+{} is taken by another app. Pick other keys in Settings.	{} は別のアプリで使われています。[設定] で別のキーを選んでください。
+{} items, {}	{} 項目、{}
+{} min	{} 分
+{} min – {} h	{} 分～{} 時間
+{} months	{} か月
+{} months ago	{} か月前
+{} more, scroll here	あと {} 件、ここでスクロール
+{} needs {}	{} には {} が必要です
+{} of {}	{} / {}
+{} of {} GB	{1} GB の {0}
+{} pictures	{} 枚の画像
+{} presentations	{} 個のプレゼンテーション
+{} rpm	{} rpm
+{} sound files	{} 個のサウンド ファイル
+{} spreadsheets	{} 個のスプレッドシート
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO から {} 個の値が届いています（Adareva が選択）。Windows と一緒に自動で起動します。
+{} videos	{} 本の動画
+{} — {} windows	{} — {} 個のウィンドウ
+{}, and 1–4 h for the virus scan	{}、ウイルススキャンに 1～4 時間
+{}, feels like {}	{}、体感 {}
+{}: Settings › Data & about	{}: 設定 › データと情報
+{}; the last one was broken off	{}。前回は中断されました
+{}d	{}日
+{}h	{}時間
+{}m	{}分

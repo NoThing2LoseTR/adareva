@@ -1,0 +1,1310 @@
++{} background	+{} बैकग्राउंड
++{} more	+{} और
+0 min	0 मिनट
+1 event	1 इवेंट
+1 item, {}	1 आइटम, {}
+1–4 h, depending on how full the disks are	1–4 घंटे, डिस्क कितनी भरी हैं इस पर निर्भर
+7 days	7 दिन
+A disk shared with Linux may be damaged while it is on	इसके चालू रहने पर Linux के साथ साझा डिस्क ख़राब हो सकती है
+A few GB	कुछ GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	वीडियो का एक फ़्रेम, क्योंकि Windows वहाँ वीडियो नहीं चलाता। इसे बंद करने पर आपकी अपनी तस्वीरें लौट आती हैं।
+A graphics card for each game, Auto HDR	हर गेम के लिए ग्राफ़िक्स कार्ड, Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	रखरखाव चल रहा है। रद्द करने पर यह चलता रहेगा; पूरा होने पर पुनः प्रारंभ कर सकते हैं।
+A new device is asked for a code. It then stands here and on the island.	नए डिवाइस से कोड माँगा जाता है। तब कोड यहाँ और आइलैंड पर दिखता है।
+A new device sees the sensor screen	एक नया डिवाइस सेंसर स्क्रीन देख रहा है
+A note before events	इवेंट से पहले रिमाइंडर
+A restart is needed	पुनः प्रारंभ करना ज़रूरी है
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	पतली लाइन उनके टैब कभी नहीं ढकती। या विंडो उसके नीचे से शुरू होती हैं और उसके पास की पट्टी ख़ाली रहती है।
+A thin strip at the end of the dock	डॉक के अंत में एक पतली पट्टी
+AI	AI
+AI apps on this PC, a website, or any program	इस पीसी पर AI ऐप, कोई वेबसाइट या कोई भी प्रोग्राम
+About this PC	इस PC के बारे में
+Accent colour	एक्सेंट रंग
+Accessibility	पहुँच-योग्यता
+Activation	सक्रियण
+Adareva Maintenance	Adareva रखरखाव
+Adareva Settings	Adareva सेटिंग्स
+Adareva Setup	Adareva सेटअप
+Adareva can fix one of them	इनमें से एक को Adareva ठीक कर सकता है
+Adareva can fix {} of them	इनमें से {} को Adareva ठीक कर सकता है
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva कन्वर्टर को बैकग्राउंड में डाउनलोड कर रहा है, सिर्फ़ इस बार ({} MB)।
+Adareva is removed	Adareva हटा दिया गया
+Adareva is still in use: {}	Adareva अभी भी उपयोग में है: {}
+Adareva is still running and couldn't be closed: {}	Adareva अभी भी चल रहा है और बंद नहीं हो सका: {}
+Adareva isn't in that folder any more	Adareva अब उस फ़ोल्डर में नहीं है
+Adareva needs Windows 11.	Adareva के लिए Windows 11 चाहिए।
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva यहाँ आपके वीडियो वॉलपेपर चलाता है। उन्हें आइलैंड पर, वॉलपेपर › वीडियो में चुनें; बाकी Adareva की सेटिंग्स › सामान्य में है।
+Adareva {} didn't work here. The version before it is back.	Adareva {} इस PC पर नहीं चला। पिछला संस्करण वापस आ गया है।
+Adareva {} is running	Adareva {} चल रहा है
+Adareva's controls on the island, or Windows' quick settings	आइलैंड पर Adareva के नियंत्रण या Windows की त्वरित सेटिंग्स
+Adareva's own dock	Adareva का अपना डॉक
+Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
+Add a task, e.g. Pay rent friday	कार्य जोड़ें, जैसे किराया भरना 18:00
+Add a time, like 6pm or tomorrow	समय जोड़ें, जैसे 6pm या tomorrow
+Add an app	ऐप जोड़ें
+Add your own	अपने जोड़ें
+Addresses	पते
+Ads and suggestions	विज्ञापन और सुझाव
+Ads, suggestions and telemetry off	विज्ञापन, सुझाव और टेलीमेट्री बंद
+Advertising ID	विज्ञापन ID
+Advice	सलाह
+Advice: {}	सलाह: {}
+After the first one	पहले के बाद
+Afterwards:	इसके बाद:
+Airplane mode	हवाई जहाज़ मोड
+All	सभी
+All apps	सभी ऐप्स
+All day	पूरे दिन
+All files	सभी फ़ाइलें
+All off	सब बंद
+All set	सब तैयार है
+All up to date	सब अद्यतित
+All {}	सभी {}
+Allow USB debugging on the phone's screen	फ़ोन की स्क्रीन पर USB डीबगिंग की अनुमति दें
+Allow it in Windows Settings › Privacy & security › Notifications	इसे Windows सेटिंग्स › गोपनीयता और सुरक्षा › सूचनाएँ में अनुमति दें
+Alt+Space	Alt+Space
+Alt+`	Alt+`
+Always	हमेशा
+An earlier version of the maintenance tool had turned them off	रखरखाव टूल के पुराने संस्करण ने इन्हें बंद किया था
+An update is waiting	एक अपडेट प्रतीक्षा में है
+Animation speed	एनिमेशन गति
+Anime	एनीमे
+Another format	दूसरा फ़ॉर्मेट
+App	ऐप
+App buttons without names	ऐप बटन बिना नाम के
+App, file, setting or sum (e.g. 12*7+3)	ऐप, फ़ाइल, सेटिंग या हिसाब (जैसे 12*7+3)
+Appearance	रूप
+Apps	ऐप्स
+Apps not kept	बाहर रखे गए ऐप
+Apps on each screen	हर स्क्रीन पर ऐप्स
+Apps show up here once they play something.	कुछ चलाते ही ऐप यहाँ दिखते हैं।
+Apps, Windows settings and your files, by name	ऐप्स, Windows सेटिंग्स और आपकी फ़ाइलें, नाम से
+Archives	आर्काइव
+Area	क्षेत्र
+As Windows ({})	Windows के समान ({})
+As it is	जैसा है
+As it was before	पहले जैसा
+As the panel shows them. An empty field keeps the name that was found.	जैसे पैनल दिखाता है। ख़ाली छोड़ने पर मिला हुआ नाम रहता है।
+Assistants	असिस्टेंट
+Auto	स्वतः
+Automatic	अपने-आप
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	अपने-आप में तेज़ कार्ड सोया रहता है। किफ़ायती: {}। तेज़: {}।
+Back	वापस
+Background	पृष्ठभूमि
+Backup	बैकअप
+Battery opens	बैटरी क्लिक पर खुले
+Begin	शुरू करें
+Behaviour	व्यवहार
+Best performance when plugged in	प्लग लगे होने पर सबसे अच्छा प्रदर्शन
+Better restart first	पहले पुनः प्रारंभ करना बेहतर है
+Between the floating island and the screen's edge	तैरते आइलैंड और स्क्रीन के किनारे के बीच
+Black	काला
+Blue screen dumps	ब्लू स्क्रीन डंप
+Blue screen dumps on	ब्लू स्क्रीन डंप चालू
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth और डिवाइस
+Bluetooth devices	Bluetooth डिवाइस
+Bluetooth devices disconnecting	ब्लूटूथ डिवाइस डिस्कनेक्ट होने पर
+Bluetooth is off	Bluetooth बंद है
+Bottom	नीचे
+Brightness	चमक
+Brightness can't be changed on this screen	इस स्क्रीन पर चमक नहीं बदली जा सकती
+Bring back	वापस लाएँ
+Bring back transparency and animations	पारदर्शिता और एनिमेशन वापस लाएँ
+Broken off	बीच में रुका
+Browser	ब्राउज़र
+Browser caches	ब्राउज़र कैश
+Browser cookies	ब्राउज़र कुकी
+Built-in screen	बिल्ट-इन स्क्रीन
+Busy	व्यस्त
+By USB or Wi-Fi, laid out by itself for what this PC has	USB या Wi-Fi से, इस PC में जो है उसके अनुसार अपने-आप सजता है
+Calendar	कैलेंडर
+Call it off, stay on	रद्द करें, चालू रखें
+Calling it off…	रद्द हो रहा है…
+Calm	शांत
+Camera	कैमरा
+Can't be read	पढ़ा नहीं जा सकता
+Cancel	रद्द करें
+Caps Lock	Caps Lock
+Cast	कास्ट करें
+Centred	केंद्रित
+Change	बदलें
+Change anything later	बाद में कुछ भी बदलें
+Changing…	बदला जा रहा है…
+Check for updates	अपडेट की जाँच करें
+Checking the link…	लिंक जाँचा जा रहा है…
+Checks the file system; you can use the PC meanwhile	फ़ाइल सिस्टम जाँचता है; इस दौरान आप PC इस्तेमाल कर सकते हैं
+Choose a file	फ़ाइल चुनें
+Choose a video	वीडियो चुनें
+Choose files	फ़ाइलें चुनें
+Choose one only if you have that problem	तभी चुनें जब आपको वह समस्या हो
+Choose the parts	हिस्से चुनें
+Choosing the values the panel shows…	पैनल पर दिखने वाले मान चुने जा रहे हैं…
+Chosen jobs	चुने हुए काम
+City	शहर
+Clean-up	सफ़ाई
+Cleaning, repairs, settings and a virus scan, chosen in a window	सफ़ाई, मरम्मत, सेटिंग और वायरस स्कैन, एक विंडो में चुनें
+Clear	साफ़ करें
+Clear all	सभी साफ़ करें
+Clear all?	सभी साफ़ करें?
+Clear sky	साफ़ आसमान
+Clear the print queue	प्रिंट क़तार साफ़ करें
+Clear unpinned?	अनपिन किए गए साफ़ करें?
+Clear?	साफ़ करें?
+Clears temporary files by itself once a month	महीने में एक बार अस्थायी फ़ाइलें अपने-आप हटाता है
+Click	क्लिक करें
+Click one to show or hide it in Search	खोज में किसी असिस्टेंट को दिखाने या छिपाने के लिए उस पर क्लिक करें
+Click to add	जोड़ने के लिए क्लिक करें
+Clicking an item also pastes it where you were typing	आइटम पर क्लिक करने से वह वहीं पेस्ट भी हो जाता है जहाँ आप टाइप कर रहे थे
+Clipboard	क्लिपबोर्ड
+Clipboard history	क्लिपबोर्ड इतिहास
+Clipboard history, screenshots and wallpapers	क्लिपबोर्ड इतिहास, स्क्रीनशॉट और वॉलपेपर
+Clipboard settings	क्लिपबोर्ड सेटिंग्स
+Clock	घड़ी
+Clock on the dock	डॉक पर घड़ी
+Clock on the other screens	दूसरी स्क्रीनों पर घड़ी
+Clock size	घड़ी का आकार
+Clock while music plays	संगीत चलते समय घड़ी
+Close	बंद करें
+Close after leaving	हटने के बाद बंद करें
+Close all windows	सभी विंडो बंद करें
+Close window	विंडो बंद करें
+Closed	बंद है
+Closed by mistake	पिछली बार अचानक बंद हुआ
+Closed corners	बंद होने पर कोने
+Closed height	बंद होने पर ऊँचाई
+Closed width	बंद होने पर चौड़ाई
+Closing…	बंद हो रहा है…
+Cloudy	बादल
+Code for the new device:	नए डिवाइस के लिए कोड:
+Code for the sensor screen	सेंसर स्क्रीन का कोड
+Color filters	रंग फ़िल्टर
+Colors	रंग
+Colours of the island	आइलैंड के रंग
+Connect	कनेक्ट करें
+Connected	कनेक्ट है
+Connected, secured	कनेक्ट है, सुरक्षित
+Constant recording in the background is turned off too	बैकग्राउंड में लगातार रिकॉर्डिंग भी बंद होती है
+Convert	कन्वर्ट करें
+Convert a file	फ़ाइल बदलें
+Converted	कन्वर्ट हो गया
+Converting: {}	कन्वर्ट हो रहा है: {}
+Copied	कॉपी हो गया
+Copied, and kept in the Files tab	कॉपी हुआ और फ़ाइलें टैब में रखा गया
+Copy	कॉपी करें
+Copy screenshots	स्क्रीनशॉट कॉपी करें
+Copy text, links, pictures or files and they show up here	टेक्स्ट, लिंक, चित्र या फ़ाइलें कॉपी करें, वे यहाँ दिखेंगे
+Copy the ICS link, then press Paste link.	ICS लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+Copy the link, then press Paste link.	लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+Copy “Secret address in iCal format”, then press Paste link.	“Secret address in iCal format” कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	कोर आइसोलेशन; Battlefield 6 जैसे गेम का एंटी-चीट इसे चालू चाहता है
+Couldn't be opened	खोला नहीं जा सका
+Couldn't find out how many	कितने हैं, पता नहीं चल सका
+Couldn't keep a copy of your own wallpaper, so nothing was changed	आपके अपने वॉलपेपर की कॉपी नहीं रखी जा सकी, इसलिए कुछ नहीं बदला गया
+Couldn't save the picture	चित्र सहेजा नहीं जा सका
+Couldn't save the picture: {}	चित्र सहेजा नहीं जा सका: {}
+Counts an app's new notifications on its icon	ऐप के आइकन पर उसकी नई सूचनाओं की गिनती दिखाता है
+Cover	कवर
+Cover and title	कवर और नाम
+Crash analysis	क्रैश विश्लेषण
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Ctrl+Space	Ctrl+Space
+DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation को इसकी ज़रूरत है; पुनः प्रारंभ करना होगा
+DNS and icon caches	DNS और आइकन कैश
+Daily	रोज़ाना
+Data & about	डेटा और परिचय
+Data folder	डेटा फ़ोल्डर
+Data usage	डेटा उपयोग
+Date and time	दिनांक और समय
+Date on the island's clock	आइलैंड की घड़ी पर तारीख
+Day and month	दिन और महीना
+Default apps	डिफ़ॉल्ट ऐप्स
+Delete all	सब हटाएँ
+Delete it?	हटाएँ?
+Delete settings and history too	सेटिंग्स और इतिहास भी हटाएँ
+Deletes old versions that are no longer needed; frees space	पुराने संस्करण हटाता है जिनकी अब ज़रूरत नहीं; जगह ख़ाली होती है
+Desktop PCs only	सिर्फ़ डेस्कटॉप PC
+Device Manager	डिवाइस मैनेजर
+Devices on Wi-Fi	Wi-Fi पर डिवाइस
+Disconnect	डिस्कनेक्ट करें
+Disconnected	डिस्कनेक्ट हुआ
+Disk	डिस्क
+Disk Cleanup	डिस्क क्लीनअप
+Disk Management	डिस्क प्रबंधन
+Disk check (CHKDSK)	डिस्क जाँच (CHKDSK)
+Disks	डिस्क
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	डिस्क, तापमान, मेमोरी, ड्राइवर, स्टार्टअप प्रोग्राम; नए BIOS की केवल सूचना देता है
+Display	डिस्प्ले
+Do not disturb	परेशान न करें
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	एक ही सूचना दो बार दिखती है? Windows में उस ऐप के बैनर बंद करें और इसे चालू करें: तब केवल आइलैंड उसे दिखाएगा।
+Dock	डॉक
+Documents	दस्तावेज़
+Done	हो गया
+Done: {}	हो गए: {}
+Down and up beside the icon, every second	आइकन के पास डाउनलोड और अपलोड, हर सेकंड
+Download and convert	डाउनलोड करके कन्वर्ट करें
+Drag all	सभी खींचें
+Drag files over the island to keep them here, then drag them out anywhere	फ़ाइलें यहाँ रखने के लिए उन्हें आइलैंड पर खींचें, फिर कहीं भी बाहर खींच लें
+Drag it onto the island and pick a format	उसे आइलैंड पर खींचें और प्रारूप चुनें
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	किसी क्षेत्र पर खींचें या विंडो क्लिक करें  ·  Enter: पूरी स्क्रीन  ·  Esc
+Drive optimisation	ड्राइव ऑप्टिमाइज़ेशन
+Drive {}	ड्राइव {}
+Driver updates	ड्राइवर अपडेट
+Drives	ड्राइव
+Drizzle	बूँदाबाँदी
+Drop files here	फ़ाइलें यहाँ छोड़ें
+Drop it on what it should become	जिस फ़ॉर्मेट में चाहिए, उस पर छोड़ें
+Dumps are turned on, so that the cause of a crash can be found afterwards	डंप चालू होते हैं, ताकि बाद में क्रैश का कारण पता चल सके
+Duplicate	डुप्लिकेट
+Dynamic Island and dock	डायनामिक आइलैंड और डॉक
+E-books	ई-बुक
+Each app's volume is in Adareva's Quick Controls	हर ऐप की आवाज़ Adareva के त्वरित नियंत्रण में है
+Each gives a code once that only this PC shows. All of them can only look.	हर डिवाइस एक बार वह कोड देता है जो केवल यह PC दिखाता है। सभी केवल देख सकते हैं।
+Earlier reports	पुरानी रिपोर्ट
+Empty	ख़ाली
+Empty pill	खाली कैप्सूल
+End	समाप्त करें
+End task	कार्य समाप्त करें
+Energy saver	ऊर्जा बचतकर्ता
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: खोलें  ·  Ctrl+Enter: फ़ोल्डर दिखाएँ  ·  Esc: बंद करें
+Environment variables	एनवायरनमेंट वैरिएबल
+Equaliser	इक्वलाइज़र
+Events from the calendars you use	आपके कैलेंडर के इवेंट
+Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva का हर हिस्सा तस्वीरों और तीरों के साथ। PDF में खुलती है
+Every screen	हर स्क्रीन
+Export	निर्यात करें
+Extend	विस्तारित करें
+Fans	पंखे
+Fast Startup	तेज़ स्टार्टअप
+Fast Startup is turned off	तेज़ स्टार्टअप बंद होता है
+Fast Startup off	तेज़ स्टार्टअप बंद
+Fetched from LRCLIB using only the song title and artist	केवल गाने के शीर्षक और कलाकार से LRCLIB से लाए गए
+Fetches damaged parts of Windows anew from the internet	Windows के ख़राब हिस्से इंटरनेट से फिर लाता है
+File shelf	फ़ाइल शेल्फ़
+Files	फ़ाइलें
+Files left over from installed updates	इंस्टॉल हुए अपडेट से बची फ़ाइलें
+Files that can be converted	कन्वर्ट होने वाली फ़ाइलें
+Files to convert	कन्वर्ट करने वाली फ़ाइलें
+Find an app	ऐप ढूँढें
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	“Calendar Subscription URL” (या किसी प्रोजेक्ट का “Project calendar feed”) ढूँढें।
+Finish	पूरा करें
+First steps	पहले कदम
+Fit	फ़िट
+Fitted to its apps, or along the whole edge like Windows' taskbar	ऐप्स जितना, या Windows टास्कबार की तरह पूरे किनारे पर
+Fix	ठीक करें
+Fix all	सब ठीक करें
+Fixed	ठीक हुए
+Fixes	सुधार
+Floating	तैरता हुआ
+Fog	कोहरा
+Folder	फ़ोल्डर
+Folder with 1 item	1 आइटम वाला फ़ोल्डर
+Folder with 10,000 items or more	10,000 या अधिक आइटम वाला फ़ोल्डर
+Folder with {} items	{} आइटम वाला फ़ोल्डर
+Follow mouse	माउस के साथ
+Fonts	फ़ॉन्ट
+For one device, {} more	एक डिवाइस के लिए, {} बाकी
+For print jobs that are stuck	अटके हुए प्रिंट कामों के लिए
+For sites that don't open and icons that look wrong	न खुलने वाली साइटों और ग़लत दिखते आइकन के लिए
+For the weather in the Widgets tab	विजेट टैब में मौसम के लिए
+For {} on Wi-Fi	Wi-Fi पर {} के लिए
+Force end	ज़बरदस्ती बंद करें
+Forest	वन
+Found 1 event in {} ✓	{} में 1 इवेंट मिला ✓
+Found by itself, now and whenever something changes	अपने-आप खोजा गया, अभी और हर बदलाव पर
+Found {} events in {} ✓	{1} में {0} इवेंट मिले ✓
+Four short steps. Everything here can be changed later in Settings.	चार छोटे चरण। यहाँ की हर चीज़ बाद में सेटिंग्स में बदली जा सकती है।
+Frequent	बार-बार
+From the section you switch "Daily" on for in the Wallpapers tab	वॉलपेपर टैब में जिस अनुभाग के लिए आप "रोज़ाना" चालू करते हैं, उससे
+From the top	ऊपर से
+Full maintenance	पूरा रखरखाव
+Full over maximised windows	बड़ी विंडो पर पूरी चौड़ाई
+Full width	पूरी चौड़ाई
+GPU scheduling	GPU शेड्यूलिंग
+Game Mode	गेम मोड
+Game Mode is turned on	गेम मोड चालू होता है
+Game Mode on	गेम मोड चालू
+Game and power settings	गेम और पावर सेटिंग
+Game launcher and Discord caches	गेम लॉन्चर और Discord कैश
+Game recording	गेम रिकॉर्डिंग
+Game, power and privacy settings	गेम, पावर और गोपनीयता सेटिंग
+Gap from edge	किनारे से दूरी
+Gap from top	ऊपर से दूरी
+General	सामान्य
+Getting it ready… {}%	तैयार हो रहा है… {}%
+Getting ready	तैयारी हो रही है
+Getting the converter, only this once ({} MB)	कन्वर्टर डाउनलोड हो रहा है, सिर्फ़ इस बार ({} MB)
+Getting today's pictures…	आज के चित्र लाए जा रहे हैं…
+Getting {}, only this once ({} MB)	{} डाउनलोड हो रहा है, सिर्फ़ इस बार ({} MB)
+Ghibli	Ghibli
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub साइन इन करने को कहता है; खाता मुफ़्त है। कुछ निजी न लिखें: इसे हर कोई पढ़ सकता है।
+GitHub couldn't be asked	GitHub से पूछा नहीं जा सका
+Glass	ग्लास
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook या Todoist, उनके गुप्त लिंक से
+Google's adb tool is needed for a phone on USB	USB से जुड़े फ़ोन के लिए Google का adb टूल चाहिए
+Graphics card	ग्राफ़िक्स कार्ड
+Graphics card, at most	ग्राफ़िक्स कार्ड, अधिकतम
+Graphics settings	ग्राफ़िक्स सेटिंग
+Graphite	ग्रेफ़ाइट
+Group Policy	समूह नीति
+Guide	गाइड
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	HWiNFO बंद नहीं हो सका। इसे खुद बंद करें (घड़ी के पास इसके आइकन पर राइट-क्लिक, Exit) और फिर दबाएँ।
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO ने कुछ समय से नया कुछ नहीं भेजा। बटन इसे फिर शुरू करता है।
+HWiNFO is as it was before Adareva set it up.	HWiNFO वैसा ही है जैसा Adareva के सेट करने से पहले था।
+HWiNFO is being closed…	HWiNFO बंद हो रहा है…
+HWiNFO is set up; its values come in a moment.	HWiNFO सेट हो गया; मान अभी आते हैं।
+HWiNFO isn't installed on this PC.	HWiNFO इस PC पर इंस्टॉल नहीं है।
+HWiNFO matching	HWiNFO मिलान
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO खुला और तुरंत बंद हो गया। उसे एक बार खुद खोलकर देखें कि वह क्या कहता है, फिर दोबारा दबाएँ।
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO खुला, पर कोई सेंसर नहीं दिखाया। शायद उसकी विंडो कुछ पूछ रही है: जवाब दें और फिर दबाएँ।
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO किसी दूसरे Windows खाते में चल रहा है, जहाँ उसके मान पढ़े नहीं जा सकते।
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO चल रहा है, पर उसकी सेंसर विंडो खुली नहीं है, या वह जवाब का इंतज़ार कर रहा है। बटन सब ठीक करता है।
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO चल रहा है, पर भेजने के लिए कोई मान चुना नहीं है। बटन पैनल के ज़रूरी मान चुनता है।
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO चल रहा है, पर “Enable reporting to Gadget” बंद है। बटन उसे चालू करता है।
+HWiNFO sends nothing to the panel	HWiNFO पैनल को कुछ नहीं भेज रहा
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	HWiNFO पैनल के लिए चुने मानों में से कम भेज रहा है ({} / {})। HWiNFO अपडेट होने के बाद बटन उन्हें फिर चुनता है।
+HWiNFO starts again; waiting for its values…	HWiNFO फिर खुल रहा है; मानों का इंतज़ार…
+HWiNFO's page	HWiNFO का पेज
+Had been turned off	बंद किए गए थे
+Hang from the edge like the notch, or float above it	नॉच की तरह किनारे से लटकाएँ या उसके ऊपर तैराएँ
+Hanging	लटका हुआ
+Hanging joins the top edge like a laptop notch	लटका हुआ आकार लैपटॉप नॉच की तरह ऊपरी किनारे से जुड़ता है
+Hardware	हार्डवेयर
+Hardware-accelerated GPU scheduling on	हार्डवेयर-त्वरित GPU शेड्यूलिंग चालू
+Has stopped sending	भेजना बंद कर दिया
+Health report	स्थिति रिपोर्ट
+Heartbeat	धड़कन
+Heavy rain	भारी बारिश
+Hidden	छिपा हुआ
+Hidden (password). Click to copy it again.	छिपा है (पासवर्ड)। फिर से कॉपी करने के लिए क्लिक करें।
+Hidden on screen and encrypted for your Windows account	स्क्रीन पर छिपा और आपके Windows खाते के लिए एन्क्रिप्ट किया हुआ
+Hides	छिप जाए
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	चालू होने पर Windows का टास्कबार छिपाता है। Windows टास्कबार दिखाएँ के लिए डॉक पर राइट-क्लिक करें।
+Hold it and drag it where you want it	पकड़कर जहाँ चाहें वहाँ खींचें
+Hold it down and drag	दबाए रखें और खींचें
+Hopping dots	उछलते बिंदु
+Hover	होवर
+How fast the dock moves	डॉक कितनी तेज़ी से चलता है
+How large the app icons are	ऐप आइकन कितने बड़े हों
+How long the pointer rests before it opens	खुलने से पहले पॉइंटर कितनी देर रुके
+How long volume, caps lock… popups stay	वॉल्यूम, Caps Lock… पॉपअप कितनी देर दिखें
+How many Hz the screens run at	स्क्रीन कितने Hz पर चलती हैं
+How quickly the island opens and closes	आइलैंड कितनी जल्दी खुलता और बंद होता है
+How round the corners of the large island are. It opens as you move this.	बड़े आइलैंड के कोने कितने गोल हों। इसे खिसकाते ही वह खुलता है।
+How round the small island is	छोटा आइलैंड कितना गोल हो
+How thick the dock is	डॉक कितना मोटा हो
+How thick the line is over maximised windows	अधिकतम विंडो पर लाइन कितनी मोटी हो
+How to plug in a phone	फ़ोन कैसे जोड़ें
+IME mode	IME मोड
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	हाथ से लिखे IP और DNS भी हटते हैं; बाद में पुनः प्रारंभ करना होगा
+Icon size	आइकन का आकार
+Icon zoom	आइकन ज़ूम
+Icons grow under the pointer	पॉइंटर के नीचे आइकन बड़े होते हैं
+Icons on a side dock	किनारे के डॉक पर आइकन
+If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK को त्रुटियाँ मिलें तो PC के अगले स्टार्ट पर ठीक होती हैं
+If Start's search doesn't find things; some results may be missing for a few hours	अगर स्टार्ट की खोज चीज़ें न ढूँढे; कुछ घंटे तक कुछ परिणाम कम हो सकते हैं
+If games stutter after a driver update; close the games first	अगर ड्राइवर अपडेट के बाद गेम अटकें; पहले गेम बंद करें
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	अगर इंटरनेट वापस न आए; हाथ से लिखे IP, DNS और कुछ VPN सेटिंग हटती हैं
+If the same happens again, the next maintenance tells it with its date.	ऐसा फिर हुआ तो अगला रखरखाव तारीख़ के साथ बताएगा।
+If updates keep failing; takes a restart	अगर अपडेट बार-बार विफल हों; पुनः प्रारंभ करना होगा
+If you downloaded a newer one, open that file instead.	अगर आपने नया डाउनलोड किया है, तो वह फ़ाइल खोलें।
+Images	चित्र
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Explorer और डेस्कटॉप में; तीर कुंजियों से आगे बढ़ें, Space या Esc से बंद करें
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	घर पर फ़ोन के ब्राउज़र में, कोड के साथ। Windows पूछ सकता है कि Adareva को अनुमति दें या नहीं।
+In the browser	ब्राउज़र में
+In the island's Wallpapers tab, one for each screen	आइलैंड के वॉलपेपर टैब में, हर स्क्रीन के लिए एक
+In use	उपयोग में
+In {} days	{} दिन में
+Install	इंस्टॉल करें
+Install adb	adb इंस्टॉल करें
+Install again	फिर से इंस्टॉल करें
+Install and restart	इंस्टॉल करें और पुनः प्रारंभ करें
+Install and set up HWiNFO	HWiNFO इंस्टॉल और सेट करें
+Install anyway	फिर भी इंस्टॉल करें
+Install update	अपडेट इंस्टॉल करें
+Installed apps	इंस्टॉल किए गए ऐप्स
+Installed. Looking for the phone…	इंस्टॉल हो गया। फ़ोन खोजा जा रहा है…
+Installing FFmpeg…	FFmpeg इंस्टॉल हो रहा है…
+Installing, then removing the others. Windows may ask for your permission…	इंस्टॉल हो रहा है, फिर बाकी हटाए जाएँगे। Windows आपकी अनुमति माँग सकता है…
+Installing. Windows asks for your permission for notifications…	इंस्टॉल हो रहा है। Windows सूचनाओं के लिए आपकी अनुमति माँगेगा…
+Installing…	इंस्टॉल हो रहा है…
+Installing… Windows may ask for permission.	इंस्टॉल हो रहा है… Windows अनुमति माँग सकता है।
+Internet check	इंटरनेट जाँच
+Island	आइलैंड
+Island in the music's colour	संगीत के रंग में आइलैंड
+It couldn't be put in that folder: {}	उस फ़ोल्डर में नहीं रखा जा सका: {}
+It couldn't be saved	स्क्रीनशॉट सहेजा नहीं जा सका
+It couldn't be started: {}	प्रारंभ नहीं किया जा सका: {}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	काम नहीं हुआ। HWiNFO पहले जैसा है; गाइड दिखाती है कि इसे हाथ से कैसे करें।
+It is completed by a restart.	पुनः प्रारंभ करने पर पूरा होगा।
+It is downloaded once ({} MB); after that it is there.	यह एक बार डाउनलोड होता है ({} MB); उसके बाद तैयार रहता है।
+It is in Search already.	यह असिस्टेंट पहले से खोज में है।
+It is in {}	यह {} में है
+It is on the Apps tab now	यह अब ऐप्स टैब पर है
+It is time	समय हो गया
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	यह PC पर बजती आवाज़ के साथ चलती है। Adareva केवल संगीत टैब खुला होने पर सुनता है और कुछ नहीं सहेजता।
+It starts with Windows, for this account only.	यह केवल इस खाते के लिए Windows के साथ शुरू होता है।
+It stays on your PC. Off in Settings, Tabs.	डेटा आपके PC पर ही रहता है। ट्रैकिंग बंद करने के लिए सेटिंग्स › टैब पर जाएँ।
+It stops when the job it is at is done.	मौजूदा काम पूरा होने पर रुकेगा।
+It stops when the job it is at is done; the PC stays on.	मौजूदा काम पूरा होने पर रुकेगा; PC चालू रहेगा।
+It took too long	इसमें बहुत समय लगा
+It was installed, but isn't found. Restart Adareva.	इंस्टॉल हो गया, पर मिल नहीं रहा। Adareva को पुनः प्रारंभ करें।
+Items to keep	रखे जाने वाले आइटम
+Its converter is inside Adareva: drag files onto the island	इसका कन्वर्टर Adareva के अंदर है: फ़ाइलें आइलैंड पर खींचें
+Its level; a click opens the volume, the wheel over it turns it	आवाज़ का स्तर दिखाता है; क्लिक से वॉल्यूम खुलता है, ऊपर व्हील घुमाने से बदलता है
+Its port is taken. Looking for a free one…	पोर्ट उपयोग में है। खाली पोर्ट खोजा जा रहा है…
+Its settings and history are gone too.	इसकी सेटिंग्स और इतिहास भी हटा दिए गए।
+Its settings are kept for the next time.	इसकी सेटिंग्स अगली बार के लिए रखी गई हैं।
+Jobs: {} · {}	काम: {} · {}
+Just before that	ठीक उससे पहले
+Keep on the shelf	शेल्फ़ पर रखें
+Keep password copies	पासवर्ड की कॉपी रखें
+Keep the apps you use most here	जो ऐप्स आप सबसे ज़्यादा इस्तेमाल करते हैं, उन्हें यहाँ रखें
+Keep what you copy	कॉपी की गई चीज़ें रखें
+Kept in the Files tab	फ़ाइलें टैब में रखा गया
+Keyboard language	कीबोर्ड भाषा
+Language	भाषा
+Language and region	भाषा और क्षेत्र
+Last done	पिछली बार
+Last full maintenance: {}	पिछला पूरा रखरखाव: {}
+Last job: {}	आख़िरी काम: {}
+Last maintenance	पिछला रखरखाव
+Last time: {}.	पिछली बार: {}।
+Last: {}	पिछला: {}
+Last: {} · {}	पिछला: {} · {}
+Latest records	नवीनतम रिकॉर्ड
+Leaves alone what was used in the last 24 hours	पिछले 24 घंटों में इस्तेमाल हुई चीज़ों को नहीं छूता
+Leaves your documents, passwords and browser history alone	आपके दस्तावेज़, पासवर्ड और ब्राउज़र इतिहास को नहीं छूता
+Left	बाएँ
+Left from the maintenance before	पिछले रखरखाव से बचा हुआ
+Length	लंबाई
+Less delay in windowed and borderless games	विंडो और बिना बॉर्डर वाले गेम में कम देरी
+Let devices through the firewall	डिवाइस को फ़ायरवॉल से आने दें
+LibreOffice couldn't convert that file	LibreOffice वह फ़ाइल कन्वर्ट नहीं कर सका
+LibreOffice isn't there any more	LibreOffice अब मौजूद नहीं है
+LibreOffice took too long	LibreOffice ने बहुत समय लिया
+Light	हल्का
+Limits	सीमाएँ
+Line on Show desktop	डेस्कटॉप दिखाएँ पर लाइन
+Line under the song	गाने के नीचे की रेखा
+Lines deleted from the results: {}	परिणामों से हटाई गई पंक्तियाँ: {}
+Lines deleted: {}	हटाई गई पंक्तियाँ: {}
+Links	लिंक
+Live captions	लाइव कैप्शन
+Loading controls…	नियंत्रण लोड हो रहे हैं…
+Local Security Policy	स्थानीय सुरक्षा नीति
+Location	स्थान
+Lock and permission screens	लॉक और अनुमति स्क्रीन
+Lock screen	लॉक स्क्रीन
+Lock the screen	स्क्रीन लॉक करें
+Lock when it ends	ख़त्म होने पर लॉक करें
+Looking at what this PC measures. It takes a minute…	देखा जा रहा है कि यह PC क्या मापता है। एक मिनट लगता है…
+Looking for apps on this PC…	इस पीसी पर ऐप खोजे जा रहे हैं…
+Looking outside…	बाहर का मौसम देखा जा रहा है…
+Looking…	खोजा जा रहा है…
+Looking… Windows may ask for your location first	खोजा जा रहा है… Windows पहले आपका स्थान पूछ सकता है
+Looks for what may be behind blue screens, freezes and games that crash	ब्लू स्क्रीन, फ़्रीज़ और गेम क्रैश के संभावित कारण खोजता है
+Looks once a day, and puts it in place when nobody is at the PC	दिन में एक बार देखता है और जब PC पर कोई न हो तब इंस्टॉल करता है
+Lower shows more of what is behind the island and the dock	कम करने पर आइलैंड और डॉक के पीछे का ज़्यादा दिखता है
+Lyrics and colours while something plays	कुछ चलने पर बोल और रंग
+Lyrics on closed island	बंद आइलैंड पर लिरिक्स
+Magnifier	आवर्धक
+Main screen	मुख्य स्क्रीन
+Maintenance	रखरखाव
+Maximised windows fill the whole screen, and the dock lies over them	अधिकतम विंडो पूरी स्क्रीन भरती हैं और डॉक उनके ऊपर रहता है
+Measuring…	मापा जा रहा है…
+Memory	मेमोरी
+Memory integrity	मेमोरी अखंडता
+Memory speed	मेमोरी की गति
+Memory test	मेमोरी टेस्ट
+Menu delay	मेन्यू की देरी
+Menus without delay	बिना देरी के मेन्यू
+Microphone	माइक्रोफ़ोन
+Microphone in use	माइक्रोफ़ोन उपयोग में है
+Microphone is muted	माइक्रोफ़ोन म्यूट है
+Microphone mute	माइक्रोफ़ोन म्यूट
+Microphone on the dock	डॉक पर माइक्रोफ़ोन
+Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender का पूरा स्कैन, लगी हुई USB डिस्क समेत
+Microsoft Store cache	Microsoft Store कैश
+Minimal	न्यूनतम
+Minutes before it starts	शुरू होने से पहले मिनट
+Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
+Mobile hotspot	मोबाइल हॉटस्पॉट
+Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
+Mono	मोनो
+Mono audio	मोनो ऑडियो
+Monthly maintenance	मासिक रखरखाव
+Monthly reminder	मासिक याद
+More Bluetooth settings	अधिक Bluetooth सेटिंग्स
+More Wi-Fi settings	अधिक Wi-Fi सेटिंग्स
+More accessibility settings	अधिक पहुँच-योग्यता सेटिंग्स
+More apps	अधिक ऐप्स
+More display settings	अधिक डिस्प्ले सेटिंग्स
+More files	अधिक फ़ाइलें
+More tools	और टूल
+Mostly clear	अधिकतर साफ़
+Mouse	माउस
+Mouse acceleration	माउस त्वरण
+Mouse acceleration off	माउस त्वरण बंद
+Move	ले जाएँ
+Multitasking	मल्टीटास्किंग
+Music	संगीत
+Muted	म्यूट
+Muted apps	म्यूट किए गए ऐप्स
+My own choice	मेरी अपनी पसंद
+NPU	NPU
+Names and order	नाम और क्रम
+Narrator	कथावाचक
+Nature	प्रकृति
+Nearby sharing	आस-पास साझाकरण
+Needs a password: opening Windows' Wi-Fi list	पासवर्ड चाहिए: Windows की Wi-Fi सूची खोली जा रही है
+Network	नेटवर्क
+Network and internet	नेटवर्क और इंटरनेट
+Network connections	नेटवर्क कनेक्शन
+Network on the dock	डॉक पर नेटवर्क
+Network repair	नेटवर्क मरम्मत
+Network speed always shown	नेटवर्क स्पीड हमेशा दिखाएँ
+Never	कभी नहीं
+Never done	कभी नहीं
+Never scanned in full	कभी पूरा स्कैन नहीं हुआ
+New note	नया नोट
+New notifications drop down from the island	नई सूचनाएँ आइलैंड से नीचे आती हैं
+New notifications from your apps show up here	आपके ऐप्स की नई सूचनाएँ यहाँ दिखती हैं
+New wallpaper every day	हर दिन नया वॉलपेपर
+Next	आगे
+Next to the original, which is unchanged	मूल फ़ाइल के बगल में, जो अपरिवर्तित रहती है
+Next: {}	अगला: {}
+Night light	रात्रि प्रकाश
+Night light can't be changed on this Windows build	इस Windows बिल्ड पर रात्रि प्रकाश नहीं बदला जा सकता
+No AI apps found on this PC.	इस पीसी पर कोई AI ऐप नहीं मिला।
+No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
+No app matches	कोई ऐप नहीं मिला
+No cookies to delete	हटाने के लिए कोई कुकी नहीं
+No dock here	यहाँ डॉक नहीं
+No job is chosen	कोई काम नहीं चुना गया
+No lyrics for this track	इस गाने के बोल नहीं हैं
+No matches	कोई मिलान नहीं
+No more fit	और जगह नहीं
+No network address found	कोई नेटवर्क पता नहीं मिला
+No networks found	कोई नेटवर्क नहीं मिला
+No output device	कोई आउटपुट डिवाइस नहीं
+No paired devices	कोई युग्मित डिवाइस नहीं
+No phone. Turn on USB debugging on it and plug it in	कोई फ़ोन नहीं। उस पर USB डीबगिंग चालू करें और उसे लगाएँ
+No place by that name	इस नाम की कोई जगह नहीं
+No problems	कोई समस्या नहीं
+No screenshot	स्क्रीनशॉट नहीं लिया जा सका
+No setting is saved that the maintenance changed	रखरखाव की बदली कोई सेटिंग सहेजी नहीं है
+No sound device	कोई ध्वनि डिवाइस नहीं
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	कोई मान नहीं आया। HWiNFO पहले जैसा है; गाइड दिखाती है कि इसे हाथ से कैसे करें।
+No wireless displays found	कोई वायरलेस डिस्प्ले नहीं मिला
+None yet. Open the Wi-Fi address on a phone or tablet.	अभी कोई नहीं। फ़ोन या टैबलेट पर Wi-Fi पता खोलें।
+None. Use the bell-off button on a notification to mute its app.	कोई नहीं। किसी ऐप को म्यूट करने के लिए उसकी सूचना पर घंटी-बंद बटन का उपयोग करें।
+None. Use the button on a clipboard item to skip its app.	कोई नहीं। किसी ऐप को बाहर रखने के लिए उससे कॉपी किए गए आइटम के बटन पर क्लिक करें।
+Normal	सामान्य
+Not all converted	सभी कन्वर्ट नहीं हुए
+Not at all	कभी नहीं
+Not available	उपलब्ध नहीं
+Not connected	कनेक्ट नहीं है
+Not converted	कन्वर्ट नहीं हुआ
+Not converted: {}	कन्वर्ट नहीं हुआ: {}
+Not converted: {} and {} more	कन्वर्ट नहीं हुए: {} और {} अन्य
+Not on this PC	इस PC पर नहीं
+Not read yet	अभी पढ़ा नहीं गया
+Not saved. Adareva can't write to its folder: {}	सहेजा नहीं गया। Adareva अपने फ़ोल्डर में नहीं लिख सकता: {}
+Not saved. There is a mistake in config.toml.	सहेजा नहीं गया। config.toml में गलती है।
+Not set	सेट नहीं है
+Not set up	सेट अप नहीं है
+Not supported on this Windows build	इस Windows बिल्ड पर समर्थित नहीं
+Not there now	अब यहाँ नहीं है
+Notch	नॉच
+Notes	नोट्स
+Notes & tasks	नोट्स और कार्य
+Nothing came out of that file	रूपांतरण से कोई फ़ाइल नहीं बनी
+Nothing copied yet	अभी तक कुछ कॉपी नहीं किया गया
+Nothing counted here yet	अभी तक स्क्रीन टाइम दर्ज नहीं हुआ है
+Nothing is sent before you send it yourself.	जब तक आप ख़ुद न भेजें, कुछ नहीं भेजा जाता।
+Nothing on this day	इस दिन कुछ नहीं
+Nothing playing	कुछ नहीं चल रहा
+Nothing to do	कोई कार्य नहीं
+Notification access is off	सूचना पहुँच बंद है
+Notifications	सूचनाएँ
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	सूचनाएँ सेट अप नहीं हैं: {}। आप इसे बाद में सूचनाएँ टैब में कर सकते हैं।
+Notifications couldn't be set up: {}	सूचनाएँ सेट अप नहीं की जा सकीं: {}
+Notifications in the island	आइलैंड में सूचनाएँ
+Notifications need your permission	सूचनाओं के लिए आपकी अनुमति चाहिए
+Notifications: not set up yet: see the Notifications tab	सूचनाएँ: अभी सेट अप नहीं: सूचनाएँ टैब देखें
+Notifications: set up	सूचनाएँ: सेट अप हैं
+Now	अभी
+OK	ठीक है
+Ocean	समुद्र
+Of the time on the small island	छोटे आइलैंड पर समय का
+Of the words in the island, the dock and Settings	आइलैंड, डॉक और सेटिंग्स में दिखने वाले शब्दों की
+Off	बंद
+Off, with background recording	बंद, बैकग्राउंड रिकॉर्डिंग के साथ
+Off: nothing is counted. It never leaves your PC.	टैब बंद होने पर स्क्रीन टाइम दर्ज नहीं होता। डेटा आपके PC पर ही रहता है।
+Off: the Windows key still opens Start	बंद: Windows कुंजी से Start अब भी खुलता है
+Off: they wait for the charger, and the battery lasts longer	बंद: वीडियो चार्जर लगने तक रुके रहते हैं, और बैटरी ज़्यादा चलती है
+Office couldn't be started	Office प्रारंभ नहीं हो सका
+Office couldn't convert that file	Office वह फ़ाइल कन्वर्ट नहीं कर सका
+Office took too long	Office ने बहुत समय लिया
+Old update components	पुराने अपडेट घटक
+On	चालू
+On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
+On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
+On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर, “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
+On, with background recording	चालू, बैकग्राउंड रिकॉर्डिंग के साथ
+On: {}	चालू: {}
+One PDF	एक PDF
+One moment	एक क्षण
+One-click maintenance	एक क्लिक में रखरखाव
+Only its clock stays	केवल घड़ी रहे
+Only looks, changes nothing	केवल देखता है, कुछ नहीं बदलता
+Only open apps	केवल खुले ऐप
+Only read: Adareva never changes your calendar.	केवल पढ़ता है: Adareva आपका कैलेंडर कभी नहीं बदलता।
+Only that screen's	केवल उस स्क्रीन के
+Opacity	अपारदर्शिता
+Open	खोलें
+Open Adareva when you sign in	साइन इन करने पर Adareva खोलें
+Open Google Calendar's settings with the button below.	नीचे दिए बटन से Google Calendar की सेटिंग्स खोलें।
+Open Outlook's shared calendar settings with the button below.	नीचे दिए बटन से Outlook की साझा कैलेंडर सेटिंग्स खोलें।
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Outlook खोलें: सेटिंग्स (गियर), कैलेंडर, साझा कैलेंडर। वहाँ नहीं है? तो ब्राउज़र में।
+Open Todoist's integration settings with the button below.	नीचे दिए बटन से Todoist की इंटीग्रेशन सेटिंग्स खोलें।
+Open after hovering	होवर करने के बाद खोलें
+Open config file	कॉन्फ़िग फ़ाइल खोलें
+Open corners	खुलने पर कोने
+Open data folder	डेटा फ़ोल्डर खोलें
+Open height	खुलने पर ऊँचाई
+Open island	आइलैंड खोलें
+Open island key	आइलैंड खोलने की कुंजी
+Open network	खुला नेटवर्क
+Open ones are closed, updated and opened again; save your work first	खुले प्रोग्राम बंद, अपडेट और फिर खोले जाते हैं; पहले अपना काम सहेजें
+Open the Maintenance window	रखरखाव विंडो खोलें
+Open the panel	पैनल खोलें
+Open the report	रिपोर्ट खोलें
+Open the window	विंडो खोलें
+Open the {} app	{} ऐप खोलें
+Open width	खुलने पर चौड़ाई
+Open {}	{} खोलें
+Open, so skipped: {}	खुले हैं, इसलिए छोड़े गए: {}
+Opens Windows' own pages	Windows के अपने पेज खोलता है
+Opens Windows' search	Windows खोज खोलता है
+Opens or closes the island from any app	किसी भी ऐप से आइलैंड को खोलता या बंद करता है
+Opens the Search tab from any app	किसी भी ऐप से खोज टैब खोलता है
+Optimisations for windowed games	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन
+Optimisations for windowed games on	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन चालू
+Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+Other	अन्य
+Other files	दूसरी फ़ाइलें
+Other formats	अन्य फ़ॉर्मेट
+Other screen	दूसरी स्क्रीन
+Other settings	अन्य सेटिंग
+Over USB	USB से
+Over Wi-Fi	Wi-Fi से
+PC screen only	केवल PC स्क्रीन
+Paired	युग्मित
+Partly cloudy	आंशिक बादल
+Passwords, history and open tabs stay; a browser that is open is skipped	पासवर्ड, इतिहास और खुले टैब रहते हैं; खुला ब्राउज़र छोड़ दिया जाता है
+Paste link	लिंक पेस्ट करें
+Paste on click	क्लिक पर पेस्ट करें
+Pause notch	नॉच रोकें
+Paused	रुका हुआ
+Performance settings	प्रदर्शन सेटिंग
+Permission wasn't given	अनुमति नहीं दी गई
+Permission wasn't given; nothing was done.	अनुमति नहीं मिली; कुछ नहीं किया गया।
+Phone sensor screen	फ़ोन सेंसर स्क्रीन
+Photos	फ़ोटो
+Pick an app there to turn its banners off: the boxes at the bottom right	वहाँ ऐप चुनकर उसके बैनर बंद करें: नीचे दाईं ओर के बॉक्स
+Pick an area or a window, from any app	किसी भी ऐप से क्षेत्र या विंडो चुनें
+Pick the colours	रंग चुनें
+Pictures	चित्र
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	चित्र, ध्वनि, वीडियो, दस्तावेज़, आर्काइव और भी बहुत कुछ। नई फ़ाइल पुरानी के पास सहेजी जाती है।
+Pin to taskbar	टास्कबार पर पिन करें
+Pinned	पिन किए गए
+Pinned items are always kept	पिन किए गए आइटम हमेशा रखे जाते हैं
+Plain line	सादी रेखा
+Play	चलाएँ
+Play the videos as the screen saver	वीडियो को स्क्रीन सेवर के रूप में चलाएँ
+Player doesn't report progress	प्लेयर प्रगति की जानकारी नहीं देता
+Player to follow	पसंदीदा प्लेयर
+Point at the closed island, or click it	बंद आइलैंड पर पॉइंट करें, या उस पर क्लिक करें
+Point the phone's camera here	फ़ोन का कैमरा यहाँ करें
+Pointer gone	पॉइंटर हटा
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	पॉइंटर हटा: जब तक आप पॉइंटर को किनारे पर न ले जाएँ। विंडो अधिकतम: जब तक कोई विंडो स्क्रीन को भरे रहे।
+Popup time	पॉपअप समय
+Popups	पॉपअप
+Power	पावर
+Power and battery	पावर और बैटरी
+Power mode	पावर मोड
+Power plan	पावर प्लान
+Power plans	पावर प्लान
+Power supply	पावर सप्लाई
+Press Enter to save	सहेजने के लिए Enter दबाएँ
+Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
+Print Screen	Print Screen
+Printers	प्रिंटर
+Printers and scanners	प्रिंटर और स्कैनर
+Privacy and security	गोपनीयता और सुरक्षा
+Processor	प्रोसेसर
+Processor, at most	प्रोसेसर, अधिकतम
+Program updates	प्रोग्राम अपडेट
+Programs and Features	प्रोग्राम और सुविधाएँ
+Programs and scripts	प्रोग्राम और स्क्रिप्ट
+Programs that start with the PC by themselves	PC के साथ अपने-आप शुरू होने वाले प्रोग्राम
+Project	प्रोजेक्ट
+Project page	प्रोजेक्ट पेज
+Put back	वापस करें
+Put settings back	सेटिंग वापस करें
+Puts the PC to sleep	PC को स्लीप में डालता है
+Putting settings back	सेटिंग वापस हो रही हैं
+QR code	QR कोड
+Quick	तेज़
+Quick Controls	त्वरित नियंत्रण
+Quick clean-up	झटपट सफ़ाई
+Quick settings	त्वरित सेटिंग्स
+Quick settings button	त्वरित सेटिंग्स बटन
+Quietly; a program may close for a moment while it is updated	चुपचाप; अपडेट के दौरान कोई प्रोग्राम थोड़ी देर बंद हो सकता है
+Quit	बाहर निकलें
+Rain	बारिश
+Ready choices	तैयार विकल्प
+Ready to paste; each one is saved in your Screenshots folder too	पेस्ट के लिए तैयार; हर एक आपके Screenshots फ़ोल्डर में भी सहेजा जाता है
+Rebuild the search index	खोज इंडेक्स फिर बनाएँ
+Recent	हाल के
+Recording in the background is turned off; recording by hand still works	बैकग्राउंड रिकॉर्डिंग बंद होती है; हाथ से रिकॉर्डिंग चलती रहती है
+Recovery	पुनर्प्राप्ति
+Recycle Bin	रीसायकल बिन
+Red light from	लाल रोशनी यहाँ से
+Refresh rate	रिफ़्रेश दर
+Reliability history	विश्वसनीयता इतिहास
+Remind me monthly	हर महीने याद दिलाएँ
+Reminder	रिमाइंडर
+Remote Desktop	रिमोट डेस्कटॉप
+Remove	हटाएँ
+Remove Adareva	Adareva हटाएँ
+Remove Adareva from this PC?	इस PC से Adareva हटाएँ?
+Remove {}	{} हटाएँ
+Removed: {}.	हटाया गया: {}।
+Removing. Windows may ask for your permission…	हटाया जा रहा है। Windows आपकी अनुमति माँग सकता है…
+Repair	मरम्मत
+Repair disk errors at the next start	अगले स्टार्ट पर डिस्क त्रुटियाँ ठीक करें
+Repairs it if the same error keeps coming back; else leaves it alone	वही त्रुटि बार-बार आए तो ठीक करता है; नहीं तो छोड़ देता है
+Replaces damaged system files with good ones	ख़राब सिस्टम फ़ाइलों को सही फ़ाइलों से बदलता है
+Report a problem	समस्या बताएँ
+Reports	रिपोर्ट
+Reports only	केवल रिपोर्ट
+Reset	रीसेट करें
+Reset Windows Update	Windows Update रीसेट करें
+Reset the network settings	नेटवर्क सेटिंग रीसेट करें
+Reset the shader cache	शेडर कैश रीसेट करें
+Resets it if the Store doesn't open; then the Store opens	Store न खुले तो रीसेट करता है; फिर Store खुलता है
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	इसे खोलने के लिए स्क्रीन के ऊपर आइलैंड पर पॉइंटर रखें। यह Windows के साथ शुरू होता है; यह और बाकी सब इसकी सेटिंग्स में है।
+Restart	पुनः प्रारंभ करें
+Restart if needed	ज़रूरत हो तो पुनः प्रारंभ
+Restart…	पुनः प्रारंभ…
+Restore	पुनर्स्थापित करें
+Restore and restart	पुनर्स्थापित करके पुनः प्रारंभ करें
+Ribbon of light	रोशनी की पट्टी
+Right	दाएँ
+Right-click menus and submenus open at once; they look the same	राइट-क्लिक और उप-मेन्यू तुरंत खुलते हैं; दिखावट वही रहती है
+Right-click the island, then Settings	आइलैंड पर राइट-क्लिक करें, फिर सेटिंग्स
+Rose	गुलाबी
+Runs, but sends nothing	चल रहा है, पर कुछ नहीं भेजता
+Same as Windows	Windows के समान
+Save your open files, or call it off below.	अपनी खुली फ़ाइलें सहेजें, या नीचे रद्द करें।
+Save your open files, or call it off.	अपनी खुली फ़ाइलें सहेजें, या रद्द करें।
+Saved as {}	{} के रूप में सहेजा गया
+Saved just now	अभी सहेजा गया
+Saved {} ago	{} पहले सहेजा गया
+Saved. Anyone who has the file can read the notes in it.	सहेजा गया। जिसके पास यह फ़ाइल है, वह इसके नोट्स पढ़ सकता है।
+Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
+Scanned today	आज स्कैन हुआ
+Scanned yesterday	कल स्कैन हुआ
+Scanned {} days ago	{} दिन पहले स्कैन हुआ
+Screen	स्क्रीन
+Screen layout	स्क्रीन की व्यवस्था
+Screen time	स्क्रीन टाइम
+Screen {}	स्क्रीन {}
+Screens	स्क्रीन
+Screenshot	स्क्रीनशॉट
+Screenshot key	स्क्रीनशॉट कुंजी
+Screenshot taken	स्क्रीनशॉट लिया गया
+Scroll over the dock to turn the volume	वॉल्यूम बदलने के लिए डॉक पर स्क्रॉल करें
+Search	खोज
+Search & AI	खोज और AI
+Search has room for no more: hide one to add another.	खोज में और जगह नहीं है। नया असिस्टेंट जोड़ने के लिए पहले किसी असिस्टेंट को छिपाएँ।
+Search key	खोज कुंजी
+Search on the dock	डॉक पर खोज
+Search the web for “{}”	वेब पर “{}” खोजें
+Second screen only	केवल दूसरी स्क्रीन
+Secured	सुरक्षित
+See what others reported	देखें औरों ने क्या बताया
+Sends its readings	अपनी रीडिंग भेज रहा है
+Sensor screen	सेंसर स्क्रीन
+Set HWiNFO up	HWiNFO सेट करें
+Set up	सेट अप करें
+Setting up	सेट अप हो रहा है
+Settings	सेटिंग्स
+Settings and clipboard history live here	सेटिंग्स और क्लिपबोर्ड इतिहास यहाँ रहते हैं
+Settings error	सेटिंग्स त्रुटि
+Settings › Sensor screen › Set HWiNFO up	सेटिंग › सेंसर स्क्रीन › HWiNFO सेट करें
+Settings, notes, tasks and reminders in one file	सेटिंग्स, नोट्स, कार्य और रिमाइंडर एक ही फ़ाइल में
+Shape	आकृति
+Show Windows taskbar	Windows टास्कबार दिखाएँ
+Show Windows' taskbar	Windows का टास्कबार दिखाएँ
+Show desktop	डेस्कटॉप दिखाएँ
+Show hidden icons	छिपे हुए आइकन दिखाएँ
+Show it	फ़ोल्डर में दिखाएँ
+Show notch	नॉच दिखाएँ
+Show notifications	सूचनाएँ दिखाएँ
+Show the current line on the closed island while playing	प्ले करते समय बंद आइलैंड पर वर्तमान लाइन दिखाएं
+Show the file in its folder	फ़ाइल को उसके फ़ोल्डर में दिखाएँ
+Show the records	रिकॉर्ड देखें
+Show the result	परिणाम दिखाएँ
+Show tray icon	ट्रे आइकन दिखाएँ
+Show what Windows doesn't pop up	जो Windows नहीं दिखाता, वह दिखाएँ
+Showers	बौछारें
+Showing on {}	{} पर दिख रहा है
+Shown beside the time; Windows means your short date	समय के पास दिखती है; Windows यानी आपकी छोटी तारीख
+Shown when you have more than one; a click switches	एक से ज़्यादा कीबोर्ड भाषाएँ होने पर दिखता है। भाषा बदलने के लिए क्लिक करें
+Shows crashes and errors day by day	क्रैश और त्रुटियाँ दिन-ब-दिन दिखाता है
+Shows when it's muted or in use; a click opens its settings	माइक्रोफ़ोन म्यूट या इस्तेमाल में होने पर दिखता है। इसकी सेटिंग्स खोलने के लिए क्लिक करें
+Shut down	शट डाउन करें
+Side	किनारा
+Sign-in options	साइन-इन विकल्प
+Sign-ins, settings and games stay; what is open is skipped	साइन-इन, सेटिंग और गेम रहते हैं; जो खुला है छोड़ दिया जाता है
+Signs you out of every site; you have to sign in again	आपको हर साइट से साइन आउट करता है; फिर साइन इन करना होगा
+Size	आकार
+Sleep	स्लीप
+Snow	बर्फ़
+So that the cause of a crash can be found afterwards	ताकि बाद में क्रैश का कारण पता चल सके
+Solid when closed	बंद होने पर ठोस
+Some changes are completed when the PC restarts.	कुछ बदलाव PC के पुनः प्रारंभ होने पर पूरे होते हैं।
+Some changes need a restart.	कुछ बदलावों के लिए पुनः प्रारंभ ज़रूरी है।
+Some files are still in use: {}	कुछ फ़ाइलें अभी भी उपयोग में हैं: {}
+Something doesn't work? A form on the project's page takes it	कुछ काम नहीं कर रहा? प्रोजेक्ट के पेज पर इसके लिए फ़ॉर्म है
+Something else	कुछ और
+Something unexpected went wrong	कुछ अनपेक्षित गड़बड़ हुई
+Sound	ध्वनि
+Sound devices	साउंड डिवाइस
+Sound on the dock	डॉक पर ध्वनि
+Sound output	ध्वनि आउटपुट
+Sound wave	ध्वनि तरंग
+Space	अंतरिक्ष
+Space between an island dock and the screen edge	आइलैंड डॉक और स्क्रीन के किनारे के बीच की दूरी
+Speakers	स्पीकर
+Start	प्रारंभ
+Start HWiNFO	HWiNFO शुरू करें
+Start at the top and add below, or centred along the side	ऊपर से शुरू करें और नीचे जोड़ें, या किनारे के साथ केंद्र में रखें
+Start button	स्टार्ट बटन
+Start on the dock	डॉक पर Start
+Start settings	प्रारंभ सेटिंग्स
+Start with Windows	Windows के साथ प्रारंभ करें
+Started at {}, {} so far	{} पर शुरू, अब तक {}
+Startup and where the island shows	स्टार्टअप और आइलैंड कहाँ दिखे
+Startup apps	स्टार्टअप ऐप्स
+Stay on	चालू रखें
+Stays	बना रहे
+Step by step, for sound, network, printer and other problems	आवाज़, नेटवर्क, प्रिंटर और अन्य समस्याओं के लिए क़दम-दर-क़दम
+Sticky keys	स्टिकी कुंजियाँ
+Sticky keys aren't available	स्टिकी कुंजियाँ उपलब्ध नहीं हैं
+Stop	रोकें
+Stopped; the rest wasn't converted	रोका गया; बाकी कन्वर्ट नहीं हुए
+Stopping…	रुक रहा है…
+Storage	संग्रहण
+Storage Sense	स्टोरेज सेंस
+Storage Sense on	स्टोरेज सेंस चालू
+Subtitles	सबटाइटल
+Sunset	सूर्यास्त
+Switch on what you want. The rest stays out of the way.	जो चाहिए उसे चालू करें। बाकी रास्ते में नहीं आएगा।
+Synced lyrics	सिंक किए गए बोल
+System	सिस्टम
+System Restore	सिस्टम रिस्टोर
+System file repair (SFC)	सिस्टम फ़ाइल मरम्मत (SFC)
+System properties	सिस्टम गुण
+System repair	सिस्टम मरम्मत
+System sounds	सिस्टम ध्वनियाँ
+TRIM for an SSD; a hard disk is defragmented if it needs it	SSD के लिए TRIM; हार्ड डिस्क ज़रूरत पर डीफ़्रैग होती है
+Tables and data	तालिकाएँ और डेटा
+Tabs	टैब
+Takes the PC back to a restore point	PC को किसी रिस्टोर पॉइंट पर वापस ले जाता है
+Task Manager	कार्य प्रबंधक
+Task Manager order	कार्य प्रबंधक क्रम
+Taskbar	टास्कबार
+Taskbar settings	टास्कबार सेटिंग्स
+Tasks	कार्य
+Telemetry service	टेलीमेट्री सेवा
+Temperature	तापमान
+Temporary files	अस्थायी फ़ाइलें
+Temporary files, caches and old update files are deleted	अस्थायी फ़ाइलें, कैश और पुरानी अपडेट फ़ाइलें हटाई जाती हैं
+Tests the RAM; runs when the PC restarts	RAM जाँचता है; PC के पुनः प्रारंभ होने पर चलता है
+Text	टेक्स्ट
+Text size	टेक्स्ट आकार
+That PDF can't be read	वह PDF पढ़ा नहीं जा सकता
+That calendar is here already.	वह कैलेंडर पहले से यहाँ है।
+That device can only be connected from Windows' Bluetooth settings	वह डिवाइस केवल Windows की Bluetooth सेटिंग्स से कनेक्ट हो सकता है
+That didn't work	वह काम नहीं किया
+That file can't be read	वह फ़ाइल पढ़ी नहीं जा सकती
+That file has a password	उस फ़ाइल पर पासवर्ड है
+That file has no name	उस फ़ाइल का कोई नाम नहीं है
+That file is empty	वह फ़ाइल खाली है
+That folder can't be written to	उस फ़ोल्डर में लिखा नहीं जा सकता
+That isn't a calendar link: copy the link first, then press Paste link.	यह कैलेंडर लिंक नहीं है: पहले लिंक कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
+That kind of file can't be converted	इस प्रकार की फ़ाइल कन्वर्ट नहीं की जा सकती
+That link gives a web page, not a calendar: copy the secret (iCal) address.	वह लिंक कैलेंडर नहीं, वेब पेज देता है: गुप्त (iCal) पता कॉपी करें।
+That picture couldn't be written	वह चित्र लिखा नहीं जा सका
+That time is over	वह समय बीत चुका है
+The PC restarts in {}	PC {} में पुनः प्रारंभ होगा
+The PC shuts down in {}	PC {} में बंद होगा
+The PC went off, or the maintenance was ended from outside.	PC बंद हो गया, या रखरखाव बाहर से रोका गया।
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	PC बंद हो गया, या रखरखाव बाहर से रोका गया। आख़िरी काम: {}। आप इसे फिर शुरू कर सकते हैं; जो हो गया वह बना रहता है।
+The Windows logo in your accent colour, or in Windows' blue	Windows लोगो आपके एक्सेंट रंग में या Windows के नीले रंग में
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	ऐप का फ़ोल्डर ले जाया नहीं जा सका, इसलिए कुछ नहीं बदला। उसमें जो खुला है उसे बंद करें और फिर से कोशिश करें: {}
+The backup couldn't be restored. Nothing was changed.	बैकअप पुनर्स्थापित नहीं हो सका। कुछ भी नहीं बदला गया।
+The backup couldn't be saved.	बैकअप सहेजा नहीं जा सका।
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	बटन केवल वही चुनता है जो पैनल दिखाता है, इसलिए HWiNFO उससे ज़्यादा नहीं भेजता। पहले जैसा भी किया जा सकता है।
+The clipboard has no link or program path.	क्लिपबोर्ड में कोई लिंक या प्रोग्राम पाथ नहीं है।
+The converter couldn't be downloaded. Check the internet connection and try again.	कन्वर्टर डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।
+The converter couldn't be unpacked	कन्वर्टर को अनपैक नहीं किया जा सका
+The crash logs are read, and likely causes told	क्रैश लॉग पढ़े जाते हैं और संभावित कारण बताए जाते हैं
+The disk is checked again, and its repair planned for the next start	डिस्क फिर जाँची जाती है और मरम्मत अगले स्टार्ट के लिए तय होती है
+The dock sits in the middle of this edge	डॉक इस किनारे के बीच में रहता है
+The file couldn't be opened. Was it moved or deleted?	फ़ाइल नहीं खुल सकी। क्या उसे हटाया या कहीं और ले जाया गया?
+The first time, the converter is downloaded once: {} MB	पहली बार कन्वर्टर एक बार डाउनलोड होता है: {} MB
+The fix didn't start	सुधार शुरू नहीं हुआ
+The form opens with this and the program's latest records.	फ़ॉर्म इसके और प्रोग्राम के नवीनतम रिकॉर्ड के साथ खुलता है।
+The island	आइलैंड
+The island changes at once	आइलैंड तुरंत बदल जाता है
+The island in fullscreen	फ़ुल स्क्रीन में आइलैंड
+The island over maximised windows	अधिकतम विंडो पर आइलैंड
+The jobs that take longest	सबसे लंबे काम
+The keys, and a few things to try first	कुंजियाँ और पहले आज़माने लायक कुछ चीज़ें
+The language, the parts, the colours and the keys, one after another	भाषा, हिस्से, रंग और कुंजियाँ, एक के बाद एक
+The large island that opens under the pointer. It opens as you move this, to show what changes.	बड़ा आइलैंड, जो पॉइंटर के नीचे खुलता है। इसे खिसकाते ही वह खुलता है, ताकि बदलाव दिखे।
+The last full scan was broken off	पिछला पूरा स्कैन बीच में रुक गया
+The last ones show here	हाल के स्क्रीनशॉट यहाँ दिखेंगे
+The link didn't answer: check the internet connection, or copy it again.	लिंक ने जवाब नहीं दिया: इंटरनेट कनेक्शन जाँचें या इसे फिर से कॉपी करें।
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	रखरखाव शुरू नहीं हो सका (कोड {})। हो सकता है इस PC पर PowerShell अवरुद्ध हो।
+The maintenance didn't start	रखरखाव शुरू नहीं हुआ
+The maintenance ended before it began.	रखरखाव शुरू होने से पहले ही ख़त्म हो गया।
+The maintenance ended with an error	रखरखाव त्रुटि के साथ ख़त्म हुआ
+The maintenance is done	रखरखाव पूरा हुआ
+The maintenance is starting	रखरखाव शुरू हो रहा है
+The maintenance was broken off	रखरखाव बीच में रुक गया
+The maintenance was stopped	रखरखाव रोका गया
+The new file is saved beside the old one, which stays as it is	नई फ़ाइल पुरानी के पास सहेजी जाती है; पुरानी जस की तस रहती है
+The notch already shows the time when nothing is playing	कुछ न चलने पर नॉच पहले से समय दिखाता है
+The offline scan is under Scan options	ऑफ़लाइन स्कैन, स्कैन विकल्पों में है
+The old values are kept; one button puts them back	पुराने मान रखे जाते हैं; एक बटन उन्हें वापस लाता है
+The one playing	सक्रिय प्लेयर
+The panel opens with no code to type.	पैनल बिना कोड टाइप किए खुलता है।
+The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	स्क्रीन के ऊपर की पिल। इस पर पॉइंट करें: संगीत, कैलेंडर, नोट्स, खोज और बहुत कुछ।
+The previous Windows (Windows.old)	पिछला Windows (Windows.old)
+The processor stays at its quickest; uses a little more electricity	प्रोसेसर हमेशा सबसे तेज़ रहता है; थोड़ी ज़्यादा बिजली लेता है
+The same move of the mouse always goes the same distance	माउस की एक जैसी हरकत हमेशा एक जितनी दूरी तय करती है
+The saving one	किफ़ायती वाला
+The shelf is full	शेल्फ़ भर गया है
+The small island, as it rests at the top of the screen while music plays	छोटा आइलैंड, जो संगीत बजते समय स्क्रीन के ऊपर रहता है
+The strong one	तेज़ वाला
+The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
+The update is being fetched again	अपडेट फिर से लाया जा रहा है
+The video can't be read	वीडियो पढ़ा नहीं जा सकता
+The video couldn't be saved	वीडियो सहेजा नहीं जा सका
+The weather service didn't answer	मौसम सेवा ने जवाब नहीं दिया
+The window couldn't be opened.	विंडो खोली नहीं जा सकी।
+Their copies stay out of the history	इन ऐप से कॉपी की गई सामग्री इतिहास में नहीं दिखेगी।
+Theme	थीम
+Theme, shape and size of the island	आइलैंड की थीम, आकृति और आकार
+Themes	थीम
+Themes without an accent of their own use it, and follow when it changes	जिन थीम का अपना एक्सेंट नहीं है, वे इसे इस्तेमाल करती हैं और बदलने पर इसके साथ बदलती हैं
+There are no tables in that file	उस फ़ाइल में कोई तालिका नहीं है
+There is no room for the converter	कन्वर्टर के लिए जगह नहीं है
+There is no room for the pictures	चित्रों के लिए जगह नहीं है
+There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
+There is no sound in that file	उस फ़ाइल में कोई आवाज़ नहीं है
+There is no update	कोई अपडेट नहीं है
+There is no wallpaper of your own to go back to	वापस जाने के लिए आपका अपना कोई वॉलपेपर नहीं है
+There was no full maintenance yet	अभी तक पूरा रखरखाव नहीं हुआ
+These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
+They appear here once something reads them.	जैसे ही कुछ इन्हें पढ़ता है, ये यहाँ दिखते हैं।
+They aren't told again unless they happen again.	दोबारा न हों तो फिर नहीं बताए जाते।
+They begin below	नीचे से शुरू हों
+Thin line	पतली लाइन
+Thin line thickness	पतली लाइन की मोटाई
+This PC	यह PC
+This PC doesn't measure: {}.	यह PC नहीं मापता: {}।
+This PC has no winget	इस PC पर winget नहीं है
+This PC's temperatures, load and fans on a phone or tablet	इस PC का तापमान, लोड और पंखे फ़ोन या टैबलेट पर
+This file can't be made into that format	यह फ़ाइल उस फ़ॉर्मेट में नहीं बदली जा सकती
+This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
+This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
+This file isn't whole ({} names)	यह फ़ाइल पूरी नहीं है ({} नाम)
+This is Adareva {}	यह Adareva {} है
+This is no Adareva backup, or it is damaged.	यह Adareva का बैकअप नहीं है, या यह खराब है।
+This is the newest	यह नवीनतम है
+This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
+This replaces your settings, notes, tasks and reminders.	यह आपकी सेटिंग्स, नोट्स, कार्य और रिमाइंडर को बदल देगा।
+Thunderstorm	आँधी-तूफ़ान
+Time for a full maintenance	पूरे रखरखाव का समय
+Time for the monthly maintenance	मासिक रखरखाव का समय
+Time's up	समय समाप्त
+Timer	टाइमर
+To a wireless screen	वायरलेस स्क्रीन पर
+To drag out again anywhere	कहीं भी फिर से बाहर खींचने के लिए
+Today	आज
+Today {} to {}	आज {} से {}
+Today's	आज का
+Todo	कार्य सूची
+Tomorrow	कल
+Tools	टूल
+Top	ऊपर
+Touchpad	टचपैड
+Town or city	कस्बा या शहर
+Tray icons	ट्रे आइकन
+Troubleshoot	समस्या निवारण
+Troubleshooting	समस्या निवारण
+Try again	फिर से प्रयास करें
+Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
+Turn auto-hide off	स्वतः छिपाना बंद करें
+Turn auto-hide on	स्वतः छिपाना चालू करें
+Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
+Turns update services back on that were turned off, and sets the clock	बंद की गई अपडेट सेवाएँ फिर चालू करता है और घड़ी मिलाता है
+Type your town to see it here	यहाँ देखने के लिए अपना शहर लिखें
+Typing	टाइपिंग
+Ultimate Performance power plan	अल्टिमेट परफ़ॉर्मेंस पावर प्लान
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	“Publish a calendar” के नीचे, एक कैलेंडर और “Can view all details” चुनें, फिर Publish दबाएँ।
+Unknown title	अज्ञात शीर्षक
+Unpack	अनपैक करें
+Unpacking the archive	आर्काइव अनपैक हो रहा है
+Unpacking the converter	कन्वर्टर तैयार हो रहा है
+Unpin from taskbar	टास्कबार से अनपिन करें
+Unread badges	अपठित बैज
+Until {}	{} तक
+Untitled window	बिना शीर्षक की विंडो
+Up to 8 calendars can be followed.	अधिकतम 8 कैलेंडर फ़ॉलो किए जा सकते हैं।
+Update	अपडेट करें
+Update by itself	अपने आप अपडेट करें
+Update programs (winget)	प्रोग्राम अपडेट करें (winget)
+Update ready	अपडेट तैयार है
+Updated	अपडेट हो गया
+Updates	अपडेट
+Updates and security	अपडेट और सुरक्षा
+Updates: {}	अपडेट: {}
+Use Adareva's taskbar	Adareva का टास्कबार उपयोग करें
+User guide	उपयोग गाइड
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	रखरखाव के बदले मान जो पहले जैसे होंगे: {}। हटाई गई फ़ाइलें वापस नहीं आतीं
+Version	संस्करण
+Version {}	संस्करण {}
+Version {}. It is on this PC already	संस्करण {}. यह इस PC पर पहले से है
+Version {}. On this PC: {}	संस्करण {}. इस PC पर: {}
+Version {}. This PC has a newer one: {}	संस्करण {}. इस PC पर इससे नया है: {}
+Video	वीडियो
+Video wallpapers	वीडियो वॉलपेपर
+Video wallpapers can't be shown on this PC	इस PC पर वीडियो वॉलपेपर नहीं दिखाए जा सकते
+Video wallpapers can't be shown on this desktop	इस डेस्कटॉप पर वीडियो वॉलपेपर नहीं दिखाए जा सकते
+Videos	वीडियो
+Videos as wallpaper	वॉलपेपर के रूप में वीडियो
+Videos on the battery too	बैटरी पर भी वीडियो
+Videos on the desktop, on the lock screen and as the screen saver	डेस्कटॉप पर, लॉक स्क्रीन पर और स्क्रीन सेवर के रूप में वीडियो
+Violet	बैंगनी
+Virus & threat protection	वायरस और खतरे से सुरक्षा
+Virus scan	वायरस स्कैन
+Virus scan (all disks)	वायरस स्कैन (सभी डिस्क)
+Voice access	वॉइस एक्सेस
+Volume	वॉल्यूम
+Volume mixer	वॉल्यूम मिक्सर
+Volume with the wheel	व्हील से वॉल्यूम
+Volume, Wi-Fi and more in one click	वॉल्यूम, Wi-Fi और बहुत कुछ एक क्लिक में
+Wait for this one first	पहले इसके पूरा होने की प्रतीक्षा करें
+Wallpaper	वॉलपेपर
+Wallpapers	वॉलपेपर
+Warnings	चेतावनियाँ
+Warnings: {}	चेतावनियाँ: {}
+Wavy line	लहराती रेखा
+Weather	मौसम
+Web results in Start	स्टार्ट में वेब परिणाम
+Web results in Start's search too; Xbox and Game Pass aren't affected	स्टार्ट की खोज के वेब परिणाम भी; Xbox और Game Pass पर असर नहीं
+Website	वेबसाइट
+Weekday	वार
+Welcome to Adareva	Adareva में आपका स्वागत है
+What drops down from the island	आइलैंड से क्या नीचे आता है
+What fills the disk, Storage Sense	डिस्क किससे भरी है, स्टोरेज सेंस
+What goes along	साथ क्या जाता है
+What goes back	क्या वापस होगा
+What is in it is deleted for good	इसमें जो है हमेशा के लिए हट जाता है
+What the closed island shows	बंद आइलैंड क्या दिखाता है
+What will be done is written under each. Windows asks for an administrator's permission once.	क्या होगा, हर एक के नीचे लिखा है। Windows एक बार एडमिनिस्ट्रेटर की अनुमति माँगता है।
+What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
+Whatever you start shows up here	आप जो भी चलाएँगे, वह यहाँ दिखेगा
+When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
+When nothing is playing	जब कुछ नहीं चल रहा हो
+When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
+When the dock hides	डॉक कब छिपे
+Where Adareva goes	Adareva कहाँ इंस्टॉल हो
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	जहाँ पट्टियाँ भर जाती हैं और रोशनी बदलती है। स्लेटी संख्याएँ अपने आप मिलीं और ख़ाली होने पर वही रहती हैं। पावर सप्लाई की संख्या कोई प्रोग्राम नहीं पढ़ सकता: वह उसके लेबल पर है।
+Where the island is. On every screen, it opens on the one you point at.	आइलैंड कहाँ रहे। हर स्क्रीन पर, यह उसी पर खुलता है जिस पर आप पॉइंट करते हैं।
+Where things are kept, and the version	चीज़ें कहाँ रखी हैं, और संस्करण
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	चीनी, जापानी या कोरियाई कीबोर्ड अपने अक्षर लिख रहा है या अंग्रेज़ी
+Whether the router, DNS and the web work	राउटर, DNS और वेब काम कर रहे हैं या नहीं
+Which assistants Search shows above its field	खोज अपने बॉक्स के ऊपर कौन से असिस्टेंट दिखाती है
+Which one?	इनमें से कौन-सा?
+Which tabs the open island has, and their keys	खुले आइलैंड में कौन-से टैब हों, और उनकी कुंजियाँ
+While a game or a video fills its screen	जब कोई गेम या वीडियो उसकी स्क्रीन भर दे
+While music plays	संगीत चलते समय
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	जब कुछ नहीं बजता, संगीत टैब में आपके प्लेयर खोलने वाले बटन होते हैं: इसके चालू होने पर केवल उनके आइकन। कुछ बजते समय वे वहाँ नहीं होते।
+While something plays	कुछ चलने के दौरान
+While the island is on one screen, the others show the time at the top	आइलैंड एक स्क्रीन पर हो, तो बाकी ऊपर समय दिखाती हैं
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi बंद है
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi या केबल कनेक्शन की गति देखने के लिए क्लिक करें
+Widgets	विजेट
+Window maximised	विंडो अधिकतम
+Windows	Windows
+Windows Firewall keeps other devices out.	Windows फ़ायरवॉल दूसरे डिवाइस को अंदर नहीं आने देता।
+Windows Security	Windows सुरक्षा
+Windows Update	Windows अपडेट
+Windows Update check	Windows Update जाँच
+Windows Update is reset; a restart is needed afterwards	Windows Update रीसेट होता है; बाद में पुनः प्रारंभ करना होगा
+Windows Update repair	Windows Update मरम्मत
+Windows Update's download cache	Windows Update का डाउनलोड कैश
+Windows Update's optional updates	Windows Update के वैकल्पिक अपडेट
+Windows accent colour	Windows का एक्सेंट रंग
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows एडमिनिस्ट्रेटर की अनुमति माँग रहा है। हाँ पर रखरखाव शुरू होता है; नहीं पर कुछ नहीं होता।
+Windows asks for permission	Windows अनुमति माँग रहा है
+Windows asks for permission: say Yes.	Windows अनुमति माँग रहा है: हाँ कहें।
+Windows asks for your PIN or password when you come back	लौटने पर Windows आपका PIN या पासवर्ड पूछता है
+Windows asks for your permission once	Windows एक बार आपकी अनुमति माँगता है
+Windows asks once; Adareva then restarts	Windows एक बार पूछता है; फिर Adareva पुनः प्रारंभ होता है
+Windows behind don't show through; music colours still do	पीछे की विंडो नहीं झलकतीं; संगीत के रंग फिर भी दिखते हैं
+Windows blocked a part of the converter	Windows ने कन्वर्टर के एक हिस्से को रोक दिया
+Windows blue	Windows नीला
+Windows can't read that picture	Windows वह चित्र नहीं पढ़ सकता
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows यह वीडियो नहीं पढ़ सकता, FFmpeg पढ़ सकता है। इसे इंस्टॉल करने के लिए यहाँ दबाएँ (एक बार, लगभग 100 MB)
+Windows couldn't join {}	Windows {} से कनेक्ट नहीं हो सका
+Windows couldn't list Wi-Fi networks	Windows Wi-Fi नेटवर्क की सूची नहीं बना सका
+Windows couldn't make the video smaller	Windows वीडियो को छोटा नहीं कर सका
+Windows couldn't play this video	Windows यह वीडियो नहीं चला सका
+Windows couldn't start the maintenance.	Windows रखरखाव शुरू नहीं कर सका।
+Windows couldn't start the maintenance: {}	Windows रखरखाव शुरू नहीं कर सका: {}
+Windows couldn't switch the display mode	Windows डिस्प्ले मोड नहीं बदल सका
+Windows didn't allow it just now	Windows ने अभी इसकी अनुमति नहीं दी
+Windows didn't change the mobile hotspot	Windows ने मोबाइल हॉटस्पॉट नहीं बदला
+Windows didn't take the certificate	Windows ने प्रमाणपत्र स्वीकार नहीं किया
+Windows didn't take the picture	Windows ने चित्र स्वीकार नहीं किया
+Windows didn't turn {} on	Windows ने {} चालू नहीं किया
+Windows features	Windows सुविधाएँ
+Windows go under the dock	विंडो डॉक के नीचे तक जाएँ
+Windows has no support for this file's format	Windows इस फ़ाइल के फ़ॉर्मेट का समर्थन नहीं करता
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows को आपके Bluetooth डिवाइस नहीं मिले। अगर उसका अपना Bluetooth पेज भी खोजता रहता है, तो Windows समस्या का पता लगा सकता है।
+Windows image repair (DISM)	Windows इमेज मरम्मत (DISM)
+Windows kept {} on	Windows ने {} चालू रखा
+Windows notifications in the island	आइलैंड में Windows सूचनाएँ
+Windows refused the change	Windows ने बदलाव अस्वीकार किया
+Windows refused the change ({})	Windows ने बदलाव अस्वीकार किया ({})
+Windows services and clock	Windows सेवाएँ और घड़ी
+Windows settings	Windows सेटिंग्स
+Windows starts it when the PC is idle: each screen's video, with the clock on top	PC के खाली रहने पर Windows इसे शुरू करता है: हर स्क्रीन का वीडियो, ऊपर घड़ी के साथ
+Windows tool	Windows टूल
+Windows troubleshooters	Windows समस्या निवारक
+Windows' disk	Windows की डिस्क
+Windows' folder wasn't found	Windows का फ़ोल्डर नहीं मिला
+Windows' notification settings	Windows की सूचना सेटिंग्स
+Windows' own repair tools	Windows के अपने मरम्मत टूल
+Windows' own tool; leaves the Downloads folder alone	Windows का अपना टूल; डाउनलोड फ़ोल्डर को नहीं छूता
+Windows' picture support is missing	Windows में चित्र समर्थन नहीं है
+Windows' search isn't running, so files are left out	Windows खोज नहीं चल रही, इसलिए फ़ाइलें छोड़ दी गई हैं
+Wired	केबल
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	USB डीबगिंग चालू होने पर पैनल फ़ोन पर अपने-आप खुलता है और उसकी स्क्रीन चालू रहती है
+With Yes it starts.	हाँ पर यह शुरू होता है।
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	इसके बिना पैनल वही दिखाता है जो Windows बताता है। यह प्रोसेसर का तापमान, पंखे, वोल्टेज और फ़्रेम दर जोड़ता है।
+Without it you can't go back to the earlier version of Windows	इसके बिना Windows के पिछले संस्करण पर नहीं लौट सकते
+Without it, right-click the island for Settings and Quit	इसके बिना, सेटिंग्स और बंद करने के लिए आइलैंड पर राइट-क्लिक करें
+Without it, the strip lights up only under the pointer	इसके बिना पट्टी सिर्फ़ पॉइंटर के नीचे चमकती है
+Without the mouse or the keyboard	माउस या कीबोर्ड के बिना
+Working on it…	काम चल रहा है…
+Write something down…	कुछ लिखें…
+Write the report	रिपोर्ट लिखें
+W{}	सप्ताह {}
+Yellow light from	पीली रोशनी यहाँ से
+Yes, restart now	हाँ, अभी पुनः प्रारंभ करें
+Yesterday	बीता कल
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	आप यह विंडो बंद कर सकते हैं, रखरखाव चलता रहेगा। आइलैंड का रखरखाव टैब इसकी स्थिति दिखाता है।
+You're all caught up	आपने सब देख लिया
+Your calendars	आपके कैलेंडर
+Your info	आपकी जानकारी
+Your name, the PC's name, network addresses and the names of your files are left out.	आपका नाम, पीसी का नाम, नेटवर्क पते और आपकी फ़ाइलों के नाम हटा दिए जाते हैं।
+Your {} minute timer	आपका {} मिनट का टाइमर
+Yours	आपका
+at most {} min	अधिकतम {} मिनट
+ffmpeg couldn't make the video smaller	ffmpeg वीडियो को छोटा नहीं कर सका
+min	मिनट
+needs one more download	एक और डाउनलोड चाहिए
+no room for it on the panel	पैनल पर इसके लिए जगह नहीं
+none	कोई नहीं
+not on this PC yet	अभी इस PC पर नहीं
+now	अभी
+permission wasn't given	अनुमति नहीं दी गई
+since {}	{} से
+suggestions	सुझाव
+telemetry	टेलीमेट्री
+there is no app to update	अपडेट करने के लिए कोई ऐप नहीं
+took {}	{} लगे
+under 1 min	1 मिनट से कम
+up to {} W	{} W तक
+web results	वेब परिणाम
+winget couldn't install it ({}). Is there an internet connection?	winget इसे इंस्टॉल नहीं कर सका ({})। क्या इंटरनेट कनेक्शन है?
+{} GB	{} GB
+{} GB memory	{} GB मेमोरी
+{} GB/s	{} GB/s
+{} KB/s	{} KB/s
+{} MB	{} MB
+{} MB/s	{} MB/s
+{} PDFs	{} PDF
+{} a day	{} प्रतिदिन
+{} bytes	{} बाइट
+{} couldn't be downloaded. Check the internet connection and try again.	{} डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	{} को हटाया नहीं जा सका; इसे Windows सेटिंग्स में इंस्टॉल किए गए ऐप्स से हटाया जा सकता है।
+{} days	{} दिन
+{} days ago	{} दिन पहले
+{} documents	{} दस्तावेज़
+{} done	{} पूरे
+{} events	{} इवेंट
+{} files	{} फ़ाइलें
+{} files saved	{} फ़ाइलें सहेजी गईं
+{} free	{} खाली
+{} freed	{} ख़ाली हुए
+{} h	{} घं.
+{} h {} min	{} घं. {} मिनट
+{} is done	{} पूरा हुआ
+{} is needed for it	इसके लिए {} चाहिए
+{} is out of range	{} रेंज से बाहर है
+{} is ready	{} तैयार है
+{} is running	{} चल रहा है
+{} is still there: permission wasn't given.	{} अब भी मौजूद है: अनुमति नहीं दी गई।
+{} is taken by another app. Pick other keys in Settings.	{} किसी दूसरे ऐप द्वारा उपयोग में है। सेटिंग्स में दूसरी कुंजियाँ चुनें।
+{} items, {}	{} आइटम, {}
+{} min	{} मिनट
+{} min – {} h	{} मिनट – {} घंटे
+{} months	{} महीने
+{} months ago	{} महीने पहले
+{} more, scroll here	{} और, यहाँ स्क्रॉल करें
+{} needs {}	{} के लिए {} चाहिए
+{} of {}	{} / {}
+{} of {} GB	{1} GB का {0}
+{} pictures	{} चित्र
+{} presentations	{} प्रस्तुतियाँ
+{} rpm	{} rpm
+{} sound files	{} ध्वनि फ़ाइलें
+{} spreadsheets	{} स्प्रेडशीट
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO से {} मान आ रहे हैं, Adareva ने चुने हैं। यह Windows के साथ खुद खुलता है।
+{} videos	{} वीडियो
+{} — {} windows	{} — {} विंडो
+{}, and 1–4 h for the virus scan	{}, और वायरस स्कैन के लिए 1–4 घंटे
+{}, feels like {}	{}, महसूस होता है {}
+{}: Settings › Data & about	{}: सेटिंग्स › डेटा और परिचय
+{}; the last one was broken off	{}; पिछला बीच में रुक गया
+{}d	{}दि
+{}h	{}घं
+{}m	{}मि

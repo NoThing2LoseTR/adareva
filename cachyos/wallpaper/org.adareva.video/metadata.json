@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "NoThing2LoseTR"
+            }
+        ],
+        "Description": "Video on the desktop and the lock screen: each screen plays its own, and it pauses when a window covers it.",
+        "Description[tr]": "Masaüstünde ve kilit ekranında video: her ekranda kendi videosu, pencere kaplayınca durur.",
+        "Icon": "video-x-generic",
+        "Id": "org.adareva.video",
+        "License": "MIT",
+        "Name": "Adareva Video",
+        "Name[tr]": "Adareva Video",
+        "Version": "0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

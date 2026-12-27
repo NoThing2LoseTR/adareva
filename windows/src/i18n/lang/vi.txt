@@ -1,0 +1,1310 @@
++{} background	+{} chạy nền
++{} more	+{} nữa
+0 min	0 phút
+1 event	1 sự kiện
+1 item, {}	1 mục, {}
+1–4 h, depending on how full the disks are	1–4 giờ, tùy ổ đĩa đầy đến đâu
+7 days	7 ngày
+A disk shared with Linux may be damaged while it is on	Khi đang bật, ổ đĩa dùng chung với Linux có thể bị hỏng
+A few GB	Vài GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Một khung hình từ video, vì Windows không phát video ở đó. Ảnh của riêng bạn trở lại khi tắt mục này.
+A graphics card for each game, Auto HDR	Chọn card đồ họa cho từng trò chơi, Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	Đang bảo trì. Nếu Hủy, việc này vẫn tiếp tục; bạn có thể khởi động lại khi xong.
+A new device is asked for a code. It then stands here and on the island.	Thiết bị mới sẽ được hỏi mã. Mã khi đó hiện ở đây và trên island.
+A new device sees the sensor screen	Một thiết bị mới đang xem màn hình cảm biến
+A note before events	Nhắc nhở trước sự kiện
+A restart is needed	Cần khởi động lại
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	Đường mỏng không bao giờ che các thẻ. Hoặc cửa sổ bắt đầu bên dưới island và dải bên cạnh để trống.
+A thin strip at the end of the dock	Một dải mỏng ở cuối dock
+AI	AI
+AI apps on this PC, a website, or any program	Ứng dụng AI trên máy này, một trang web hoặc bất kỳ chương trình nào
+About this PC	Thông tin về PC này
+Accent colour	Màu nhấn
+Accessibility	Hỗ trợ tiếp cận
+Activation	Kích hoạt
+Adareva Maintenance	Bảo trì Adareva
+Adareva Settings	Cài đặt Adareva
+Adareva Setup	Trình cài đặt Adareva
+Adareva can fix one of them	Adareva có thể sửa một mục
+Adareva can fix {} of them	Adareva có thể sửa {} mục
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva đang tải bộ chuyển đổi trong nền, chỉ lần này ({} MB).
+Adareva is removed	Adareva đã được gỡ
+Adareva is still in use: {}	Adareva vẫn đang được sử dụng: {}
+Adareva is still running and couldn't be closed: {}	Adareva vẫn đang chạy và không thể đóng: {}
+Adareva isn't in that folder any more	Adareva không còn ở trong thư mục đó nữa
+Adareva needs Windows 11.	Adareva cần Windows 11.
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva phát hình nền video của bạn ở đây. Chọn chúng trên đảo, trong Hình nền › Video; phần còn lại nằm trong Cài đặt của Adareva › Chung.
+Adareva {} didn't work here. The version before it is back.	Adareva {} không chạy được trên máy này. Phiên bản trước đã trở lại.
+Adareva {} is running	Adareva {} đang chạy
+Adareva's controls on the island, or Windows' quick settings	Các điều khiển của Adareva trên island, hoặc cài đặt nhanh của Windows
+Adareva's own dock	Dock riêng của Adareva
+Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
+Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
+Add a time, like 6pm or tomorrow	Thêm giờ, ví dụ 6pm hoặc “tomorrow”
+Add an app	Thêm ứng dụng
+Add your own	Thêm của bạn
+Addresses	Địa chỉ
+Ads and suggestions	Quảng cáo và gợi ý
+Ads, suggestions and telemetry off	Tắt quảng cáo, gợi ý và đo từ xa
+Advertising ID	ID quảng cáo
+Advice	Lời khuyên
+Advice: {}	Lời khuyên: {}
+After the first one	Sau lần đầu tiên
+Afterwards:	Khi xong:
+Airplane mode	Chế độ máy bay
+All	Tất cả
+All apps	Tất cả ứng dụng
+All day	Cả ngày
+All files	Tất cả tệp
+All off	Đã tắt hết
+All set	Đã sẵn sàng
+All up to date	Tất cả đều mới nhất
+All {}	Tất cả ({})
+Allow USB debugging on the phone's screen	Hãy cho phép gỡ lỗi USB trên màn hình điện thoại
+Allow it in Windows Settings › Privacy & security › Notifications	Cho phép trong Cài đặt Windows › Quyền riêng tư & bảo mật › Thông báo
+Alt+Space	Alt+Space
+Alt+`	Alt+`
+Always	Luôn luôn
+An earlier version of the maintenance tool had turned them off	Phiên bản cũ của công cụ bảo trì đã tắt chúng
+An update is waiting	Có bản cập nhật đang chờ
+Animation speed	Tốc độ hoạt ảnh
+Anime	Anime
+Another format	Định dạng khác
+App	Ứng dụng
+App buttons without names	Nút ứng dụng không có tên
+App, file, setting or sum (e.g. 12*7+3)	Ứng dụng, tệp, cài đặt hoặc phép tính (vd. 12*7+3)
+Appearance	Giao diện
+Apps	Ứng dụng
+Apps not kept	Ứng dụng bị loại trừ
+Apps on each screen	Ứng dụng trên mỗi màn hình
+Apps show up here once they play something.	Ứng dụng sẽ hiện ở đây khi phát gì đó.
+Apps, Windows settings and your files, by name	Ứng dụng, cài đặt Windows và tệp của bạn, theo tên
+Archives	Tệp nén
+Area	Vùng
+As Windows ({})	Giống Windows ({})
+As it is	Như cũ
+As it was before	Như trước đây
+As the panel shows them. An empty field keeps the name that was found.	Như bảng hiển thị. Để trống thì giữ tên tìm được.
+Assistants	Trợ lý
+Auto	Tự động
+Automatic	Tự động
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Tự động để card mạnh ngủ. Tiết kiệm: {}. Mạnh: {}.
+Back	Quay lại
+Background	Nền
+Backup	Bản sao lưu
+Battery opens	Nhấp vào pin để mở
+Begin	Bắt đầu
+Behaviour	Hành vi
+Best performance when plugged in	Hiệu suất tốt nhất khi cắm điện
+Better restart first	Nên khởi động lại trước
+Between the floating island and the screen's edge	Giữa island nổi và cạnh màn hình
+Black	Đen
+Blue screen dumps	Bản ghi màn hình xanh
+Blue screen dumps on	Bật bản ghi màn hình xanh
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth & thiết bị
+Bluetooth devices	Thiết bị Bluetooth
+Bluetooth devices disconnecting	Thiết bị Bluetooth ngắt kết nối
+Bluetooth is off	Bluetooth đang tắt
+Bottom	Dưới
+Brightness	Độ sáng
+Brightness can't be changed on this screen	Không thể đổi độ sáng trên màn hình này
+Bring back	Đưa trở lại
+Bring back transparency and animations	Đưa trở lại độ trong suốt và hoạt ảnh
+Broken off	Bị ngắt giữa chừng
+Browser	Trình duyệt
+Browser caches	Bộ nhớ đệm trình duyệt
+Browser cookies	Cookie trình duyệt
+Built-in screen	Màn hình tích hợp
+Busy	Bận
+By USB or Wi-Fi, laid out by itself for what this PC has	Qua USB hoặc Wi-Fi, tự sắp xếp theo những gì PC này có
+Calendar	Lịch
+Call it off, stay on	Hủy, để máy bật
+Calling it off…	Đang hủy…
+Calm	Êm dịu
+Camera	Máy ảnh
+Can't be read	Không đọc được
+Cancel	Hủy
+Caps Lock	Caps Lock
+Cast	Truyền
+Centred	Căn giữa
+Change	Đổi
+Change anything later	Thay đổi sau này
+Changing…	Đang đổi…
+Check for updates	Kiểm tra cập nhật
+Checking the link…	Đang kiểm tra liên kết…
+Checks the file system; you can use the PC meanwhile	Kiểm tra hệ thống tệp; bạn vẫn dùng PC được trong lúc đó
+Choose a file	Chọn tệp
+Choose a video	Chọn video
+Choose files	Chọn tệp
+Choose one only if you have that problem	Chỉ chọn khi bạn gặp vấn đề đó
+Choose the parts	Chọn các phần
+Choosing the values the panel shows…	Đang chọn các giá trị bảng hiển thị…
+Chosen jobs	Việc đã chọn
+City	Thành phố
+Clean-up	Dọn dẹp
+Cleaning, repairs, settings and a virus scan, chosen in a window	Dọn dẹp, sửa chữa, cài đặt và quét vi-rút, chọn trong một cửa sổ
+Clear	Xóa
+Clear all	Xóa tất cả
+Clear all?	Xóa tất cả?
+Clear sky	Trời quang
+Clear the print queue	Xóa hàng đợi in
+Clear unpinned?	Xóa các mục chưa ghim?
+Clear?	Xóa?
+Clears temporary files by itself once a month	Tự xóa tệp tạm thời mỗi tháng một lần
+Click	Nhấp
+Click one to show or hide it in Search	Nhấp vào một mục để hiện hoặc ẩn trong Tìm kiếm
+Click to add	Nhấp để thêm
+Clicking an item also pastes it where you were typing	Nhấp vào một mục cũng sẽ dán nó vào nơi bạn đang gõ
+Clipboard	Bảng nhớ tạm
+Clipboard history	Lịch sử bảng nhớ tạm
+Clipboard history, screenshots and wallpapers	Lịch sử bảng nhớ tạm, ảnh chụp màn hình và hình nền
+Clipboard settings	Cài đặt bảng nhớ tạm
+Clock	Đồng hồ
+Clock on the dock	Đồng hồ trên dock
+Clock on the other screens	Đồng hồ trên các màn hình khác
+Clock size	Kích thước đồng hồ
+Clock while music plays	Đồng hồ khi đang phát nhạc
+Close	Đóng
+Close after leaving	Đóng sau khi rời đi
+Close all windows	Đóng tất cả cửa sổ
+Close window	Đóng cửa sổ
+Closed	Đã đóng
+Closed by mistake	Lần gặp sự cố gần nhất
+Closed corners	Góc khi đóng
+Closed height	Chiều cao khi đóng
+Closed width	Chiều rộng khi đóng
+Closing…	Đang đóng…
+Cloudy	Nhiều mây
+Code for the new device:	Mã cho thiết bị mới:
+Code for the sensor screen	Mã cho màn hình cảm biến
+Color filters	Bộ lọc màu
+Colors	Màu sắc
+Colours of the island	Màu sắc của island
+Connect	Kết nối
+Connected	Đã kết nối
+Connected, secured	Đã kết nối, có bảo mật
+Constant recording in the background is turned off too	Cũng tắt việc ghi liên tục trong nền
+Convert	Chuyển đổi
+Convert a file	Chuyển đổi tệp
+Converted	Đã chuyển đổi
+Converting: {}	Đang chuyển đổi: {}
+Copied	Đã sao chép
+Copied, and kept in the Files tab	Đã sao chép và lưu trong tab Tệp
+Copy	Sao chép
+Copy screenshots	Sao chép ảnh chụp màn hình
+Copy text, links, pictures or files and they show up here	Sao chép văn bản, liên kết, ảnh hoặc tệp và chúng sẽ hiện ở đây
+Copy the ICS link, then press Paste link.	Sao chép liên kết ICS, rồi nhấn Dán liên kết.
+Copy the link, then press Paste link.	Sao chép liên kết, rồi nhấn Dán liên kết.
+Copy “Secret address in iCal format”, then press Paste link.	Sao chép “Địa chỉ bí mật ở định dạng iCal” (“Secret address in iCal format”), rồi nhấn Dán liên kết.
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	Cách ly lõi; phần chống gian lận của các trò chơi như Battlefield 6 cần nó
+Couldn't be opened	Không thể mở
+Couldn't find out how many	Không biết được có bao nhiêu
+Couldn't keep a copy of your own wallpaper, so nothing was changed	Không thể lưu bản sao hình nền của bạn nên chưa có gì thay đổi
+Couldn't save the picture	Không thể lưu ảnh
+Couldn't save the picture: {}	Không thể lưu ảnh: {}
+Counts an app's new notifications on its icon	Hiện số thông báo mới của ứng dụng trên biểu tượng của nó
+Cover	Ảnh bìa
+Cover and title	Ảnh bìa và tên bài
+Crash analysis	Phân tích sự cố
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Ctrl+Space	Ctrl+Space
+DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation cần nó; phải khởi động lại
+DNS and icon caches	Bộ nhớ đệm DNS và biểu tượng
+Daily	Hằng ngày
+Data & about	Dữ liệu và thông tin ứng dụng
+Data folder	Thư mục dữ liệu
+Data usage	Mức sử dụng dữ liệu
+Date and time	Ngày & giờ
+Date on the island's clock	Ngày trên đồng hồ của island
+Day and month	Ngày và tháng
+Default apps	Ứng dụng mặc định
+Delete all	Xóa tất cả
+Delete it?	Xóa mục này?
+Delete settings and history too	Xóa cả cài đặt và lịch sử
+Deletes old versions that are no longer needed; frees space	Xóa các phiên bản cũ không còn cần; giải phóng dung lượng
+Desktop PCs only	Chỉ máy tính để bàn
+Device Manager	Trình quản lý thiết bị
+Devices on Wi-Fi	Thiết bị trên Wi-Fi
+Disconnect	Ngắt kết nối
+Disconnected	Đã ngắt kết nối
+Disk	Đĩa
+Disk Cleanup	Dọn dẹp ổ đĩa
+Disk Management	Quản lý ổ đĩa
+Disk check (CHKDSK)	Kiểm tra ổ đĩa (CHKDSK)
+Disks	Ổ đĩa
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	Ổ đĩa, nhiệt độ, bộ nhớ, trình điều khiển, chương trình khởi động; BIOS mới hơn chỉ được báo
+Display	Hiển thị
+Do not disturb	Không làm phiền
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	Bạn thấy cùng một thông báo hai lần? Tắt biểu ngữ của ứng dụng đó trong Windows và bật mục này: khi đó chỉ island hiện nó.
+Dock	Dock
+Documents	Tài liệu
+Done	Đã làm
+Done: {}	Đã làm: {}
+Down and up beside the icon, every second	Tốc độ tải xuống và tải lên cạnh biểu tượng được cập nhật mỗi giây
+Download and convert	Tải về và chuyển đổi
+Drag all	Kéo tất cả
+Drag files over the island to keep them here, then drag them out anywhere	Kéo tệp lên island để giữ chúng ở đây, rồi kéo ra lại ở bất cứ đâu
+Drag it onto the island and pick a format	Kéo tệp vào đảo rồi chọn định dạng
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Kéo chọn một vùng, hoặc nhấp vào cửa sổ  ·  Enter chụp toàn bộ  ·  Esc
+Drive optimisation	Tối ưu hóa ổ đĩa
+Drive {}	Ổ đĩa {}
+Driver updates	Cập nhật trình điều khiển
+Drives	Ổ đĩa
+Drizzle	Mưa phùn
+Drop files here	Thả tệp vào đây
+Drop it on what it should become	Thả vào định dạng bạn muốn
+Dumps are turned on, so that the cause of a crash can be found afterwards	Bật bản ghi để sau này tìm được nguyên nhân sự cố
+Duplicate	Lặp lại
+Dynamic Island and dock	Dynamic Island và dock
+E-books	Sách điện tử
+Each app's volume is in Adareva's Quick Controls	Âm lượng từng ứng dụng có trong Điều khiển nhanh của Adareva
+Each gives a code once that only this PC shows. All of them can only look.	Mỗi thiết bị nhập một lần mã chỉ hiện trên PC này. Tất cả chỉ có thể xem.
+Earlier reports	Báo cáo trước đây
+Empty	Trống
+Empty pill	Dạng con nhộng trống
+End	Kết thúc
+End task	Kết thúc tác vụ
+Energy saver	Trình tiết kiệm năng lượng
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter để mở  ·  Ctrl+Enter hiện thư mục  ·  Esc để đóng
+Environment variables	Biến môi trường
+Equaliser	Bộ cân bằng âm
+Events from the calendars you use	Sự kiện từ các lịch bạn dùng
+Every part of Adareva with pictures and arrows. It opens as a PDF	Mọi phần của Adareva với hình ảnh và mũi tên. Mở dưới dạng PDF
+Every screen	Mọi màn hình
+Export	Xuất
+Extend	Mở rộng
+Fans	Quạt
+Fast Startup	Khởi động nhanh
+Fast Startup is turned off	Khởi động nhanh được tắt
+Fast Startup off	Tắt khởi động nhanh
+Fetched from LRCLIB using only the song title and artist	Lấy từ LRCLIB chỉ bằng tên bài hát và nghệ sĩ
+Fetches damaged parts of Windows anew from the internet	Tải lại từ internet những phần Windows bị hỏng
+File shelf	Ngăn tệp
+Files	Tệp
+Files left over from installed updates	Tệp còn sót lại từ các bản cập nhật đã cài
+Files that can be converted	Tệp có thể chuyển đổi
+Files to convert	Tệp cần chuyển đổi
+Find an app	Tìm ứng dụng
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Tìm “Calendar Subscription URL” (hoặc “Project calendar feed” của một dự án).
+Finish	Xong
+First steps	Các bước đầu tiên
+Fit	Vừa khít
+Fitted to its apps, or along the whole edge like Windows' taskbar	Vừa với các ứng dụng, hoặc trải dài cả cạnh như thanh tác vụ của Windows
+Fix	Sửa
+Fix all	Sửa tất cả
+Fixed	Đã sửa
+Fixes	Các mục sửa
+Floating	Nổi
+Fog	Sương mù
+Folder	Thư mục
+Folder with 1 item	Thư mục có 1 mục
+Folder with 10,000 items or more	Thư mục có từ 10.000 mục trở lên
+Folder with {} items	Thư mục có {} mục
+Follow mouse	Theo chuột
+Fonts	Phông chữ
+For one device, {} more	Cho một thiết bị, còn {}
+For print jobs that are stuck	Cho các lệnh in bị kẹt
+For sites that don't open and icons that look wrong	Cho các trang không mở được và biểu tượng hiển thị sai
+For the weather in the Widgets tab	Dùng để xem thời tiết trong tab Tiện ích
+For {} on Wi-Fi	Cho {} trên Wi-Fi
+Force end	Buộc kết thúc
+Forest	Rừng
+Found 1 event in {} ✓	Tìm thấy 1 sự kiện trong {} ✓
+Found by itself, now and whenever something changes	Tự tìm, ngay bây giờ và mỗi khi có thay đổi
+Found {} events in {} ✓	Tìm thấy {} sự kiện trong {} ✓
+Four short steps. Everything here can be changed later in Settings.	Bốn bước ngắn. Mọi thứ ở đây đều có thể đổi lại sau trong Cài đặt.
+Frequent	Thường dùng
+From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạn bật “Hằng ngày” trong tab Hình nền
+From the top	Từ trên xuống
+Full maintenance	Bảo trì toàn bộ
+Full over maximised windows	Toàn bộ khi có cửa sổ phóng to
+Full width	Toàn chiều rộng
+GPU scheduling	Lập lịch GPU
+Game Mode	Chế độ trò chơi
+Game Mode is turned on	Bật Chế độ trò chơi
+Game Mode on	Bật Chế độ trò chơi
+Game and power settings	Cài đặt trò chơi và nguồn điện
+Game launcher and Discord caches	Bộ nhớ đệm của trình khởi chạy trò chơi và Discord
+Game recording	Ghi hình trò chơi
+Game, power and privacy settings	Cài đặt trò chơi, nguồn điện và quyền riêng tư
+Gap from edge	Khoảng cách từ cạnh
+Gap from top	Khoảng cách từ trên
+General	Chung
+Getting it ready… {}%	Đang chuẩn bị… {}%
+Getting ready	Đang chuẩn bị
+Getting the converter, only this once ({} MB)	Đang tải bộ chuyển đổi, chỉ lần này ({} MB)
+Getting today's pictures…	Đang lấy ảnh hôm nay…
+Getting {}, only this once ({} MB)	Đang tải {}, chỉ lần này ({} MB)
+Ghibli	Ghibli
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub yêu cầu đăng nhập; tài khoản miễn phí. Đừng viết điều riêng tư: ai cũng đọc được.
+GitHub couldn't be asked	Không thể kết nối với GitHub
+Glass	Kính
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
+Google's adb tool is needed for a phone on USB	Điện thoại nối qua USB cần công cụ adb của Google
+Graphics card	Card đồ họa
+Graphics card, at most	Card đồ họa, tối đa
+Graphics settings	Cài đặt đồ họa
+Graphite	Than chì
+Group Policy	Chính sách nhóm
+Guide	Hướng dẫn
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	Không đóng được HWiNFO. Hãy tự đóng (nhấp chuột phải vào biểu tượng cạnh đồng hồ, Exit) rồi nhấn lại.
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO đã lâu không gửi gì mới. Nút này khởi động lại nó.
+HWiNFO is as it was before Adareva set it up.	HWiNFO đã trở lại như trước khi Adareva thiết lập.
+HWiNFO is being closed…	Đang đóng HWiNFO…
+HWiNFO is set up; its values come in a moment.	Đã thiết lập HWiNFO; giá trị sẽ tới ngay.
+HWiNFO isn't installed on this PC.	HWiNFO chưa được cài trên PC này.
+HWiNFO matching	Khớp với HWiNFO
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO mở ra rồi đóng lại ngay. Hãy tự mở một lần để xem nó báo gì, rồi nhấn lại.
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO đã mở nhưng không liệt kê cảm biến nào. Có thể cửa sổ của nó đang hỏi gì đó: hãy trả lời rồi nhấn lại.
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO chạy dưới một tài khoản Windows khác nên không đọc được giá trị.
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO đang chạy nhưng cửa sổ cảm biến chưa mở, hoặc nó đang chờ trả lời. Nút này sửa tất cả.
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO đang chạy nhưng chưa đánh dấu giá trị nào để gửi. Nút này đánh dấu những gì bảng cần.
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO đang chạy nhưng “Enable reporting to Gadget” đang tắt. Nút này bật nó lên.
+HWiNFO sends nothing to the panel	HWiNFO không gửi gì tới bảng
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	HWiNFO gửi {} trong {} giá trị đã chọn cho bảng. Sau khi HWiNFO cập nhật, nút này chọn lại.
+HWiNFO starts again; waiting for its values…	HWiNFO đang mở lại; đang chờ giá trị…
+HWiNFO's page	Trang của HWiNFO
+Had been turned off	Đã bị tắt
+Hang from the edge like the notch, or float above it	Treo từ cạnh như notch, hoặc nổi phía trên
+Hanging	Treo
+Hanging joins the top edge like a laptop notch	Dạng treo nối liền cạnh trên như notch của laptop
+Hardware	Phần cứng
+Hardware-accelerated GPU scheduling on	Bật lập lịch GPU tăng tốc phần cứng
+Has stopped sending	Đã ngừng gửi
+Health report	Báo cáo tình trạng
+Heartbeat	Nhịp tim
+Heavy rain	Mưa lớn
+Hidden	Ẩn
+Hidden (password). Click to copy it again.	Đã ẩn (mật khẩu). Nhấp để sao chép lại.
+Hidden on screen and encrypted for your Windows account	Được ẩn trên màn hình và mã hóa cho tài khoản Windows của bạn
+Hides	Ẩn đi
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Ẩn thanh tác vụ của Windows khi bật. Nhấp chuột phải vào dock để chọn Hiện thanh tác vụ Windows.
+Hold it and drag it where you want it	Giữ và kéo đến nơi bạn muốn
+Hold it down and drag	Giữ và kéo
+Hopping dots	Chấm nhảy
+Hover	Di chuột
+How fast the dock moves	Tốc độ di chuyển của dock
+How large the app icons are	Kích thước biểu tượng ứng dụng
+How long the pointer rests before it opens	Thời gian con trỏ dừng trước khi mở
+How long volume, caps lock… popups stay	Thời gian hiện các popup âm lượng, caps lock…
+How many Hz the screens run at	Màn hình chạy ở bao nhiêu Hz
+How quickly the island opens and closes	Tốc độ island mở và đóng
+How round the corners of the large island are. It opens as you move this.	Độ bo tròn các góc của island lớn. Nó mở khi bạn kéo thanh này.
+How round the small island is	Độ bo tròn của island nhỏ
+How thick the dock is	Độ dày của dock
+How thick the line is over maximised windows	Độ dày của đường kẻ trên các cửa sổ phóng to
+How to plug in a phone	Cách nối điện thoại
+IME mode	Chế độ IME
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	IP và DNS nhập tay cũng bị xóa; sau đó cần khởi động lại
+Icon size	Kích thước biểu tượng
+Icon zoom	Phóng to biểu tượng
+Icons grow under the pointer	Biểu tượng phóng to dưới con trỏ
+Icons on a side dock	Biểu tượng trên dock cạnh
+If CHKDSK finds errors, they are repaired when the PC starts next	Nếu CHKDSK tìm thấy lỗi, chúng được sửa khi PC khởi động lần tới
+If Start's search doesn't find things; some results may be missing for a few hours	Khi tìm kiếm trong Start không ra kết quả; vài giờ đầu có thể thiếu kết quả
+If games stutter after a driver update; close the games first	Khi trò chơi bị giật sau khi cập nhật trình điều khiển; hãy đóng trò chơi trước
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	Khi internet mãi không có lại; IP, DNS nhập tay và một số cài đặt VPN bị xóa
+If the same happens again, the next maintenance tells it with its date.	Nếu điều đó lại xảy ra, lần bảo trì tới sẽ báo kèm ngày.
+If updates keep failing; takes a restart	Khi cập nhật liên tục thất bại; phải khởi động lại
+If you downloaded a newer one, open that file instead.	Nếu bạn đã tải bản mới hơn, hãy mở tệp đó.
+Images	Ảnh
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Trong Explorer và trên màn hình nền; phím mũi tên để chuyển tiếp, Space hoặc Esc để đóng
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	Trong trình duyệt điện thoại ở nhà, bằng mã. Windows có thể hỏi có cho Adareva đi qua không.
+In the browser	Trong trình duyệt
+In the island's Wallpapers tab, one for each screen	Trong thẻ Hình nền của đảo, mỗi màn hình một video
+In use	Đang dùng
+In {} days	Sau {} ngày
+Install	Cài đặt
+Install adb	Cài đặt adb
+Install again	Cài đặt lại
+Install and restart	Cài đặt và khởi động lại
+Install and set up HWiNFO	Cài và thiết lập HWiNFO
+Install anyway	Vẫn cài đặt
+Install update	Cài đặt bản cập nhật
+Installed apps	Ứng dụng đã cài đặt
+Installed. Looking for the phone…	Đã cài đặt. Đang tìm điện thoại…
+Installing FFmpeg…	Đang cài đặt FFmpeg…
+Installing, then removing the others. Windows may ask for your permission…	Đang cài đặt, sau đó gỡ các ứng dụng kia. Windows có thể xin phép bạn…
+Installing. Windows asks for your permission for notifications…	Đang cài đặt. Windows sẽ xin phép bạn cho thông báo…
+Installing…	Đang cài đặt…
+Installing… Windows may ask for permission.	Đang cài đặt… Windows có thể xin phép.
+Internet check	Kiểm tra internet
+Island	Island
+Island in the music's colour	Đổi màu island theo nhạc
+It couldn't be put in that folder: {}	Không thể đặt vào thư mục đó: {}
+It couldn't be saved	Không thể lưu
+It couldn't be started: {}	Không thể khởi động: {}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	Không thành công. HWiNFO vẫn như trước; hướng dẫn chỉ cách làm bằng tay.
+It is completed by a restart.	Khởi động lại sẽ hoàn tất.
+It is downloaded once ({} MB); after that it is there.	Chỉ tải một lần ({} MB); sau đó luôn có sẵn.
+It is in Search already.	Đã có trong Tìm kiếm.
+It is in {}	Nó ở trong {}
+It is on the Apps tab now	Hiện đã có trên thẻ Ứng dụng
+It is time	Đã đến lúc
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Chuyển động theo âm thanh PC đang phát. Adareva chỉ nghe khi tab Nhạc đang mở và không lưu gì.
+It starts with Windows, for this account only.	Chạy cùng Windows, chỉ cho tài khoản này.
+It stays on your PC. Off in Settings, Tabs.	Dữ liệu chỉ lưu trên máy. Bạn có thể tắt tính năng này trong Cài đặt › Tab.
+It stops when the job it is at is done.	Sẽ dừng khi việc đang làm xong.
+It stops when the job it is at is done; the PC stays on.	Sẽ dừng khi việc đang làm xong; PC vẫn bật.
+It took too long	Mất quá nhiều thời gian
+It was installed, but isn't found. Restart Adareva.	Đã cài đặt nhưng không tìm thấy. Hãy khởi động lại Adareva.
+Items to keep	Số mục lưu giữ
+Its converter is inside Adareva: drag files onto the island	Bộ chuyển đổi đã có trong Adareva: kéo tệp lên island
+Its level; a click opens the volume, the wheel over it turns it	Hiện mức âm lượng; nhấp để mở, lăn chuột trên biểu tượng để chỉnh
+Its port is taken. Looking for a free one…	Cổng đang bận. Đang tìm cổng trống…
+Its settings and history are gone too.	Cài đặt và lịch sử của nó cũng đã bị xóa.
+Its settings are kept for the next time.	Cài đặt của nó được giữ lại cho lần sau.
+Jobs: {} · {}	Việc: {} · {}
+Just before that	Ngay trước đó
+Keep on the shelf	Giữ trên ngăn tệp
+Keep password copies	Lưu các bản sao mật khẩu
+Keep the apps you use most here	Giữ các ứng dụng bạn dùng nhiều nhất ở đây
+Keep what you copy	Lưu những gì bạn sao chép
+Kept in the Files tab	Được lưu trong tab Tệp
+Keyboard language	Ngôn ngữ bàn phím
+Language	Ngôn ngữ
+Language and region	Ngôn ngữ & vùng
+Last done	Lần gần nhất
+Last full maintenance: {}	Lần bảo trì toàn bộ gần nhất: {}
+Last job: {}	Việc cuối: {}
+Last maintenance	Lần bảo trì gần nhất
+Last time: {}.	Lần gần nhất: {}.
+Last: {}	Gần nhất: {}
+Last: {} · {}	Gần nhất: {} · {}
+Latest records	Bản ghi mới nhất
+Leaves alone what was used in the last 24 hours	Không động đến những gì dùng trong 24 giờ qua
+Leaves your documents, passwords and browser history alone	Không động đến tài liệu, mật khẩu và lịch sử trình duyệt
+Left	Trái
+Left from the maintenance before	Còn lại từ lần bảo trì trước
+Length	Độ dài
+Less delay in windowed and borderless games	Bớt độ trễ trong trò chơi chạy cửa sổ và không viền
+Let devices through the firewall	Cho thiết bị qua tường lửa
+LibreOffice couldn't convert that file	LibreOffice không thể chuyển đổi tệp đó
+LibreOffice isn't there any more	LibreOffice không còn ở đó nữa
+LibreOffice took too long	LibreOffice mất quá nhiều thời gian
+Light	Sáng
+Limits	Giới hạn
+Line on Show desktop	Đường kẻ khi Hiện màn hình nền
+Line under the song	Đường dưới bài hát
+Lines deleted from the results: {}	Số dòng đã xóa khỏi kết quả: {}
+Lines deleted: {}	Số dòng đã xóa: {}
+Links	Liên kết
+Live captions	Phụ đề trực tiếp
+Loading controls…	Đang tải các điều khiển…
+Local Security Policy	Chính sách bảo mật cục bộ
+Location	Vị trí
+Lock and permission screens	Màn hình khóa và màn hình xin quyền
+Lock screen	Màn hình khóa
+Lock the screen	Khóa màn hình
+Lock when it ends	Khóa khi kết thúc
+Looking at what this PC measures. It takes a minute…	Đang xem PC này đo những gì. Mất khoảng một phút…
+Looking for apps on this PC…	Đang tìm ứng dụng trên máy này…
+Looking outside…	Đang tải thông tin thời tiết…
+Looking…	Đang tìm…
+Looking… Windows may ask for your location first	Đang tìm… Windows có thể hỏi vị trí của bạn trước
+Looks for what may be behind blue screens, freezes and games that crash	Tìm điều có thể gây ra màn hình xanh, treo máy và trò chơi bị văng
+Looks once a day, and puts it in place when nobody is at the PC	Kiểm tra mỗi ngày một lần và cài khi không ai dùng PC
+Lower shows more of what is behind the island and the dock	Càng thấp càng thấy rõ những gì phía sau island và dock
+Lyrics and colours while something plays	Lời bài hát và màu sắc khi đang phát nhạc
+Lyrics on closed island	Lời bài hát trên đảo đóng
+Magnifier	Kính lúp
+Main screen	Màn hình chính
+Maintenance	Bảo trì
+Maximised windows fill the whole screen, and the dock lies over them	Cửa sổ phóng to lấp đầy cả màn hình và dock nằm bên trên
+Measuring…	Đang đo…
+Memory	Bộ nhớ
+Memory integrity	Tính toàn vẹn của bộ nhớ
+Memory speed	Tốc độ bộ nhớ
+Memory test	Kiểm tra bộ nhớ
+Menu delay	Độ trễ của menu
+Menus without delay	Menu không trễ
+Microphone	Micrô
+Microphone in use	Micrô đang được dùng
+Microphone is muted	Micrô đang tắt tiếng
+Microphone mute	Tắt tiếng micrô
+Microphone on the dock	Micrô trên dock
+Microsoft Defender's full scan, with the USB disks that are plugged in	Quét toàn bộ bằng Microsoft Defender, cả ổ USB đang cắm
+Microsoft Store cache	Bộ nhớ đệm Microsoft Store
+Minimal	Tối giản
+Minutes before it starts	Số phút trước khi bắt đầu
+Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
+Mobile hotspot	Điểm phát sóng di động
+Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
+Mono	Đơn sắc
+Mono audio	Âm thanh đơn âm
+Monthly maintenance	Bảo trì hằng tháng
+Monthly reminder	Nhắc hằng tháng
+More Bluetooth settings	Thêm cài đặt Bluetooth
+More Wi-Fi settings	Thêm cài đặt Wi-Fi
+More accessibility settings	Thêm cài đặt hỗ trợ tiếp cận
+More apps	Thêm ứng dụng
+More display settings	Thêm cài đặt hiển thị
+More files	Thêm tệp
+More tools	Công cụ khác
+Mostly clear	Phần lớn trời quang
+Mouse	Chuột
+Mouse acceleration	Gia tốc chuột
+Mouse acceleration off	Tắt gia tốc chuột
+Move	Di chuyển
+Multitasking	Đa nhiệm
+Music	Nhạc
+Muted	Đã tắt tiếng
+Muted apps	Ứng dụng bị tắt tiếng
+My own choice	Lựa chọn của tôi
+NPU	NPU
+Names and order	Tên và thứ tự
+Narrator	Trình tường thuật
+Nature	Thiên nhiên
+Nearby sharing	Chia sẻ lân cận
+Needs a password: opening Windows' Wi-Fi list	Cần mật khẩu: đang mở danh sách Wi-Fi của Windows
+Network	Mạng
+Network and internet	Mạng & Internet
+Network connections	Kết nối mạng
+Network on the dock	Mạng trên dock
+Network repair	Sửa mạng
+Network speed always shown	Luôn hiện tốc độ mạng
+Never	Không bao giờ
+Never done	Chưa bao giờ
+Never scanned in full	Chưa từng quét toàn bộ
+New note	Ghi chú mới
+New notifications drop down from the island	Thông báo mới trượt xuống từ island
+New notifications from your apps show up here	Thông báo mới từ ứng dụng của bạn sẽ hiện ở đây
+New wallpaper every day	Hình nền mới mỗi ngày
+Next	Tiếp
+Next to the original, which is unchanged	Lưu cạnh tệp gốc và giữ nguyên tệp gốc
+Next: {}	Tiếp theo: {}
+Night light	Ánh sáng ban đêm
+Night light can't be changed on this Windows build	Không thể đổi Ánh sáng ban đêm trên bản dựng Windows này
+No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy này.
+No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
+No app matches	Không có ứng dụng nào khớp
+No cookies to delete	Không có cookie để xóa
+No dock here	Không có dock ở đây
+No job is chosen	Chưa chọn việc nào
+No lyrics for this track	Không có lời cho bài hát này
+No matches	Không có kết quả khớp
+No more fit	Không còn chỗ chứa thêm
+No network address found	Không tìm thấy địa chỉ mạng
+No networks found	Không tìm thấy mạng nào
+No output device	Không có thiết bị đầu ra
+No paired devices	Không có thiết bị đã ghép nối
+No phone. Turn on USB debugging on it and plug it in	Không có điện thoại. Hãy bật gỡ lỗi USB trên đó rồi cắm vào
+No place by that name	Không có địa điểm nào mang tên đó
+No problems	Không có vấn đề
+No screenshot	Không thể chụp màn hình
+No setting is saved that the maintenance changed	Không có cài đặt nào do bảo trì thay đổi được lưu
+No sound device	Không có thiết bị âm thanh
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	Không có giá trị nào tới. HWiNFO vẫn như trước; hướng dẫn chỉ cách làm bằng tay.
+No wireless displays found	Không tìm thấy màn hình không dây
+None yet. Open the Wi-Fi address on a phone or tablet.	Chưa có. Hãy mở địa chỉ Wi-Fi trên điện thoại hoặc máy tính bảng.
+None. Use the bell-off button on a notification to mute its app.	Không có. Dùng nút chuông gạch chéo trên thông báo để tắt thông báo của ứng dụng đó.
+None. Use the button on a clipboard item to skip its app.	Chưa có. Để loại trừ một ứng dụng, hãy dùng nút bên cạnh mục đã sao chép từ ứng dụng đó trong bảng nhớ tạm.
+Normal	Bình thường
+Not all converted	Chưa chuyển đổi hết
+Not at all	Không bao giờ
+Not available	Không khả dụng
+Not connected	Chưa kết nối
+Not converted	Chưa chuyển đổi
+Not converted: {}	Chưa chuyển đổi: {}
+Not converted: {} and {} more	Chưa chuyển đổi: {} và {} tệp khác
+Not on this PC	Không có trên PC này
+Not read yet	Chưa đọc
+Not saved. Adareva can't write to its folder: {}	Chưa lưu. Adareva không thể ghi vào thư mục của nó: {}
+Not saved. There is a mistake in config.toml.	Chưa lưu. Có lỗi trong config.toml.
+Not set	Chưa đặt
+Not set up	Chưa thiết lập
+Not supported on this Windows build	Không được hỗ trợ trên bản dựng Windows này
+Not there now	Hiện không còn ở đó
+Notch	Notch
+Notes	Ghi chú
+Notes & tasks	Ghi chú và việc cần làm
+Nothing came out of that file	Không lấy được gì từ tệp đó
+Nothing copied yet	Chưa sao chép gì
+Nothing counted here yet	Chưa ghi nhận thời gian sử dụng
+Nothing is sent before you send it yourself.	Không có gì được gửi trước khi chính bạn gửi.
+Nothing on this day	Không có gì trong ngày này
+Nothing playing	Không có gì đang phát
+Nothing to do	Không có việc gì
+Notification access is off	Quyền truy cập thông báo đang tắt
+Notifications	Thông báo
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Thông báo chưa được thiết lập: {}. Bạn có thể làm sau trong tab Thông báo.
+Notifications couldn't be set up: {}	Không thể thiết lập thông báo: {}
+Notifications in the island	Thông báo trong island
+Notifications need your permission	Thông báo cần được bạn cho phép
+Notifications: not set up yet: see the Notifications tab	Thông báo: chưa thiết lập: xem tab Thông báo
+Notifications: set up	Thông báo: đã thiết lập
+Now	Hiện tại
+OK	OK
+Ocean	Đại dương
+Of the time on the small island	Của giờ trên island nhỏ
+Of the words in the island, the dock and Settings	Ngôn ngữ của island, dock và Cài đặt
+Off	Tắt
+Off, with background recording	Tắt, có ghi trong nền
+Off: nothing is counted. It never leaves your PC.	Khi tắt, thời gian sử dụng không được ghi lại. Dữ liệu chỉ lưu trên máy.
+Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
+Off: they wait for the charger, and the battery lasts longer	Tắt: video chờ cắm sạc, và pin dùng được lâu hơn
+Office couldn't be started	Không thể khởi động Office
+Office couldn't convert that file	Office không thể chuyển đổi tệp đó
+Office took too long	Office mất quá nhiều thời gian
+Old update components	Thành phần cập nhật cũ
+On	Bật
+On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
+On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
+On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
+On, with background recording	Bật, có ghi trong nền
+On: {}	Đang bật: {}
+One PDF	Một PDF
+One moment	Chờ một chút
+One-click maintenance	Bảo trì một chạm
+Only its clock stays	Chỉ giữ đồng hồ
+Only looks, changes nothing	Chỉ xem, không thay đổi gì
+Only open apps	Chỉ ứng dụng đang mở
+Only read: Adareva never changes your calendar.	Chỉ đọc: Adareva không bao giờ thay đổi lịch của bạn.
+Only that screen's	Chỉ của màn hình đó
+Opacity	Độ mờ đục
+Open	Mở
+Open Adareva when you sign in	Mở Adareva khi bạn đăng nhập
+Open Google Calendar's settings with the button below.	Mở cài đặt Google Calendar bằng nút bên dưới.
+Open Outlook's shared calendar settings with the button below.	Mở cài đặt lịch chia sẻ của Outlook bằng nút bên dưới.
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Mở Outlook: Cài đặt (bánh răng), Lịch, Lịch được chia sẻ. Không có ở đó? Hãy dùng trình duyệt.
+Open Todoist's integration settings with the button below.	Mở cài đặt tích hợp của Todoist bằng nút bên dưới.
+Open after hovering	Mở sau khi di chuột
+Open config file	Mở tệp cấu hình
+Open corners	Góc khi mở
+Open data folder	Mở thư mục dữ liệu
+Open height	Chiều cao khi mở
+Open island	Mở đảo
+Open island key	Phím mở đảo
+Open network	Mạng mở
+Open ones are closed, updated and opened again; save your work first	Chương trình đang mở sẽ được đóng, cập nhật rồi mở lại; hãy lưu công việc trước
+Open the Maintenance window	Mở cửa sổ bảo trì
+Open the panel	Mở bảng
+Open the report	Mở báo cáo
+Open the window	Mở cửa sổ
+Open the {} app	Mở ứng dụng {}
+Open width	Chiều rộng khi mở
+Open {}	Mở {}
+Open, so skipped: {}	Đang mở nên bỏ qua: {}
+Opens Windows' own pages	Mở các trang của chính Windows
+Opens Windows' search	Mở tìm kiếm của Windows
+Opens or closes the island from any app	Mở hoặc đóng đảo từ bất kỳ ứng dụng nào
+Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
+Optimisations for windowed games	Tối ưu hóa cho trò chơi trong cửa sổ
+Optimisations for windowed games on	Bật tối ưu hóa cho trò chơi trong cửa sổ
+Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
+Other	Khác
+Other files	Tệp khác
+Other formats	Định dạng khác
+Other screen	Màn hình khác
+Other settings	Cài đặt khác
+Over USB	Qua USB
+Over Wi-Fi	Qua Wi-Fi
+PC screen only	Chỉ màn hình PC
+Paired	Đã ghép nối
+Partly cloudy	Có mây rải rác
+Passwords, history and open tabs stay; a browser that is open is skipped	Mật khẩu, lịch sử và thẻ đang mở được giữ; trình duyệt đang mở được bỏ qua
+Paste link	Dán liên kết
+Paste on click	Dán khi nhấp
+Pause notch	Tạm dừng notch
+Paused	Đã tạm dừng
+Performance settings	Cài đặt hiệu suất
+Permission wasn't given	Chưa được cấp quyền
+Permission wasn't given; nothing was done.	Chưa được cấp quyền; chưa làm gì cả.
+Phone sensor screen	Màn hình cảm biến trên điện thoại
+Photos	Ảnh
+Pick an app there to turn its banners off: the boxes at the bottom right	Chọn một ứng dụng ở đó để tắt biểu ngữ của nó: các ô ở góc dưới bên phải
+Pick an area or a window, from any app	Chọn một vùng hoặc cửa sổ, từ bất kỳ ứng dụng nào
+Pick the colours	Chọn màu sắc
+Pictures	Ảnh
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	Ảnh, âm thanh, video, tài liệu, tệp nén và hơn nữa. Tệp mới được lưu cạnh tệp cũ.
+Pin to taskbar	Ghim vào thanh tác vụ
+Pinned	Đã ghim
+Pinned items are always kept	Các mục đã ghim luôn được giữ lại
+Plain line	Đường trơn
+Play	Phát
+Play the videos as the screen saver	Phát video làm trình bảo vệ màn hình
+Player doesn't report progress	Trình phát không báo cáo tiến độ
+Player to follow	Trình phát ưu tiên
+Point at the closed island, or click it	Di chuột vào đảo đã đóng hoặc nhấp vào đó
+Point the phone's camera here	Hướng camera điện thoại vào đây
+Pointer gone	Con trỏ rời đi
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	Con trỏ rời đi: cho đến khi bạn đẩy con trỏ vào cạnh. Cửa sổ phóng to: trong lúc một cửa sổ lấp đầy màn hình.
+Popup time	Thời gian hiện popup
+Popups	Popup
+Power	Nguồn
+Power and battery	Nguồn & pin
+Power mode	Chế độ nguồn
+Power plan	Gói nguồn điện
+Power plans	Gói nguồn điện
+Power supply	Bộ nguồn
+Press Enter to save	Nhấn Enter để lưu
+Preview files with Space	Xem trước tệp bằng Space
+Print Screen	Print Screen
+Printers	Máy in
+Printers and scanners	Máy in & máy quét
+Privacy and security	Quyền riêng tư & bảo mật
+Processor	Bộ xử lý
+Processor, at most	Bộ xử lý, tối đa
+Program updates	Cập nhật chương trình
+Programs and Features	Chương trình và tính năng
+Programs and scripts	Chương trình và tập lệnh
+Programs that start with the PC by themselves	Chương trình tự chạy cùng PC
+Project	Chiếu
+Project page	Trang dự án
+Put back	Hoàn lại
+Put settings back	Hoàn lại cài đặt
+Puts the PC to sleep	Đưa máy tính vào chế độ ngủ
+Putting settings back	Đang hoàn lại cài đặt
+QR code	Mã QR
+Quick	Nhanh
+Quick Controls	Điều khiển nhanh
+Quick clean-up	Dọn dẹp nhanh
+Quick settings	Cài đặt nhanh
+Quick settings button	Nút cài đặt nhanh
+Quietly; a program may close for a moment while it is updated	Âm thầm; chương trình có thể đóng một lát khi đang cập nhật
+Quit	Thoát
+Rain	Mưa
+Ready choices	Lựa chọn có sẵn
+Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
+Rebuild the search index	Dựng lại chỉ mục tìm kiếm
+Recent	Gần đây
+Recording in the background is turned off; recording by hand still works	Tắt ghi trong nền; ghi thủ công vẫn dùng được
+Recovery	Khôi phục
+Recycle Bin	Thùng rác
+Red light from	Đèn đỏ từ
+Refresh rate	Tần số làm mới
+Reliability history	Lịch sử độ tin cậy
+Remind me monthly	Nhắc tôi hằng tháng
+Reminder	Lời nhắc
+Remote Desktop	Máy tính từ xa
+Remove	Gỡ
+Remove Adareva	Gỡ Adareva
+Remove Adareva from this PC?	Gỡ Adareva khỏi máy này?
+Remove {}	Gỡ {}
+Removed: {}.	Đã gỡ: {}.
+Removing. Windows may ask for your permission…	Đang gỡ. Windows có thể xin phép bạn…
+Repair	Sửa chữa
+Repair disk errors at the next start	Sửa lỗi ổ đĩa khi khởi động lần tới
+Repairs it if the same error keeps coming back; else leaves it alone	Sửa nếu cùng một lỗi cứ lặp lại; nếu không thì để yên
+Replaces damaged system files with good ones	Thay tệp hệ thống bị hỏng bằng tệp tốt
+Report a problem	Báo cáo sự cố
+Reports	Báo cáo
+Reports only	Chỉ báo cáo
+Reset	Đặt lại
+Reset Windows Update	Đặt lại Windows Update
+Reset the network settings	Đặt lại cài đặt mạng
+Reset the shader cache	Đặt lại bộ nhớ đệm shader
+Resets it if the Store doesn't open; then the Store opens	Đặt lại nếu Store không mở; sau đó Store sẽ mở
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Đặt con trỏ lên island ở đầu màn hình để mở nó. Nó chạy cùng Windows; điều đó và mọi thứ khác đều nằm trong Cài đặt của nó.
+Restart	Khởi động lại
+Restart if needed	Khởi động lại nếu cần
+Restart…	Khởi động lại…
+Restore	Khôi phục
+Restore and restart	Khôi phục và khởi động lại
+Ribbon of light	Dải sáng
+Right	Phải
+Right-click menus and submenus open at once; they look the same	Menu chuột phải và menu con mở ngay; hình thức không đổi
+Right-click the island, then Settings	Nhấp chuột phải vào đảo, rồi chọn Cài đặt
+Rose	Hồng
+Runs, but sends nothing	Đang chạy nhưng không gửi gì
+Same as Windows	Giống Windows
+Save your open files, or call it off below.	Hãy lưu các tệp đang mở, hoặc hủy ở bên dưới.
+Save your open files, or call it off.	Hãy lưu các tệp đang mở, hoặc hủy.
+Saved as {}	Đã lưu thành {}
+Saved just now	Vừa lưu xong
+Saved {} ago	Đã lưu {} trước
+Saved. Anyone who has the file can read the notes in it.	Đã lưu. Ai có tệp này cũng đọc được ghi chú bên trong.
+Say Yes when Windows asks	Chọn Có khi Windows hỏi
+Scanned today	Đã quét hôm nay
+Scanned yesterday	Đã quét hôm qua
+Scanned {} days ago	Đã quét {} ngày trước
+Screen	Màn hình
+Screen layout	Bố trí màn hình
+Screen time	Thời gian sử dụng
+Screen {}	Màn hình {}
+Screens	Màn hình
+Screenshot	Ảnh chụp màn hình
+Screenshot key	Phím chụp màn hình
+Screenshot taken	Đã chụp màn hình
+Scroll over the dock to turn the volume	Cuộn trên dock để chỉnh âm lượng
+Search	Tìm kiếm
+Search & AI	Tìm kiếm và AI
+Search has room for no more: hide one to add another.	Tìm kiếm không còn chỗ: ẩn bớt một mục để thêm mục khác.
+Search key	Phím tìm kiếm
+Search on the dock	Tìm kiếm trên thanh dock
+Search the web for “{}”	Tìm “{}” trên web
+Second screen only	Chỉ màn hình thứ hai
+Secured	Có bảo mật
+See what others reported	Xem người khác đã báo gì
+Sends its readings	Đang gửi số đo
+Sensor screen	Màn hình cảm biến
+Set HWiNFO up	Thiết lập HWiNFO
+Set up	Thiết lập
+Setting up	Đang thiết lập
+Settings	Cài đặt
+Settings and clipboard history live here	Cài đặt và lịch sử bảng nhớ tạm được lưu ở đây
+Settings error	Lỗi cài đặt
+Settings › Sensor screen › Set HWiNFO up	Cài đặt › Màn hình cảm biến › Thiết lập HWiNFO
+Settings, notes, tasks and reminders in one file	Cài đặt, ghi chú, tác vụ và lời nhắc trong một tệp
+Shape	Hình dạng
+Show Windows taskbar	Hiện thanh tác vụ Windows
+Show Windows' taskbar	Hiện thanh tác vụ của Windows
+Show desktop	Hiện màn hình nền
+Show hidden icons	Hiện biểu tượng ẩn
+Show it	Hiện nó
+Show notch	Hiện notch
+Show notifications	Hiện thông báo
+Show the current line on the closed island while playing	Hiển thị dòng hiện tại trên đảo đóng khi đang phát
+Show the file in its folder	Hiện tệp trong thư mục
+Show the records	Xem các bản ghi
+Show the result	Xem kết quả
+Show tray icon	Hiện biểu tượng khay hệ thống
+Show what Windows doesn't pop up	Hiện những gì Windows không bật lên
+Showers	Mưa rào
+Showing on {}	Đang hiện trên {}
+Shown beside the time; Windows means your short date	Hiện cạnh giờ; Windows là dạng ngày ngắn của bạn
+Shown when you have more than one; a click switches	Hiện khi có nhiều ngôn ngữ bàn phím. Nhấp để chuyển ngôn ngữ
+Shows crashes and errors day by day	Hiện sự cố và lỗi theo từng ngày
+Shows when it's muted or in use; a click opens its settings	Hiện khi micrô bị tắt tiếng hoặc đang được dùng. Nhấp để mở cài đặt micrô
+Shut down	Tắt máy
+Side	Cạnh
+Sign-in options	Tùy chọn đăng nhập
+Sign-ins, settings and games stay; what is open is skipped	Đăng nhập, cài đặt và trò chơi được giữ; thứ đang mở được bỏ qua
+Signs you out of every site; you have to sign in again	Đăng xuất bạn khỏi mọi trang; bạn phải đăng nhập lại
+Size	Kích thước
+Sleep	Ngủ
+Snow	Tuyết
+So that the cause of a crash can be found afterwards	Để sau này tìm được nguyên nhân sự cố
+Solid when closed	Không trong suốt khi đóng
+Some changes are completed when the PC restarts.	Một số thay đổi hoàn tất khi PC khởi động lại.
+Some changes need a restart.	Một số thay đổi cần khởi động lại.
+Some files are still in use: {}	Một số tệp vẫn đang được sử dụng: {}
+Something doesn't work? A form on the project's page takes it	Có gì đó không chạy? Có biểu mẫu trên trang của dự án
+Something else	Chọn thứ khác
+Something unexpected went wrong	Đã xảy ra lỗi ngoài dự kiến
+Sound	Âm thanh
+Sound devices	Thiết bị âm thanh
+Sound on the dock	Âm thanh trên thanh dock
+Sound output	Đầu ra âm thanh
+Sound wave	Sóng âm
+Space	Vũ trụ
+Space between an island dock and the screen edge	Khoảng cách giữa dock dạng island và cạnh màn hình
+Speakers	Loa
+Start	Bắt đầu
+Start HWiNFO	Mở HWiNFO
+Start at the top and add below, or centred along the side	Bắt đầu từ trên và thêm xuống dưới, hoặc căn giữa dọc theo cạnh
+Start button	Nút Start
+Start on the dock	Start trên dock
+Start settings	Cài đặt Bắt đầu
+Start with Windows	Chạy cùng Windows
+Started at {}, {} so far	Bắt đầu lúc {}, đã {}
+Startup and where the island shows	Khởi động và nơi island hiển thị
+Startup apps	Ứng dụng khởi động
+Stay on	Để máy bật
+Stays	Vẫn hiện
+Step by step, for sound, network, printer and other problems	Từng bước, cho âm thanh, mạng, máy in và các vấn đề khác
+Sticky keys	Phím cố định
+Sticky keys aren't available	Phím cố định không khả dụng
+Stop	Dừng
+Stopped; the rest wasn't converted	Đã dừng; phần còn lại chưa được chuyển đổi
+Stopping…	Đang dừng…
+Storage	Lưu trữ
+Storage Sense	Cảm biến Lưu trữ
+Storage Sense on	Bật Cảm biến Lưu trữ
+Subtitles	Phụ đề
+Sunset	Hoàng hôn
+Switch on what you want. The rest stays out of the way.	Bật những gì bạn muốn. Phần còn lại sẽ không làm phiền.
+Synced lyrics	Lời bài hát đồng bộ
+System	Hệ thống
+System Restore	Khôi phục Hệ thống
+System file repair (SFC)	Sửa tệp hệ thống (SFC)
+System properties	Thuộc tính hệ thống
+System repair	Sửa hệ thống
+System sounds	Âm thanh hệ thống
+TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM cho SSD; ổ cứng được chống phân mảnh nếu cần
+Tables and data	Bảng và dữ liệu
+Tabs	Tab
+Takes the PC back to a restore point	Đưa PC về một điểm khôi phục
+Task Manager	Trình quản lý tác vụ
+Task Manager order	Thứ tự Trình quản lý tác vụ
+Taskbar	Thanh tác vụ
+Taskbar settings	Cài đặt thanh tác vụ
+Tasks	Tác vụ
+Telemetry service	Dịch vụ đo từ xa
+Temperature	Nhiệt độ
+Temporary files	Tệp tạm thời
+Temporary files, caches and old update files are deleted	Xóa tệp tạm thời, bộ nhớ đệm và tệp cập nhật cũ
+Tests the RAM; runs when the PC restarts	Kiểm tra RAM; chạy khi PC khởi động lại
+Text	Văn bản
+Text size	Cỡ chữ
+That PDF can't be read	Không đọc được PDF đó
+That calendar is here already.	Lịch đó đã có ở đây rồi.
+That device can only be connected from Windows' Bluetooth settings	Thiết bị đó chỉ có thể kết nối từ cài đặt Bluetooth của Windows
+That didn't work	Không thành công
+That file can't be read	Không đọc được tệp đó
+That file has a password	Tệp đó có mật khẩu
+That file has no name	Tệp đó không có tên
+That file is empty	Tệp đó trống
+That folder can't be written to	Không thể ghi vào thư mục đó
+That isn't a calendar link: copy the link first, then press Paste link.	Đó không phải liên kết lịch: hãy sao chép liên kết trước, rồi nhấn Dán liên kết.
+That kind of file can't be converted	Không thể chuyển đổi loại tệp đó
+That link gives a web page, not a calendar: copy the secret (iCal) address.	Liên kết đó trả về một trang web, không phải lịch: hãy sao chép địa chỉ bí mật (iCal).
+That picture couldn't be written	Không thể ghi ảnh đó
+That time is over	Thời điểm đó đã qua
+The PC restarts in {}	PC khởi động lại sau {}
+The PC shuts down in {}	PC tắt sau {}
+The PC went off, or the maintenance was ended from outside.	PC đã tắt, hoặc bảo trì bị kết thúc từ bên ngoài.
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	PC đã tắt, hoặc bảo trì bị kết thúc từ bên ngoài. Việc cuối: {}. Bạn có thể bắt đầu lại; việc đã xong vẫn giữ nguyên.
+The Windows logo in your accent colour, or in Windows' blue	Logo Windows theo màu nhấn của bạn, hoặc màu xanh của Windows
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	Không thể di chuyển thư mục của ứng dụng nên chưa có gì thay đổi. Hãy đóng những gì đang mở trong đó rồi thử lại: {}
+The backup couldn't be restored. Nothing was changed.	Không thể khôi phục bản sao lưu. Chưa có gì thay đổi.
+The backup couldn't be saved.	Không thể lưu bản sao lưu.
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	Nút này chỉ đánh dấu những gì bảng hiển thị nên HWiNFO không gửi thừa. Có thể quay lại như cũ.
+The clipboard has no link or program path.	Bộ nhớ tạm không có liên kết hay đường dẫn chương trình.
+The converter couldn't be downloaded. Check the internet connection and try again.	Không tải được bộ chuyển đổi. Hãy kiểm tra kết nối internet rồi thử lại.
+The converter couldn't be unpacked	Không giải nén được bộ chuyển đổi
+The crash logs are read, and likely causes told	Đọc nhật ký sự cố và nêu nguyên nhân có thể
+The disk is checked again, and its repair planned for the next start	Ổ đĩa được kiểm tra lại, việc sửa được hẹn cho lần khởi động tới
+The dock sits in the middle of this edge	Dock nằm ở giữa cạnh này
+The file couldn't be opened. Was it moved or deleted?	Không thể mở tệp. Tệp đã bị di chuyển hoặc xóa?
+The first time, the converter is downloaded once: {} MB	Lần đầu, bộ chuyển đổi được tải một lần: {} MB
+The fix didn't start	Việc sửa chưa bắt đầu
+The form opens with this and the program's latest records.	Biểu mẫu mở ra với những điều này và các bản ghi mới nhất của chương trình.
+The island	Đảo
+The island changes at once	Đảo thay đổi ngay lập tức
+The island in fullscreen	Island khi toàn màn hình
+The island over maximised windows	Island trên cửa sổ phóng to
+The jobs that take longest	Những việc lâu nhất
+The keys, and a few things to try first	Các phím và vài điều nên thử trước
+The language, the parts, the colours and the keys, one after another	Ngôn ngữ, các phần, màu sắc và phím, lần lượt
+The large island that opens under the pointer. It opens as you move this, to show what changes.	Island lớn mở ra dưới con trỏ. Nó mở khi bạn kéo thanh này để cho thấy thay đổi.
+The last full scan was broken off	Lần quét toàn bộ gần nhất bị ngắt giữa chừng
+The last ones show here	Ảnh chụp màn hình gần đây sẽ hiện ở đây
+The link didn't answer: check the internet connection, or copy it again.	Liên kết không phản hồi: hãy kiểm tra kết nối internet, hoặc sao chép lại.
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	Không bắt đầu được bảo trì (mã {}). Có thể PowerShell bị chặn trên PC này.
+The maintenance didn't start	Bảo trì chưa bắt đầu
+The maintenance ended before it began.	Bảo trì kết thúc trước khi bắt đầu.
+The maintenance ended with an error	Bảo trì kết thúc với lỗi
+The maintenance is done	Đã bảo trì xong
+The maintenance is starting	Đang bắt đầu bảo trì
+The maintenance was broken off	Bảo trì bị ngắt giữa chừng
+The maintenance was stopped	Đã dừng bảo trì
+The new file is saved beside the old one, which stays as it is	Tệp mới được lưu cạnh tệp cũ; tệp cũ giữ nguyên
+The notch already shows the time when nothing is playing	Notch đã hiện giờ khi không phát gì
+The offline scan is under Scan options	Quét ngoại tuyến nằm trong Tùy chọn quét
+The old values are kept; one button puts them back	Giá trị cũ được giữ; một nút đưa chúng trở lại
+The one playing	Ứng dụng đang phát nhạc
+The panel opens with no code to type.	Bảng mở ra mà không cần gõ mã.
+The picture service didn't answer	Dịch vụ ảnh không phản hồi
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Thanh bo tròn ở đầu màn hình. Trỏ vào để mở nhạc, lịch, ghi chú, tìm kiếm và hơn nữa.
+The previous Windows (Windows.old)	Windows trước đây (Windows.old)
+The processor stays at its quickest; uses a little more electricity	Bộ xử lý luôn phản hồi nhanh nhất; tốn thêm chút điện
+The same move of the mouse always goes the same distance	Cùng một cử động chuột luôn đi cùng một quãng
+The saving one	Card tiết kiệm
+The shelf is full	Ngăn tệp đã đầy
+The small island, as it rests at the top of the screen while music plays	Island nhỏ ở đầu màn hình khi đang phát nhạc
+The strong one	Card mạnh
+The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
+The update is being fetched again	Bản cập nhật đang được tải lại
+The video can't be read	Không đọc được video
+The video couldn't be saved	Không lưu được video
+The weather service didn't answer	Dịch vụ thời tiết không phản hồi
+The window couldn't be opened.	Không thể mở cửa sổ.
+Their copies stay out of the history	Nội dung sao chép từ các ứng dụng này sẽ không được lưu vào lịch sử.
+Theme	Chủ đề
+Theme, shape and size of the island	Chủ đề, hình dạng và kích thước của island
+Themes	Chủ đề
+Themes without an accent of their own use it, and follow when it changes	Giao diện không có màu nhấn riêng sẽ dùng màu này và đổi theo khi nó thay đổi
+There are no tables in that file	Tệp đó không có bảng nào
+There is no room for the converter	Không đủ chỗ cho bộ chuyển đổi
+There is no room for the pictures	Không đủ chỗ cho các ảnh
+There is no room to work in	Không thể tạo thư mục tạm
+There is no sound in that file	Tệp đó không có âm thanh
+There is no update	Không có bản cập nhật
+There is no wallpaper of your own to go back to	Không có hình nền riêng của bạn để quay lại
+There was no full maintenance yet	Chưa có lần bảo trì toàn bộ nào
+These never pop up	Những mục này không bao giờ hiện lên
+They appear here once something reads them.	Chúng hiện ở đây khi có gì đó đọc được.
+They aren't told again unless they happen again.	Chúng không được báo lại trừ khi xảy ra lần nữa.
+They begin below	Cửa sổ ở bên dưới
+Thin line	Đường mỏng
+Thin line thickness	Độ dày đường mỏng
+This PC	PC này
+This PC doesn't measure: {}.	PC này không đo: {}.
+This PC has no winget	PC này không có winget
+This PC's temperatures, load and fans on a phone or tablet	Nhiệt độ, tải và quạt của PC này trên điện thoại hoặc máy tính bảng
+This file can't be made into that format	Không thể chuyển tệp này sang định dạng đó
+This file can't be read: {}	Không đọc được tệp này: {}
+This file couldn't be converted	Không thể chuyển đổi tệp này
+This file isn't whole ({} names)	Tệp này không đầy đủ ({} tên)
+This is Adareva {}	Đây là Adareva {}
+This is no Adareva backup, or it is damaged.	Đây không phải bản sao lưu của Adareva, hoặc tệp đã hỏng.
+This is the newest	Bạn đang dùng phiên bản mới nhất
+This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
+This replaces your settings, notes, tasks and reminders.	Thao tác này thay thế cài đặt, ghi chú, tác vụ và lời nhắc của bạn.
+Thunderstorm	Dông
+Time for a full maintenance	Đến lúc bảo trì toàn bộ
+Time for the monthly maintenance	Đến lúc bảo trì hằng tháng
+Time's up	Hết giờ
+Timer	Hẹn giờ
+To a wireless screen	Tới màn hình không dây
+To drag out again anywhere	Để kéo ra lại ở bất cứ đâu
+Today	Hôm nay
+Today {} to {}	Hôm nay {} đến {}
+Today's	Của hôm nay
+Todo	Việc cần làm
+Tomorrow	Ngày mai
+Tools	Công cụ
+Top	Trên
+Touchpad	Bàn di chuột
+Town or city	Thị trấn hoặc thành phố
+Tray icons	Biểu tượng khay hệ thống
+Troubleshoot	Khắc phục sự cố
+Troubleshooting	Khắc phục sự cố
+Try again	Thử lại
+Try another word, or another tab	Thử từ khác, hoặc tab khác
+Turn auto-hide off	Tắt tự động ẩn
+Turn auto-hide on	Bật tự động ẩn
+Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
+Turns update services back on that were turned off, and sets the clock	Bật lại các dịch vụ cập nhật đã bị tắt và chỉnh đồng hồ
+Type your town to see it here	Nhập tên thành phố để xem thời tiết
+Typing	Nhập liệu
+Ultimate Performance power plan	Gói nguồn điện Hiệu suất tối ưu
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	Dưới “Xuất bản lịch” (“Publish a calendar”), chọn một lịch và “Có thể xem tất cả chi tiết” (“Can view all details”), rồi nhấn Xuất bản (Publish).
+Unknown title	Không rõ tiêu đề
+Unpack	Giải nén
+Unpacking the archive	Đang giải nén
+Unpacking the converter	Đang chuẩn bị bộ chuyển đổi
+Unpin from taskbar	Bỏ ghim khỏi thanh tác vụ
+Unread badges	Huy hiệu chưa đọc
+Until {}	Đến {}
+Untitled window	Cửa sổ không có tiêu đề
+Up to 8 calendars can be followed.	Có thể theo dõi tối đa 8 lịch.
+Update	Cập nhật
+Update by itself	Tự động cập nhật
+Update programs (winget)	Cập nhật chương trình (winget)
+Update ready	Bản cập nhật đã sẵn sàng
+Updated	Đã cập nhật
+Updates	Cập nhật
+Updates and security	Cập nhật và bảo mật
+Updates: {}	Cập nhật: {}
+Use Adareva's taskbar	Dùng thanh tác vụ của Adareva
+User guide	Hướng dẫn sử dụng
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	Số giá trị do bảo trì thay đổi sẽ trở về như cũ: {}. Tệp đã xóa không trở lại
+Version	Phiên bản
+Version {}	Phiên bản {}
+Version {}. It is on this PC already	Phiên bản {}. Đã có trên PC này
+Version {}. On this PC: {}	Phiên bản {}. Trên PC này: {}
+Version {}. This PC has a newer one: {}	Phiên bản {}. PC này có bản mới hơn: {}
+Video	Video
+Video wallpapers	Hình nền video
+Video wallpapers can't be shown on this PC	Không thể hiển thị hình nền video trên PC này
+Video wallpapers can't be shown on this desktop	Không thể hiển thị hình nền video trên màn hình nền này
+Videos	Video
+Videos as wallpaper	Video làm hình nền
+Videos on the battery too	Phát video cả khi dùng pin
+Videos on the desktop, on the lock screen and as the screen saver	Video trên màn hình nền, trên màn hình khóa và làm trình bảo vệ màn hình
+Violet	Tím
+Virus & threat protection	Bảo vệ khỏi vi-rút và mối đe dọa
+Virus scan	Quét vi-rút
+Virus scan (all disks)	Quét vi-rút (mọi ổ đĩa)
+Voice access	Truy nhập bằng giọng nói
+Volume	Âm lượng
+Volume mixer	Bộ trộn âm lượng
+Volume with the wheel	Chỉnh âm lượng bằng con lăn
+Volume, Wi-Fi and more in one click	Âm lượng, Wi-Fi và hơn thế trong một cú nhấp
+Wait for this one first	Hãy đợi mục này xong trước
+Wallpaper	Hình nền
+Wallpapers	Hình nền
+Warnings	Cảnh báo
+Warnings: {}	Cảnh báo: {}
+Wavy line	Đường lượn sóng
+Weather	Thời tiết
+Web results in Start	Kết quả web trong Start
+Web results in Start's search too; Xbox and Game Pass aren't affected	Cả kết quả web trong tìm kiếm của Start; Xbox và Game Pass không bị ảnh hưởng
+Website	Trang web
+Weekday	Thứ
+Welcome to Adareva	Chào mừng đến với Adareva
+What drops down from the island	Những gì trượt xuống từ island
+What fills the disk, Storage Sense	Thứ gì làm đầy ổ đĩa, Cảm biến Lưu trữ
+What goes along	Những gì được gửi kèm
+What goes back	Những gì được hoàn lại
+What is in it is deleted for good	Mọi thứ trong đó bị xóa vĩnh viễn
+What the closed island shows	Những gì island hiển thị khi đóng
+What will be done is written under each. Windows asks for an administrator's permission once.	Việc sẽ làm được ghi dưới từng mục. Windows hỏi quyền quản trị viên một lần.
+What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
+Whatever you start shows up here	Bất cứ thứ gì bạn khởi chạy sẽ hiện ở đây
+When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
+When nothing is playing	Khi không phát gì
+When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
+When the dock hides	Khi nào dock ẩn
+Where Adareva goes	Nơi Adareva xuất hiện
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Mức mà thanh đầy và đèn đổi màu. Số màu xám được tự tìm thấy và có hiệu lực khi ô để trống. Không chương trình nào đọc được số của bộ nguồn: nó ghi trên nhãn.
+Where the island is. On every screen, it opens on the one you point at.	Nơi đặt island. Trên mọi màn hình, nó mở ở màn hình bạn trỏ vào.
+Where things are kept, and the version	Nơi lưu dữ liệu và phiên bản
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	Bàn phím tiếng Trung, Nhật hoặc Hàn đang gõ chữ của nó hay tiếng Anh
+Whether the router, DNS and the web work	Bộ định tuyến, DNS và web có hoạt động không
+Which assistants Search shows above its field	Tìm kiếm hiện những trợ lý nào phía trên ô của nó
+Which one?	Nơi nào?
+Which tabs the open island has, and their keys	Các tab của island khi mở và phím tắt của chúng
+While a game or a video fills its screen	Khi một trò chơi hoặc video lấp đầy màn hình của nó
+While music plays	Khi đang phát nhạc
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	Khi không phát gì, thẻ Nhạc có các nút mở trình phát của bạn: bật mục này thì chỉ còn biểu tượng. Khi đang phát, các nút đó không có.
+While something plays	Khi đang phát nhạc
+While the island is on one screen, the others show the time at the top	Khi island ở một màn hình, các màn hình khác hiện giờ ở trên cùng
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi đang tắt
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi hoặc cáp; nhấp để xem tốc độ
+Widgets	Tiện ích
+Window maximised	Cửa sổ phóng to
+Windows	Windows
+Windows Firewall keeps other devices out.	Tường lửa Windows chặn các thiết bị khác.
+Windows Security	Bảo mật Windows
+Windows Update	Windows Update
+Windows Update check	Kiểm tra Windows Update
+Windows Update is reset; a restart is needed afterwards	Windows Update được đặt lại; sau đó cần khởi động lại
+Windows Update repair	Sửa Windows Update
+Windows Update's download cache	Bộ nhớ đệm tải xuống của Windows Update
+Windows Update's optional updates	Cập nhật tùy chọn của Windows Update
+Windows accent colour	Màu nhấn của Windows
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows hỏi quyền quản trị viên. Chọn Có thì bảo trì bắt đầu; chọn Không thì không làm gì.
+Windows asks for permission	Windows hỏi quyền
+Windows asks for permission: say Yes.	Windows đang xin phép: hãy chọn Có.
+Windows asks for your PIN or password when you come back	Windows sẽ hỏi mã PIN hoặc mật khẩu khi bạn quay lại
+Windows asks for your permission once	Windows chỉ xin phép bạn một lần
+Windows asks once; Adareva then restarts	Windows hỏi một lần; sau đó Adareva khởi động lại
+Windows behind don't show through; music colours still do	Ẩn các cửa sổ phía sau nhưng vẫn giữ màu theo nhạc
+Windows blocked a part of the converter	Windows đã chặn một phần của bộ chuyển đổi
+Windows blue	Xanh Windows
+Windows can't read that picture	Windows không đọc được ảnh đó
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows không đọc được video này nhưng FFmpeg đọc được. Bấm vào đây để cài đặt (một lần, khoảng 100 MB)
+Windows couldn't join {}	Windows không thể kết nối với {}
+Windows couldn't list Wi-Fi networks	Windows không thể liệt kê các mạng Wi-Fi
+Windows couldn't make the video smaller	Windows không thu nhỏ được video
+Windows couldn't play this video	Windows không phát được video này
+Windows couldn't start the maintenance.	Windows không bắt đầu được bảo trì.
+Windows couldn't start the maintenance: {}	Windows không bắt đầu được bảo trì: {}
+Windows couldn't switch the display mode	Windows không thể chuyển chế độ hiển thị
+Windows didn't allow it just now	Windows vừa không cho phép điều đó
+Windows didn't change the mobile hotspot	Windows không thay đổi điểm phát sóng di động
+Windows didn't take the certificate	Windows không chấp nhận chứng chỉ
+Windows didn't take the picture	Windows không nhận ảnh
+Windows didn't turn {} on	Windows không bật {}
+Windows features	Tính năng Windows
+Windows go under the dock	Cửa sổ nằm dưới dock
+Windows has no support for this file's format	Windows không hỗ trợ định dạng của tệp này
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows chưa tìm thấy thiết bị Bluetooth của bạn. Nếu trang Bluetooth của Windows cũng cứ tìm mãi, Windows có thể dò tìm sự cố.
+Windows image repair (DISM)	Sửa ảnh hệ thống Windows (DISM)
+Windows kept {} on	Windows vẫn giữ {} đang bật
+Windows notifications in the island	Thông báo Windows trong island
+Windows refused the change	Windows từ chối thay đổi
+Windows refused the change ({})	Windows từ chối thay đổi ({})
+Windows services and clock	Dịch vụ và đồng hồ Windows
+Windows settings	Cài đặt Windows
+Windows starts it when the PC is idle: each screen's video, with the clock on top	Windows bật nó khi PC nhàn rỗi: video của từng màn hình, có đồng hồ ở trên
+Windows tool	Công cụ Windows
+Windows troubleshooters	Trình khắc phục sự cố của Windows
+Windows' disk	Ổ đĩa của Windows
+Windows' folder wasn't found	Không tìm thấy thư mục của Windows
+Windows' notification settings	Cài đặt thông báo của Windows
+Windows' own repair tools	Công cụ sửa chữa của chính Windows
+Windows' own tool; leaves the Downloads folder alone	Công cụ của chính Windows; không động đến thư mục Tải xuống
+Windows' picture support is missing	Thiếu hỗ trợ ảnh của Windows
+Windows' search isn't running, so files are left out	Tìm kiếm của Windows không chạy nên các tệp bị bỏ qua
+Wired	Có dây
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	Khi bật gỡ lỗi USB, bảng tự mở trên điện thoại và màn hình luôn sáng
+With Yes it starts.	Chọn Có thì bắt đầu.
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	Không có nó, bảng hiện những gì Windows cho biết. Nó bổ sung nhiệt độ bộ xử lý, quạt, điện áp và tốc độ khung hình.
+Without it you can't go back to the earlier version of Windows	Không có nó thì không quay lại được phiên bản Windows trước
+Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chuột phải vào đảo để mở Cài đặt và Thoát
+Without it, the strip lights up only under the pointer	Nếu không bật, dải chỉ sáng lên dưới con trỏ
+Without the mouse or the keyboard	Không dùng chuột hay bàn phím
+Working on it…	Đang xử lý…
+Write something down…	Ghi gì đó xuống…
+Write the report	Viết báo cáo
+W{}	Tuần {}
+Yellow light from	Đèn vàng từ
+Yes, restart now	Có, khởi động lại ngay
+Yesterday	Hôm qua
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	Bạn có thể đóng cửa sổ này, bảo trì vẫn tiếp tục. Thẻ Bảo trì trên island cho biết tiến độ.
+You're all caught up	Bạn đã xem hết rồi
+Your calendars	Lịch của bạn
+Your info	Thông tin của bạn
+Your name, the PC's name, network addresses and the names of your files are left out.	Tên của bạn, tên máy tính, địa chỉ mạng và tên các tệp của bạn được bỏ đi.
+Your {} minute timer	Hẹn giờ {} phút của bạn
+Yours	Của bạn
+at most {} min	tối đa {} phút
+ffmpeg couldn't make the video smaller	ffmpeg không thu nhỏ được video
+min	phút
+needs one more download	cần tải thêm
+no room for it on the panel	bảng không đủ chỗ cho nó
+none	không có
+not on this PC yet	chưa có trên máy này
+now	bây giờ
+permission wasn't given	chưa được cấp quyền
+since {}	từ {}
+suggestions	gợi ý
+telemetry	đo từ xa
+there is no app to update	không có ứng dụng để cập nhật
+took {}	mất {}
+under 1 min	dưới 1 phút
+up to {} W	đến {} W
+web results	kết quả web
+winget couldn't install it ({}). Is there an internet connection?	winget không cài được ({}). Có kết nối Internet không?
+{} GB	{} GB
+{} GB memory	Bộ nhớ {} GB
+{} GB/s	{} GB/s
+{} KB/s	{} KB/s
+{} MB	{} MB
+{} MB/s	{} MB/s
+{} PDFs	{} PDF
+{} a day	{} mỗi ngày
+{} bytes	{} byte
+{} couldn't be downloaded. Check the internet connection and try again.	Không tải được {}. Hãy kiểm tra kết nối internet rồi thử lại.
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	Không gỡ được {}; bạn có thể gỡ trong Cài đặt Windows, mục Ứng dụng đã cài đặt.
+{} days	{} ngày
+{} days ago	{} ngày trước
+{} documents	{} tài liệu
+{} done	Đã xong {}
+{} events	{} sự kiện
+{} files	{} tệp
+{} files saved	Đã lưu {} tệp
+{} free	{} trống
+{} freed	đã giải phóng {}
+{} h	{} giờ
+{} h {} min	{} giờ {} phút
+{} is done	{} đã xong
+{} is needed for it	Cần có {} để làm việc này
+{} is out of range	{} nằm ngoài phạm vi
+{} is ready	{} đã sẵn sàng
+{} is running	{} đang chạy
+{} is still there: permission wasn't given.	{} vẫn còn: chưa được cấp quyền.
+{} is taken by another app. Pick other keys in Settings.	{} đang được ứng dụng khác sử dụng. Hãy chọn phím khác trong Cài đặt.
+{} items, {}	{} mục, {}
+{} min	{} phút
+{} min – {} h	{} phút – {} giờ
+{} months	{} tháng
+{} months ago	{} tháng trước
+{} more, scroll here	{} mục nữa, cuộn ở đây
+{} needs {}	{} cần {}
+{} of {}	{} / {}
+{} of {} GB	{} của {} GB
+{} pictures	{} ảnh
+{} presentations	{} bản trình chiếu
+{} rpm	{} vòng/phút
+{} sound files	{} tệp âm thanh
+{} spreadsheets	{} bảng tính
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} giá trị tới từ HWiNFO, do Adareva chọn. Nó tự mở cùng Windows.
+{} videos	{} video
+{} — {} windows	{} — {} cửa sổ
+{}, and 1–4 h for the virus scan	{}, và 1–4 giờ để quét vi-rút
+{}, feels like {}	{}, cảm giác như {}
+{}: Settings › Data & about	{}: Cài đặt › Dữ liệu và thông tin ứng dụng
+{}; the last one was broken off	{}; lần cuối bị ngắt giữa chừng
+{}d	{}ng
+{}h	{}g
+{}m	{}p

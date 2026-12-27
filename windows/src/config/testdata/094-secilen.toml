@@ -1,0 +1,126 @@
+[general]
+start_with_windows = false
+show_tray_icon = false
+follow = "primary"
+windows_accent = true
+
+[island]
+every_screen = false
+hide_in_fullscreen = false
+fullscreen_clock = false
+reserve = true
+slim_h = 4
+idle = "pill"
+clock_date = "weekday"
+music_line = true
+music_title = false
+opacity = 35
+solid = true
+shape = "floating"
+top_offset = 5
+collapsed_w = 176
+collapsed_h = 30
+radius_collapsed = 8
+clock_size = 110
+expanded_w = 580
+expanded_h = 240
+radius_expanded = 18
+open_on = "click"
+key = "ctrl+shift+space"
+hover_delay_ms = 200
+collapse_delay_ms = 400
+
+[saver]
+enabled = true
+wait_min = 13
+lock = false
+lock_screen = true
+
+[popups]
+duration_ms = 1600
+volume = false
+mic = false
+caps_lock = false
+brightness = false
+bluetooth = false
+bluetooth_gone = true
+wifi = true
+notifications = false
+
+[taskbar]
+enabled = true
+shape = "island"
+width = "maximized"
+edge = "left"
+vertical_align = "top"
+autohide = true
+hide = "always"
+under = true
+monitors = "primary"
+apps = "open"
+tray = "all"
+badges = false
+start_logo = "windows"
+start = false
+search = false
+mic = false
+network = false
+net_speed = true
+sound = false
+language = false
+ime = true
+battery = "windows"
+quick = "never"
+clock = true
+wheel_volume = true
+desktop = true
+desktop_line = true
+zoom = false
+speed = "quick"
+height = 40
+icons = 110
+gap = 5
+
+[search]
+key = "off"
+
+[screenshots]
+key = "ctrl+shift+s"
+copy = false
+
+[preview]
+enabled = false
+
+[wallpapers]
+daily = true
+
+[widgets]
+units = "fahrenheit"
+
+[taskmgr]
+sort = "memory"
+
+[music]
+lyrics = true
+closed_lyrics = true
+tint = true
+clock = false
+icons_only = true
+
+[calendar]
+notes = false
+
+[clipboard]
+enabled = false
+paste_on_click = false
+capture_private = true
+max_items = 120
+
+[notifications]
+enabled = false
+without_banners = true
+
+[sensors]
+enabled = true
+wifi = true
+usb = false

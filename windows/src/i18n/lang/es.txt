@@ -1,0 +1,1310 @@
++{} background	+{} en segundo plano
++{} more	+{} más
+0 min	0 min
+1 event	1 evento
+1 item, {}	1 elemento, {}
+1–4 h, depending on how full the disks are	1–4 h, según lo llenos que estén los discos
+7 days	7 días
+A disk shared with Linux may be damaged while it is on	Con él activado, un disco compartido con Linux puede dañarse
+A few GB	Unos cuantos GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Un fotograma de los vídeos, ya que Windows no reproduce ninguno ahí. Tus propias imágenes vuelven al desactivar esto.
+A graphics card for each game, Auto HDR	Una tarjeta gráfica para cada juego, Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	Hay un mantenimiento en marcha. Con Cancelar sigue; podrás reiniciar cuando termine.
+A new device is asked for a code. It then stands here and on the island.	A un dispositivo nuevo se le pide un código. Aparece aquí y en la isla.
+A new device sees the sensor screen	Un dispositivo nuevo ve la pantalla de sensores
+A note before events	Un aviso antes de los eventos
+A restart is needed	Hay que reiniciar
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	Una línea fina nunca tapa sus pestañas. O empiezan debajo de ella, y la franja de al lado queda libre.
+A thin strip at the end of the dock	Una franja fina al final del dock
+AI	IA
+AI apps on this PC, a website, or any program	Apps de IA en este PC, un sitio web o cualquier programa
+About this PC	Acerca de este PC
+Accent colour	Color de énfasis
+Accessibility	Accesibilidad
+Activation	Activación
+Adareva Maintenance	Mantenimiento de Adareva
+Adareva Settings	Configuración de Adareva
+Adareva Setup	Instalación de Adareva
+Adareva can fix one of them	Adareva puede arreglar uno
+Adareva can fix {} of them	Adareva puede arreglar {}
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva está descargando el convertidor en segundo plano, solo esta vez ({} MB).
+Adareva is removed	Adareva se ha quitado
+Adareva is still in use: {}	Adareva aún está en uso: {}
+Adareva is still running and couldn't be closed: {}	Adareva sigue en ejecución y no se pudo cerrar: {}
+Adareva isn't in that folder any more	Adareva ya no está en esa carpeta
+Adareva needs Windows 11.	Adareva requiere Windows 11.
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva reproduce aquí tus fondos de vídeo. Elígelos en la isla, en Fondos de pantalla › Vídeo; el resto está en Configuración de Adareva › General.
+Adareva {} didn't work here. The version before it is back.	Adareva {} no funcionó aquí. Ha vuelto la versión anterior.
+Adareva {} is running	Adareva {} se está ejecutando
+Adareva's controls on the island, or Windows' quick settings	Los controles de Adareva en la isla o la configuración rápida de Windows
+Adareva's own dock	El propio dock de Adareva
+Add a reminder, e.g. Meeting 15:30	Añade un recordatorio, p. ej. Reunión 15:30
+Add a task, e.g. Pay rent friday	Añade una tarea, p. ej. Pagar el alquiler 18:00
+Add a time, like 6pm or tomorrow	Añade una hora, como 18:00
+Add an app	Añadir una app
+Add your own	Añadir los tuyos
+Addresses	Direcciones
+Ads and suggestions	Anuncios y sugerencias
+Ads, suggestions and telemetry off	Anuncios, sugerencias y telemetría desactivados
+Advertising ID	Id. de publicidad
+Advice	Consejos
+Advice: {}	Consejos: {}
+After the first one	Después del primero
+Afterwards:	Al terminar:
+Airplane mode	Modo avión
+All	Todo
+All apps	Todas las aplicaciones
+All day	Todo el día
+All files	Todos los archivos
+All off	Todo desactivado
+All set	Todo listo
+All up to date	Todo al día
+All {}	Todos ({})
+Allow USB debugging on the phone's screen	Permite la depuración USB en la pantalla del teléfono
+Allow it in Windows Settings › Privacy & security › Notifications	Permítelo en Configuración de Windows › Privacidad y seguridad › Notificaciones
+Alt+Space	Alt+Espacio
+Alt+`	Alt+`
+Always	Siempre
+An earlier version of the maintenance tool had turned them off	Una versión anterior de la herramienta de mantenimiento los había quitado
+An update is waiting	Hay una actualización pendiente
+Animation speed	Velocidad de animación
+Anime	Anime
+Another format	Otro formato
+App	Aplicación
+App buttons without names	Botones de apps sin nombres
+App, file, setting or sum (e.g. 12*7+3)	Aplicación, archivo, ajuste o cálculo (p. ej. 12*7+3)
+Appearance	Apariencia
+Apps	Aplicaciones
+Apps not kept	Apps excluidas
+Apps on each screen	Aplicaciones en cada pantalla
+Apps show up here once they play something.	Las apps aparecen aquí cuando reproducen algo.
+Apps, Windows settings and your files, by name	Aplicaciones, configuración de Windows y tus archivos, por nombre
+Archives	Archivos comprimidos
+Area	Área
+As Windows ({})	Como Windows ({})
+As it is	Tal como está
+As it was before	Como estaba antes
+As the panel shows them. An empty field keeps the name that was found.	Tal como los muestra el panel. Un campo vacío conserva el nombre encontrado.
+Assistants	Asistentes
+Auto	Automático
+Automatic	Automático
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Automático deja dormir a la potente. De bajo consumo: {}. Potente: {}.
+Back	Atrás
+Background	Fondo
+Backup	Copia de seguridad
+Battery opens	La batería abre
+Begin	Empezar
+Behaviour	Comportamiento
+Best performance when plugged in	El mejor rendimiento al estar enchufado
+Better restart first	Mejor reinicia antes
+Between the floating island and the screen's edge	Entre la isla flotante y el borde de la pantalla
+Black	Negro
+Blue screen dumps	Volcados de pantalla azul
+Blue screen dumps on	Volcados de pantalla azul activados
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth y dispositivos
+Bluetooth devices	Dispositivos Bluetooth
+Bluetooth devices disconnecting	Dispositivos Bluetooth que se desconectan
+Bluetooth is off	Bluetooth está desactivado
+Bottom	Inferior
+Brightness	Brillo
+Brightness can't be changed on this screen	No se puede cambiar el brillo de esta pantalla
+Bring back	Recuperar
+Bring back transparency and animations	Recuperar transparencia y animaciones
+Broken off	Interrumpido
+Browser	Navegador
+Browser caches	Cachés de los navegadores
+Browser cookies	Cookies de los navegadores
+Built-in screen	Pantalla integrada
+Busy	Ocupado
+By USB or Wi-Fi, laid out by itself for what this PC has	Por USB o Wi-Fi, organizada sola según lo que tiene este PC
+Calendar	Calendario
+Call it off, stay on	Cancelar, dejar encendido
+Calling it off…	Cancelando…
+Calm	Calma
+Camera	Cámara
+Can't be read	No se puede leer
+Cancel	Cancelar
+Caps Lock	Bloq Mayús
+Cast	Transmitir
+Centred	Centrado
+Change	Cambiar
+Change anything later	Cambiar lo que sea más tarde
+Changing…	Cambiando…
+Check for updates	Buscar actualizaciones
+Checking the link…	Comprobando el vínculo…
+Checks the file system; you can use the PC meanwhile	Comprueba el sistema de archivos; mientras tanto puedes usar el PC
+Choose a file	Elegir un archivo
+Choose a video	Elegir un vídeo
+Choose files	Elegir archivos
+Choose one only if you have that problem	Elige uno solo si tienes ese problema
+Choose the parts	Elige las partes
+Choosing the values the panel shows…	Eligiendo los valores que muestra el panel…
+Chosen jobs	Tareas elegidas
+City	Ciudad
+Clean-up	Limpieza
+Cleaning, repairs, settings and a virus scan, chosen in a window	Limpieza, reparación, ajustes y análisis de virus, elegidos en una ventana
+Clear	Borrar
+Clear all	Borrar todo
+Clear all?	¿Borrar todo?
+Clear sky	Despejado
+Clear the print queue	Vaciar la cola de impresión
+Clear unpinned?	¿Borrar no anclados?
+Clear?	¿Borrar?
+Clears temporary files by itself once a month	Borra archivos temporales por sí solo una vez al mes
+Click	Hacer clic
+Click one to show or hide it in Search	Haz clic en un asistente para mostrarlo u ocultarlo en Buscar
+Click to add	Clic para añadir
+Clicking an item also pastes it where you were typing	Al hacer clic en un elemento, también se pega donde escribías
+Clipboard	Portapapeles
+Clipboard history	Historial del portapapeles
+Clipboard history, screenshots and wallpapers	Historial del portapapeles, capturas de pantalla y fondos de pantalla
+Clipboard settings	Configuración del portapapeles
+Clock	Reloj
+Clock on the dock	Reloj en el dock
+Clock on the other screens	Reloj en las demás pantallas
+Clock size	Tamaño del reloj
+Clock while music plays	Reloj mientras suena música
+Close	Cerrar
+Close after leaving	Cerrar al salir
+Close all windows	Cerrar todas las ventanas
+Close window	Cerrar ventana
+Closed	Cerrado
+Closed by mistake	Último cierre inesperado
+Closed corners	Esquinas (cerrada)
+Closed height	Alto (cerrada)
+Closed width	Ancho (cerrada)
+Closing…	Cerrando…
+Cloudy	Nublado
+Code for the new device:	Código para el dispositivo nuevo:
+Code for the sensor screen	Código para la pantalla de sensores
+Color filters	Filtros de color
+Colors	Colores
+Colours of the island	Colores de la isla
+Connect	Conectar
+Connected	Conectado
+Connected, secured	Conectado, segura
+Constant recording in the background is turned off too	También se desactiva la grabación constante en segundo plano
+Convert	Convertir
+Convert a file	Convertir un archivo
+Converted	Convertido
+Converting: {}	Convirtiendo: {}
+Copied	Copiado
+Copied, and kept in the Files tab	Copiado y guardado en la pestaña Archivos
+Copy	Copiar
+Copy screenshots	Copiar capturas
+Copy text, links, pictures or files and they show up here	Copia texto, vínculos, imágenes o archivos y aparecerán aquí
+Copy the ICS link, then press Paste link.	Copia el vínculo ICS y pulsa Pegar vínculo.
+Copy the link, then press Paste link.	Copia el vínculo y pulsa Pegar vínculo.
+Copy “Secret address in iCal format”, then press Paste link.	Copia “Dirección secreta en formato iCal” y pulsa Pegar vínculo.
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	Aislamiento del núcleo; el antitrampas de juegos como Battlefield 6 lo exige
+Couldn't be opened	No se pudo abrir
+Couldn't find out how many	No se pudo saber cuántas
+Couldn't keep a copy of your own wallpaper, so nothing was changed	No se pudo guardar una copia de tu fondo de pantalla, así que no se cambió nada
+Couldn't save the picture	No se pudo guardar la imagen
+Couldn't save the picture: {}	No se pudo guardar la imagen: {}
+Counts an app's new notifications on its icon	Muestra en el icono las notificaciones nuevas de cada aplicación
+Cover	Portada
+Cover and title	Portada y título
+Crash analysis	Análisis de fallos
+Ctrl+Print Screen	Ctrl+Impr Pant
+Ctrl+Shift+S	Ctrl+Mayús+S
+Ctrl+Shift+Space	Ctrl+Mayús+Espacio
+Ctrl+Space	Ctrl+Espacio
+DLSS Frame Generation needs it; takes a restart	La necesita DLSS Frame Generation; requiere reiniciar
+DNS and icon caches	Cachés de DNS e iconos
+Daily	Diario
+Data & about	Datos e información
+Data folder	Carpeta de datos
+Data usage	Uso de datos
+Date and time	Fecha y hora
+Date on the island's clock	Fecha en el reloj de la isla
+Day and month	Día y mes
+Default apps	Aplicaciones predeterminadas
+Delete all	Borrar todo
+Delete it?	¿Eliminar?
+Delete settings and history too	Eliminar también la configuración y el historial
+Deletes old versions that are no longer needed; frees space	Borra versiones antiguas que ya no hacen falta; libera espacio
+Desktop PCs only	Solo PC de escritorio
+Device Manager	Administrador de dispositivos
+Devices on Wi-Fi	Dispositivos en Wi-Fi
+Disconnect	Desconectar
+Disconnected	Desconectado
+Disk	Disco
+Disk Cleanup	Liberador de espacio en disco
+Disk Management	Administración de discos
+Disk check (CHKDSK)	Comprobación de disco (CHKDSK)
+Disks	Discos
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	Discos, temperaturas, memoria, controladores, programas de inicio; de una BIOS nueva solo se avisa
+Display	Pantalla
+Do not disturb	No molestar
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	¿Ves la misma notificación dos veces? Desactiva los banners de esa app en Windows y activa esto: solo la mostrará la isla.
+Dock	Dock
+Documents	Documentos
+Done	Hecho
+Done: {}	Hechas: {}
+Down and up beside the icon, every second	Bajada y subida junto al icono, cada segundo
+Download and convert	Descargar y convertir
+Drag all	Arrastrar todo
+Drag files over the island to keep them here, then drag them out anywhere	Arrastra archivos sobre la isla para guardarlos aquí y luego sácalos a cualquier sitio
+Drag it onto the island and pick a format	Arrástralo a la isla y elige un formato
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Arrastra sobre un área o haz clic en una ventana  ·  Entrar captura todo  ·  Esc
+Drive optimisation	Optimización de unidades
+Drive {}	Unidad {}
+Driver updates	Actualizaciones de controladores
+Drives	Unidades
+Drizzle	Llovizna
+Drop files here	Suelta archivos aquí
+Drop it on what it should become	Suéltalo sobre el formato que quieras
+Dumps are turned on, so that the cause of a crash can be found afterwards	Se activan los volcados, para poder encontrar después la causa de un fallo
+Duplicate	Duplicar
+Dynamic Island and dock	Dynamic Island y dock
+E-books	Libros electrónicos
+Each app's volume is in Adareva's Quick Controls	El volumen de cada app está en los Controles rápidos de Adareva
+Each gives a code once that only this PC shows. All of them can only look.	Cada uno da una vez un código que solo muestra este PC. Todos pueden solo mirar.
+Earlier reports	Informes anteriores
+Empty	Vacía
+Empty pill	Píldora vacía
+End	Finalizar
+End task	Finalizar tarea
+Energy saver	Ahorro de energía
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Entrar abre  ·  Ctrl+Entrar muestra la carpeta  ·  Esc cierra
+Environment variables	Variables de entorno
+Equaliser	Ecualizador
+Events from the calendars you use	Eventos de los calendarios que usas
+Every part of Adareva with pictures and arrows. It opens as a PDF	Cada parte de Adareva con imágenes y flechas. Se abre como PDF
+Every screen	Todas las pantallas
+Export	Exportar
+Extend	Extender
+Fans	Ventiladores
+Fast Startup	Inicio rápido
+Fast Startup is turned off	Se desactiva el Inicio rápido
+Fast Startup off	Inicio rápido desactivado
+Fetched from LRCLIB using only the song title and artist	Obtenida de LRCLIB solo con el título y el artista
+Fetches damaged parts of Windows anew from the internet	Descarga de nuevo de internet las partes dañadas de Windows
+File shelf	Estante de archivos
+Files	Archivos
+Files left over from installed updates	Archivos que quedan de actualizaciones instaladas
+Files that can be converted	Archivos que se pueden convertir
+Files to convert	Archivos para convertir
+Find an app	Buscar una app
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Busca “URL de suscripción al calendario” (o el “Feed del calendario del proyecto” de un proyecto).
+Finish	Finalizar
+First steps	Primeros pasos
+Fit	Ajustar
+Fitted to its apps, or along the whole edge like Windows' taskbar	Ajustado a sus aplicaciones o a todo el borde como la barra de tareas de Windows
+Fix	Arreglar
+Fix all	Arreglar todo
+Fixed	Arreglado
+Fixes	Arreglos
+Floating	Flotante
+Fog	Niebla
+Folder	Carpeta
+Folder with 1 item	Carpeta con 1 elemento
+Folder with 10,000 items or more	Carpeta con 10.000 elementos o más
+Folder with {} items	Carpeta con {} elementos
+Follow mouse	Seguir al mouse
+Fonts	Fuentes
+For one device, {} more	Para un dispositivo, quedan {}
+For print jobs that are stuck	Para trabajos de impresión atascados
+For sites that don't open and icons that look wrong	Para sitios que no abren e iconos que se ven mal
+For the weather in the Widgets tab	Para el tiempo en la pestaña Widgets
+For {} on Wi-Fi	Para {} en Wi-Fi
+Force end	Forzar cierre
+Forest	Bosque
+Found 1 event in {} ✓	1 evento encontrado en {} ✓
+Found by itself, now and whenever something changes	Lo encuentra solo, ahora y cuando algo cambia
+Found {} events in {} ✓	{} eventos encontrados en {} ✓
+Four short steps. Everything here can be changed later in Settings.	Cuatro pasos cortos. Todo se puede cambiar después en Configuración.
+Frequent	Frecuentes
+From the section you switch "Daily" on for in the Wallpapers tab	De la sección en la que activas "Diario" en la pestaña Fondos de pantalla
+From the top	Arriba
+Full maintenance	Mantenimiento completo
+Full over maximised windows	Completo sobre ventanas maximizadas
+Full width	Ancho completo
+GPU scheduling	Programación de GPU
+Game Mode	Modo de juego
+Game Mode is turned on	Se activa el Modo de juego
+Game Mode on	Modo de juego activado
+Game and power settings	Ajustes de juego y energía
+Game launcher and Discord caches	Cachés de lanzadores de juegos y de Discord
+Game recording	Grabación de juegos
+Game, power and privacy settings	Ajustes de juego, energía y privacidad
+Gap from edge	Margen del borde
+Gap from top	Margen superior
+General	General
+Getting it ready… {}%	Preparándolo… {} %
+Getting ready	Preparando
+Getting the converter, only this once ({} MB)	Descargando el convertidor, solo esta vez ({} MB)
+Getting today's pictures…	Obteniendo las imágenes de hoy…
+Getting {}, only this once ({} MB)	Descargando {}, solo esta vez ({} MB)
+Ghibli	Ghibli
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub te pide iniciar sesión; la cuenta es gratis. No escribas nada privado: todos pueden leerlo.
+GitHub couldn't be asked	No se pudo consultar GitHub
+Glass	Cristal
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook o Todoist, con su vínculo secreto
+Google's adb tool is needed for a phone on USB	Para un teléfono por USB se necesita la herramienta adb de Google
+Graphics card	Tarjeta gráfica
+Graphics card, at most	Tarjeta gráfica, como máximo
+Graphics settings	Configuración de gráficos
+Graphite	Grafito
+Group Policy	Directiva de grupo
+Guide	Guía
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	No se pudo cerrar HWiNFO. Ciérralo tú (clic derecho en su icono junto al reloj, Exit) y pulsa otra vez.
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO lleva un rato sin enviar nada nuevo. El botón lo reinicia.
+HWiNFO is as it was before Adareva set it up.	HWiNFO está como antes de que Adareva lo configurara.
+HWiNFO is being closed…	Cerrando HWiNFO…
+HWiNFO is set up; its values come in a moment.	HWiNFO está configurado; sus valores llegan enseguida.
+HWiNFO isn't installed on this PC.	HWiNFO no está instalado en este PC.
+HWiNFO matching	Correspondencia con HWiNFO
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO se abrió y se cerró enseguida. Ábrelo tú una vez, mira qué dice y pulsa otra vez.
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO se abrió, pero no mostró sensores. Quizá su ventana pregunta algo: respóndele y pulsa otra vez.
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO se ejecuta con otra cuenta de Windows, donde no se pueden leer sus valores.
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO está abierto, pero su ventana de sensores no, o espera una respuesta. El botón lo arregla todo.
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO está abierto, pero no tiene ningún valor marcado para enviar. El botón marca los que necesita el panel.
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO está abierto, pero “Enable reporting to Gadget” está desactivado. El botón lo activa.
+HWiNFO sends nothing to the panel	HWiNFO no envía nada al panel
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	HWiNFO envía {} de los {} valores elegidos para el panel. Tras una actualización de HWiNFO, el botón los elige de nuevo.
+HWiNFO starts again; waiting for its values…	HWiNFO se abre de nuevo; esperando sus valores…
+HWiNFO's page	Página de HWiNFO
+Had been turned off	Se habían quitado
+Hang from the edge like the notch, or float above it	Pegado al borde como la muesca, o flotando sobre él
+Hanging	Colgante
+Hanging joins the top edge like a laptop notch	Colgante se une al borde superior como la muesca de un portátil
+Hardware	Hardware
+Hardware-accelerated GPU scheduling on	Programación de GPU acelerada por hardware activada
+Has stopped sending	Ha dejado de enviar
+Health report	Informe de estado
+Heartbeat	Latido
+Heavy rain	Lluvia intensa
+Hidden	Oculta
+Hidden (password). Click to copy it again.	Oculto (contraseña). Haz clic para volver a copiarlo.
+Hidden on screen and encrypted for your Windows account	Ocultas en pantalla y cifradas para tu cuenta de Windows
+Hides	Se oculta
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Oculta la barra de tareas de Windows mientras está activado. Haz clic derecho en el dock para Mostrar barra de tareas de Windows.
+Hold it and drag it where you want it	Mantenlo pulsado y arrástralo a donde quieras
+Hold it down and drag	Mantén pulsado y arrastra
+Hopping dots	Puntos saltarines
+Hover	Pasar el puntero
+How fast the dock moves	Lo rápido que se mueve el dock
+How large the app icons are	El tamaño de los iconos de las aplicaciones
+How long the pointer rests before it opens	Cuánto tiempo descansa el puntero antes de abrirse
+How long volume, caps lock… popups stay	Cuánto duran los avisos de volumen, Bloq Mayús…
+How many Hz the screens run at	A cuántos Hz van las pantallas
+How quickly the island opens and closes	Lo rápido que se abre y se cierra la isla
+How round the corners of the large island are. It opens as you move this.	Lo redondas que son las esquinas de la isla grande. Se abre al mover esto.
+How round the small island is	Lo redonda que es la isla pequeña
+How thick the dock is	El grosor del dock
+How thick the line is over maximised windows	El grosor de la línea sobre ventanas maximizadas
+How to plug in a phone	Cómo conectar un teléfono
+IME mode	Modo IME
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	También se borran la IP y el DNS escritos a mano; después hay que reiniciar
+Icon size	Tamaño de iconos
+Icon zoom	Zoom de iconos
+Icons grow under the pointer	Los iconos crecen bajo el puntero
+Icons on a side dock	Iconos en un dock lateral
+If CHKDSK finds errors, they are repaired when the PC starts next	Si CHKDSK encuentra errores, se reparan en el próximo arranque del PC
+If Start's search doesn't find things; some results may be missing for a few hours	Si la búsqueda de Inicio no encuentra cosas; durante unas horas pueden faltar resultados
+If games stutter after a driver update; close the games first	Si los juegos van a tirones tras actualizar el controlador; cierra antes los juegos
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	Si internet no vuelve; se borran la IP y el DNS escritos a mano y algunos ajustes de VPN
+If the same happens again, the next maintenance tells it with its date.	Si vuelve a pasar lo mismo, el próximo mantenimiento lo dirá con su fecha.
+If updates keep failing; takes a restart	Si las actualizaciones fallan una y otra vez; requiere reiniciar
+If you downloaded a newer one, open that file instead.	Si descargaste una más nueva, abre ese archivo.
+Images	Imágenes
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	En el Explorador y el escritorio; las flechas avanzan, Espacio o Esc cierra
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	En el navegador de un teléfono en casa, con un código. Puede que Windows pregunte si dejar pasar a Adareva.
+In the browser	En el navegador
+In the island's Wallpapers tab, one for each screen	En la pestaña Fondos de pantalla de la isla, uno para cada pantalla
+In use	En uso
+In {} days	En {} días
+Install	Instalar
+Install adb	Instalar adb
+Install again	Instalar de nuevo
+Install and restart	Instalar y reiniciar
+Install and set up HWiNFO	Instalar y configurar HWiNFO
+Install anyway	Instalar igualmente
+Install update	Instalar actualización
+Installed apps	Aplicaciones instaladas
+Installed. Looking for the phone…	Instalado. Buscando el teléfono…
+Installing FFmpeg…	Instalando FFmpeg…
+Installing, then removing the others. Windows may ask for your permission…	Instalando; después se quitarán los otros. Windows puede pedirte permiso…
+Installing. Windows asks for your permission for notifications…	Instalando. Windows te pide permiso para las notificaciones…
+Installing…	Instalando…
+Installing… Windows may ask for permission.	Instalando… Windows puede pedirte permiso.
+Internet check	Comprobación de internet
+Island	Isla
+Island in the music's colour	Isla del color de la música
+It couldn't be put in that folder: {}	No se pudo poner en esa carpeta: {}
+It couldn't be saved	No se pudo guardar la captura
+It couldn't be started: {}	No se pudo iniciar: {}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	No funcionó. HWiNFO está como antes; la guía muestra cómo hacerlo a mano.
+It is completed by a restart.	Se completa al reiniciar.
+It is downloaded once ({} MB); after that it is there.	Se descarga una vez ({} MB); después ya está listo.
+It is in Search already.	Este asistente ya está en Buscar.
+It is in {}	Está en {}
+It is on the Apps tab now	Ya está en la pestaña Aplicaciones
+It is time	Ya toca
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Se mueve con lo que suena en el PC. Adareva solo escucha con la pestaña Música abierta y no guarda nada.
+It starts with Windows, for this account only.	Se inicia con Windows, solo en esta cuenta.
+It stays on your PC. Off in Settings, Tabs.	Los datos se guardan en tu PC. Desactiva el registro en Configuración › Pestañas.
+It stops when the job it is at is done.	Se detiene cuando acabe la tarea actual.
+It stops when the job it is at is done; the PC stays on.	Se detiene cuando acabe la tarea actual; el PC sigue encendido.
+It took too long	Tardó demasiado
+It was installed, but isn't found. Restart Adareva.	Se instaló, pero no se encuentra. Reinicia Adareva.
+Items to keep	Elementos que guardar
+Its converter is inside Adareva: drag files onto the island	Su convertidor está en Adareva: arrastra archivos a la isla
+Its level; a click opens the volume, the wheel over it turns it	Muestra el volumen; un clic lo abre y la rueda encima lo cambia
+Its port is taken. Looking for a free one…	El puerto está ocupado. Buscando uno libre…
+Its settings and history are gone too.	Su configuración y su historial también se han eliminado.
+Its settings are kept for the next time.	Su configuración se guarda para la próxima vez.
+Jobs: {} · {}	Tareas: {} · {}
+Just before that	Justo antes
+Keep on the shelf	Dejar en el estante
+Keep password copies	Guardar copias de contraseñas
+Keep the apps you use most here	Guarda aquí las apps que más usas
+Keep what you copy	Guardar lo que copias
+Kept in the Files tab	Guardado en la pestaña Archivos
+Keyboard language	Idioma del teclado
+Language	Idioma
+Language and region	Idioma y región
+Last done	Última vez
+Last full maintenance: {}	Último mantenimiento completo: {}
+Last job: {}	Última tarea: {}
+Last maintenance	Último mantenimiento
+Last time: {}.	Última vez: {}.
+Last: {}	Última: {}
+Last: {} · {}	Última: {} · {}
+Latest records	Últimos registros
+Leaves alone what was used in the last 24 hours	No toca lo usado en las últimas 24 horas
+Leaves your documents, passwords and browser history alone	No toca tus documentos, contraseñas ni historial del navegador
+Left	Izquierda
+Left from the maintenance before	Pendiente del mantenimiento anterior
+Length	Longitud
+Less delay in windowed and borderless games	Menos retraso en juegos en ventana y sin bordes
+Let devices through the firewall	Permitir dispositivos en el firewall
+LibreOffice couldn't convert that file	LibreOffice no pudo convertir ese archivo
+LibreOffice isn't there any more	LibreOffice ya no está instalado
+LibreOffice took too long	LibreOffice tardó demasiado
+Light	Claro
+Limits	Límites
+Line on Show desktop	Línea en Mostrar escritorio
+Line under the song	Línea bajo la canción
+Lines deleted from the results: {}	Líneas borradas de los resultados: {}
+Lines deleted: {}	Líneas borradas: {}
+Links	Vínculos
+Live captions	Subtítulos en directo
+Loading controls…	Cargando controles…
+Local Security Policy	Directiva de seguridad local
+Location	Ubicación
+Lock and permission screens	Pantallas de bloqueo y de permiso
+Lock screen	Pantalla de bloqueo
+Lock the screen	Bloquear la pantalla
+Lock when it ends	Bloquear al terminar
+Looking at what this PC measures. It takes a minute…	Mirando qué mide este PC. Tarda un minuto…
+Looking for apps on this PC…	Buscando apps en este PC…
+Looking outside…	Mirando fuera…
+Looking…	Buscando…
+Looking… Windows may ask for your location first	Buscando… Windows puede pedirte tu ubicación antes
+Looks for what may be behind blue screens, freezes and games that crash	Busca qué puede haber detrás de pantallas azules, bloqueos y juegos que se cierran
+Looks once a day, and puts it in place when nobody is at the PC	Busca una vez al día e instala cuando nadie usa el PC
+Lower shows more of what is behind the island and the dock	Más baja deja ver más lo que hay detrás de la isla y el dock
+Lyrics and colours while something plays	Letras y colores mientras suena algo
+Lyrics on closed island	Letras en la isla cerrada
+Magnifier	Lupa
+Main screen	Pantalla principal
+Maintenance	Mantenimiento
+Maximised windows fill the whole screen, and the dock lies over them	Las ventanas maximizadas llenan toda la pantalla y el dock queda encima
+Measuring…	Midiendo…
+Memory	Memoria
+Memory integrity	Integridad de memoria
+Memory speed	Velocidad de la memoria
+Memory test	Prueba de memoria
+Menu delay	Retraso de los menús
+Menus without delay	Menús sin retraso
+Microphone	Micrófono
+Microphone in use	Micrófono en uso
+Microphone is muted	El micrófono está silenciado
+Microphone mute	Micrófono silenciado
+Microphone on the dock	Micrófono en el dock
+Microsoft Defender's full scan, with the USB disks that are plugged in	Examen completo de Microsoft Defender, con los discos USB conectados
+Microsoft Store cache	Caché de Microsoft Store
+Minimal	Minimalista
+Minutes before it starts	Minutos antes de empezar
+Mirror Windows notifications in the island	Reflejar las notificaciones de Windows en la isla
+Mobile hotspot	Punto de acceso móvil
+Mobile hotspot isn't available on this connection	El punto de acceso móvil no está disponible en esta conexión
+Mono	Gris
+Mono audio	Audio mono
+Monthly maintenance	Mantenimiento mensual
+Monthly reminder	Recordatorio mensual
+More Bluetooth settings	Más configuración de Bluetooth
+More Wi-Fi settings	Más configuración de Wi-Fi
+More accessibility settings	Más configuración de accesibilidad
+More apps	Más aplicaciones
+More display settings	Más configuración de pantalla
+More files	Más archivos
+More tools	Más herramientas
+Mostly clear	Mayormente despejado
+Mouse	Mouse
+Mouse acceleration	Aceleración del ratón
+Mouse acceleration off	Aceleración del ratón desactivada
+Move	Mover
+Multitasking	Multitarea
+Music	Música
+Muted	Silenciado
+Muted apps	Aplicaciones silenciadas
+My own choice	Mi propia selección
+NPU	NPU
+Names and order	Nombres y orden
+Narrator	Narrador
+Nature	Naturaleza
+Nearby sharing	Uso compartido en proximidad
+Needs a password: opening Windows' Wi-Fi list	Requiere contraseña: abriendo la lista Wi-Fi de Windows
+Network	Red
+Network and internet	Red e Internet
+Network connections	Conexiones de red
+Network on the dock	Red en el dock
+Network repair	Reparación de red
+Network speed always shown	Velocidad de red siempre visible
+Never	Nunca
+Never done	Nunca
+Never scanned in full	Nunca se ha examinado por completo
+New note	Nueva nota
+New notifications drop down from the island	Las notificaciones nuevas bajan desde la isla
+New notifications from your apps show up here	Las notificaciones nuevas de tus aplicaciones aparecen aquí
+New wallpaper every day	Fondo de pantalla nuevo cada día
+Next	Siguiente
+Next to the original, which is unchanged	Junto al original, que no cambia
+Next: {}	Próximo: {}
+Night light	Luz nocturna
+Night light can't be changed on this Windows build	La luz nocturna no se puede cambiar en esta compilación de Windows
+No AI apps found on this PC.	No se encontraron apps de IA en este PC.
+No Wi-Fi adapter	No hay adaptador Wi-Fi
+No app matches	Ninguna app coincide
+No cookies to delete	No hay cookies que borrar
+No dock here	Aquí sin dock
+No job is chosen	No hay ninguna tarea elegida
+No lyrics for this track	No hay letra para esta canción
+No matches	Sin resultados
+No more fit	No caben más
+No network address found	No se encontró ninguna dirección de red
+No networks found	No se encontraron redes
+No output device	Ningún dispositivo de salida
+No paired devices	No hay dispositivos emparejados
+No phone. Turn on USB debugging on it and plug it in	No hay teléfono. Activa en él la depuración USB y conéctalo
+No place by that name	Ningún lugar con ese nombre
+No problems	Sin problemas
+No screenshot	Error de captura
+No setting is saved that the maintenance changed	No hay guardado ningún ajuste que cambiara el mantenimiento
+No sound device	Ningún dispositivo de sonido
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	No llegó ningún valor. HWiNFO está como antes; la guía muestra cómo hacerlo a mano.
+No wireless displays found	No se encontraron pantallas inalámbricas
+None yet. Open the Wi-Fi address on a phone or tablet.	Ninguno todavía. Abre la dirección Wi-Fi en un teléfono o tableta.
+None. Use the bell-off button on a notification to mute its app.	Ninguna. Usa el botón de campana tachada de una notificación para silenciar su aplicación.
+None. Use the button on a clipboard item to skip its app.	Ninguna. Para excluir una app, usa el botón de uno de sus elementos en el portapapeles.
+Normal	Normal
+Not all converted	No se convirtió todo
+Not at all	Nunca
+Not available	No disponible
+Not connected	Sin conexión
+Not converted	No convertido
+Not converted: {}	No convertido: {}
+Not converted: {} and {} more	No convertidos: {} y {} más
+Not on this PC	No está en este PC
+Not read yet	Aún no leído
+Not saved. Adareva can't write to its folder: {}	No se guardó. Adareva no puede escribir en su carpeta: {}
+Not saved. There is a mistake in config.toml.	No se guardó. Hay un error en config.toml.
+Not set	Sin establecer
+Not set up	No configurado
+Not supported on this Windows build	No compatible con esta compilación de Windows
+Not there now	Ya no está ahí
+Notch	Muesca
+Notes	Notas
+Notes & tasks	Notas y tareas
+Nothing came out of that file	La conversión no generó ningún archivo
+Nothing copied yet	Aún no has copiado nada
+Nothing counted here yet	Aún no se ha registrado tiempo de pantalla
+Nothing is sent before you send it yourself.	No se envía nada antes de que tú lo envíes.
+Nothing on this day	Nada este día
+Nothing playing	No suena nada
+Nothing to do	Nada pendiente
+Notification access is off	El acceso a notificaciones está desactivado
+Notifications	Notificaciones
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	Las notificaciones no están configuradas: {}. Puedes hacerlo más tarde en la pestaña Notificaciones.
+Notifications couldn't be set up: {}	No se pudieron configurar las notificaciones: {}
+Notifications in the island	Notificaciones en la isla
+Notifications need your permission	Las notificaciones necesitan tu permiso
+Notifications: not set up yet: see the Notifications tab	Notificaciones: aún sin configurar: consulta la pestaña Notificaciones
+Notifications: set up	Notificaciones: configuradas
+Now	Ahora
+OK	Aceptar
+Ocean	Océano
+Of the time on the small island	De la hora en la isla pequeña
+Of the words in the island, the dock and Settings	De los textos de la isla, el dock y Configuración
+Off	Desactivado
+Off, with background recording	Desactivado, con grabación en segundo plano
+Off: nothing is counted. It never leaves your PC.	Si desactivas la pestaña, no se registra el tiempo de pantalla. Los datos se quedan en tu PC.
+Off: the Windows key still opens Start	Desactivado: la tecla Windows sigue abriendo Inicio
+Off: they wait for the charger, and the battery lasts longer	Desactivado: esperan al cargador y la batería dura más
+Office couldn't be started	No se pudo iniciar Office
+Office couldn't convert that file	Office no pudo convertir ese archivo
+Office took too long	Office tardó demasiado
+Old update components	Componentes antiguos de actualizaciones
+On	Activado
+On the closed island, between the cover and the bars	En la isla cerrada, entre la portada y las barras
+On the island, 10 minutes before each one starts	En la isla, 10 minutos antes de que empiece cada uno
+On the left, under “Settings for my calendars”, pick a calendar.	A la izquierda, en “Configuración de mis calendarios”, elige un calendario.
+On, with background recording	Activado, con grabación en segundo plano
+On: {}	Activado: {}
+One PDF	Un solo PDF
+One moment	Un momento
+One-click maintenance	Mantenimiento con un clic
+Only its clock stays	Solo queda el reloj
+Only looks, changes nothing	Solo mira, no cambia nada
+Only open apps	Solo las abiertas
+Only read: Adareva never changes your calendar.	Solo lectura: Adareva nunca cambia tu calendario.
+Only that screen's	Solo las de esa pantalla
+Opacity	Opacidad
+Open	Abrir
+Open Adareva when you sign in	Abrir Adareva al iniciar sesión
+Open Google Calendar's settings with the button below.	Abre la configuración de Google Calendar con el botón de abajo.
+Open Outlook's shared calendar settings with the button below.	Abre la configuración de calendarios compartidos de Outlook con el botón de abajo.
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Abre Outlook: Configuración (el engranaje), Calendario, Calendarios compartidos. ¿No está? En el navegador.
+Open Todoist's integration settings with the button below.	Abre la configuración de integraciones de Todoist con el botón de abajo.
+Open after hovering	Abrir al pasar el puntero
+Open config file	Abrir archivo de configuración
+Open corners	Esquinas (abierta)
+Open data folder	Abrir carpeta de datos
+Open height	Alto (abierta)
+Open island	Abrir isla
+Open island key	Tecla para abrir la isla
+Open network	Red abierta
+Open ones are closed, updated and opened again; save your work first	Los abiertos se cierran, se actualizan y se abren de nuevo; guarda antes tu trabajo
+Open the Maintenance window	Abrir la ventana de mantenimiento
+Open the panel	Abrir el panel
+Open the report	Abrir el informe
+Open the window	Abrir la ventana
+Open the {} app	Abrir la app {}
+Open width	Ancho (abierta)
+Open {}	Abrir {}
+Open, so skipped: {}	Abiertos, así que se omiten: {}
+Opens Windows' own pages	Abre las páginas del propio Windows
+Opens Windows' search	Abre la búsqueda de Windows
+Opens or closes the island from any app	Abre o cierra la isla desde cualquier aplicación
+Opens the Search tab from any app	Abre la pestaña Buscar desde cualquier aplicación
+Optimisations for windowed games	Optimizaciones para juegos en ventana
+Optimisations for windowed games on	Optimizaciones para juegos en ventana activadas
+Or copy a website's link or a program's path, then press Paste link.	O copia el enlace de un sitio web o la ruta de un programa y pulsa Pegar vínculo.
+Other	Otros
+Other files	Otros archivos
+Other formats	Otros formatos
+Other screen	Otra pantalla
+Other settings	Otros ajustes
+Over USB	Por USB
+Over Wi-Fi	Por Wi-Fi
+PC screen only	Solo pantalla de PC
+Paired	Emparejado
+Partly cloudy	Parcialmente nublado
+Passwords, history and open tabs stay; a browser that is open is skipped	Se quedan contraseñas, historial y pestañas; un navegador abierto se omite
+Paste link	Pegar vínculo
+Paste on click	Pegar al hacer clic
+Pause notch	Pausar muesca
+Paused	En pausa
+Performance settings	Ajustes de rendimiento
+Permission wasn't given	No se concedió el permiso
+Permission wasn't given; nothing was done.	No se dio permiso; no se ha hecho nada.
+Phone sensor screen	Pantalla de sensores en el teléfono
+Photos	Fotos
+Pick an app there to turn its banners off: the boxes at the bottom right	Elige allí una app para desactivar sus banners: los cuadros de abajo a la derecha
+Pick an area or a window, from any app	Elige un área o una ventana, desde cualquier aplicación
+Pick the colours	Elige los colores
+Pictures	Imágenes
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	Imágenes, sonido, vídeo, documentos, archivos comprimidos y más. El archivo nuevo se guarda junto al anterior.
+Pin to taskbar	Anclar a la barra de tareas
+Pinned	Anclados
+Pinned items are always kept	Los elementos anclados siempre se guardan
+Plain line	Línea simple
+Play	Reproducir
+Play the videos as the screen saver	Reproducir los vídeos como protector de pantalla
+Player doesn't report progress	El reproductor no informa el progreso
+Player to follow	Reproductor preferido
+Point at the closed island, or click it	Apunte a la isla cerrada o haga clic en ella
+Point the phone's camera here	Apunta aquí la cámara del teléfono
+Pointer gone	Sin puntero
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	Sin puntero: hasta que empujes el puntero contra el borde. Ventana maximizada: mientras una ventana llene la pantalla.
+Popup time	Duración de los avisos
+Popups	Avisos emergentes
+Power	Energía
+Power and battery	Energía y batería
+Power mode	Modo de energía
+Power plan	Plan de energía
+Power plans	Planes de energía
+Power supply	Fuente de alimentación
+Press Enter to save	Pulsa Entrar para guardar
+Preview files with Space	Vista previa de archivos con Espacio
+Print Screen	Impr Pant
+Printers	Impresoras
+Printers and scanners	Impresoras y escáneres
+Privacy and security	Privacidad y seguridad
+Processor	Procesador
+Processor, at most	Procesador, como máximo
+Program updates	Actualización de programas
+Programs and Features	Programas y características
+Programs and scripts	Programas y scripts
+Programs that start with the PC by themselves	Programas que arrancan solos con el PC
+Project	Proyectar
+Project page	Página del proyecto
+Put back	Revertir
+Put settings back	Revertir ajustes
+Puts the PC to sleep	Pone el equipo en suspensión
+Putting settings back	Revirtiendo ajustes
+QR code	Código QR
+Quick	Rápida
+Quick Controls	Controles rápidos
+Quick clean-up	Limpieza rápida
+Quick settings	Configuración rápida
+Quick settings button	Botón de configuración rápida
+Quietly; a program may close for a moment while it is updated	En silencio; un programa puede cerrarse un momento mientras se actualiza
+Quit	Salir
+Rain	Lluvia
+Ready choices	Selecciones preparadas
+Ready to paste; each one is saved in your Screenshots folder too	Listas para pegar; cada una se guarda también en tu carpeta Capturas de pantalla
+Rebuild the search index	Rehacer el índice de búsqueda
+Recent	Recientes
+Recording in the background is turned off; recording by hand still works	Se desactiva la grabación en segundo plano; grabar a mano sigue funcionando
+Recovery	Recuperación
+Recycle Bin	Papelera de reciclaje
+Red light from	Luz roja desde
+Refresh rate	Frecuencia de actualización
+Reliability history	Historial de confiabilidad
+Remind me monthly	Recordármelo cada mes
+Reminder	Recordatorio
+Remote Desktop	Escritorio remoto
+Remove	Quitar
+Remove Adareva	Quitar Adareva
+Remove Adareva from this PC?	¿Quitar Adareva de este PC?
+Remove {}	Quitar {}
+Removed: {}.	Quitado: {}.
+Removing. Windows may ask for your permission…	Quitando. Windows puede pedirte permiso…
+Repair	Reparación
+Repair disk errors at the next start	Reparar errores de disco en el próximo arranque
+Repairs it if the same error keeps coming back; else leaves it alone	Lo repara si el mismo error se repite; si no, no lo toca
+Replaces damaged system files with good ones	Sustituye archivos de sistema dañados por otros sanos
+Report a problem	Informar de un problema
+Reports	Informes
+Reports only	Solo informes
+Reset	Restablecer
+Reset Windows Update	Restablecer Windows Update
+Reset the network settings	Restablecer los ajustes de red
+Reset the shader cache	Restablecer la caché de sombreadores
+Resets it if the Store doesn't open; then the Store opens	La restablece si la Store no abre; después se abre la Store
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Deja el puntero sobre la isla en la parte superior de la pantalla para abrirla. Se inicia con Windows; eso y todo lo demás está en su Configuración.
+Restart	Reiniciar
+Restart if needed	Reiniciar si hace falta
+Restart…	Reiniciar…
+Restore	Restaurar
+Restore and restart	Restaurar y reiniciar
+Ribbon of light	Cinta de luz
+Right	Derecha
+Right-click menus and submenus open at once; they look the same	Los menús contextuales y submenús abren al instante; se ven igual
+Right-click the island, then Settings	Haz clic derecho en la isla y luego en Configuración
+Rose	Rosa
+Runs, but sends nothing	Abierto, pero no envía nada
+Same as Windows	Igual que Windows
+Save your open files, or call it off below.	Guarda tus archivos abiertos, o cancélalo abajo.
+Save your open files, or call it off.	Guarda tus archivos abiertos, o cancélalo.
+Saved as {}	Guardado como {}
+Saved just now	Guardado ahora mismo
+Saved {} ago	Guardado hace {}
+Saved. Anyone who has the file can read the notes in it.	Guardado. Quien tenga el archivo puede leer las notas que contiene.
+Say Yes when Windows asks	Di Sí cuando Windows pregunte
+Scanned today	Examinado hoy
+Scanned yesterday	Examinado ayer
+Scanned {} days ago	Examinado hace {} días
+Screen	Pantalla
+Screen layout	Disposición de pantallas
+Screen time	Tiempo de pantalla
+Screen {}	Pantalla {}
+Screens	Pantallas
+Screenshot	Captura de pantalla
+Screenshot key	Tecla de captura
+Screenshot taken	Captura realizada
+Scroll over the dock to turn the volume	Desplázate sobre el dock para cambiar el volumen
+Search	Buscar
+Search & AI	Búsqueda e IA
+Search has room for no more: hide one to add another.	Buscar no tiene sitio para más. Oculta un asistente para añadir otro.
+Search key	Tecla de búsqueda
+Search on the dock	Búsqueda en el dock
+Search the web for “{}”	Buscar “{}” en la web
+Second screen only	Solo segunda pantalla
+Secured	Segura
+See what others reported	Ver qué han contado otros
+Sends its readings	Envía sus lecturas
+Sensor screen	Pantalla de sensores
+Set HWiNFO up	Configurar HWiNFO
+Set up	Configurar
+Setting up	Configurando
+Settings	Configuración
+Settings and clipboard history live here	La configuración y el historial del portapapeles se guardan aquí
+Settings error	Error de configuración
+Settings › Sensor screen › Set HWiNFO up	Configuración › Pantalla de sensores › Configurar HWiNFO
+Settings, notes, tasks and reminders in one file	Configuración, notas, tareas y recordatorios en un solo archivo
+Shape	Forma
+Show Windows taskbar	Mostrar barra de tareas de Windows
+Show Windows' taskbar	Mostrar la barra de tareas de Windows
+Show desktop	Mostrar escritorio
+Show hidden icons	Mostrar iconos ocultos
+Show it	Mostrar
+Show notch	Mostrar muesca
+Show notifications	Mostrar notificaciones
+Show the current line on the closed island while playing	Mostrar la línea actual en la isla cerrada durante la reproducción
+Show the file in its folder	Mostrar el archivo en su carpeta
+Show the records	Ver los registros
+Show the result	Ver el resultado
+Show tray icon	Mostrar icono de bandeja
+Show what Windows doesn't pop up	Mostrar lo que Windows no muestra
+Showers	Chubascos
+Showing on {}	Mostrándose en {}
+Shown beside the time; Windows means your short date	Se muestra junto a la hora; Windows es tu fecha corta
+Shown when you have more than one; a click switches	Aparece si hay varios idiomas de teclado. Haz clic para cambiar de idioma
+Shows crashes and errors day by day	Muestra fallos y errores día a día
+Shows when it's muted or in use; a click opens its settings	Aparece si el micrófono está silenciado o en uso. Haz clic para configurarlo
+Shut down	Apagar
+Side	Lado
+Sign-in options	Opciones de inicio de sesión
+Sign-ins, settings and games stay; what is open is skipped	Se quedan sesiones, ajustes y juegos; lo que está abierto se omite
+Signs you out of every site; you have to sign in again	Cierra tu sesión en todos los sitios; tendrás que volver a iniciarla
+Size	Tamaño
+Sleep	Suspender
+Snow	Nieve
+So that the cause of a crash can be found afterwards	Para poder encontrar después la causa de un fallo
+Solid when closed	Opaca al cerrarse
+Some changes are completed when the PC restarts.	Algunos cambios se completan al reiniciar el PC.
+Some changes need a restart.	Algunos cambios necesitan reiniciar.
+Some files are still in use: {}	Algunos archivos siguen en uso: {}
+Something doesn't work? A form on the project's page takes it	¿Algo no funciona? Hay un formulario en la página del proyecto
+Something else	Otra cosa
+Something unexpected went wrong	Algo inesperado salió mal
+Sound	Sonido
+Sound devices	Dispositivos de sonido
+Sound on the dock	Sonido en el dock
+Sound output	Salida de sonido
+Sound wave	Onda de sonido
+Space	Espacio
+Space between an island dock and the screen edge	Espacio entre un dock en isla y el borde de la pantalla
+Speakers	Altavoces
+Start	Inicio
+Start HWiNFO	Iniciar HWiNFO
+Start at the top and add below, or centred along the side	Empezar arriba y añadir debajo, o centrar a lo largo del lateral
+Start button	Botón Inicio
+Start on the dock	Inicio en el dock
+Start settings	Configuración de Inicio
+Start with Windows	Iniciar con Windows
+Started at {}, {} so far	Empezó a las {}, lleva {}
+Startup and where the island shows	Inicio y dónde aparece la isla
+Startup apps	Aplicaciones de arranque
+Stay on	Dejar encendido
+Stays	Se queda
+Step by step, for sound, network, printer and other problems	Paso a paso, para sonido, red, impresora y otros problemas
+Sticky keys	Teclas especiales
+Sticky keys aren't available	Las teclas especiales no están disponibles
+Stop	Detener
+Stopped; the rest wasn't converted	Detenido; el resto no se convirtió
+Stopping…	Deteniendo…
+Storage	Almacenamiento
+Storage Sense	Sensor de almacenamiento
+Storage Sense on	Sensor de almacenamiento activado
+Subtitles	Subtítulos
+Sunset	Atardecer
+Switch on what you want. The rest stays out of the way.	Activa lo que quieras. El resto no molesta.
+Synced lyrics	Letras sincronizadas
+System	Sistema
+System Restore	Restaurar sistema
+System file repair (SFC)	Reparación de archivos de sistema (SFC)
+System properties	Propiedades del sistema
+System repair	Reparación del sistema
+System sounds	Sonidos del sistema
+TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM para un SSD; un disco duro se desfragmenta si lo necesita
+Tables and data	Tablas y datos
+Tabs	Pestañas
+Takes the PC back to a restore point	Devuelve el PC a un punto de restauración
+Task Manager	Administrador de tareas
+Task Manager order	Orden del Administrador de tareas
+Taskbar	Barra de tareas
+Taskbar settings	Configuración de la barra de tareas
+Tasks	Tareas
+Telemetry service	Servicio de telemetría
+Temperature	Temperatura
+Temporary files	Archivos temporales
+Temporary files, caches and old update files are deleted	Se borran archivos temporales, cachés y archivos de actualizaciones antiguas
+Tests the RAM; runs when the PC restarts	Prueba la RAM; se ejecuta al reiniciar el PC
+Text	Texto
+Text size	Tamaño del texto
+That PDF can't be read	No se puede leer ese PDF
+That calendar is here already.	Ese calendario ya está aquí.
+That device can only be connected from Windows' Bluetooth settings	Ese dispositivo solo se puede conectar desde la configuración de Bluetooth de Windows
+That didn't work	No funcionó
+That file can't be read	No se puede leer ese archivo
+That file has a password	Ese archivo tiene contraseña
+That file has no name	Ese archivo no tiene nombre
+That file is empty	Ese archivo está vacío
+That folder can't be written to	No se puede escribir en esa carpeta
+That isn't a calendar link: copy the link first, then press Paste link.	Eso no es un vínculo de calendario: copia primero el vínculo y pulsa Pegar vínculo.
+That kind of file can't be converted	Ese tipo de archivo no se puede convertir
+That link gives a web page, not a calendar: copy the secret (iCal) address.	Ese vínculo lleva a una página web, no a un calendario: copia la dirección secreta (iCal).
+That picture couldn't be written	No se pudo escribir esa imagen
+That time is over	Esa hora ya pasó
+The PC restarts in {}	El PC se reinicia en {}
+The PC shuts down in {}	El PC se apaga en {}
+The PC went off, or the maintenance was ended from outside.	El PC se apagó, o el mantenimiento se cerró desde fuera.
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	El PC se apagó, o el mantenimiento se cerró desde fuera. Última tarea: {}. Puedes empezarlo de nuevo; lo hecho, hecho queda.
+The Windows logo in your accent colour, or in Windows' blue	El logotipo de Windows en tu color de énfasis o en el azul de Windows
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	No se pudo mover la carpeta de la app, así que no se cambió nada. Cierra lo que esté abierto en ella e inténtalo de nuevo: {}
+The backup couldn't be restored. Nothing was changed.	No se pudo restaurar la copia de seguridad. No se ha cambiado nada.
+The backup couldn't be saved.	No se pudo guardar la copia de seguridad.
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	El botón marca solo lo que muestra el panel, así HWiNFO no envía más que eso. Se puede volver a como estaba.
+The clipboard has no link or program path.	El portapapeles no tiene un enlace ni la ruta de un programa.
+The converter couldn't be downloaded. Check the internet connection and try again.	No se pudo descargar el convertidor. Comprueba la conexión a Internet e inténtalo de nuevo.
+The converter couldn't be unpacked	No se pudo descomprimir el convertidor
+The crash logs are read, and likely causes told	Se leen los registros de fallos y se dicen las causas probables
+The disk is checked again, and its repair planned for the next start	El disco se comprueba otra vez y su reparación se deja para el próximo arranque
+The dock sits in the middle of this edge	El dock se sitúa en el centro de este borde
+The file couldn't be opened. Was it moved or deleted?	No se pudo abrir el archivo. ¿Se movió o se eliminó?
+The first time, the converter is downloaded once: {} MB	La primera vez se descarga el convertidor: {} MB
+The fix didn't start	El arreglo no empezó
+The form opens with this and the program's latest records.	El formulario se abre con esto y los últimos registros del programa.
+The island	La isla
+The island changes at once	La isla cambia al instante
+The island in fullscreen	La isla en pantalla completa
+The island over maximised windows	La isla sobre ventanas maximizadas
+The jobs that take longest	Las tareas más largas
+The keys, and a few things to try first	Las teclas y algunas cosas para probar primero
+The language, the parts, the colours and the keys, one after another	El idioma, las partes, los colores y las teclas, uno tras otro
+The large island that opens under the pointer. It opens as you move this, to show what changes.	La isla grande que se abre bajo el puntero. Se abre al mover esto, para ver qué cambia.
+The last full scan was broken off	El último examen completo se interrumpió
+The last ones show here	Aquí verás tus capturas recientes
+The link didn't answer: check the internet connection, or copy it again.	El vínculo no respondió: comprueba la conexión a Internet o vuelve a copiarlo.
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	El mantenimiento no pudo empezar (código {}). Puede que PowerShell esté bloqueado en este PC.
+The maintenance didn't start	El mantenimiento no empezó
+The maintenance ended before it began.	El mantenimiento terminó antes de empezar.
+The maintenance ended with an error	El mantenimiento terminó con un error
+The maintenance is done	El mantenimiento ha terminado
+The maintenance is starting	El mantenimiento está empezando
+The maintenance was broken off	El mantenimiento se interrumpió
+The maintenance was stopped	El mantenimiento se detuvo
+The new file is saved beside the old one, which stays as it is	El archivo nuevo se guarda junto al anterior, que no cambia
+The notch already shows the time when nothing is playing	La muesca ya muestra la hora cuando no suena nada
+The offline scan is under Scan options	El examen sin conexión está en Opciones de examen
+The old values are kept; one button puts them back	Los valores antiguos se guardan; un botón los devuelve
+The one playing	En reproducción
+The panel opens with no code to type.	El panel se abre sin escribir ningún código.
+The picture service didn't answer	El servicio de imágenes no respondió
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	La píldora en la parte superior. Apúntala: música, calendario, notas, búsqueda y más.
+The previous Windows (Windows.old)	El Windows anterior (Windows.old)
+The processor stays at its quickest; uses a little more electricity	El procesador responde siempre al máximo; gasta algo más de electricidad
+The same move of the mouse always goes the same distance	El mismo movimiento del ratón recorre siempre la misma distancia
+The saving one	La de bajo consumo
+The shelf is full	El estante está lleno
+The small island, as it rests at the top of the screen while music plays	La isla pequeña, arriba en la pantalla mientras suena música
+The strong one	La potente
+The update couldn't be put in place. Nothing has changed.	No se pudo aplicar la actualización. No ha cambiado nada.
+The update is being fetched again	Se está volviendo a descargar la actualización
+The video can't be read	No se puede leer el vídeo
+The video couldn't be saved	No se pudo guardar el vídeo
+The weather service didn't answer	El servicio del tiempo no respondió
+The window couldn't be opened.	No se pudo abrir la ventana.
+Their copies stay out of the history	Lo que copies de estas apps no se guardará en el historial.
+Theme	Tema
+Theme, shape and size of the island	Tema, forma y tamaño de la isla
+Themes	Temas
+Themes without an accent of their own use it, and follow when it changes	Los temas sin acento propio lo usan y lo siguen cuando cambia
+There are no tables in that file	No hay tablas en ese archivo
+There is no room for the converter	No hay espacio para el convertidor
+There is no room for the pictures	No hay espacio para las imágenes
+There is no room to work in	No se pudo crear la carpeta temporal
+There is no sound in that file	No hay sonido en ese archivo
+There is no update	No hay actualizaciones
+There is no wallpaper of your own to go back to	No hay ningún fondo de pantalla tuyo al que volver
+There was no full maintenance yet	Aún no ha habido un mantenimiento completo
+These never pop up	Las notificaciones de estas apps no se despliegan en la isla
+They appear here once something reads them.	Aparecen aquí en cuanto algo los lee.
+They aren't told again unless they happen again.	No se vuelven a decir a menos que ocurran de nuevo.
+They begin below	Empiezan debajo
+Thin line	Línea fina
+Thin line thickness	Grosor de la línea fina
+This PC	Este PC
+This PC doesn't measure: {}.	Este PC no mide: {}.
+This PC has no winget	Este PC no tiene winget
+This PC's temperatures, load and fans on a phone or tablet	Temperaturas, carga y ventiladores de este PC en un teléfono o tableta
+This file can't be made into that format	Este archivo no se puede convertir a ese formato
+This file can't be read: {}	No se puede leer este archivo: {}
+This file couldn't be converted	No se pudo convertir este archivo
+This file isn't whole ({} names)	Este archivo está incompleto ({} nombres)
+This is Adareva {}	Esto es Adareva {}
+This is no Adareva backup, or it is damaged.	No es una copia de seguridad de Adareva, o está dañada.
+This is the newest	Es la versión más reciente
+This needs Microsoft Office or LibreOffice	Esto requiere Microsoft Office o LibreOffice
+This replaces your settings, notes, tasks and reminders.	Esto reemplaza tu configuración, notas, tareas y recordatorios.
+Thunderstorm	Tormenta
+Time for a full maintenance	Toca un mantenimiento completo
+Time for the monthly maintenance	Toca el mantenimiento mensual
+Time's up	Se acabó el tiempo
+Timer	Temporizador
+To a wireless screen	A una pantalla inalámbrica
+To drag out again anywhere	Para arrastrar de nuevo a cualquier sitio
+Today	Hoy
+Today {} to {}	Hoy de {} a {}
+Today's	De hoy
+Todo	Tareas
+Tomorrow	Mañana
+Tools	Herramientas
+Top	Superior
+Touchpad	Panel táctil
+Town or city	Pueblo o ciudad
+Tray icons	Iconos de bandeja
+Troubleshoot	Solucionar problemas
+Troubleshooting	Solución de problemas
+Try again	Reintentar
+Try another word, or another tab	Prueba otra palabra u otra pestaña
+Turn auto-hide off	Desactivar ocultación automática
+Turn auto-hide on	Activar ocultación automática
+Turn on location for desktop apps to see networks	Activa la ubicación para aplicaciones de escritorio para ver redes
+Turns update services back on that were turned off, and sets the clock	Vuelve a activar servicios de actualización apagados y pone en hora el reloj
+Type your town to see it here	Escribe tu ciudad para verla aquí
+Typing	Escritura
+Ultimate Performance power plan	Plan de energía Máximo rendimiento
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	En “Publicar un calendario”, elige un calendario y “Puede ver todos los detalles” y luego Publicar.
+Unknown title	Título desconocido
+Unpack	Descomprimir
+Unpacking the archive	Descomprimiendo el archivo
+Unpacking the converter	Preparando el convertidor
+Unpin from taskbar	Desanclar de la barra de tareas
+Unread badges	Distintivos de no leídos
+Until {}	Hasta {}
+Untitled window	Ventana sin título
+Up to 8 calendars can be followed.	Puedes seguir hasta 8 calendarios.
+Update	Actualizar
+Update by itself	Actualizar automáticamente
+Update programs (winget)	Actualizar programas (winget)
+Update ready	Actualización lista
+Updated	Actualizado
+Updates	Actualizaciones
+Updates and security	Actualizaciones y seguridad
+Updates: {}	Actualizaciones: {}
+Use Adareva's taskbar	Usar la barra de tareas de Adareva
+User guide	Guía de uso
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	Valores cambiados por el mantenimiento que vuelven a ser como eran: {}. Los archivos borrados no vuelven
+Version	Versión
+Version {}	Versión {}
+Version {}. It is on this PC already	Versión {}. Ya está en este PC
+Version {}. On this PC: {}	Versión {}. En este PC: {}
+Version {}. This PC has a newer one: {}	Versión {}. Este PC tiene una más nueva: {}
+Video	Vídeo
+Video wallpapers	Fondos de pantalla de vídeo
+Video wallpapers can't be shown on this PC	Los fondos de vídeo no se pueden mostrar en este PC
+Video wallpapers can't be shown on this desktop	Los fondos de vídeo no se pueden mostrar en este escritorio
+Videos	Vídeos
+Videos as wallpaper	Vídeos como fondo de pantalla
+Videos on the battery too	Vídeos también con batería
+Videos on the desktop, on the lock screen and as the screen saver	Vídeos en el escritorio, en la pantalla de bloqueo y como protector de pantalla
+Violet	Violeta
+Virus & threat protection	Protección contra virus y amenazas
+Virus scan	Análisis de virus
+Virus scan (all disks)	Análisis de virus (todos los discos)
+Voice access	Acceso por voz
+Volume	Volumen
+Volume mixer	Mezclador de volumen
+Volume with the wheel	Volumen con la rueda
+Volume, Wi-Fi and more in one click	Volumen, Wi-Fi y más en un clic
+Wait for this one first	Espera a que termine este
+Wallpaper	Fondo de pantalla
+Wallpapers	Fondos de pantalla
+Warnings	Advertencias
+Warnings: {}	Advertencias: {}
+Wavy line	Línea ondulada
+Weather	Tiempo
+Web results in Start	Resultados web en Inicio
+Web results in Start's search too; Xbox and Game Pass aren't affected	También los resultados web en la búsqueda de Inicio; no afecta a Xbox ni Game Pass
+Website	Sitio web
+Weekday	Día de la semana
+Welcome to Adareva	Te damos la bienvenida a Adareva
+What drops down from the island	Lo que baja desde la isla
+What fills the disk, Storage Sense	Qué llena el disco, Sensor de almacenamiento
+What goes along	Lo que se incluye
+What goes back	Lo que se revierte
+What is in it is deleted for good	Su contenido se borra para siempre
+What the closed island shows	Lo que muestra la isla cerrada
+What will be done is written under each. Windows asks for an administrator's permission once.	Debajo de cada una pone lo que se hará. Windows pide permiso de administrador una vez.
+What you copy, kept for later	Lo que copias, guardado para después
+Whatever you start shows up here	Lo que pongas aparece aquí
+When a network connects or disconnects	Cuando una red se conecta o se desconecta
+When nothing is playing	Cuando no suena nada
+When several apps have music, the island shows this one	Si varias apps reproducen música, la isla muestra el reproductor elegido
+When the dock hides	Cuándo se oculta el dock
+Where Adareva goes	Dónde se instala Adareva
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Dónde se llenan las barras y cambia la luz. Los números grises se encontraron solos y valen mientras el campo esté vacío. El de la fuente no lo puede leer ningún programa: está en su etiqueta.
+Where the island is. On every screen, it opens on the one you point at.	Dónde está la isla. En todas las pantallas, se abre en la que señales.
+Where things are kept, and the version	Dónde se guardan las cosas y la versión
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	Si un teclado chino, japonés o coreano escribe sus propios caracteres o inglés
+Whether the router, DNS and the web work	Si funcionan el router, el DNS y la web
+Which assistants Search shows above its field	Qué asistentes muestra Buscar encima de su campo
+Which one?	¿Cuál de ellos?
+Which tabs the open island has, and their keys	Qué pestañas tiene la isla abierta y sus teclas
+While a game or a video fills its screen	Mientras un juego o un vídeo llena su pantalla
+While music plays	Mientras suena música
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	Cuando no suena nada, la pestaña Música tiene botones que abren tus reproductores: con esto, solo sus iconos. Mientras suena algo no están.
+While something plays	Mientras suena algo
+While the island is on one screen, the others show the time at the top	Con la isla en una pantalla, las demás muestran la hora arriba
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi está desactivado
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi o cable. Haz clic para ver la velocidad de la red
+Widgets	Widgets
+Window maximised	Ventana maximizada
+Windows	Windows
+Windows Firewall keeps other devices out.	El Firewall de Windows no deja entrar a otros dispositivos.
+Windows Security	Seguridad de Windows
+Windows Update	Windows Update
+Windows Update check	Comprobación de Windows Update
+Windows Update is reset; a restart is needed afterwards	Se restablece Windows Update; después hay que reiniciar
+Windows Update repair	Reparación de Windows Update
+Windows Update's download cache	Caché de descargas de Windows Update
+Windows Update's optional updates	Actualizaciones opcionales de Windows Update
+Windows accent colour	Color de énfasis de Windows
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows pide permiso de administrador. Con Sí empieza el mantenimiento; con No no se hace nada.
+Windows asks for permission	Windows pide permiso
+Windows asks for permission: say Yes.	Windows pide permiso: di Sí.
+Windows asks for your PIN or password when you come back	Windows te pedirá tu PIN o contraseña al volver
+Windows asks for your permission once	Windows te pide permiso una vez
+Windows asks once; Adareva then restarts	Windows pregunta una vez; luego Adareva se reinicia
+Windows behind don't show through; music colours still do	Las ventanas de detrás no se transparentan; los colores de la música sí
+Windows blocked a part of the converter	Windows bloqueó una parte del convertidor
+Windows blue	Azul de Windows
+Windows can't read that picture	Windows no puede leer esa imagen
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows no puede leer este vídeo. Pulsa aquí para instalar FFmpeg, que sí puede (una vez, unos 100 MB)
+Windows couldn't join {}	Windows no pudo conectarse a {}
+Windows couldn't list Wi-Fi networks	Windows no pudo mostrar las redes Wi-Fi
+Windows couldn't make the video smaller	Windows no pudo reducir el vídeo
+Windows couldn't play this video	Windows no pudo reproducir este vídeo
+Windows couldn't start the maintenance.	Windows no pudo iniciar el mantenimiento.
+Windows couldn't start the maintenance: {}	Windows no pudo iniciar el mantenimiento: {}
+Windows couldn't switch the display mode	Windows no pudo cambiar el modo de pantalla
+Windows didn't allow it just now	Windows no lo permitió ahora
+Windows didn't change the mobile hotspot	Windows no cambió el punto de acceso móvil
+Windows didn't take the certificate	Windows no aceptó el certificado
+Windows didn't take the picture	Windows no aceptó la imagen
+Windows didn't turn {} on	Windows no activó {}
+Windows features	Características de Windows
+Windows go under the dock	Las ventanas pasan bajo el dock
+Windows has no support for this file's format	Windows no admite el formato de este archivo
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows no ha encontrado tus dispositivos Bluetooth. Si su propia página de Bluetooth también sigue buscando, Windows puede buscar el problema.
+Windows image repair (DISM)	Reparación de la imagen de Windows (DISM)
+Windows kept {} on	Windows mantuvo {} activado
+Windows notifications in the island	Notificaciones de Windows en la isla
+Windows refused the change	Windows rechazó el cambio
+Windows refused the change ({})	Windows rechazó el cambio ({})
+Windows services and clock	Servicios y reloj de Windows
+Windows settings	Configuración de Windows
+Windows starts it when the PC is idle: each screen's video, with the clock on top	Windows lo inicia cuando el PC está inactivo: el vídeo de cada pantalla, con el reloj encima
+Windows tool	Herramienta de Windows
+Windows troubleshooters	Solucionadores de problemas de Windows
+Windows' disk	El disco de Windows
+Windows' folder wasn't found	No se encontró la carpeta de Windows
+Windows' notification settings	Notificaciones de Windows
+Windows' own repair tools	Herramientas de reparación del propio Windows
+Windows' own tool; leaves the Downloads folder alone	Herramienta del propio Windows; no toca la carpeta Descargas
+Windows' picture support is missing	Falta la compatibilidad con imágenes de Windows
+Windows' search isn't running, so files are left out	La búsqueda de Windows no se está ejecutando, así que se omiten los archivos
+Wired	Cable
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	Con la depuración USB activada, el panel se abre solo en el teléfono y su pantalla no se apaga
+With Yes it starts.	Con Sí empieza.
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	Sin él, el panel muestra lo que dice Windows. Añade la temperatura del procesador, los ventiladores, los voltajes y los fotogramas.
+Without it you can't go back to the earlier version of Windows	Sin él no se puede volver a la versión anterior de Windows
+Without it, right-click the island for Settings and Quit	Sin él, haz clic derecho en la isla para Configuración y Salir
+Without it, the strip lights up only under the pointer	Sin ella, la franja solo se ilumina bajo el puntero
+Without the mouse or the keyboard	Sin usar el ratón ni el teclado
+Working on it…	Trabajando en ello…
+Write something down…	Escribe algo…
+Write the report	Escribir el informe
+W{}	S{}
+Yellow light from	Luz amarilla desde
+Yes, restart now	Sí, reiniciar ahora
+Yesterday	Ayer
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	Puedes cerrar esta ventana y el mantenimiento sigue. La pestaña Mantenimiento de la isla muestra cómo va.
+You're all caught up	Estás al día
+Your calendars	Tus calendarios
+Your info	Tu información
+Your name, the PC's name, network addresses and the names of your files are left out.	Se omiten tu nombre, el nombre del PC, las direcciones de red y los nombres de tus archivos.
+Your {} minute timer	Tu temporizador de {} minutos
+Yours	Tuyo
+at most {} min	como mucho {} min
+ffmpeg couldn't make the video smaller	ffmpeg no pudo reducir el vídeo
+min	min
+needs one more download	necesita otra descarga
+no room for it on the panel	no cabe en el panel
+none	ninguna
+not on this PC yet	aún no está en este PC
+now	ahora
+permission wasn't given	no se concedió el permiso
+since {}	desde el {}
+suggestions	sugerencias
+telemetry	telemetría
+there is no app to update	no hay ninguna aplicación que actualizar
+took {}	tardó {}
+under 1 min	menos de 1 min
+up to {} W	hasta {} W
+web results	resultados web
+winget couldn't install it ({}). Is there an internet connection?	winget no pudo instalarlo ({}). ¿Hay conexión a Internet?
+{} GB	{} GB
+{} GB memory	{} GB de memoria
+{} GB/s	{} GB/s
+{} KB/s	{} KB/s
+{} MB	{} MB
+{} MB/s	{} MB/s
+{} PDFs	{} PDF
+{} a day	{} al día
+{} bytes	{} bytes
+{} couldn't be downloaded. Check the internet connection and try again.	No se pudo descargar {}. Comprueba la conexión a Internet e inténtalo de nuevo.
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	No se pudo quitar {}; puedes hacerlo en la Configuración de Windows, en Aplicaciones instaladas.
+{} days	{} días
+{} days ago	Hace {} días
+{} documents	{} documentos
+{} done	{} hechas
+{} events	{} eventos
+{} files	{} archivos
+{} files saved	{} archivos guardados
+{} free	{} libres
+{} freed	{} liberados
+{} h	{} h
+{} h {} min	{} h {} min
+{} is done	{} ha terminado
+{} is needed for it	Para eso se necesita {}
+{} is out of range	{} está fuera de alcance
+{} is ready	{} está listo
+{} is running	{} en marcha
+{} is still there: permission wasn't given.	{} sigue ahí: no se concedió el permiso.
+{} is taken by another app. Pick other keys in Settings.	{} lo usa otra aplicación. Elige otras teclas en Configuración.
+{} items, {}	{} elementos, {}
+{} min	{} min
+{} min – {} h	{} min – {} h
+{} months	{} meses
+{} months ago	hace {} meses
+{} more, scroll here	{} más, desplázate aquí
+{} needs {}	{} necesita {}
+{} of {}	{} de {}
+{} of {} GB	{} de {} GB
+{} pictures	{} imágenes
+{} presentations	{} presentaciones
+{} rpm	{} rpm
+{} sound files	{} archivos de sonido
+{} spreadsheets	{} hojas de cálculo
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} valores llegan de HWiNFO, elegidos por Adareva. Se abre solo con Windows.
+{} videos	{} vídeos
+{} — {} windows	{} — {} ventanas
+{}, and 1–4 h for the virus scan	{}, y 1–4 h para el análisis de virus
+{}, feels like {}	{}, sensación de {}
+{}: Settings › Data & about	{}: Configuración › Datos e información
+{}; the last one was broken off	{}; el último se interrumpió
+{}d	{} d
+{}h	{} h
+{}m	{} min

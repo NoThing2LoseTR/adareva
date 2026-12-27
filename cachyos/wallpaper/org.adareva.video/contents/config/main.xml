@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="Video" type="String">
+      <label>The desktop's video URL</label>
+      <default></default>
+    </entry>
+    <entry name="Duraklat" type="String">
+      <label>When the desktop's video stops: buyuk (a maximised or full screen window), tam (full screen only), hic (never)</label>
+      <default>buyuk</default>
+    </entry>
+    <entry name="PildeDur" type="Bool">
+      <label>The desktop's video stops while a laptop runs on its battery</label>
+      <default>true</default>
+    </entry>
+    <entry name="Videolar" type="String">
+      <label>JSON object: screen name (DP-1, HDMI-A-1…) → video URL</label>
+      <default>{}</default>
+    </entry>
+    <entry name="Yatay" type="String">
+      <label>Video for a landscape screen not named in Videolar</label>
+      <default></default>
+    </entry>
+    <entry name="Dikey" type="String">
+      <label>Video for a portrait screen not named in Videolar</label>
+      <default></default>
+    </entry>
+  </group>
+</kcfg>

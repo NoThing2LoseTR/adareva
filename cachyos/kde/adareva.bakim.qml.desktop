@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva Maintenance
+Name[tr]=Adareva Bakım
+Comment=KDE knows the open maintenance window by this file (its name and icon)
+Comment[tr]=Açık olan bakım penceresini KDE bu dosyayla tanır (adı ve simgesi)
+Exec=/usr/local/bin/adareva-sensors --bakim
+Icon=run-build-configure
+Terminal=false
+NoDisplay=true

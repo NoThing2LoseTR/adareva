@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva Maintenance
+Name[tr]=Adareva Bakım
+GenericName=Maintenance of this PC
+GenericName[tr]=Bilgisayarın bakımı
+Comment=Updates, clean-up, repair and game settings; you choose the jobs in the window
+Comment[tr]=Güncelleme, temizlik, onarım ve oyun ayarları; yapılacak işler pencerede seçilir
+Exec=/usr/local/bin/adareva-sensors --bakim
+Icon=run-build-configure
+Terminal=false
+Categories=System;
+Keywords=adareva;maintenance;clean;update;repair;virus;pacman;btrfs;
+Keywords[tr]=adareva;bakım;temizlik;güncelleme;onarım;virüs;pacman;btrfs;

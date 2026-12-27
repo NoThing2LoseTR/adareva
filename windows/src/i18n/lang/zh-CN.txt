@@ -1,0 +1,1310 @@
++{} background	+{} 后台
++{} more	+{} 项
+0 min	0 分钟
+1 event	1 个日程
+1 item, {}	1 项，{}
+1–4 h, depending on how full the disks are	1–4 小时，取决于磁盘占用
+7 days	7 天
+A disk shared with Linux may be damaged while it is on	开启时，与 Linux 共用的磁盘可能会损坏
+A few GB	几 GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows 在这些界面不播放视频，因此显示视频中的一帧。关闭此项后会恢复您自己的图片。
+A graphics card for each game, Auto HDR	为每个游戏选择显卡、Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	正在维护。点“取消”会继续进行；完成后可以重启。
+A new device is asked for a code. It then stands here and on the island.	新设备需要输入代码。代码会显示在这里和灵动岛上。
+A new device sees the sensor screen	有新设备在看传感器屏幕
+A note before events	日程前提醒
+A restart is needed	需要重启
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	细线不会遮挡标签页。也可以让窗口从灵动岛下方开始，旁边的一条区域则留空。
+A thin strip at the end of the dock	程序坞末端的细条
+AI	AI
+AI apps on this PC, a website, or any program	此电脑上的 AI 应用、网站或任何程序
+About this PC	系统信息
+Accent colour	主题色
+Accessibility	辅助功能
+Activation	激活
+Adareva Maintenance	Adareva 维护
+Adareva Settings	Adareva 设置
+Adareva Setup	Adareva 安装程序
+Adareva can fix one of them	其中 1 项 Adareva 可以修复
+Adareva can fix {} of them	其中 {} 项 Adareva 可以修复
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva 正在后台下载转换器，仅此一次 ({} MB)。
+Adareva is removed	Adareva 已卸载
+Adareva is still in use: {}	Adareva 仍在使用中：{}
+Adareva is still running and couldn't be closed: {}	Adareva 仍在运行，无法关闭：{}
+Adareva isn't in that folder any more	Adareva 已不在该文件夹中
+Adareva needs Windows 11.	Adareva 需要 Windows 11。
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva 在这里播放你的视频壁纸。在岛的 壁纸 › 视频 中选择；其余设置在 Adareva 的 设置 › 常规 中。
+Adareva {} didn't work here. The version before it is back.	Adareva {} 无法在此电脑上运行，已恢复之前的版本。
+Adareva {} is running	Adareva {} 正在运行
+Adareva's controls on the island, or Windows' quick settings	灵动岛上的 Adareva 控件，或 Windows 快速设置
+Adareva's own dock	Adareva 自己的程序坞
+Add a reminder, e.g. Meeting 15:30	添加提醒，例如：会议 15:30
+Add a task, e.g. Pay rent friday	添加待办，例如：交房租 18:00
+Add a time, like 6pm or tomorrow	请加上时间，例如 6pm 或 tomorrow
+Add an app	添加应用
+Add your own	添加你自己的
+Addresses	地址
+Ads and suggestions	广告和建议
+Ads, suggestions and telemetry off	关闭广告、建议和遥测
+Advertising ID	广告 ID
+Advice	建议事项
+Advice: {}	建议：{}
+After the first one	第一次之后
+Afterwards:	完成后：
+Airplane mode	飞行模式
+All	全部
+All apps	所有应用
+All day	全天
+All files	所有文件
+All off	全部已关
+All set	一切就绪
+All up to date	全部为最新
+All {}	全部 ({})
+Allow USB debugging on the phone's screen	请在手机屏幕上允许 USB 调试
+Allow it in Windows Settings › Privacy & security › Notifications	请在 Windows 设置 › 隐私和安全性 › 通知中允许
+Alt+Space	Alt+Space
+Alt+`	Alt+`
+Always	始终
+An earlier version of the maintenance tool had turned them off	旧版维护工具曾将其关闭
+An update is waiting	有更新在等待
+Animation speed	动画速度
+Anime	动漫
+Another format	其他格式
+App	应用
+App buttons without names	应用按钮不显示名称
+App, file, setting or sum (e.g. 12*7+3)	应用、文件、设置或算式（如 12*7+3）
+Appearance	外观
+Apps	应用
+Apps not kept	已排除的应用
+Apps on each screen	每个屏幕上的应用
+Apps show up here once they play something.	应用播放内容后会显示在这里。
+Apps, Windows settings and your files, by name	按名称查找应用、Windows 设置和文件
+Archives	压缩包
+Area	区域
+As Windows ({})	与 Windows 相同 ({})
+As it is	保持原样
+As it was before	恢复原样
+As the panel shows them. An empty field keeps the name that was found.	与面板上显示的一致。留空则使用找到的名称。
+Assistants	助手
+Auto	自动
+Automatic	自动
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自动模式会让高性能显卡休眠。节能：{}。高性能：{}。
+Back	上一步
+Background	背景
+Backup	备份
+Battery opens	单击电池时打开
+Begin	开始
+Behaviour	行为
+Best performance when plugged in	接通电源时性能最佳
+Better restart first	建议先重启
+Between the floating island and the screen's edge	悬浮的灵动岛与屏幕边缘之间的距离
+Black	黑色
+Blue screen dumps	蓝屏转储
+Blue screen dumps on	开启蓝屏转储
+Bluetooth	蓝牙
+Bluetooth and devices	蓝牙和其他设备
+Bluetooth devices	蓝牙设备
+Bluetooth devices disconnecting	蓝牙设备断开连接
+Bluetooth is off	蓝牙已关闭
+Bottom	底部
+Brightness	亮度
+Brightness can't be changed on this screen	无法更改此屏幕的亮度
+Bring back	恢复
+Bring back transparency and animations	恢复透明效果和动画
+Broken off	中途中断
+Browser	浏览器
+Browser caches	浏览器缓存
+Browser cookies	浏览器 Cookie
+Built-in screen	内置屏幕
+Busy	忙碌
+By USB or Wi-Fi, laid out by itself for what this PC has	通过 USB 或 Wi-Fi，按这台电脑的配置自动排列
+Calendar	日历
+Call it off, stay on	取消，保持开机
+Calling it off…	正在取消…
+Calm	舒缓
+Camera	摄像头
+Can't be read	无法读取
+Cancel	取消
+Caps Lock	大写锁定
+Cast	投放
+Centred	居中
+Change	更改
+Change anything later	以后再更改
+Changing…	正在更改…
+Check for updates	检查更新
+Checking the link…	正在检查链接…
+Checks the file system; you can use the PC meanwhile	检查文件系统；期间可以继续使用电脑
+Choose a file	选择文件
+Choose a video	选择视频
+Choose files	选择文件
+Choose one only if you have that problem	仅在遇到该问题时选择
+Choose the parts	选择功能
+Choosing the values the panel shows…	正在选择面板显示的数值…
+Chosen jobs	所选任务
+City	城市
+Clean-up	清理
+Cleaning, repairs, settings and a virus scan, chosen in a window	清理、修复、设置和病毒扫描，在窗口中选择
+Clear	清除
+Clear all	全部清除
+Clear all?	全部清除？
+Clear sky	晴
+Clear the print queue	清空打印队列
+Clear unpinned?	清除未固定项？
+Clear?	清除？
+Clears temporary files by itself once a month	每月自动清理一次临时文件
+Click	点击
+Click one to show or hide it in Search	点击助手即可在搜索中显示或隐藏该助手
+Click to add	点击添加
+Clicking an item also pastes it where you were typing	单击项目时，也会将其粘贴到你正在输入的位置
+Clipboard	剪贴板
+Clipboard history	剪贴板历史记录
+Clipboard history, screenshots and wallpapers	剪贴板历史记录、屏幕截图和壁纸
+Clipboard settings	剪贴板设置
+Clock	时钟
+Clock on the dock	程序坞上的时钟
+Clock on the other screens	其他屏幕显示时钟
+Clock size	时钟大小
+Clock while music plays	播放音乐时显示时钟
+Close	关闭
+Close after leaving	离开后关闭
+Close all windows	关闭所有窗口
+Close window	关闭窗口
+Closed	已关闭
+Closed by mistake	上次意外退出
+Closed corners	收起时圆角
+Closed height	收起时高度
+Closed width	收起时宽度
+Closing…	正在关闭…
+Cloudy	阴
+Code for the new device:	新设备的代码：
+Code for the sensor screen	传感器屏幕的代码
+Color filters	颜色滤镜
+Colors	颜色
+Colours of the island	灵动岛的颜色
+Connect	连接
+Connected	已连接
+Connected, secured	已连接，安全
+Constant recording in the background is turned off too	后台持续录制也会关闭
+Convert	转换
+Convert a file	转换文件
+Converted	已转换
+Converting: {}	正在转换：{}
+Copied	已复制
+Copied, and kept in the Files tab	已复制，并保存在“文件”标签页中
+Copy	复制
+Copy screenshots	复制屏幕截图
+Copy text, links, pictures or files and they show up here	复制文本、链接、图片或文件后，它们会显示在这里
+Copy the ICS link, then press Paste link.	复制 ICS 链接，然后按“粘贴链接”。
+Copy the link, then press Paste link.	复制链接，然后按“粘贴链接”。
+Copy “Secret address in iCal format”, then press Paste link.	复制“iCal 格式的私密地址”，然后按“粘贴链接”。
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	内核隔离；《战地风云 6》等游戏的反作弊要求开启
+Couldn't be opened	无法打开
+Couldn't find out how many	无法得知数量
+Couldn't keep a copy of your own wallpaper, so nothing was changed	无法保留你自己的壁纸副本，因此未做任何更改
+Couldn't save the picture	无法保存图片
+Couldn't save the picture: {}	无法保存图片：{}
+Counts an app's new notifications on its icon	在应用图标上显示新通知数
+Cover	封面
+Cover and title	封面和歌名
+Crash analysis	崩溃分析
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+Space
+Ctrl+Space	Ctrl+Space
+DLSS Frame Generation needs it; takes a restart	DLSS 帧生成需要它；需要重启
+DNS and icon caches	DNS 和图标缓存
+Daily	每日
+Data & about	数据和关于
+Data folder	数据文件夹
+Data usage	数据使用量
+Date and time	日期和时间
+Date on the island's clock	灵动岛时钟上的日期
+Day and month	日和月
+Default apps	默认应用
+Delete all	全部删除
+Delete it?	删除？
+Delete settings and history too	同时删除设置和历史记录
+Deletes old versions that are no longer needed; frees space	删除不再需要的旧版本，释放空间
+Desktop PCs only	仅台式电脑
+Device Manager	设备管理器
+Devices on Wi-Fi	Wi-Fi 上的设备
+Disconnect	断开连接
+Disconnected	已断开
+Disk	磁盘
+Disk Cleanup	磁盘清理
+Disk Management	磁盘管理
+Disk check (CHKDSK)	磁盘检查 (CHKDSK)
+Disks	磁盘
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	磁盘、温度、内存、驱动、启动程序；有新 BIOS 时只作提示
+Display	屏幕
+Do not disturb	请勿打扰
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	同一条通知出现两次？在 Windows 中关闭该应用的横幅并开启此项，就只在灵动岛显示。
+Dock	程序坞
+Documents	文档
+Done	已完成
+Done: {}	已完成：{}
+Down and up beside the icon, every second	在图标旁显示下载和上传速度，每秒更新
+Download and convert	下载并转换
+Drag all	全部拖动
+Drag files over the island to keep them here, then drag them out anywhere	将文件拖到灵动岛上即可留在这里，之后可拖出到任意位置
+Drag it onto the island and pick a format	把它拖到灵动岛上并选择格式
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	拖动选择区域，或单击窗口  ·  Enter 截取全部  ·  Esc
+Drive optimisation	驱动器优化
+Drive {}	驱动器 {}
+Driver updates	驱动程序更新
+Drives	驱动器
+Drizzle	毛毛雨
+Drop files here	将文件拖放到此处
+Drop it on what it should become	拖放到要转换成的格式上
+Dumps are turned on, so that the cause of a crash can be found afterwards	开启转储，以便日后查找崩溃原因
+Duplicate	复制
+Dynamic Island and dock	灵动岛和程序坞
+E-books	电子书
+Each app's volume is in Adareva's Quick Controls	每个应用的音量都在 Adareva 的快捷控制中
+Each gives a code once that only this PC shows. All of them can only look.	每台设备输入一次只在这台电脑上显示的代码。它们都只能查看。
+Earlier reports	以前的报告
+Empty	空
+Empty pill	空胶囊
+End	结束
+End task	结束任务
+Energy saver	节能模式
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 打开  ·  Ctrl+Enter 显示所在文件夹  ·  Esc 关闭
+Environment variables	环境变量
+Equaliser	均衡器
+Events from the calendars you use	来自你所用日历的日程
+Every part of Adareva with pictures and arrows. It opens as a PDF	用图片和箭头介绍 Adareva 的每个部分。以 PDF 打开
+Every screen	所有屏幕
+Export	导出
+Extend	扩展
+Fans	风扇
+Fast Startup	快速启动
+Fast Startup is turned off	关闭快速启动
+Fast Startup off	关闭快速启动
+Fetched from LRCLIB using only the song title and artist	仅凭歌曲名和歌手从 LRCLIB 获取
+Fetches damaged parts of Windows anew from the internet	从网上重新获取损坏的 Windows 组件
+File shelf	文件架
+Files	文件
+Files left over from installed updates	已安装更新留下的文件
+Files that can be converted	可转换的文件
+Files to convert	要转换的文件
+Find an app	查找应用
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	找到“日历订阅 URL”（或项目的“项目日历源”）。
+Finish	完成
+First steps	入门步骤
+Fit	适应
+Fitted to its apps, or along the whole edge like Windows' taskbar	适应应用，或像 Windows 任务栏一样占满整条边
+Fix	修复
+Fix all	全部修复
+Fixed	已修复
+Fixes	修复项
+Floating	悬浮
+Fog	雾
+Folder	文件夹
+Folder with 1 item	文件夹（1 个项目）
+Folder with 10,000 items or more	文件夹（10,000 个或更多项目）
+Folder with {} items	文件夹（{} 个项目）
+Follow mouse	跟随鼠标
+Fonts	字体
+For one device, {} more	仅限一台设备，还剩 {}
+For print jobs that are stuck	用于卡住的打印任务
+For sites that don't open and icons that look wrong	用于打不开的网站和显示错误的图标
+For the weather in the Widgets tab	用于“小组件”标签页中的天气
+For {} on Wi-Fi	用于 Wi-Fi 上的 {}
+Force end	强制结束
+Forest	森林
+Found 1 event in {} ✓	在 {} 中找到 1 个日程 ✓
+Found by itself, now and whenever something changes	自动检测，现在以及每次有变化时
+Found {} events in {} ✓	在 {1} 中找到 {0} 个日程 ✓
+Four short steps. Everything here can be changed later in Settings.	只需四个简短步骤。这里的一切以后都能在设置中更改。
+Frequent	常用
+From the section you switch "Daily" on for in the Wallpapers tab	来自你在“壁纸”标签页中开启了“每日”的分类
+From the top	顶部
+Full maintenance	全面维护
+Full over maximised windows	有最大化窗口时全宽
+Full width	全宽
+GPU scheduling	GPU 计划
+Game Mode	游戏模式
+Game Mode is turned on	开启游戏模式
+Game Mode on	开启游戏模式
+Game and power settings	游戏和电源设置
+Game launcher and Discord caches	游戏启动器和 Discord 缓存
+Game recording	游戏录制
+Game, power and privacy settings	游戏、电源和隐私设置
+Gap from edge	与边缘的间距
+Gap from top	与顶部的间距
+General	常规
+Getting it ready… {}%	正在准备… {}%
+Getting ready	正在准备
+Getting the converter, only this once ({} MB)	正在下载转换器，仅此一次 ({} MB)
+Getting today's pictures…	正在获取今日图片…
+Getting {}, only this once ({} MB)	正在下载 {}，仅此一次 ({} MB)
+Ghibli	吉卜力
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub 会要求登录；账号免费。请勿填写私人内容：所有人都能看到。
+GitHub couldn't be asked	无法连接 GitHub
+Glass	玻璃
+Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
+Google's adb tool is needed for a phone on USB	通过 USB 连接手机需要 Google 的 adb 工具
+Graphics card	显卡
+Graphics card, at most	显卡，最高
+Graphics settings	图形设置
+Graphite	石墨
+Group Policy	组策略
+Guide	指南
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	无法关闭 HWiNFO。请自行关闭（右键单击时钟旁的图标，选 Exit），然后再按一次。
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO 已有一段时间没有发送新数据。按钮会重新启动它。
+HWiNFO is as it was before Adareva set it up.	HWiNFO 已恢复到 Adareva 设置之前的样子。
+HWiNFO is being closed…	正在关闭 HWiNFO…
+HWiNFO is set up; its values come in a moment.	HWiNFO 已设置好；数值马上就到。
+HWiNFO isn't installed on this PC.	这台电脑上没有安装 HWiNFO。
+HWiNFO matching	HWiNFO 匹配
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO 打开后立即又关闭了。请自行打开一次，看看它显示什么，然后再按一次。
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO 已打开，但没有列出传感器。它的窗口可能在询问什么：请回答后再按一次。
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO 在另一个 Windows 帐户下运行，无法读取它的数值。
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO 正在运行，但传感器窗口没有打开，或者它在等待回答。按钮会全部处理好。
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO 正在运行，但没有勾选任何要发送的数值。按钮会勾选面板需要的数值。
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO 正在运行，但其中的“Enable reporting to Gadget”已关闭。按钮会打开它。
+HWiNFO sends nothing to the panel	HWiNFO 没有向面板发送数据
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	HWiNFO 只发送了为面板所选数值的一部分（{} / {}）。HWiNFO 更新后，按钮会重新选择。
+HWiNFO starts again; waiting for its values…	HWiNFO 正在重新打开；等待它的数值…
+HWiNFO's page	HWiNFO 的网页
+Had been turned off	曾被关闭
+Hang from the edge like the notch, or float above it	像刘海一样贴住边缘，或悬浮在边缘上方
+Hanging	贴边
+Hanging joins the top edge like a laptop notch	贴边时会像笔记本电脑的刘海一样连接顶部边缘
+Hardware	硬件
+Hardware-accelerated GPU scheduling on	开启硬件加速 GPU 计划
+Has stopped sending	已停止发送
+Health report	健康报告
+Heartbeat	心跳
+Heavy rain	大雨
+Hidden	隐藏
+Hidden (password). Click to copy it again.	已隐藏（密码）。单击可再次复制。
+Hidden on screen and encrypted for your Windows account	在屏幕上隐藏，并针对你的 Windows 帐户加密
+Hides	隐藏
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	开启后会隐藏 Windows 任务栏。右键单击程序坞可选择“显示 Windows 任务栏”。
+Hold it and drag it where you want it	按住并拖到任意位置
+Hold it down and drag	按住并拖动
+Hopping dots	跳动的圆点
+Hover	悬停
+How fast the dock moves	程序坞的移动速度
+How large the app icons are	应用图标的大小
+How long the pointer rests before it opens	指针停留多久后打开
+How long volume, caps lock… popups stay	音量、大写锁定等弹窗的显示时长
+How many Hz the screens run at	屏幕以多少 Hz 运行
+How quickly the island opens and closes	灵动岛打开和关闭的速度
+How round the corners of the large island are. It opens as you move this.	大灵动岛的圆角大小。拖动时会自动展开。
+How round the small island is	小灵动岛的圆角大小
+How thick the dock is	程序坞的粗细
+How thick the line is over maximised windows	窗口最大化时细线的粗细
+How to plug in a phone	如何连接手机
+IME mode	输入法模式
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	手动输入的 IP 和 DNS 也会删除；之后需要重启
+Icon size	图标大小
+Icon zoom	图标放大
+Icons grow under the pointer	指针下方的图标会放大
+Icons on a side dock	侧边程序坞上的图标
+If CHKDSK finds errors, they are repaired when the PC starts next	如果 CHKDSK 发现错误，会在下次开机时修复
+If Start's search doesn't find things; some results may be missing for a few hours	如果“开始”搜索找不到内容；几小时内结果可能不全
+If games stutter after a driver update; close the games first	如果更新驱动后游戏卡顿；请先关闭游戏
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	如果网络一直无法恢复；手动输入的 IP、DNS 和部分 VPN 设置会删除
+If the same happens again, the next maintenance tells it with its date.	如果再次发生，下次维护会连同日期一起提示。
+If updates keep failing; takes a restart	如果更新一直失败；需要重启
+If you downloaded a newer one, open that file instead.	如果您下载了更新的版本，请打开那个文件。
+Images	图片
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在文件资源管理器和桌面中；方向键切换，空格键或 Esc 关闭
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	在家里手机的浏览器中输入代码打开。Windows 可能会询问是否允许 Adareva 通过。
+In the browser	在浏览器中打开
+In the island's Wallpapers tab, one for each screen	在灵动岛的“壁纸”标签页，每个屏幕一个
+In use	正在使用
+In {} days	{} 天后
+Install	安装
+Install adb	安装 adb
+Install again	重新安装
+Install and restart	安装并重启
+Install and set up HWiNFO	安装并设置 HWiNFO
+Install anyway	仍然安装
+Install update	安装更新
+Installed apps	已安装的应用
+Installed. Looking for the phone…	已安装。正在查找手机…
+Installing FFmpeg…	正在安装 FFmpeg…
+Installing, then removing the others. Windows may ask for your permission…	正在安装，随后卸载其他程序。Windows 可能会请求你的许可…
+Installing. Windows asks for your permission for notifications…	正在安装。Windows 会请求通知权限…
+Installing…	正在安装…
+Installing… Windows may ask for permission.	正在安装… Windows 可能会请求许可。
+Internet check	网络检查
+Island	灵动岛
+Island in the music's colour	灵动岛随音乐变色
+It couldn't be put in that folder: {}	无法放入该文件夹：{}
+It couldn't be saved	无法保存截图
+It couldn't be started: {}	无法启动：{}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	没有成功。HWiNFO 已恢复原来的设置；手动方法见指南。
+It is completed by a restart.	重启后完成。
+It is downloaded once ({} MB); after that it is there.	只需下载一次 ({} MB)，之后即可直接使用。
+It is in Search already.	该助手已在搜索中。
+It is in {}	位于 {}
+It is on the Apps tab now	已添加到“应用”选项卡
+It is time	该维护了
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	随电脑播放的声音而动。Adareva 只在“音乐”标签页打开时聆听，不保存任何内容。
+It starts with Windows, for this account only.	仅对此帐户随 Windows 启动。
+It stays on your PC. Off in Settings, Tabs.	数据仅保存在本机。可在“设置 › 标签页”中关闭统计。
+It stops when the job it is at is done.	当前任务完成后停止。
+It stops when the job it is at is done; the PC stays on.	当前任务完成后停止；电脑保持开机。
+It took too long	耗时过长
+It was installed, but isn't found. Restart Adareva.	已安装，但找不到。请重启 Adareva。
+Items to keep	保留项目数
+Its converter is inside Adareva: drag files onto the island	转换器已内置于 Adareva：将文件拖到灵动岛上
+Its level; a click opens the volume, the wheel over it turns it	显示音量；单击打开音量，在其上滚动滚轮可调节
+Its port is taken. Looking for a free one…	端口已被占用。正在查找空闲端口…
+Its settings and history are gone too.	其设置和历史记录也已删除。
+Its settings are kept for the next time.	其设置已保留，供下次使用。
+Jobs: {} · {}	任务：{} · {}
+Just before that	在那之前
+Keep on the shelf	放到文件架
+Keep password copies	保留复制的密码
+Keep the apps you use most here	把最常用的应用放在这里
+Keep what you copy	保留复制的内容
+Kept in the Files tab	已保存在“文件”标签页中
+Keyboard language	键盘语言
+Language	语言
+Language and region	语言和区域
+Last done	上次
+Last full maintenance: {}	上次全面维护：{}
+Last job: {}	最后的任务：{}
+Last maintenance	上次维护
+Last time: {}.	上次：{}。
+Last: {}	上次：{}
+Last: {} · {}	上次：{} · {}
+Latest records	最新记录
+Leaves alone what was used in the last 24 hours	不动最近 24 小时内用过的内容
+Leaves your documents, passwords and browser history alone	不动你的文档、密码和浏览记录
+Left	左侧
+Left from the maintenance before	上次维护遗留
+Length	长度
+Less delay in windowed and borderless games	降低窗口化和无边框游戏的延迟
+Let devices through the firewall	允许设备通过防火墙
+LibreOffice couldn't convert that file	LibreOffice 无法转换该文件
+LibreOffice isn't there any more	LibreOffice 已不存在
+LibreOffice took too long	LibreOffice 耗时过长
+Light	浅色
+Limits	上限
+Line on Show desktop	显示桌面上的线条
+Line under the song	歌曲下方的线条
+Lines deleted from the results: {}	从结果中删除的行：{}
+Lines deleted: {}	删除的行：{}
+Links	链接
+Live captions	实时辅助字幕
+Loading controls…	正在加载控件…
+Local Security Policy	本地安全策略
+Location	位置
+Lock and permission screens	锁屏和权限确认界面
+Lock screen	锁屏界面
+Lock the screen	锁定屏幕
+Lock when it ends	结束时锁定
+Looking at what this PC measures. It takes a minute…	正在查看这台电脑能测量什么，大约需要一分钟…
+Looking for apps on this PC…	正在查找此电脑上的应用…
+Looking outside…	正在获取天气…
+Looking…	正在查找…
+Looking… Windows may ask for your location first	正在查找… Windows 可能会先请求你的位置
+Looks for what may be behind blue screens, freezes and games that crash	查找蓝屏、死机和游戏崩溃的可能原因
+Looks once a day, and puts it in place when nobody is at the PC	每天检查一次，在无人使用电脑时安装
+Lower shows more of what is behind the island and the dock	越低，越能看到灵动岛和程序坞后面的内容
+Lyrics and colours while something plays	播放时显示歌词和颜色
+Lyrics on closed island	关闭状态的灵动岛显示歌词
+Magnifier	放大镜
+Main screen	主屏幕
+Maintenance	维护
+Maximised windows fill the whole screen, and the dock lies over them	最大化的窗口占满整个屏幕，程序坞位于其上方
+Measuring…	正在测量…
+Memory	内存
+Memory integrity	内存完整性
+Memory speed	内存速度
+Memory test	内存测试
+Menu delay	菜单延迟
+Menus without delay	菜单无延迟
+Microphone	麦克风
+Microphone in use	麦克风正在使用
+Microphone is muted	麦克风已静音
+Microphone mute	麦克风静音
+Microphone on the dock	程序坞上的麦克风
+Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender 完全扫描，包括已连接的 USB 磁盘
+Microsoft Store cache	Microsoft Store 缓存
+Minimal	极简
+Minutes before it starts	开始前的分钟数
+Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
+Mobile hotspot	移动热点
+Mobile hotspot isn't available on this connection	此连接无法使用移动热点
+Mono	黑白
+Mono audio	单声道音频
+Monthly maintenance	每月维护
+Monthly reminder	每月提醒
+More Bluetooth settings	更多蓝牙设置
+More Wi-Fi settings	更多 WLAN 设置
+More accessibility settings	更多辅助功能设置
+More apps	更多应用
+More display settings	更多显示设置
+More files	更多文件
+More tools	更多工具
+Mostly clear	大部晴朗
+Mouse	鼠标
+Mouse acceleration	鼠标加速
+Mouse acceleration off	关闭鼠标加速
+Move	移动
+Multitasking	多任务处理
+Music	音乐
+Muted	已静音
+Muted apps	已静音的应用
+My own choice	自行选择
+NPU	NPU
+Names and order	名称和顺序
+Narrator	讲述人
+Nature	自然
+Nearby sharing	就近共享
+Needs a password: opening Windows' Wi-Fi list	需要密码：正在打开 Windows 的 WLAN 列表
+Network	网络
+Network and internet	网络和 Internet
+Network connections	网络连接
+Network on the dock	程序坞上的网络
+Network repair	网络修复
+Network speed always shown	始终显示网速
+Never	从不
+Never done	从未
+Never scanned in full	从未完全扫描
+New note	新建笔记
+New notifications drop down from the island	新通知会从灵动岛下拉显示
+New notifications from your apps show up here	应用的新通知会显示在这里
+New wallpaper every day	每天换新壁纸
+Next	下一步
+Next to the original, which is unchanged	保存在原文件旁边，原文件不变
+Next: {}	下一个：{}
+Night light	夜间模式
+Night light can't be changed on this Windows build	此 Windows 版本无法更改夜间模式
+No AI apps found on this PC.	此电脑上未找到 AI 应用。
+No Wi-Fi adapter	没有 WLAN 适配器
+No app matches	没有匹配的应用
+No cookies to delete	没有可删除的 Cookie
+No dock here	此处不显示程序坞
+No job is chosen	未选择任务
+No lyrics for this track	此曲目没有歌词
+No matches	无匹配项
+No more fit	已满
+No network address found	未找到网络地址
+No networks found	未找到网络
+No output device	没有输出设备
+No paired devices	没有已配对的设备
+No phone. Turn on USB debugging on it and plug it in	没有手机。请在手机上打开 USB 调试并连接
+No place by that name	找不到该地点
+No problems	没有问题
+No screenshot	截图失败
+No setting is saved that the maintenance changed	没有保存维护更改过的设置
+No sound device	没有声音设备
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	没有收到数值。HWiNFO 已恢复原来的设置；手动方法见指南。
+No wireless displays found	未找到无线显示器
+None yet. Open the Wi-Fi address on a phone or tablet.	暂无。请在手机或平板上打开 Wi-Fi 地址。
+None. Use the bell-off button on a notification to mute its app.	无。在通知上使用静音铃铛按钮，即可将其应用静音。
+None. Use the button on a clipboard item to skip its app.	暂无。点击剪贴板条目旁的按钮，即可排除复制该内容的来源应用。
+Normal	正常
+Not all converted	未全部转换
+Not at all	从不
+Not available	不可用
+Not connected	未连接
+Not converted	未转换
+Not converted: {}	未转换：{}
+Not converted: {} and {} more	未转换：{} 及另外 {} 个
+Not on this PC	这台电脑上没有
+Not read yet	尚未读取
+Not saved. Adareva can't write to its folder: {}	未保存。Adareva 无法写入其文件夹：{}
+Not saved. There is a mistake in config.toml.	未保存。config.toml 中有错误。
+Not set	未设置
+Not set up	未设置
+Not supported on this Windows build	此 Windows 版本不支持
+Not there now	已不在原处
+Notch	刘海
+Notes	笔记
+Notes & tasks	笔记和待办
+Nothing came out of that file	转换后未生成文件
+Nothing copied yet	尚未复制任何内容
+Nothing counted here yet	尚未记录屏幕使用时间
+Nothing is sent before you send it yourself.	在你自己发送之前，不会发送任何东西。
+Nothing on this day	这一天没有日程
+Nothing playing	未在播放
+Nothing to do	没有待办
+Notification access is off	通知访问权限已关闭
+Notifications	通知
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	通知未设置：{}。你可以稍后在“通知”标签页中设置。
+Notifications couldn't be set up: {}	无法设置通知：{}
+Notifications in the island	灵动岛中的通知
+Notifications need your permission	通知需要你的许可
+Notifications: not set up yet: see the Notifications tab	通知：尚未设置，请查看“通知”标签页
+Notifications: set up	通知：已设置
+Now	当前
+OK	确定
+Ocean	海洋
+Of the time on the small island	小灵动岛上时间的大小
+Of the words in the island, the dock and Settings	灵动岛、程序坞和设置中的文字
+Off	关
+Off, with background recording	关，后台录制开启
+Off: nothing is counted. It never leaves your PC.	关闭此标签页后将停止统计屏幕使用时间。数据仅保存在本机。
+Off: the Windows key still opens Start	关闭：仍可用 Windows 键打开“开始”
+Off: they wait for the charger, and the battery lasts longer	关闭：视频会等到接通电源再播放，电池更耐用
+Office couldn't be started	无法启动 Office
+Office couldn't convert that file	Office 无法转换该文件
+Office took too long	Office 耗时过长
+Old update components	旧的更新组件
+On	开
+On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
+On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
+On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历的设置”下，选择一个日历。
+On, with background recording	开，后台录制开启
+On: {}	开启：{}
+One PDF	一个 PDF
+One moment	请稍候
+One-click maintenance	一键维护
+Only its clock stays	仅保留时钟
+Only looks, changes nothing	只查看，不作更改
+Only open apps	仅已打开的应用
+Only read: Adareva never changes your calendar.	只读：Adareva 绝不会更改你的日历。
+Only that screen's	仅该屏幕上的
+Opacity	不透明度
+Open	打开
+Open Adareva when you sign in	登录时打开 Adareva
+Open Google Calendar's settings with the button below.	使用下面的按钮打开 Google 日历的设置。
+Open Outlook's shared calendar settings with the button below.	使用下面的按钮打开 Outlook 的共享日历设置。
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	打开 Outlook：设置（齿轮）→ 日历 → 共享日历。没有这一项？请在浏览器中打开。
+Open Todoist's integration settings with the button below.	使用下面的按钮打开 Todoist 的集成设置。
+Open after hovering	悬停后打开
+Open config file	打开配置文件
+Open corners	展开时圆角
+Open data folder	打开数据文件夹
+Open height	展开时高度
+Open island	打开岛屿
+Open island key	打开岛屿的按键
+Open network	开放网络
+Open ones are closed, updated and opened again; save your work first	打开的程序会关闭、更新后重新打开；请先保存工作
+Open the Maintenance window	打开维护窗口
+Open the panel	打开面板
+Open the report	打开报告
+Open the window	打开窗口
+Open the {} app	打开 {} 应用
+Open width	展开时宽度
+Open {}	打开 {}
+Open, so skipped: {}	已打开，因此跳过：{}
+Opens Windows' own pages	打开 Windows 自带的页面
+Opens Windows' search	打开 Windows 搜索
+Opens or closes the island from any app	从任何应用程序打开或关闭岛屿
+Opens the Search tab from any app	在任何应用中打开“搜索”标签页
+Optimisations for windowed games	窗口化游戏优化
+Optimisations for windowed games on	开启窗口化游戏优化
+Or copy a website's link or a program's path, then press Paste link.	或复制网站链接或程序路径，然后按“粘贴链接”。
+Other	其他
+Other files	其他文件
+Other formats	其他格式
+Other screen	其他屏幕
+Other settings	其他设置
+Over USB	通过 USB
+Over Wi-Fi	通过 Wi-Fi
+PC screen only	仅电脑屏幕
+Paired	已配对
+Partly cloudy	多云
+Passwords, history and open tabs stay; a browser that is open is skipped	保留密码、历史记录和打开的标签页；已打开的浏览器会跳过
+Paste link	粘贴链接
+Paste on click	单击即粘贴
+Pause notch	暂停刘海
+Paused	已暂停
+Performance settings	性能设置
+Permission wasn't given	未获得许可
+Permission wasn't given; nothing was done.	未获得许可；没有执行任何操作。
+Phone sensor screen	手机传感器屏幕
+Photos	照片
+Pick an app there to turn its banners off: the boxes at the bottom right	在那里选择应用并关闭其横幅，即右下角弹出的方框
+Pick an area or a window, from any app	在任何应用中选择区域或窗口
+Pick the colours	选择颜色
+Pictures	图片
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	图片、声音、视频、文档、压缩包等。新文件保存在原文件旁边。
+Pin to taskbar	固定到任务栏
+Pinned	已固定
+Pinned items are always kept	已固定的项目始终保留
+Plain line	简单线条
+Play	播放
+Play the videos as the screen saver	将视频作为屏幕保护程序播放
+Player doesn't report progress	该播放器未向系统上报进度
+Player to follow	优先显示的播放器
+Point at the closed island, or click it	将光标置于关闭的岛屿上，或点击它
+Point the phone's camera here	请将手机摄像头对准这里
+Pointer gone	指针离开时
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	指针离开时：隐藏，将指针推向边缘即可唤回。窗口最大化时：窗口占满屏幕期间隐藏。
+Popup time	弹窗时长
+Popups	弹窗
+Power	电源
+Power and battery	电源和电池
+Power mode	电源模式
+Power plan	电源计划
+Power plans	电源计划
+Power supply	电源
+Press Enter to save	按 Enter 保存
+Preview files with Space	按空格键预览文件
+Print Screen	Print Screen
+Printers	打印机
+Printers and scanners	打印机和扫描仪
+Privacy and security	隐私和安全性
+Processor	处理器
+Processor, at most	处理器，最高
+Program updates	程序更新
+Programs and Features	程序和功能
+Programs and scripts	程序和脚本
+Programs that start with the PC by themselves	随电脑自动启动的程序
+Project	投影
+Project page	项目主页
+Put back	还原
+Put settings back	还原设置
+Puts the PC to sleep	让电脑进入睡眠状态
+Putting settings back	正在还原设置
+QR code	二维码
+Quick	快速
+Quick Controls	快捷控制
+Quick clean-up	快速清理
+Quick settings	快速设置
+Quick settings button	快速设置按钮
+Quietly; a program may close for a moment while it is updated	静默进行；更新时程序可能会短暂关闭
+Quit	退出
+Rain	雨
+Ready choices	预设选择
+Ready to paste; each one is saved in your Screenshots folder too	可直接粘贴；每张也会保存在“屏幕截图”文件夹中
+Rebuild the search index	重建搜索索引
+Recent	最近
+Recording in the background is turned off; recording by hand still works	关闭后台录制；仍可手动录制
+Recovery	恢复
+Recycle Bin	回收站
+Red light from	红色起点
+Refresh rate	刷新率
+Reliability history	可靠性历史记录
+Remind me monthly	每月提醒我
+Reminder	提醒
+Remote Desktop	远程桌面
+Remove	卸载
+Remove Adareva	卸载 Adareva
+Remove Adareva from this PC?	要从此电脑卸载 Adareva 吗？
+Remove {}	卸载 {}
+Removed: {}.	已卸载：{}。
+Removing. Windows may ask for your permission…	正在卸载。Windows 可能会请求你的许可…
+Repair	修复
+Repair disk errors at the next start	下次开机时修复磁盘错误
+Repairs it if the same error keeps coming back; else leaves it alone	同一错误反复出现时才修复，否则不动
+Replaces damaged system files with good ones	用完好的文件替换损坏的系统文件
+Report a problem	报告问题
+Reports	报告
+Reports only	仅报告
+Reset	重置
+Reset Windows Update	重置 Windows Update
+Reset the network settings	重置网络设置
+Reset the shader cache	重置着色器缓存
+Resets it if the Store doesn't open; then the Store opens	Store 打不开时重置；之后会打开 Store
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	将指针停在屏幕顶部的灵动岛上即可打开。它会随 Windows 启动；此项及其他所有选项都在其设置中。
+Restart	重启
+Restart if needed	需要时重启
+Restart…	重启…
+Restore	恢复
+Restore and restart	恢复并重启
+Ribbon of light	光带
+Right	右侧
+Right-click menus and submenus open at once; they look the same	右键菜单和子菜单立即打开；外观不变
+Right-click the island, then Settings	右键单击灵动岛，然后选择“设置”
+Rose	玫瑰
+Runs, but sends nothing	正在运行，但没有发送数据
+Same as Windows	与 Windows 相同
+Save your open files, or call it off below.	请保存打开的文件，或在下方取消。
+Save your open files, or call it off.	请保存打开的文件，或取消。
+Saved as {}	已另存为 {}
+Saved just now	刚刚已保存
+Saved {} ago	{}前已保存
+Saved. Anyone who has the file can read the notes in it.	已保存。拿到这个文件的人都能看到里面的笔记。
+Say Yes when Windows asks	Windows 询问时，请选择“是”
+Scanned today	今天已扫描
+Scanned yesterday	昨天已扫描
+Scanned {} days ago	{} 天前已扫描
+Screen	屏幕
+Screen layout	屏幕布局
+Screen time	屏幕使用时间
+Screen {}	屏幕 {}
+Screens	多个屏幕
+Screenshot	屏幕截图
+Screenshot key	截图快捷键
+Screenshot taken	已截图
+Scroll over the dock to turn the volume	在程序坞上滚动以调节音量
+Search	搜索
+Search & AI	搜索和 AI
+Search has room for no more: hide one to add another.	搜索已没有空位。请先隐藏一个助手，再添加新助手。
+Search key	搜索快捷键
+Search on the dock	程序坞上的搜索
+Search the web for “{}”	在网上搜索“{}”
+Second screen only	仅第二屏幕
+Secured	安全
+See what others reported	查看他人的报告
+Sends its readings	正在发送读数
+Sensor screen	传感器屏幕
+Set HWiNFO up	设置 HWiNFO
+Set up	设置
+Setting up	正在设置
+Settings	设置
+Settings and clipboard history live here	设置和剪贴板历史记录保存在这里
+Settings error	设置错误
+Settings › Sensor screen › Set HWiNFO up	设置 › 传感器屏幕 › 设置 HWiNFO
+Settings, notes, tasks and reminders in one file	设置、笔记、任务和提醒都在一个文件里
+Shape	形状
+Show Windows taskbar	显示 Windows 任务栏
+Show Windows' taskbar	显示 Windows 任务栏
+Show desktop	显示桌面
+Show hidden icons	显示隐藏的图标
+Show it	显示文件
+Show notch	显示刘海
+Show notifications	显示通知
+Show the current line on the closed island while playing	播放时在关闭状态的灵动岛上显示当前行
+Show the file in its folder	在文件夹中显示文件
+Show the records	查看记录
+Show the result	查看结果
+Show tray icon	显示托盘图标
+Show what Windows doesn't pop up	显示 Windows 不弹出的通知
+Showers	阵雨
+Showing on {}	正在 {} 上显示
+Shown beside the time; Windows means your short date	显示在时间旁边；Windows 即您的短日期格式
+Shown when you have more than one; a click switches	有多种键盘语言时显示，单击可切换语言
+Shows crashes and errors day by day	按天显示崩溃和错误
+Shows when it's muted or in use; a click opens its settings	麦克风静音或使用中时显示，单击可打开麦克风设置
+Shut down	关机
+Side	位置
+Sign-in options	登录选项
+Sign-ins, settings and games stay; what is open is skipped	保留登录、设置和游戏；打开的会跳过
+Signs you out of every site; you have to sign in again	你会退出所有网站；需要重新登录
+Size	大小
+Sleep	睡眠
+Snow	雪
+So that the cause of a crash can be found afterwards	以便日后查找崩溃原因
+Solid when closed	收起时不透明
+Some changes are completed when the PC restarts.	部分更改在电脑重启后完成。
+Some changes need a restart.	部分更改需要重启。
+Some files are still in use: {}	部分文件仍在使用中：{}
+Something doesn't work? A form on the project's page takes it	有什么不正常？项目页面上有表单
+Something else	换一种格式
+Something unexpected went wrong	发生了意外问题
+Sound	声音
+Sound devices	声音设备
+Sound on the dock	程序坞上的声音
+Sound output	声音输出
+Sound wave	声波
+Space	太空
+Space between an island dock and the screen edge	灵动岛样式程序坞与屏幕边缘的间距
+Speakers	扬声器
+Start	开始
+Start HWiNFO	启动 HWiNFO
+Start at the top and add below, or centred along the side	从顶部开始并向下添加，或沿侧边居中
+Start button	开始按钮
+Start on the dock	在程序坞上显示“开始”
+Start settings	“开始”设置
+Start with Windows	随 Windows 启动
+Started at {}, {} so far	{} 开始，已进行 {}
+Startup and where the island shows	启动和灵动岛显示位置
+Startup apps	启动应用
+Stay on	保持开机
+Stays	保持显示
+Step by step, for sound, network, printer and other problems	逐步检查声音、网络、打印机等问题
+Sticky keys	粘滞键
+Sticky keys aren't available	粘滞键不可用
+Stop	停止
+Stopped; the rest wasn't converted	已停止；其余文件未转换
+Stopping…	正在停止…
+Storage	存储
+Storage Sense	存储感知
+Storage Sense on	开启存储感知
+Subtitles	字幕
+Sunset	日落
+Switch on what you want. The rest stays out of the way.	打开你想要的功能，其余的不会打扰你。
+Synced lyrics	同步歌词
+System	系统
+System Restore	系统还原
+System file repair (SFC)	系统文件修复 (SFC)
+System properties	系统属性
+System repair	系统修复
+System sounds	系统声音
+TRIM for an SSD; a hard disk is defragmented if it needs it	SSD 执行 TRIM；机械硬盘在需要时整理碎片
+Tables and data	表格和数据
+Tabs	标签页
+Takes the PC back to a restore point	将电脑恢复到某个还原点
+Task Manager	任务管理器
+Task Manager order	任务管理器排序
+Taskbar	任务栏
+Taskbar settings	任务栏设置
+Tasks	任务
+Telemetry service	遥测服务
+Temperature	温度
+Temporary files	临时文件
+Temporary files, caches and old update files are deleted	删除临时文件、缓存和旧的更新文件
+Tests the RAM; runs when the PC restarts	测试内存；在电脑重启时运行
+Text	文本
+Text size	文本大小
+That PDF can't be read	无法读取该 PDF
+That calendar is here already.	该日历已添加。
+That device can only be connected from Windows' Bluetooth settings	该设备只能从 Windows 蓝牙设置中连接
+That didn't work	操作未成功
+That file can't be read	无法读取该文件
+That file has a password	该文件受密码保护
+That file has no name	该文件没有名称
+That file is empty	该文件为空
+That folder can't be written to	无法写入该文件夹
+That isn't a calendar link: copy the link first, then press Paste link.	这不是日历链接：请先复制链接，再按“粘贴链接”。
+That kind of file can't be converted	无法转换此类文件
+That link gives a web page, not a calendar: copy the secret (iCal) address.	该链接指向网页而非日历：请复制私密（iCal）地址。
+That picture couldn't be written	无法写入该图片
+That time is over	该时间已过
+The PC restarts in {}	电脑将在 {} 后重启
+The PC shuts down in {}	电脑将在 {} 后关机
+The PC went off, or the maintenance was ended from outside.	电脑已关机，或维护被外部终止。
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	电脑已关机，或维护被外部终止。最后的任务：{}。你可以重新开始；已完成的保持不变。
+The Windows logo in your accent colour, or in Windows' blue	Windows 徽标使用你的主题色或 Windows 蓝色
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	无法移动应用的文件夹，因此没有做任何更改。请关闭其中打开的内容后重试：{}
+The backup couldn't be restored. Nothing was changed.	无法恢复备份。没有任何更改。
+The backup couldn't be saved.	无法保存备份。
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	此按钮只勾选面板显示的数值，HWiNFO 不会多发送。也可以恢复原来的样子。
+The clipboard has no link or program path.	剪贴板中没有链接或程序路径。
+The converter couldn't be downloaded. Check the internet connection and try again.	无法下载转换器。请检查网络连接后重试。
+The converter couldn't be unpacked	无法解压转换器
+The crash logs are read, and likely causes told	读取崩溃日志，并给出可能的原因
+The disk is checked again, and its repair planned for the next start	再次检查磁盘，并安排在下次开机时修复
+The dock sits in the middle of this edge	程序坞位于此边缘的中间
+The file couldn't be opened. Was it moved or deleted?	无法打开该文件。它是否已被移动或删除?
+The first time, the converter is downloaded once: {} MB	首次使用时会下载一次转换器：{} MB
+The fix didn't start	修复未能开始
+The form opens with this and the program's latest records.	表单打开时会带有这些内容和程序的最新记录。
+The island	灵动岛
+The island changes at once	灵动岛会立即变化
+The island in fullscreen	全屏时的灵动岛
+The island over maximised windows	最大化窗口上的灵动岛
+The jobs that take longest	耗时最长的任务
+The keys, and a few things to try first	快捷键，以及可以先试试的几件事
+The language, the parts, the colours and the keys, one after another	依次设置语言、功能、颜色和快捷键
+The large island that opens under the pointer. It opens as you move this, to show what changes.	指针移上去时展开的大灵动岛。拖动时会自动展开，方便立即看到变化。
+The last full scan was broken off	上次完全扫描中途中断
+The last ones show here	最近的截图会显示在这里
+The link didn't answer: check the internet connection, or copy it again.	链接无响应：请检查网络连接，或重新复制。
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	维护无法开始（代码 {}）。这台电脑可能禁用了 PowerShell。
+The maintenance didn't start	维护未能开始
+The maintenance ended before it began.	维护在开始之前就结束了。
+The maintenance ended with an error	维护因错误结束
+The maintenance is done	维护完成
+The maintenance is starting	维护正在开始
+The maintenance was broken off	维护中途中断
+The maintenance was stopped	维护已停止
+The new file is saved beside the old one, which stays as it is	新文件保存在原文件旁边，原文件不变
+The notch already shows the time when nothing is playing	未播放时，刘海已会显示时间
+The offline scan is under Scan options	脱机扫描在“扫描选项”中
+The old values are kept; one button puts them back	旧值会保留；一键即可还原
+The one playing	正在播放的应用
+The panel opens with no code to type.	无需输入代码即可打开面板。
+The picture service didn't answer	图片服务无响应
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	屏幕顶部的胶囊。指向它即可打开音乐、日历、笔记、搜索等。
+The previous Windows (Windows.old)	以前的 Windows (Windows.old)
+The processor stays at its quickest; uses a little more electricity	处理器始终以最快速度响应；耗电略多
+The same move of the mouse always goes the same distance	同样的鼠标移动始终移动同样的距离
+The saving one	节能显卡
+The shelf is full	文件架已满
+The small island, as it rests at the top of the screen while music plays	播放音乐时位于屏幕顶部的小灵动岛
+The strong one	高性能显卡
+The update couldn't be put in place. Nothing has changed.	无法应用更新。未做任何更改。
+The update is being fetched again	正在重新下载更新
+The video can't be read	无法读取该视频
+The video couldn't be saved	无法保存该视频
+The weather service didn't answer	天气服务无响应
+The window couldn't be opened.	无法打开窗口。
+Their copies stay out of the history	从这些应用复制的内容不会保存在历史记录中。
+Theme	主题
+Theme, shape and size of the island	灵动岛的主题、形状和大小
+Themes	主题
+Themes without an accent of their own use it, and follow when it changes	没有自己强调色的主题会使用它，并在它变化时跟随
+There are no tables in that file	该文件中没有表格
+There is no room for the converter	没有空间存放转换器
+There is no room for the pictures	没有空间存放图片
+There is no room to work in	无法创建临时文件夹
+There is no sound in that file	该文件中没有声音
+There is no update	没有可用更新
+There is no wallpaper of your own to go back to	没有可恢复的你自己的壁纸
+There was no full maintenance yet	尚未进行过全面维护
+These never pop up	这些应用的通知不会在灵动岛弹出
+They appear here once something reads them.	一旦有程序读取它们，就会显示在这里。
+They aren't told again unless they happen again.	除非再次发生，否则不再提示。
+They begin below	窗口从下方开始
+Thin line	细线
+Thin line thickness	细线粗细
+This PC	这台电脑
+This PC doesn't measure: {}.	这台电脑不测量：{}。
+This PC has no winget	这台电脑没有 winget
+This PC's temperatures, load and fans on a phone or tablet	在手机或平板上显示这台电脑的温度、负载和风扇
+This file can't be made into that format	此文件无法转换为该格式
+This file can't be read: {}	无法读取此文件：{}
+This file couldn't be converted	无法转换此文件
+This file isn't whole ({} names)	此文件不完整（{} 个名称）
+This is Adareva {}	这是 Adareva {}
+This is no Adareva backup, or it is damaged.	这不是 Adareva 备份，或者文件已损坏。
+This is the newest	已是最新版本
+This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
+This replaces your settings, notes, tasks and reminders.	这会替换你的设置、笔记、任务和提醒。
+Thunderstorm	雷暴
+Time for a full maintenance	该做全面维护了
+Time for the monthly maintenance	该做每月维护了
+Time's up	时间到
+Timer	计时器
+To a wireless screen	投到无线屏幕
+To drag out again anywhere	可随时拖出到任意位置
+Today	今天
+Today {} to {}	今天 {} 至 {}
+Today's	今日
+Todo	待办
+Tomorrow	明天
+Tools	工具
+Top	顶部
+Touchpad	触摸板
+Town or city	城镇或城市
+Tray icons	托盘图标
+Troubleshoot	疑难解答
+Troubleshooting	疑难解答
+Try again	重试
+Try another word, or another tab	换个词，或换个标签页试试
+Turn auto-hide off	关闭自动隐藏
+Turn auto-hide on	开启自动隐藏
+Turn on location for desktop apps to see networks	开启桌面应用的位置访问权限以查看网络
+Turns update services back on that were turned off, and sets the clock	重新开启被关闭的更新服务，并校准时间
+Type your town to see it here	输入你所在的城镇即可在此显示
+Typing	输入
+Ultimate Performance power plan	“卓越性能”电源计划
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	在“发布日历”下，选择一个日历和“可以查看所有详细信息”，然后点击“发布”。
+Unknown title	未知标题
+Unpack	解压
+Unpacking the archive	正在解压
+Unpacking the converter	正在准备转换器
+Unpin from taskbar	从任务栏取消固定
+Unread badges	未读徽章
+Until {}	直到 {}
+Untitled window	无标题窗口
+Up to 8 calendars can be followed.	最多可关注 8 个日历。
+Update	更新
+Update by itself	自动更新
+Update programs (winget)	更新程序 (winget)
+Update ready	更新已就绪
+Updated	已更新
+Updates	更新
+Updates and security	更新和安全
+Updates: {}	更新：{}
+Use Adareva's taskbar	使用 Adareva 的任务栏
+User guide	使用指南
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	维护更改过、将恢复原样的值：{}。已清理的文件不会恢复
+Version	版本
+Version {}	版本 {}
+Version {}. It is on this PC already	版本 {}。此电脑上已有该版本
+Version {}. On this PC: {}	版本 {}。此电脑上：{}
+Version {}. This PC has a newer one: {}	版本 {}。此电脑上有更新的版本：{}
+Video	视频
+Video wallpapers	视频壁纸
+Video wallpapers can't be shown on this PC	此电脑无法显示视频壁纸
+Video wallpapers can't be shown on this desktop	此桌面无法显示视频壁纸
+Videos	视频
+Videos as wallpaper	用视频作壁纸
+Videos on the battery too	使用电池时也播放视频
+Videos on the desktop, on the lock screen and as the screen saver	在桌面、锁屏和屏幕保护程序中播放视频
+Violet	紫罗兰
+Virus & threat protection	病毒和威胁防护
+Virus scan	病毒扫描
+Virus scan (all disks)	病毒扫描（所有磁盘）
+Voice access	语音访问
+Volume	音量
+Volume mixer	音量合成器
+Volume with the wheel	用滚轮调节音量
+Volume, Wi-Fi and more in one click	一键调整音量、Wi-Fi 等
+Wait for this one first	请先等待当前任务完成
+Wallpaper	壁纸
+Wallpapers	壁纸
+Warnings	警告
+Warnings: {}	警告：{}
+Wavy line	波浪线
+Weather	天气
+Web results in Start	“开始”中的网页结果
+Web results in Start's search too; Xbox and Game Pass aren't affected	也包括“开始”搜索中的网页结果；不影响 Xbox 和 Game Pass
+Website	网站
+Weekday	星期
+Welcome to Adareva	欢迎使用 Adareva
+What drops down from the island	从灵动岛下拉显示的内容
+What fills the disk, Storage Sense	磁盘被什么占用、存储感知
+What goes along	附带的内容
+What goes back	将还原的项目
+What is in it is deleted for good	其中的内容会永久删除
+What the closed island shows	灵动岛收起时显示的内容
+What will be done is written under each. Windows asks for an administrator's permission once.	每一项下面写明了要做什么。Windows 会请求一次管理员许可。
+What you copy, kept for later	保留你复制的内容，供以后使用
+Whatever you start shows up here	你启动的任何程序都会显示在这里
+When a network connects or disconnects	网络连接或断开时
+When nothing is playing	未播放时
+When several apps have music, the island shows this one	多个应用同时播放音乐时，灵动岛会显示所选播放器
+When the dock hides	程序坞何时隐藏
+Where Adareva goes	Adareva 的安装位置
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	进度条满格和颜色变化的数值。灰色数字是自动找到的，留空时使用它们。电源的功率任何程序都无法读取，请看其标签。
+Where the island is. On every screen, it opens on the one you point at.	灵动岛所在的位置。选择所有屏幕时，会在指针所在的屏幕上展开。
+Where things are kept, and the version	数据存放位置和版本
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	显示中文、日文或韩文键盘当前输入本国文字还是英文
+Whether the router, DNS and the web work	路由器、DNS 和网页是否正常
+Which assistants Search shows above its field	搜索框上方显示哪些助手
+Which one?	是哪一个？
+Which tabs the open island has, and their keys	灵动岛展开后的标签页及其快捷键
+While a game or a video fills its screen	游戏或视频占满其所在屏幕时
+While music plays	播放音乐时
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	没有播放内容时，音乐标签页中有用于打开播放器的按钮：开启后只显示图标。播放时不会出现这些按钮。
+While something plays	播放时
+While the island is on one screen, the others show the time at the top	灵动岛只在一个屏幕上时，其他屏幕顶部显示时间
+Wi-Fi	WLAN
+Wi-Fi is off	WLAN 已关闭
+Wi-Fi or cable; a click shows how fast it is	显示 Wi-Fi 或有线连接，单击可查看网速
+Widgets	小组件
+Window maximised	窗口最大化时
+Windows	Windows
+Windows Firewall keeps other devices out.	Windows 防火墙阻止了其他设备。
+Windows Security	Windows 安全中心
+Windows Update	Windows 更新
+Windows Update check	Windows Update 检查
+Windows Update is reset; a restart is needed afterwards	重置 Windows Update；之后需要重启
+Windows Update repair	Windows Update 修复
+Windows Update's download cache	Windows Update 下载缓存
+Windows Update's optional updates	Windows Update 可选更新
+Windows accent colour	Windows 强调色
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows 正在请求管理员许可。选“是”开始维护；选“否”则不执行任何操作。
+Windows asks for permission	Windows 正在请求许可
+Windows asks for permission: say Yes.	Windows 正在请求许可：请选择“是”。
+Windows asks for your PIN or password when you come back	你回来时 Windows 会要求输入 PIN 或密码
+Windows asks for your permission once	Windows 会请求一次你的许可
+Windows asks once; Adareva then restarts	Windows 会询问一次，随后 Adareva 将重启
+Windows behind don't show through; music colours still do	后方窗口不会透出；音乐颜色仍会显示
+Windows blocked a part of the converter	Windows 阻止了转换器的一部分
+Windows blue	Windows 蓝色
+Windows can't read that picture	Windows 无法读取该图片
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows 无法读取此视频，但 FFmpeg 可以。点击此处安装（仅一次，约 100 MB）
+Windows couldn't join {}	Windows 无法连接到 {}
+Windows couldn't list Wi-Fi networks	Windows 无法列出 WLAN 网络
+Windows couldn't make the video smaller	Windows 无法缩小该视频
+Windows couldn't play this video	Windows 无法播放此视频
+Windows couldn't start the maintenance.	Windows 无法启动维护。
+Windows couldn't start the maintenance: {}	Windows 无法启动维护：{}
+Windows couldn't switch the display mode	Windows 无法切换显示模式
+Windows didn't allow it just now	Windows 刚刚未允许此操作
+Windows didn't change the mobile hotspot	Windows 未更改移动热点
+Windows didn't take the certificate	Windows 未接受该证书
+Windows didn't take the picture	Windows 未接受该图片
+Windows didn't turn {} on	Windows 未能开启 {}
+Windows features	Windows 功能
+Windows go under the dock	窗口延伸到程序坞下方
+Windows has no support for this file's format	Windows 不支持此文件的格式
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows 未找到你的蓝牙设备。如果 Windows 自己的蓝牙页面也一直在搜索，可以让 Windows 查找问题。
+Windows image repair (DISM)	Windows 映像修复 (DISM)
+Windows kept {} on	Windows 使 {} 保持开启
+Windows notifications in the island	灵动岛中的 Windows 通知
+Windows refused the change	Windows 拒绝了此更改
+Windows refused the change ({})	Windows 拒绝了此更改（{}）
+Windows services and clock	Windows 服务和时间
+Windows settings	Windows 设置
+Windows starts it when the PC is idle: each screen's video, with the clock on top	电脑空闲时由 Windows 启动：每个屏幕播放各自的视频，上方显示时钟
+Windows tool	Windows 工具
+Windows troubleshooters	Windows 疑难解答
+Windows' disk	Windows 所在磁盘
+Windows' folder wasn't found	未找到 Windows 文件夹
+Windows' notification settings	Windows 的通知设置
+Windows' own repair tools	Windows 自带的修复工具
+Windows' own tool; leaves the Downloads folder alone	Windows 自带的工具；不动“下载”文件夹
+Windows' picture support is missing	缺少 Windows 图片支持组件
+Windows' search isn't running, so files are left out	Windows 搜索未运行，因此不包括文件
+Wired	有线
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	打开 USB 调试后，面板会在手机上自动打开，屏幕保持常亮
+With Yes it starts.	选“是”即可开始。
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	没有它，面板显示 Windows 提供的数据。它会增加处理器温度、风扇、电压和帧率。
+Without it you can't go back to the earlier version of Windows	没有它就无法回到之前的 Windows 版本
+Without it, right-click the island for Settings and Quit	关闭后，右键单击岛以打开设置和退出
+Without it, the strip lights up only under the pointer	关闭后，该区域仅在指针经过时亮起
+Without the mouse or the keyboard	不使用鼠标和键盘的时间
+Working on it…	正在处理…
+Write something down…	写点什么…
+Write the report	撰写报告
+W{}	第 {} 周
+Yellow light from	黄色起点
+Yes, restart now	是，立即重启
+Yesterday	昨天
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	可以关闭此窗口，维护会继续。灵动岛的“维护”标签页会显示进度。
+You're all caught up	已全部查看
+Your calendars	你的日历
+Your info	帐户信息
+Your name, the PC's name, network addresses and the names of your files are left out.	你的名字、电脑名称、网络地址和文件名都会被去掉。
+Your {} minute timer	你的 {} 分钟计时器
+Yours	你的
+at most {} min	最多 {} 分钟
+ffmpeg couldn't make the video smaller	ffmpeg 无法缩小该视频
+min	分钟
+needs one more download	需要再下载一次
+no room for it on the panel	面板上放不下
+none	无
+not on this PC yet	尚未下载到此电脑
+now	刚刚
+permission wasn't given	未获得许可
+since {}	自 {} 起
+suggestions	建议
+telemetry	遥测
+there is no app to update	没有要更新的应用
+took {}	用时 {}
+under 1 min	不到 1 分钟
+up to {} W	最高 {} W
+web results	网页结果
+winget couldn't install it ({}). Is there an internet connection?	winget 无法安装（{}）。是否已连接到互联网？
+{} GB	{} GB
+{} GB memory	显存 {} GB
+{} GB/s	{} GB/秒
+{} KB/s	{} KB/秒
+{} MB	{} MB
+{} MB/s	{} MB/秒
+{} PDFs	{} 个 PDF
+{} a day	每天 {}
+{} bytes	{} 字节
+{} couldn't be downloaded. Check the internet connection and try again.	无法下载 {}。请检查网络连接后重试。
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	无法卸载 {}；可以在 Windows 设置的“已安装的应用”中卸载。
+{} days	{} 天
+{} days ago	{} 天前
+{} documents	{} 个文档
+{} done	已完成 {} 项
+{} events	{} 个日程
+{} files	{} 个文件
+{} files saved	已保存 {} 个文件
+{} free	可用 {}
+{} freed	已释放 {}
+{} h	{} 小时
+{} h {} min	{} 小时 {} 分钟
+{} is done	{}已完成
+{} is needed for it	为此需要 {}
+{} is out of range	{} 不在范围内
+{} is ready	{} 已就绪
+{} is running	{}正在进行
+{} is still there: permission wasn't given.	{} 仍然存在：未获得许可。
+{} is taken by another app. Pick other keys in Settings.	{} 已被其他应用占用。请在“设置”中选择其他快捷键。
+{} items, {}	{} 项，{}
+{} min	{} 分钟
+{} min – {} h	{} 分钟 – {} 小时
+{} months	{} 个月
+{} months ago	{} 个月前
+{} more, scroll here	还有 {} 项，在此滚动
+{} needs {}	{} 需要 {}
+{} of {}	{} / {}
+{} of {} GB	{1} GB 的 {0}
+{} pictures	{} 张图片
+{} presentations	{} 个演示文稿
+{} rpm	{} 转/分
+{} sound files	{} 个音频文件
+{} spreadsheets	{} 个电子表格
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	来自 HWiNFO 的数值共 {} 个，由 Adareva 选择。它会随 Windows 自动启动。
+{} videos	{} 个视频
+{} — {} windows	{} — {} 个窗口
+{}, and 1–4 h for the virus scan	{}，病毒扫描另需 1–4 小时
+{}, feels like {}	{}，体感 {}
+{}: Settings › Data & about	{}: 设置 › 数据和关于
+{}; the last one was broken off	{}；上次中途中断
+{}d	{}天
+{}h	{}小时
+{}m	{}分钟

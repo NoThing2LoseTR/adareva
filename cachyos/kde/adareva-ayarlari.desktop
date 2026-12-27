@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva Settings
+Name[tr]=Adareva Ayarları
+GenericName=Settings of the island and the phone panel
+GenericName[tr]=Adareva ve telefon paneli ayarları
+Comment=The island's tabs, the screens' wallpapers, the phone panel and the AI shortcuts
+Comment[tr]=Adanın sekmeleri, ekranların duvar kağıdı, telefon paneli ve yapay zekâ kısayolları
+Exec=/usr/local/bin/adareva-sensors --ayarlar
+Icon=adareva
+Terminal=false
+Categories=Settings;
+Keywords=adareva;island;wallpaper;phone;panel;settings;ada;
+Keywords[tr]=adareva;ada;island;duvar kağıdı;telefon;ayarlar;

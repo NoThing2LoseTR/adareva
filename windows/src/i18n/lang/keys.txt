@@ -1,0 +1,1310 @@
++{} background
++{} more
+0 min
+1 event
+1 item, {}
+1–4 h, depending on how full the disks are
+7 days
+A disk shared with Linux may be damaged while it is on
+A few GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.
+A graphics card for each game, Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.
+A new device is asked for a code. It then stands here and on the island.
+A new device sees the sensor screen
+A note before events
+A restart is needed
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.
+A thin strip at the end of the dock
+AI
+AI apps on this PC, a website, or any program
+About this PC
+Accent colour
+Accessibility
+Activation
+Adareva Maintenance
+Adareva Settings
+Adareva Setup
+Adareva can fix one of them
+Adareva can fix {} of them
+Adareva is getting its converter in the background, only this once ({} MB).
+Adareva is removed
+Adareva is still in use: {}
+Adareva is still running and couldn't be closed: {}
+Adareva isn't in that folder any more
+Adareva needs Windows 11.
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.
+Adareva {} didn't work here. The version before it is back.
+Adareva {} is running
+Adareva's controls on the island, or Windows' quick settings
+Adareva's own dock
+Add a reminder, e.g. Meeting 15:30
+Add a task, e.g. Pay rent friday
+Add a time, like 6pm or tomorrow
+Add an app
+Add your own
+Addresses
+Ads and suggestions
+Ads, suggestions and telemetry off
+Advertising ID
+Advice
+Advice: {}
+After the first one
+Afterwards:
+Airplane mode
+All
+All apps
+All day
+All files
+All off
+All set
+All up to date
+All {}
+Allow USB debugging on the phone's screen
+Allow it in Windows Settings › Privacy & security › Notifications
+Alt+Space
+Alt+`
+Always
+An earlier version of the maintenance tool had turned them off
+An update is waiting
+Animation speed
+Anime
+Another format
+App
+App buttons without names
+App, file, setting or sum (e.g. 12*7+3)
+Appearance
+Apps
+Apps not kept
+Apps on each screen
+Apps show up here once they play something.
+Apps, Windows settings and your files, by name
+Archives
+Area
+As Windows ({})
+As it is
+As it was before
+As the panel shows them. An empty field keeps the name that was found.
+Assistants
+Auto
+Automatic
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.
+Back
+Background
+Backup
+Battery opens
+Begin
+Behaviour
+Best performance when plugged in
+Better restart first
+Between the floating island and the screen's edge
+Black
+Blue screen dumps
+Blue screen dumps on
+Bluetooth
+Bluetooth and devices
+Bluetooth devices
+Bluetooth devices disconnecting
+Bluetooth is off
+Bottom
+Brightness
+Brightness can't be changed on this screen
+Bring back
+Bring back transparency and animations
+Broken off
+Browser
+Browser caches
+Browser cookies
+Built-in screen
+Busy
+By USB or Wi-Fi, laid out by itself for what this PC has
+Calendar
+Call it off, stay on
+Calling it off…
+Calm
+Camera
+Can't be read
+Cancel
+Caps Lock
+Cast
+Centred
+Change
+Change anything later
+Changing…
+Check for updates
+Checking the link…
+Checks the file system; you can use the PC meanwhile
+Choose a file
+Choose a video
+Choose files
+Choose one only if you have that problem
+Choose the parts
+Choosing the values the panel shows…
+Chosen jobs
+City
+Clean-up
+Cleaning, repairs, settings and a virus scan, chosen in a window
+Clear
+Clear all
+Clear all?
+Clear sky
+Clear the print queue
+Clear unpinned?
+Clear?
+Clears temporary files by itself once a month
+Click
+Click one to show or hide it in Search
+Click to add
+Clicking an item also pastes it where you were typing
+Clipboard
+Clipboard history
+Clipboard history, screenshots and wallpapers
+Clipboard settings
+Clock
+Clock on the dock
+Clock on the other screens
+Clock size
+Clock while music plays
+Close
+Close after leaving
+Close all windows
+Close window
+Closed
+Closed by mistake
+Closed corners
+Closed height
+Closed width
+Closing…
+Cloudy
+Code for the new device:
+Code for the sensor screen
+Color filters
+Colors
+Colours of the island
+Connect
+Connected
+Connected, secured
+Constant recording in the background is turned off too
+Convert
+Convert a file
+Converted
+Converting: {}
+Copied
+Copied, and kept in the Files tab
+Copy
+Copy screenshots
+Copy text, links, pictures or files and they show up here
+Copy the ICS link, then press Paste link.
+Copy the link, then press Paste link.
+Copy “Secret address in iCal format”, then press Paste link.
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on
+Couldn't be opened
+Couldn't find out how many
+Couldn't keep a copy of your own wallpaper, so nothing was changed
+Couldn't save the picture
+Couldn't save the picture: {}
+Counts an app's new notifications on its icon
+Cover
+Cover and title
+Crash analysis
+Ctrl+Print Screen
+Ctrl+Shift+S
+Ctrl+Shift+Space
+Ctrl+Space
+DLSS Frame Generation needs it; takes a restart
+DNS and icon caches
+Daily
+Data & about
+Data folder
+Data usage
+Date and time
+Date on the island's clock
+Day and month
+Default apps
+Delete all
+Delete it?
+Delete settings and history too
+Deletes old versions that are no longer needed; frees space
+Desktop PCs only
+Device Manager
+Devices on Wi-Fi
+Disconnect
+Disconnected
+Disk
+Disk Cleanup
+Disk Management
+Disk check (CHKDSK)
+Disks
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of
+Display
+Do not disturb
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.
+Dock
+Documents
+Done
+Done: {}
+Down and up beside the icon, every second
+Download and convert
+Drag all
+Drag files over the island to keep them here, then drag them out anywhere
+Drag it onto the island and pick a format
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
+Drive optimisation
+Drive {}
+Driver updates
+Drives
+Drizzle
+Drop files here
+Drop it on what it should become
+Dumps are turned on, so that the cause of a crash can be found afterwards
+Duplicate
+Dynamic Island and dock
+E-books
+Each app's volume is in Adareva's Quick Controls
+Each gives a code once that only this PC shows. All of them can only look.
+Earlier reports
+Empty
+Empty pill
+End
+End task
+Energy saver
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
+Environment variables
+Equaliser
+Events from the calendars you use
+Every part of Adareva with pictures and arrows. It opens as a PDF
+Every screen
+Export
+Extend
+Fans
+Fast Startup
+Fast Startup is turned off
+Fast Startup off
+Fetched from LRCLIB using only the song title and artist
+Fetches damaged parts of Windows anew from the internet
+File shelf
+Files
+Files left over from installed updates
+Files that can be converted
+Files to convert
+Find an app
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
+Finish
+First steps
+Fit
+Fitted to its apps, or along the whole edge like Windows' taskbar
+Fix
+Fix all
+Fixed
+Fixes
+Floating
+Fog
+Folder
+Folder with 1 item
+Folder with 10,000 items or more
+Folder with {} items
+Follow mouse
+Fonts
+For one device, {} more
+For print jobs that are stuck
+For sites that don't open and icons that look wrong
+For the weather in the Widgets tab
+For {} on Wi-Fi
+Force end
+Forest
+Found 1 event in {} ✓
+Found by itself, now and whenever something changes
+Found {} events in {} ✓
+Four short steps. Everything here can be changed later in Settings.
+Frequent
+From the section you switch "Daily" on for in the Wallpapers tab
+From the top
+Full maintenance
+Full over maximised windows
+Full width
+GPU scheduling
+Game Mode
+Game Mode is turned on
+Game Mode on
+Game and power settings
+Game launcher and Discord caches
+Game recording
+Game, power and privacy settings
+Gap from edge
+Gap from top
+General
+Getting it ready… {}%
+Getting ready
+Getting the converter, only this once ({} MB)
+Getting today's pictures…
+Getting {}, only this once ({} MB)
+Ghibli
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.
+GitHub couldn't be asked
+Glass
+Google Calendar, Outlook or Todoist, by their secret link
+Google's adb tool is needed for a phone on USB
+Graphics card
+Graphics card, at most
+Graphics settings
+Graphite
+Group Policy
+Guide
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.
+HWiNFO has sent nothing new for a while. The button starts it again.
+HWiNFO is as it was before Adareva set it up.
+HWiNFO is being closed…
+HWiNFO is set up; its values come in a moment.
+HWiNFO isn't installed on this PC.
+HWiNFO matching
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.
+HWiNFO runs under another Windows account, where its values can't be read.
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.
+HWiNFO sends nothing to the panel
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.
+HWiNFO starts again; waiting for its values…
+HWiNFO's page
+Had been turned off
+Hang from the edge like the notch, or float above it
+Hanging
+Hanging joins the top edge like a laptop notch
+Hardware
+Hardware-accelerated GPU scheduling on
+Has stopped sending
+Health report
+Heartbeat
+Heavy rain
+Hidden
+Hidden (password). Click to copy it again.
+Hidden on screen and encrypted for your Windows account
+Hides
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+Hold it and drag it where you want it
+Hold it down and drag
+Hopping dots
+Hover
+How fast the dock moves
+How large the app icons are
+How long the pointer rests before it opens
+How long volume, caps lock… popups stay
+How many Hz the screens run at
+How quickly the island opens and closes
+How round the corners of the large island are. It opens as you move this.
+How round the small island is
+How thick the dock is
+How thick the line is over maximised windows
+How to plug in a phone
+IME mode
+IP and DNS typed by hand are deleted too; a restart is needed afterwards
+Icon size
+Icon zoom
+Icons grow under the pointer
+Icons on a side dock
+If CHKDSK finds errors, they are repaired when the PC starts next
+If Start's search doesn't find things; some results may be missing for a few hours
+If games stutter after a driver update; close the games first
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted
+If the same happens again, the next maintenance tells it with its date.
+If updates keep failing; takes a restart
+If you downloaded a newer one, open that file instead.
+Images
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.
+In the browser
+In the island's Wallpapers tab, one for each screen
+In use
+In {} days
+Install
+Install adb
+Install again
+Install and restart
+Install and set up HWiNFO
+Install anyway
+Install update
+Installed apps
+Installed. Looking for the phone…
+Installing FFmpeg…
+Installing, then removing the others. Windows may ask for your permission…
+Installing. Windows asks for your permission for notifications…
+Installing…
+Installing… Windows may ask for permission.
+Internet check
+Island
+Island in the music's colour
+It couldn't be put in that folder: {}
+It couldn't be saved
+It couldn't be started: {}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.
+It is completed by a restart.
+It is downloaded once ({} MB); after that it is there.
+It is in Search already.
+It is in {}
+It is on the Apps tab now
+It is time
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.
+It starts with Windows, for this account only.
+It stays on your PC. Off in Settings, Tabs.
+It stops when the job it is at is done.
+It stops when the job it is at is done; the PC stays on.
+It took too long
+It was installed, but isn't found. Restart Adareva.
+Items to keep
+Its converter is inside Adareva: drag files onto the island
+Its level; a click opens the volume, the wheel over it turns it
+Its port is taken. Looking for a free one…
+Its settings and history are gone too.
+Its settings are kept for the next time.
+Jobs: {} · {}
+Just before that
+Keep on the shelf
+Keep password copies
+Keep the apps you use most here
+Keep what you copy
+Kept in the Files tab
+Keyboard language
+Language
+Language and region
+Last done
+Last full maintenance: {}
+Last job: {}
+Last maintenance
+Last time: {}.
+Last: {}
+Last: {} · {}
+Latest records
+Leaves alone what was used in the last 24 hours
+Leaves your documents, passwords and browser history alone
+Left
+Left from the maintenance before
+Length
+Less delay in windowed and borderless games
+Let devices through the firewall
+LibreOffice couldn't convert that file
+LibreOffice isn't there any more
+LibreOffice took too long
+Light
+Limits
+Line on Show desktop
+Line under the song
+Lines deleted from the results: {}
+Lines deleted: {}
+Links
+Live captions
+Loading controls…
+Local Security Policy
+Location
+Lock and permission screens
+Lock screen
+Lock the screen
+Lock when it ends
+Looking at what this PC measures. It takes a minute…
+Looking for apps on this PC…
+Looking outside…
+Looking…
+Looking… Windows may ask for your location first
+Looks for what may be behind blue screens, freezes and games that crash
+Looks once a day, and puts it in place when nobody is at the PC
+Lower shows more of what is behind the island and the dock
+Lyrics and colours while something plays
+Lyrics on closed island
+Magnifier
+Main screen
+Maintenance
+Maximised windows fill the whole screen, and the dock lies over them
+Measuring…
+Memory
+Memory integrity
+Memory speed
+Memory test
+Menu delay
+Menus without delay
+Microphone
+Microphone in use
+Microphone is muted
+Microphone mute
+Microphone on the dock
+Microsoft Defender's full scan, with the USB disks that are plugged in
+Microsoft Store cache
+Minimal
+Minutes before it starts
+Mirror Windows notifications in the island
+Mobile hotspot
+Mobile hotspot isn't available on this connection
+Mono
+Mono audio
+Monthly maintenance
+Monthly reminder
+More Bluetooth settings
+More Wi-Fi settings
+More accessibility settings
+More apps
+More display settings
+More files
+More tools
+Mostly clear
+Mouse
+Mouse acceleration
+Mouse acceleration off
+Move
+Multitasking
+Music
+Muted
+Muted apps
+My own choice
+NPU
+Names and order
+Narrator
+Nature
+Nearby sharing
+Needs a password: opening Windows' Wi-Fi list
+Network
+Network and internet
+Network connections
+Network on the dock
+Network repair
+Network speed always shown
+Never
+Never done
+Never scanned in full
+New note
+New notifications drop down from the island
+New notifications from your apps show up here
+New wallpaper every day
+Next
+Next to the original, which is unchanged
+Next: {}
+Night light
+Night light can't be changed on this Windows build
+No AI apps found on this PC.
+No Wi-Fi adapter
+No app matches
+No cookies to delete
+No dock here
+No job is chosen
+No lyrics for this track
+No matches
+No more fit
+No network address found
+No networks found
+No output device
+No paired devices
+No phone. Turn on USB debugging on it and plug it in
+No place by that name
+No problems
+No screenshot
+No setting is saved that the maintenance changed
+No sound device
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.
+No wireless displays found
+None yet. Open the Wi-Fi address on a phone or tablet.
+None. Use the bell-off button on a notification to mute its app.
+None. Use the button on a clipboard item to skip its app.
+Normal
+Not all converted
+Not at all
+Not available
+Not connected
+Not converted
+Not converted: {}
+Not converted: {} and {} more
+Not on this PC
+Not read yet
+Not saved. Adareva can't write to its folder: {}
+Not saved. There is a mistake in config.toml.
+Not set
+Not set up
+Not supported on this Windows build
+Not there now
+Notch
+Notes
+Notes & tasks
+Nothing came out of that file
+Nothing copied yet
+Nothing counted here yet
+Nothing is sent before you send it yourself.
+Nothing on this day
+Nothing playing
+Nothing to do
+Notification access is off
+Notifications
+Notifications aren't set up: {}. You can do it later in the Notifications tab.
+Notifications couldn't be set up: {}
+Notifications in the island
+Notifications need your permission
+Notifications: not set up yet: see the Notifications tab
+Notifications: set up
+Now
+OK
+Ocean
+Of the time on the small island
+Of the words in the island, the dock and Settings
+Off
+Off, with background recording
+Off: nothing is counted. It never leaves your PC.
+Off: the Windows key still opens Start
+Off: they wait for the charger, and the battery lasts longer
+Office couldn't be started
+Office couldn't convert that file
+Office took too long
+Old update components
+On
+On the closed island, between the cover and the bars
+On the island, 10 minutes before each one starts
+On the left, under “Settings for my calendars”, pick a calendar.
+On, with background recording
+On: {}
+One PDF
+One moment
+One-click maintenance
+Only its clock stays
+Only looks, changes nothing
+Only open apps
+Only read: Adareva never changes your calendar.
+Only that screen's
+Opacity
+Open
+Open Adareva when you sign in
+Open Google Calendar's settings with the button below.
+Open Outlook's shared calendar settings with the button below.
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.
+Open Todoist's integration settings with the button below.
+Open after hovering
+Open config file
+Open corners
+Open data folder
+Open height
+Open island
+Open island key
+Open network
+Open ones are closed, updated and opened again; save your work first
+Open the Maintenance window
+Open the panel
+Open the report
+Open the window
+Open the {} app
+Open width
+Open {}
+Open, so skipped: {}
+Opens Windows' own pages
+Opens Windows' search
+Opens or closes the island from any app
+Opens the Search tab from any app
+Optimisations for windowed games
+Optimisations for windowed games on
+Or copy a website's link or a program's path, then press Paste link.
+Other
+Other files
+Other formats
+Other screen
+Other settings
+Over USB
+Over Wi-Fi
+PC screen only
+Paired
+Partly cloudy
+Passwords, history and open tabs stay; a browser that is open is skipped
+Paste link
+Paste on click
+Pause notch
+Paused
+Performance settings
+Permission wasn't given
+Permission wasn't given; nothing was done.
+Phone sensor screen
+Photos
+Pick an app there to turn its banners off: the boxes at the bottom right
+Pick an area or a window, from any app
+Pick the colours
+Pictures
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.
+Pin to taskbar
+Pinned
+Pinned items are always kept
+Plain line
+Play
+Play the videos as the screen saver
+Player doesn't report progress
+Player to follow
+Point at the closed island, or click it
+Point the phone's camera here
+Pointer gone
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.
+Popup time
+Popups
+Power
+Power and battery
+Power mode
+Power plan
+Power plans
+Power supply
+Press Enter to save
+Preview files with Space
+Print Screen
+Printers
+Printers and scanners
+Privacy and security
+Processor
+Processor, at most
+Program updates
+Programs and Features
+Programs and scripts
+Programs that start with the PC by themselves
+Project
+Project page
+Put back
+Put settings back
+Puts the PC to sleep
+Putting settings back
+QR code
+Quick
+Quick Controls
+Quick clean-up
+Quick settings
+Quick settings button
+Quietly; a program may close for a moment while it is updated
+Quit
+Rain
+Ready choices
+Ready to paste; each one is saved in your Screenshots folder too
+Rebuild the search index
+Recent
+Recording in the background is turned off; recording by hand still works
+Recovery
+Recycle Bin
+Red light from
+Refresh rate
+Reliability history
+Remind me monthly
+Reminder
+Remote Desktop
+Remove
+Remove Adareva
+Remove Adareva from this PC?
+Remove {}
+Removed: {}.
+Removing. Windows may ask for your permission…
+Repair
+Repair disk errors at the next start
+Repairs it if the same error keeps coming back; else leaves it alone
+Replaces damaged system files with good ones
+Report a problem
+Reports
+Reports only
+Reset
+Reset Windows Update
+Reset the network settings
+Reset the shader cache
+Resets it if the Store doesn't open; then the Store opens
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
+Restart
+Restart if needed
+Restart…
+Restore
+Restore and restart
+Ribbon of light
+Right
+Right-click menus and submenus open at once; they look the same
+Right-click the island, then Settings
+Rose
+Runs, but sends nothing
+Same as Windows
+Save your open files, or call it off below.
+Save your open files, or call it off.
+Saved as {}
+Saved just now
+Saved {} ago
+Saved. Anyone who has the file can read the notes in it.
+Say Yes when Windows asks
+Scanned today
+Scanned yesterday
+Scanned {} days ago
+Screen
+Screen layout
+Screen time
+Screen {}
+Screens
+Screenshot
+Screenshot key
+Screenshot taken
+Scroll over the dock to turn the volume
+Search
+Search & AI
+Search has room for no more: hide one to add another.
+Search key
+Search on the dock
+Search the web for “{}”
+Second screen only
+Secured
+See what others reported
+Sends its readings
+Sensor screen
+Set HWiNFO up
+Set up
+Setting up
+Settings
+Settings and clipboard history live here
+Settings error
+Settings › Sensor screen › Set HWiNFO up
+Settings, notes, tasks and reminders in one file
+Shape
+Show Windows taskbar
+Show Windows' taskbar
+Show desktop
+Show hidden icons
+Show it
+Show notch
+Show notifications
+Show the current line on the closed island while playing
+Show the file in its folder
+Show the records
+Show the result
+Show tray icon
+Show what Windows doesn't pop up
+Showers
+Showing on {}
+Shown beside the time; Windows means your short date
+Shown when you have more than one; a click switches
+Shows crashes and errors day by day
+Shows when it's muted or in use; a click opens its settings
+Shut down
+Side
+Sign-in options
+Sign-ins, settings and games stay; what is open is skipped
+Signs you out of every site; you have to sign in again
+Size
+Sleep
+Snow
+So that the cause of a crash can be found afterwards
+Solid when closed
+Some changes are completed when the PC restarts.
+Some changes need a restart.
+Some files are still in use: {}
+Something doesn't work? A form on the project's page takes it
+Something else
+Something unexpected went wrong
+Sound
+Sound devices
+Sound on the dock
+Sound output
+Sound wave
+Space
+Space between an island dock and the screen edge
+Speakers
+Start
+Start HWiNFO
+Start at the top and add below, or centred along the side
+Start button
+Start on the dock
+Start settings
+Start with Windows
+Started at {}, {} so far
+Startup and where the island shows
+Startup apps
+Stay on
+Stays
+Step by step, for sound, network, printer and other problems
+Sticky keys
+Sticky keys aren't available
+Stop
+Stopped; the rest wasn't converted
+Stopping…
+Storage
+Storage Sense
+Storage Sense on
+Subtitles
+Sunset
+Switch on what you want. The rest stays out of the way.
+Synced lyrics
+System
+System Restore
+System file repair (SFC)
+System properties
+System repair
+System sounds
+TRIM for an SSD; a hard disk is defragmented if it needs it
+Tables and data
+Tabs
+Takes the PC back to a restore point
+Task Manager
+Task Manager order
+Taskbar
+Taskbar settings
+Tasks
+Telemetry service
+Temperature
+Temporary files
+Temporary files, caches and old update files are deleted
+Tests the RAM; runs when the PC restarts
+Text
+Text size
+That PDF can't be read
+That calendar is here already.
+That device can only be connected from Windows' Bluetooth settings
+That didn't work
+That file can't be read
+That file has a password
+That file has no name
+That file is empty
+That folder can't be written to
+That isn't a calendar link: copy the link first, then press Paste link.
+That kind of file can't be converted
+That link gives a web page, not a calendar: copy the secret (iCal) address.
+That picture couldn't be written
+That time is over
+The PC restarts in {}
+The PC shuts down in {}
+The PC went off, or the maintenance was ended from outside.
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.
+The Windows logo in your accent colour, or in Windows' blue
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}
+The backup couldn't be restored. Nothing was changed.
+The backup couldn't be saved.
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.
+The clipboard has no link or program path.
+The converter couldn't be downloaded. Check the internet connection and try again.
+The converter couldn't be unpacked
+The crash logs are read, and likely causes told
+The disk is checked again, and its repair planned for the next start
+The dock sits in the middle of this edge
+The file couldn't be opened. Was it moved or deleted?
+The first time, the converter is downloaded once: {} MB
+The fix didn't start
+The form opens with this and the program's latest records.
+The island
+The island changes at once
+The island in fullscreen
+The island over maximised windows
+The jobs that take longest
+The keys, and a few things to try first
+The language, the parts, the colours and the keys, one after another
+The large island that opens under the pointer. It opens as you move this, to show what changes.
+The last full scan was broken off
+The last ones show here
+The link didn't answer: check the internet connection, or copy it again.
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.
+The maintenance didn't start
+The maintenance ended before it began.
+The maintenance ended with an error
+The maintenance is done
+The maintenance is starting
+The maintenance was broken off
+The maintenance was stopped
+The new file is saved beside the old one, which stays as it is
+The notch already shows the time when nothing is playing
+The offline scan is under Scan options
+The old values are kept; one button puts them back
+The one playing
+The panel opens with no code to type.
+The picture service didn't answer
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.
+The previous Windows (Windows.old)
+The processor stays at its quickest; uses a little more electricity
+The same move of the mouse always goes the same distance
+The saving one
+The shelf is full
+The small island, as it rests at the top of the screen while music plays
+The strong one
+The update couldn't be put in place. Nothing has changed.
+The update is being fetched again
+The video can't be read
+The video couldn't be saved
+The weather service didn't answer
+The window couldn't be opened.
+Their copies stay out of the history
+Theme
+Theme, shape and size of the island
+Themes
+Themes without an accent of their own use it, and follow when it changes
+There are no tables in that file
+There is no room for the converter
+There is no room for the pictures
+There is no room to work in
+There is no sound in that file
+There is no update
+There is no wallpaper of your own to go back to
+There was no full maintenance yet
+These never pop up
+They appear here once something reads them.
+They aren't told again unless they happen again.
+They begin below
+Thin line
+Thin line thickness
+This PC
+This PC doesn't measure: {}.
+This PC has no winget
+This PC's temperatures, load and fans on a phone or tablet
+This file can't be made into that format
+This file can't be read: {}
+This file couldn't be converted
+This file isn't whole ({} names)
+This is Adareva {}
+This is no Adareva backup, or it is damaged.
+This is the newest
+This needs Microsoft Office or LibreOffice
+This replaces your settings, notes, tasks and reminders.
+Thunderstorm
+Time for a full maintenance
+Time for the monthly maintenance
+Time's up
+Timer
+To a wireless screen
+To drag out again anywhere
+Today
+Today {} to {}
+Today's
+Todo
+Tomorrow
+Tools
+Top
+Touchpad
+Town or city
+Tray icons
+Troubleshoot
+Troubleshooting
+Try again
+Try another word, or another tab
+Turn auto-hide off
+Turn auto-hide on
+Turn on location for desktop apps to see networks
+Turns update services back on that were turned off, and sets the clock
+Type your town to see it here
+Typing
+Ultimate Performance power plan
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.
+Unknown title
+Unpack
+Unpacking the archive
+Unpacking the converter
+Unpin from taskbar
+Unread badges
+Until {}
+Untitled window
+Up to 8 calendars can be followed.
+Update
+Update by itself
+Update programs (winget)
+Update ready
+Updated
+Updates
+Updates and security
+Updates: {}
+Use Adareva's taskbar
+User guide
+VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back
+Version
+Version {}
+Version {}. It is on this PC already
+Version {}. On this PC: {}
+Version {}. This PC has a newer one: {}
+Video
+Video wallpapers
+Video wallpapers can't be shown on this PC
+Video wallpapers can't be shown on this desktop
+Videos
+Videos as wallpaper
+Videos on the battery too
+Videos on the desktop, on the lock screen and as the screen saver
+Violet
+Virus & threat protection
+Virus scan
+Virus scan (all disks)
+Voice access
+Volume
+Volume mixer
+Volume with the wheel
+Volume, Wi-Fi and more in one click
+Wait for this one first
+Wallpaper
+Wallpapers
+Warnings
+Warnings: {}
+Wavy line
+Weather
+Web results in Start
+Web results in Start's search too; Xbox and Game Pass aren't affected
+Website
+Weekday
+Welcome to Adareva
+What drops down from the island
+What fills the disk, Storage Sense
+What goes along
+What goes back
+What is in it is deleted for good
+What the closed island shows
+What will be done is written under each. Windows asks for an administrator's permission once.
+What you copy, kept for later
+Whatever you start shows up here
+When a network connects or disconnects
+When nothing is playing
+When several apps have music, the island shows this one
+When the dock hides
+Where Adareva goes
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.
+Where the island is. On every screen, it opens on the one you point at.
+Where things are kept, and the version
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English
+Whether the router, DNS and the web work
+Which assistants Search shows above its field
+Which one?
+Which tabs the open island has, and their keys
+While a game or a video fills its screen
+While music plays
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.
+While something plays
+While the island is on one screen, the others show the time at the top
+Wi-Fi
+Wi-Fi is off
+Wi-Fi or cable; a click shows how fast it is
+Widgets
+Window maximised
+Windows
+Windows Firewall keeps other devices out.
+Windows Security
+Windows Update
+Windows Update check
+Windows Update is reset; a restart is needed afterwards
+Windows Update repair
+Windows Update's download cache
+Windows Update's optional updates
+Windows accent colour
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.
+Windows asks for permission
+Windows asks for permission: say Yes.
+Windows asks for your PIN or password when you come back
+Windows asks for your permission once
+Windows asks once; Adareva then restarts
+Windows behind don't show through; music colours still do
+Windows blocked a part of the converter
+Windows blue
+Windows can't read that picture
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)
+Windows couldn't join {}
+Windows couldn't list Wi-Fi networks
+Windows couldn't make the video smaller
+Windows couldn't play this video
+Windows couldn't start the maintenance.
+Windows couldn't start the maintenance: {}
+Windows couldn't switch the display mode
+Windows didn't allow it just now
+Windows didn't change the mobile hotspot
+Windows didn't take the certificate
+Windows didn't take the picture
+Windows didn't turn {} on
+Windows features
+Windows go under the dock
+Windows has no support for this file's format
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.
+Windows image repair (DISM)
+Windows kept {} on
+Windows notifications in the island
+Windows refused the change
+Windows refused the change ({})
+Windows services and clock
+Windows settings
+Windows starts it when the PC is idle: each screen's video, with the clock on top
+Windows tool
+Windows troubleshooters
+Windows' disk
+Windows' folder wasn't found
+Windows' notification settings
+Windows' own repair tools
+Windows' own tool; leaves the Downloads folder alone
+Windows' picture support is missing
+Windows' search isn't running, so files are left out
+Wired
+With USB debugging on, the panel opens on the phone by itself and its screen stays on
+With Yes it starts.
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.
+Without it you can't go back to the earlier version of Windows
+Without it, right-click the island for Settings and Quit
+Without it, the strip lights up only under the pointer
+Without the mouse or the keyboard
+Working on it…
+Write something down…
+Write the report
+W{}
+Yellow light from
+Yes, restart now
+Yesterday
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.
+You're all caught up
+Your calendars
+Your info
+Your name, the PC's name, network addresses and the names of your files are left out.
+Your {} minute timer
+Yours
+at most {} min
+ffmpeg couldn't make the video smaller
+min
+needs one more download
+no room for it on the panel
+none
+not on this PC yet
+now
+permission wasn't given
+since {}
+suggestions
+telemetry
+there is no app to update
+took {}
+under 1 min
+up to {} W
+web results
+winget couldn't install it ({}). Is there an internet connection?
+{} GB
+{} GB memory
+{} GB/s
+{} KB/s
+{} MB
+{} MB/s
+{} PDFs
+{} a day
+{} bytes
+{} couldn't be downloaded. Check the internet connection and try again.
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.
+{} days
+{} days ago
+{} documents
+{} done
+{} events
+{} files
+{} files saved
+{} free
+{} freed
+{} h
+{} h {} min
+{} is done
+{} is needed for it
+{} is out of range
+{} is ready
+{} is running
+{} is still there: permission wasn't given.
+{} is taken by another app. Pick other keys in Settings.
+{} items, {}
+{} min
+{} min – {} h
+{} months
+{} months ago
+{} more, scroll here
+{} needs {}
+{} of {}
+{} of {} GB
+{} pictures
+{} presentations
+{} rpm
+{} sound files
+{} spreadsheets
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.
+{} videos
+{} — {} windows
+{}, and 1–4 h for the virus scan
+{}, feels like {}
+{}: Settings › Data & about
+{}; the last one was broken off
+{}d
+{}h
+{}m

@@ -1,0 +1,1310 @@
++{} background	+{} ברקע
++{} more	+{} נוספים
+0 min	0 דק'
+1 event	אירוע אחד
+1 item, {}	פריט אחד, {}
+1–4 h, depending on how full the disks are	1–4 שעות, תלוי כמה הדיסקים מלאים
+7 days	7 ימים
+A disk shared with Linux may be damaged while it is on	כשהיא פעילה, דיסק משותף עם Linux עלול להיפגע
+A few GB	כמה GB
+A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	פריים מהסרטונים, כי Windows לא מנגן שם סרטונים. התמונות שלך חוזרות כשזה כבוי.
+A graphics card for each game, Auto HDR	כרטיס מסך לכל משחק, Auto HDR
+A maintenance is running. With Cancel it goes on; you can restart when it is done.	תחזוקה פועלת. עם ביטול היא ממשיכה; אפשר להפעיל מחדש כשתסתיים.
+A new device is asked for a code. It then stands here and on the island.	מכשיר חדש מתבקש להקליד קוד. הקוד מופיע אז כאן ועל האי.
+A new device sees the sensor screen	מכשיר חדש רואה את מסך החיישנים
+A note before events	תזכורת לפני אירועים
+A restart is needed	צריך להפעיל מחדש
+A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	קו דק לא מסתיר אף פעם את הכרטיסיות שלהם. או שהם מתחילים מתחתיו, והרצועה שלידו נשארת פנויה.
+A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
+AI	בינה מלאכותית
+AI apps on this PC, a website, or any program	יישומי בינה מלאכותית במחשב זה, אתר אינטרנט או כל תוכנה
+About this PC	אודות
+Accent colour	צבע הדגשה
+Accessibility	נגישות
+Activation	הפעלה
+Adareva Maintenance	תחזוקת Adareva
+Adareva Settings	הגדרות Adareva
+Adareva Setup	התקנת Adareva
+Adareva can fix one of them	Adareva יכול לתקן אחת מהן
+Adareva can fix {} of them	Adareva יכול לתקן {} מהן
+Adareva is getting its converter in the background, only this once ({} MB).	Adareva מוריד את הממיר ברקע, רק הפעם ({} MB).
+Adareva is removed	Adareva הוסר
+Adareva is still in use: {}	Adareva עדיין בשימוש: {}
+Adareva is still running and couldn't be closed: {}	Adareva עדיין פועל ולא ניתן היה לסגור אותו: {}
+Adareva isn't in that folder any more	Adareva כבר לא נמצא בתיקייה זו
+Adareva needs Windows 11.	Adareva דורש Windows 11.
+Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva מנגן כאן את רקעי הווידאו שלך. בחר אותם באי, תחת תמונות רקע › וידאו; השאר נמצא בהגדרות של Adareva › כללי.
+Adareva {} didn't work here. The version before it is back.	Adareva {} לא פעל במחשב הזה. הגרסה הקודמת חזרה.
+Adareva {} is running	Adareva {} פועל
+Adareva's controls on the island, or Windows' quick settings	הפקדים של Adareva באי, או ההגדרות המהירות של Windows
+Adareva's own dock	תחנת העגינה של Adareva
+Add a reminder, e.g. Meeting 15:30	הוסף תזכורת, לדוגמה פגישה 15:30
+Add a task, e.g. Pay rent friday	הוסף משימה, לדוגמה Pay rent friday
+Add a time, like 6pm or tomorrow	הוסף שעה, כמו 6pm או tomorrow
+Add an app	הוסף יישום
+Add your own	הוסף משלך
+Addresses	כתובות
+Ads and suggestions	פרסומות והצעות
+Ads, suggestions and telemetry off	פרסומות, הצעות וטלמטריה כבויות
+Advertising ID	מזהה פרסום
+Advice	עצות
+Advice: {}	עצות: {}
+After the first one	אחרי הראשונה
+Afterwards:	בסיום:
+Airplane mode	מצב טיסה
+All	הכול
+All apps	כל היישומים
+All day	כל היום
+All files	כל הקבצים
+All off	הכול כבוי
+All set	הכול מוכן
+All up to date	הכול מעודכן
+All {}	הכול ({})
+Allow USB debugging on the phone's screen	אשר ניפוי באגים ב-USB במסך הטלפון
+Allow it in Windows Settings › Privacy & security › Notifications	אפשר זאת בהגדרות Windows › פרטיות ואבטחה › הודעות
+Alt+Space	Alt+רווח
+Alt+`	Alt+`
+Always	תמיד
+An earlier version of the maintenance tool had turned them off	גרסה קודמת של כלי התחזוקה כיבתה אותם
+An update is waiting	עדכון ממתין
+Animation speed	מהירות הנפשה
+Anime	אנימה
+Another format	פורמט אחר
+App	יישום
+App buttons without names	לחצני יישומים ללא שמות
+App, file, setting or sum (e.g. 12*7+3)	יישום, קובץ, הגדרה או חישוב (למשל 12*7+3)
+Appearance	מראה
+Apps	יישומים
+Apps not kept	יישומים שלא נשמרים
+Apps on each screen	יישומים בכל מסך
+Apps show up here once they play something.	יישומים יופיעו כאן כשהם ינגנו משהו.
+Apps, Windows settings and your files, by name	יישומים, הגדרות Windows והקבצים שלך, לפי שם
+Archives	ארכיונים
+Area	אזור
+As Windows ({})	כמו ב-Windows ({})
+As it is	כמו שהוא
+As it was before	כפי שהיה
+As the panel shows them. An empty field keeps the name that was found.	כפי שהלוח מציג אותם. שדה ריק משאיר את השם שנמצא.
+Assistants	עוזרים
+Auto	אוטומטי
+Automatic	אוטומטי
+Automatic lets the strong one sleep. Saving: {}. Strong: {}.	במצב אוטומטי הכרטיס החזק ישן. חסכוני: {}. חזק: {}.
+Back	הקודם
+Background	רקע
+Backup	גיבוי
+Battery opens	לחיצה על הסוללה פותחת
+Begin	התחל
+Behaviour	התנהגות
+Best performance when plugged in	הביצועים הטובים ביותר בחיבור לחשמל
+Better restart first	מומלץ להפעיל מחדש קודם
+Between the floating island and the screen's edge	בין האי הצף לקצה המסך
+Black	שחור
+Blue screen dumps	קובצי Dump של מסך כחול
+Blue screen dumps on	קובצי Dump של מסך כחול פעילים
+Bluetooth	Bluetooth
+Bluetooth and devices	Bluetooth והתקנים
+Bluetooth devices	התקני Bluetooth
+Bluetooth devices disconnecting	ניתוק התקני Bluetooth
+Bluetooth is off	Bluetooth כבוי
+Bottom	למטה
+Brightness	בהירות
+Brightness can't be changed on this screen	לא ניתן לשנות את הבהירות במסך זה
+Bring back	החזר
+Bring back transparency and animations	החזר שקיפות והנפשות
+Broken off	הופסקה באמצע
+Browser	דפדפן
+Browser caches	מטמוני הדפדפנים
+Browser cookies	קובצי Cookie של הדפדפנים
+Built-in screen	מסך מובנה
+Busy	תפוס
+By USB or Wi-Fi, laid out by itself for what this PC has	דרך USB או Wi-Fi, מסתדר מעצמו לפי מה שיש במחשב הזה
+Calendar	לוח שנה
+Call it off, stay on	בטל, השאר דלוק
+Calling it off…	מבטל…
+Calm	רגוע
+Camera	מצלמה
+Can't be read	לא ניתן לקרוא
+Cancel	ביטול
+Caps Lock	Caps Lock
+Cast	העברה
+Centred	ממורכז
+Change	שנה
+Change anything later	לשנות אחר כך
+Changing…	משנה…
+Check for updates	בדוק אם יש עדכונים
+Checking the link…	בודק את הקישור…
+Checks the file system; you can use the PC meanwhile	בודק את מערכת הקבצים; אפשר להשתמש במחשב בינתיים
+Choose a file	בחר קובץ
+Choose a video	בחר סרטון
+Choose files	בחר קבצים
+Choose one only if you have that problem	בחר רק אם יש לך את הבעיה הזאת
+Choose the parts	בחירת החלקים
+Choosing the values the panel shows…	בחירת הערכים שהלוח מציג…
+Chosen jobs	משימות שנבחרו
+City	עיר
+Clean-up	ניקוי
+Cleaning, repairs, settings and a virus scan, chosen in a window	ניקוי, תיקון, הגדרות וסריקת וירוסים, נבחרים בחלון
+Clear	נקה
+Clear all	נקה הכול
+Clear all?	לנקות הכול?
+Clear sky	שמיים בהירים
+Clear the print queue	נקה את תור ההדפסה
+Clear unpinned?	לנקות את מה שלא הוצמד?
+Clear?	לנקות?
+Clears temporary files by itself once a month	מנקה קבצים זמניים מעצמו פעם בחודש
+Click	לחיצה
+Click one to show or hide it in Search	לחץ על אחד כדי להציג או להסתיר אותו בחיפוש
+Click to add	לחץ כדי להוסיף
+Clicking an item also pastes it where you were typing	לחיצה על פריט גם מדביקה אותו במקום שבו הקלדת
+Clipboard	לוח העתקה
+Clipboard history	היסטוריית לוח ההעתקה
+Clipboard history, screenshots and wallpapers	היסטוריית לוח ההעתקה, צילומי מסך ותמונות רקע
+Clipboard settings	הגדרות לוח ההעתקה
+Clock	שעון
+Clock on the dock	שעון בתחנת העגינה
+Clock on the other screens	שעון במסכים האחרים
+Clock size	גודל השעון
+Clock while music plays	שעון בזמן נגינת מוזיקה
+Close	סגור
+Close after leaving	סגירה אחרי יציאה
+Close all windows	סגור את כל החלונות
+Close window	סגור חלון
+Closed	סגור
+Closed by mistake	הקריסה האחרונה
+Closed corners	פינות במצב סגור
+Closed height	גובה במצב סגור
+Closed width	רוחב במצב סגור
+Closing…	סוגר…
+Cloudy	מעונן
+Code for the new device:	קוד למכשיר החדש:
+Code for the sensor screen	קוד למסך החיישנים
+Color filters	מסנני צבע
+Colors	צבעים
+Colours of the island	צבעי האי
+Connect	התחבר
+Connected	מחובר
+Connected, secured	מחובר, מאובטח
+Constant recording in the background is turned off too	גם ההקלטה הקבועה ברקע נכבית
+Convert	המר
+Convert a file	המרת קובץ
+Converted	הומר
+Converting: {}	ממיר: {}
+Copied	הועתק
+Copied, and kept in the Files tab	הועתק ונשמר בכרטיסיית הקבצים
+Copy	העתק
+Copy screenshots	העתק צילומי מסך
+Copy text, links, pictures or files and they show up here	העתק טקסט, קישורים, תמונות או קבצים והם יופיעו כאן
+Copy the ICS link, then press Paste link.	העתק את קישור ה-ICS ולאחר מכן לחץ על "הדבק קישור".
+Copy the link, then press Paste link.	העתק את הקישור ולאחר מכן לחץ על "הדבק קישור".
+Copy “Secret address in iCal format”, then press Paste link.	העתק את "כתובת סודית בפורמט iCal" ולאחר מכן לחץ על "הדבק קישור".
+Core isolation; the anti-cheat of games such as Battlefield 6 wants it on	בידוד ליבה; מנגנון נגד רמאות במשחקים כמו Battlefield 6 דורש אותה
+Couldn't be opened	לא ניתן היה לפתוח
+Couldn't find out how many	לא הצלחנו לגלות כמה
+Couldn't keep a copy of your own wallpaper, so nothing was changed	לא ניתן היה לשמור עותק של תמונת הרקע שלך, ולכן לא שונה דבר
+Couldn't save the picture	לא ניתן היה לשמור את התמונה
+Couldn't save the picture: {}	לא ניתן היה לשמור את התמונה: {}
+Counts an app's new notifications on its icon	סופר את ההודעות החדשות של יישום על הסמל שלו
+Cover	עטיפה
+Cover and title	עטיפה ושם השיר
+Crash analysis	ניתוח קריסות
+Ctrl+Print Screen	Ctrl+Print Screen
+Ctrl+Shift+S	Ctrl+Shift+S
+Ctrl+Shift+Space	Ctrl+Shift+רווח
+Ctrl+Space	Ctrl+רווח
+DLSS Frame Generation needs it; takes a restart	נחוץ ל-DLSS Frame Generation; דורש הפעלה מחדש
+DNS and icon caches	מטמוני DNS וסמלים
+Daily	יומי
+Data & about	נתונים ואודות
+Data folder	תיקיית הנתונים
+Data usage	שימוש בנתונים
+Date and time	תאריך ושעה
+Date on the island's clock	התאריך בשעון האי
+Day and month	יום וחודש
+Default apps	יישומי ברירת מחדל
+Delete all	מחק הכול
+Delete it?	למחוק?
+Delete settings and history too	מחק גם הגדרות והיסטוריה
+Deletes old versions that are no longer needed; frees space	מוחק גרסאות ישנות שאין בהן צורך; מפנה מקום
+Desktop PCs only	למחשבים שולחניים בלבד
+Device Manager	מנהל ההתקנים
+Devices on Wi-Fi	מכשירים ב-Wi-Fi
+Disconnect	התנתק
+Disconnected	מנותק
+Disk	דיסק
+Disk Cleanup	ניקוי הדיסק
+Disk Management	ניהול דיסקים
+Disk check (CHKDSK)	בדיקת דיסק (CHKDSK)
+Disks	דיסקים
+Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	דיסקים, טמפרטורות, זיכרון, מנהלי התקנים, תוכניות הפעלה; על BIOS חדש רק מודיעים
+Display	תצוגה
+Do not disturb	נא לא להפריע
+Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	רואה את אותה התראה פעמיים? כבה את הבאנרים של היישום ב-Windows והפעל את זה: אז רק האי יציג אותה.
+Dock	תחנת העגינה
+Documents	מסמכים
+Done	בוצע
+Done: {}	בוצעו: {}
+Down and up beside the icon, every second	הורדה והעלאה ליד הסמל, בכל שנייה
+Download and convert	הורד והמר
+Drag all	גרור הכול
+Drag files over the island to keep them here, then drag them out anywhere	גררו קבצים אל האי כדי לשמור אותם כאן, ואז גררו אותם החוצה לכל מקום
+Drag it onto the island and pick a format	גרור אותו אל האי ובחר פורמט
+Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	גרור על אזור או לחץ על חלון  ·  Enter מצלם הכול  ·  Esc
+Drive optimisation	מיטוב כוננים
+Drive {}	כונן {}
+Driver updates	עדכוני מנהלי התקנים
+Drives	כוננים
+Drizzle	טפטוף
+Drop files here	שחרר קבצים כאן
+Drop it on what it should become	שחרר על הפורמט הרצוי
+Dumps are turned on, so that the cause of a crash can be found afterwards	קובצי Dump מופעלים, כדי שאפשר יהיה למצוא אחר כך את סיבת הקריסה
+Duplicate	שכפל
+Dynamic Island and dock	אי דינמי ותחנת עגינה
+E-books	ספרים אלקטרוניים
+Each app's volume is in Adareva's Quick Controls	עוצמת הקול של כל יישום נמצאת בפקדים המהירים של Adareva
+Each gives a code once that only this PC shows. All of them can only look.	כל אחד מקליד פעם אחת קוד שרק המחשב הזה מציג. כולם יכולים רק לצפות.
+Earlier reports	דוחות קודמים
+Empty	ריק
+Empty pill	גלולה ריקה
+End	סיים
+End task	סיים משימה
+Energy saver	חיסכון באנרגיה
+Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter פותח  ·  Ctrl+Enter מציג את התיקייה  ·  Esc סוגר
+Environment variables	משתני סביבה
+Equaliser	אקולייזר
+Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
+Every part of Adareva with pictures and arrows. It opens as a PDF	כל חלק של Adareva בתמונות ובחצים. נפתח כ-PDF
+Every screen	כל המסכים
+Export	ייצוא
+Extend	הרחב
+Fans	מאווררים
+Fast Startup	הפעלה מהירה
+Fast Startup is turned off	ההפעלה המהירה נכבית
+Fast Startup off	הפעלה מהירה כבויה
+Fetched from LRCLIB using only the song title and artist	מתקבלות מ-LRCLIB לפי שם השיר והאמן בלבד
+Fetches damaged parts of Windows anew from the internet	מביא מחדש מהאינטרנט חלקים פגומים של Windows
+File shelf	מדף קבצים
+Files	קבצים
+Files left over from installed updates	קבצים שנשארו מעדכונים שהותקנו
+Files that can be converted	קבצים שניתן להמיר
+Files to convert	קבצים להמרה
+Find an app	חפש יישום
+Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	מצא את "Calendar Subscription URL" (או את "Project calendar feed" של פרויקט).
+Finish	סיום
+First steps	צעדים ראשונים
+Fit	מותאם
+Fitted to its apps, or along the whole edge like Windows' taskbar	לפי היישומים, או לאורך כל הקצה כמו ב-Windows
+Fix	תקן
+Fix all	תקן הכול
+Fixed	תוקן
+Fixes	תיקונים
+Floating	צף
+Fog	ערפל
+Folder	תיקייה
+Folder with 1 item	תיקייה עם פריט אחד
+Folder with 10,000 items or more	תיקייה עם 10,000 פריטים או יותר
+Folder with {} items	תיקייה עם {} פריטים
+Follow mouse	עקוב אחר העכבר
+Fonts	גופנים
+For one device, {} more	למכשיר אחד, נותרו {}
+For print jobs that are stuck	להדפסות תקועות
+For sites that don't open and icons that look wrong	לאתרים שלא נפתחים ולסמלים שנראים לא נכון
+For the weather in the Widgets tab	למזג האוויר בכרטיסיית הווידג'טים
+For {} on Wi-Fi	עבור {} ב-Wi-Fi
+Force end	סיים בכוח
+Forest	יער
+Found 1 event in {} ✓	נמצא אירוע אחד ב-{} ✓
+Found by itself, now and whenever something changes	נמצא מעצמו, עכשיו ובכל פעם שמשהו משתנה
+Found {} events in {} ✓	נמצאו {} אירועים ב-{} ✓
+Four short steps. Everything here can be changed later in Settings.	ארבעה צעדים קצרים. אפשר לשנות הכול אחר כך בהגדרות.
+Frequent	תכופים
+From the section you switch "Daily" on for in the Wallpapers tab	מהקטגוריה שבה הפעלת "יומי" בכרטיסיית תמונות הרקע
+From the top	מלמעלה
+Full maintenance	תחזוקה מלאה
+Full over maximised windows	מלא מעל חלונות מוגדלים
+Full width	רוחב מלא
+GPU scheduling	תזמון GPU
+Game Mode	מצב משחק
+Game Mode is turned on	מצב משחק מופעל
+Game Mode on	מצב משחק פעיל
+Game and power settings	הגדרות משחק וחשמל
+Game launcher and Discord caches	מטמוני מפעילי משחקים ו-Discord
+Game recording	הקלטת משחקים
+Game, power and privacy settings	הגדרות משחק, חשמל ופרטיות
+Gap from edge	מרווח מהקצה
+Gap from top	מרווח מלמעלה
+General	כללי
+Getting it ready… {}%	מכין… {}%
+Getting ready	מתכונן
+Getting the converter, only this once ({} MB)	מוריד את הממיר, רק הפעם ({} MB)
+Getting today's pictures…	מוריד את התמונות של היום…
+Getting {}, only this once ({} MB)	מוריד את {}, רק הפעם ({} MB)
+Ghibli	ג'יבלי
+GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub מבקש להתחבר; החשבון חינם. אל תכתוב דבר פרטי: כולם יכולים לקרוא.
+GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
+Glass	זכוכית
+Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
+Google's adb tool is needed for a phone on USB	לטלפון בחיבור USB נדרש הכלי adb של Google
+Graphics card	כרטיס מסך
+Graphics card, at most	כרטיס מסך, לכל היותר
+Graphics settings	הגדרות גרפיקה
+Graphite	גרפיט
+Group Policy	מדיניות קבוצתית
+Guide	מדריך
+HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	לא ניתן היה לסגור את HWiNFO. יש לסגור אותו ידנית (לחיצה ימנית על הסמל שליד השעון, Exit) וללחוץ שוב.
+HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO לא שלח דבר חדש כבר זמן מה. הכפתור מפעיל אותו מחדש.
+HWiNFO is as it was before Adareva set it up.	HWiNFO חזר למצב שלפני ההגדרה של Adareva.
+HWiNFO is being closed…	HWiNFO נסגר…
+HWiNFO is set up; its values come in a moment.	HWiNFO הוגדר; הערכים שלו יגיעו בעוד רגע.
+HWiNFO isn't installed on this PC.	HWiNFO לא מותקן במחשב הזה.
+HWiNFO matching	התאמה ל-HWiNFO
+HWiNFO opened and closed again at once. Open it yourself once to see what it says, then press again.	HWiNFO נפתח ומיד נסגר. יש לפתוח אותו פעם אחת ידנית כדי לראות מה הוא אומר, ואז ללחוץ שוב.
+HWiNFO opened, but listed no sensors. Its window may be asking something: answer it and press again.	HWiNFO נפתח, אך לא הציג חיישנים. ייתכן שהחלון שלו שואל משהו: יש לענות וללחוץ שוב.
+HWiNFO runs under another Windows account, where its values can't be read.	HWiNFO פועל בחשבון Windows אחר, ושם אי אפשר לקרוא את הערכים שלו.
+HWiNFO runs, but its Sensors window isn't open, or it waits for an answer. The button puts all that right.	HWiNFO פועל, אך חלון החיישנים שלו לא פתוח, או שהוא ממתין לתשובה. הכפתור מסדר את הכול.
+HWiNFO runs, but no value is ticked in it for sending. The button ticks what the panel needs.	HWiNFO פועל, אך אין בו ערך שמסומן לשליחה. הכפתור מסמן את מה שהלוח צריך.
+HWiNFO runs, but “Enable reporting to Gadget” is off in it. The button turns it on.	HWiNFO פועל, אך “Enable reporting to Gadget” כבוי בו. הכפתור מפעיל אותו.
+HWiNFO sends nothing to the panel	HWiNFO לא שולח דבר ללוח
+HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO the button chooses them again.	HWiNFO שולח {} מתוך {} הערכים שנבחרו ללוח. אחרי עדכון של HWiNFO הכפתור בוחר אותם מחדש.
+HWiNFO starts again; waiting for its values…	HWiNFO נפתח מחדש; ממתין לערכים שלו…
+HWiNFO's page	הדף של HWiNFO
+Had been turned off	כובו בעבר
+Hang from the edge like the notch, or float above it	תלויה מהקצה כמו האי, או צפה מעליו
+Hanging	תלוי
+Hanging joins the top edge like a laptop notch	תלוי מתחבר לקצה העליון כמו מגרעת במסך של מחשב נייד
+Hardware	חומרה
+Hardware-accelerated GPU scheduling on	תזמון GPU בהאצת חומרה פעיל
+Has stopped sending	הפסיק לשלוח
+Health report	דוח בריאות
+Heartbeat	פעימות לב
+Heavy rain	גשם כבד
+Hidden	מוסתר
+Hidden (password). Click to copy it again.	מוסתר (סיסמה). לחץ כדי להעתיק שוב.
+Hidden on screen and encrypted for your Windows account	מוסתרים במסך ומוצפנים עבור חשבון Windows שלך
+Hides	מוסתר
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	מסתיר את שורת המשימות של Windows. לחיצה ימנית על תחנת העגינה מציגה אותה.
+Hold it and drag it where you want it	החזק וגרור לאן שתרצה
+Hold it down and drag	החזק לחוץ וגרור
+Hopping dots	נקודות קופצות
+Hover	ריחוף
+How fast the dock moves	באיזו מהירות תחנת העגינה זזה
+How large the app icons are	גודל סמלי היישומים
+How long the pointer rests before it opens	כמה זמן המצביע צריך להישאר לפני שהאי נפתח
+How long volume, caps lock… popups stay	כמה זמן נשארים חלונות כמו עוצמת קול ו-Caps Lock
+How many Hz the screens run at	בכמה Hz פועלים המסכים
+How quickly the island opens and closes	באיזו מהירות האי נפתח ונסגר
+How round the corners of the large island are. It opens as you move this.	כמה מעוגלות הפינות של האי הגדול. הוא נפתח בזמן שאתה מזיז את זה.
+How round the small island is	כמה מעוגל האי הקטן
+How thick the dock is	עובי תחנת העגינה
+How thick the line is over maximised windows	עובי הקו מעל חלונות מוגדלים
+How to plug in a phone	איך מחברים טלפון
+IME mode	מצב IME
+IP and DNS typed by hand are deleted too; a restart is needed afterwards	גם IP ו-DNS שהוקלדו ידנית נמחקים; אחר כך צריך להפעיל מחדש
+Icon size	גודל סמלים
+Icon zoom	הגדלת סמלים
+Icons grow under the pointer	סמלים גדלים מתחת למצביע
+Icons on a side dock	סמלים בדוק צדדי
+If CHKDSK finds errors, they are repaired when the PC starts next	אם CHKDSK מוצא שגיאות, הן מתוקנות בהפעלה הבאה של המחשב
+If Start's search doesn't find things; some results may be missing for a few hours	אם החיפוש ב'התחל' לא מוצא דברים; כמה שעות ייתכן שיחסרו תוצאות
+If games stutter after a driver update; close the games first	אם משחקים מגמגמים אחרי עדכון מנהל התקן; סגור קודם את המשחקים
+If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	אם האינטרנט לא חוזר; IP ו-DNS שהוקלדו ידנית וחלק מהגדרות ה-VPN נמחקים
+If the same happens again, the next maintenance tells it with its date.	אם זה יקרה שוב, התחזוקה הבאה תודיע עם התאריך.
+If updates keep failing; takes a restart	אם עדכונים נכשלים שוב ושוב; דורש הפעלה מחדש
+If you downloaded a newer one, open that file instead.	אם הורדת גרסה חדשה יותר, פתח את הקובץ שלה.
+Images	תמונות
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	בסייר הקבצים ובשולחן העבודה; מקשי החצים עוברים הלאה, רווח או Esc סוגרים
+In a phone's browser at home, with a code. Windows may ask to let Adareva through.	בדפדפן של טלפון בבית, עם קוד. ייתכן ש-Windows ישאל אם לאפשר ל-Adareva לעבור.
+In the browser	בדפדפן
+In the island's Wallpapers tab, one for each screen	בלשונית תמונות רקע של האי, אחד לכל מסך
+In use	בשימוש
+In {} days	בעוד {} ימים
+Install	התקן
+Install adb	התקן את adb
+Install again	התקן שוב
+Install and restart	התקן והפעל מחדש
+Install and set up HWiNFO	התקנה והגדרה של HWiNFO
+Install anyway	התקן בכל זאת
+Install update	התקן עדכון
+Installed apps	יישומים מותקנים
+Installed. Looking for the phone…	הותקן. מחפש את הטלפון…
+Installing FFmpeg…	מתקין את FFmpeg…
+Installing, then removing the others. Windows may ask for your permission…	מתקין, ואז מסיר את האחרים. ייתכן ש-Windows יבקש את הרשאתך…
+Installing. Windows asks for your permission for notifications…	מתקין. Windows מבקש את הרשאתך להודעות…
+Installing…	מתקין…
+Installing… Windows may ask for permission.	מתקין… ייתכן ש-Windows יבקש הרשאה.
+Internet check	בדיקת אינטרנט
+Island	אי
+Island in the music's colour	האי בצבע המוזיקה
+It couldn't be put in that folder: {}	לא ניתן היה להתקין בתיקייה זו: {}
+It couldn't be saved	לא ניתן היה לשמור
+It couldn't be started: {}	לא ניתן היה להפעיל: {}
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	זה לא הצליח. HWiNFO מוגדר כפי שהיה; המדריך מראה איך לעשות זאת ידנית.
+It is completed by a restart.	הפעלה מחדש תשלים את זה.
+It is downloaded once ({} MB); after that it is there.	ההורדה חד-פעמית ({} MB); אחר כך הוא כבר כאן.
+It is in Search already.	הוא כבר נמצא בחיפוש.
+It is in {}	הוא נמצא ב-{}
+It is on the Apps tab now	הוא נמצא כעת בכרטיסייה יישומים
+It is time	הגיע הזמן
+It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	הוא נע לפי מה שהמחשב מנגן. Adareva מקשיבה רק כשכרטיסיית המוזיקה פתוחה, ולא שומרת דבר.
+It starts with Windows, for this account only.	הוא מופעל עם Windows, בחשבון זה בלבד.
+It stays on your PC. Off in Settings, Tabs.	הוא נשאר במחשב שלך. ניתן לכבות בהגדרות, כרטיסיות.
+It stops when the job it is at is done.	תיעצר כשהמשימה הנוכחית תסתיים.
+It stops when the job it is at is done; the PC stays on.	תיעצר כשהמשימה הנוכחית תסתיים; המחשב יישאר דלוק.
+It took too long	זה לקח יותר מדי זמן
+It was installed, but isn't found. Restart Adareva.	הותקן, אבל לא נמצא. הפעל מחדש את Adareva.
+Items to keep	פריטים לשמירה
+Its converter is inside Adareva: drag files onto the island	הממיר שלו נמצא בתוך Adareva: גררו קבצים אל האי
+Its level; a click opens the volume, the wheel over it turns it	העוצמה; לחיצה פותחת את עוצמת הקול, גלגלת העכבר מעליו משנה אותה
+Its port is taken. Looking for a free one…	הפורט תפוס. מחפש אחד פנוי…
+Its settings and history are gone too.	גם ההגדרות וההיסטוריה שלו נמחקו.
+Its settings are kept for the next time.	ההגדרות שלו נשמרות לפעם הבאה.
+Jobs: {} · {}	משימות: {} · {}
+Just before that	רגע לפני כן
+Keep on the shelf	שמור על המדף
+Keep password copies	שמור העתקות של סיסמאות
+Keep the apps you use most here	שמור כאן את היישומים שבהם אתה משתמש הכי הרבה
+Keep what you copy	שמור את מה שאתה מעתיק
+Kept in the Files tab	נשמר בכרטיסיית הקבצים
+Keyboard language	שפת המקלדת
+Language	שפה
+Language and region	שפה ואזור
+Last done	פעם אחרונה
+Last full maintenance: {}	תחזוקה מלאה אחרונה: {}
+Last job: {}	משימה אחרונה: {}
+Last maintenance	תחזוקה אחרונה
+Last time: {}.	פעם אחרונה: {}.
+Last: {}	אחרון: {}
+Last: {} · {}	אחרון: {} · {}
+Latest records	רישומים אחרונים
+Leaves alone what was used in the last 24 hours	לא נוגע במה שהיה בשימוש ב-24 השעות האחרונות
+Leaves your documents, passwords and browser history alone	לא נוגע במסמכים, בסיסמאות ובהיסטוריית הדפדפן שלך
+Left	שמאל
+Left from the maintenance before	נשאר מהתחזוקה הקודמת
+Length	אורך
+Less delay in windowed and borderless games	פחות השהיה במשחקים בחלון וללא מסגרת
+Let devices through the firewall	אפשר למכשירים לעבור בחומת האש
+LibreOffice couldn't convert that file	LibreOffice לא הצליח להמיר את הקובץ
+LibreOffice isn't there any more	LibreOffice כבר לא מותקן
+LibreOffice took too long	LibreOffice לקח יותר מדי זמן
+Light	בהיר
+Limits	גבולות
+Line on Show desktop	קו ב"הצג את שולחן העבודה"
+Line under the song	הקו שמתחת לשיר
+Lines deleted from the results: {}	שורות שנמחקו מהתוצאות: {}
+Lines deleted: {}	שורות שנמחקו: {}
+Links	קישורים
+Live captions	כתוביות חיות
+Loading controls…	טוען פקדים…
+Local Security Policy	מדיניות אבטחה מקומית
+Location	מיקום
+Lock and permission screens	מסכי הנעילה וההרשאה
+Lock screen	מסך נעילה
+Lock the screen	נעילת המסך
+Lock when it ends	נעל בסיום
+Looking at what this PC measures. It takes a minute…	בדיקה מה המחשב הזה מודד. זה לוקח דקה…
+Looking for apps on this PC…	מחפש יישומים במחשב זה…
+Looking outside…	בודק מה קורה בחוץ…
+Looking…	מחפש…
+Looking… Windows may ask for your location first	מחפש… ייתכן ש-Windows יבקש קודם את המיקום שלך
+Looks for what may be behind blue screens, freezes and games that crash	מחפש מה עלול לעמוד מאחורי מסכים כחולים, קיפאונות ומשחקים שקורסים
+Looks once a day, and puts it in place when nobody is at the PC	מחפש פעם ביום ומתקין כשאף אחד לא משתמש במחשב
+Lower shows more of what is behind the island and the dock	ערך נמוך יותר מראה יותר ממה שמאחורי האי ותחנת העגינה
+Lyrics and colours while something plays	מילים וצבעים בזמן שמשהו מתנגן
+Lyrics on closed island	מילים באי הסגורה
+Magnifier	זכוכית מגדלת
+Main screen	המסך הראשי
+Maintenance	תחזוקה
+Maximised windows fill the whole screen, and the dock lies over them	חלונות מוגדלים ממלאים את כל המסך, ותחנת העגינה מונחת מעליהם
+Measuring…	מודד…
+Memory	זיכרון
+Memory integrity	תקינות זיכרון
+Memory speed	מהירות הזיכרון
+Memory test	בדיקת זיכרון
+Menu delay	השהיית תפריטים
+Menus without delay	תפריטים ללא השהיה
+Microphone	מיקרופון
+Microphone in use	המיקרופון בשימוש
+Microphone is muted	המיקרופון מושתק
+Microphone mute	השתקת מיקרופון
+Microphone on the dock	מיקרופון בתחנת העגינה
+Microsoft Defender's full scan, with the USB disks that are plugged in	סריקה מלאה של Microsoft Defender, כולל דיסקי USB מחוברים
+Microsoft Store cache	המטמון של Microsoft Store
+Minimal	מינימליסטי
+Minutes before it starts	דקות עד ההפעלה
+Mirror Windows notifications in the island	שיקוף הודעות Windows באי
+Mobile hotspot	נקודה חמה לנייד
+Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
+Mono	מונוכרום
+Mono audio	שמע מונו
+Monthly maintenance	תחזוקה חודשית
+Monthly reminder	תזכורת חודשית
+More Bluetooth settings	הגדרות Bluetooth נוספות
+More Wi-Fi settings	הגדרות Wi-Fi נוספות
+More accessibility settings	הגדרות נגישות נוספות
+More apps	יישומים נוספים
+More display settings	הגדרות תצוגה נוספות
+More files	קבצים נוספים
+More tools	כלים נוספים
+Mostly clear	בהיר ברובו
+Mouse	עכבר
+Mouse acceleration	האצת עכבר
+Mouse acceleration off	האצת עכבר כבויה
+Move	העבר
+Multitasking	ריבוי משימות
+Music	מוזיקה
+Muted	מושתק
+Muted apps	יישומים מושתקים
+My own choice	הבחירה שלי
+NPU	NPU
+Names and order	שמות וסדר
+Narrator	קריין
+Nature	טבע
+Nearby sharing	שיתוף בקרבת מקום
+Needs a password: opening Windows' Wi-Fi list	נדרשת סיסמה: פותח את רשימת ה-Wi-Fi של Windows
+Network	רשת
+Network and internet	רשת ואינטרנט
+Network connections	חיבורי רשת
+Network on the dock	רשת בתחנת העגינה
+Network repair	תיקון רשת
+Network speed always shown	מהירות הרשת מוצגת תמיד
+Never	אף פעם
+Never done	אף פעם
+Never scanned in full	מעולם לא נסרק במלואו
+New note	פתק חדש
+New notifications drop down from the island	הודעות חדשות יורדות מהאי
+New notifications from your apps show up here	הודעות חדשות מהיישומים שלך יופיעו כאן
+New wallpaper every day	תמונת רקע חדשה בכל יום
+Next	הבא
+Next to the original, which is unchanged	ליד המקור, שנשאר ללא שינוי
+Next: {}	הבא: {}
+Night light	אור לילה
+Night light can't be changed on this Windows build	לא ניתן לשנות את אור הלילה בגרסת Windows זו
+No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכותית במחשב זה.
+No Wi-Fi adapter	אין מתאם Wi-Fi
+No app matches	אין יישום מתאים
+No cookies to delete	אין קובצי Cookie למחיקה
+No dock here	בלי תחנת עגינה כאן
+No job is chosen	לא נבחרה אף משימה
+No lyrics for this track	אין מילים לשיר הזה
+No matches	אין תוצאות
+No more fit	אין מקום ליותר
+No network address found	לא נמצאה כתובת רשת
+No networks found	לא נמצאו רשתות
+No output device	אין התקן פלט
+No paired devices	אין התקנים מותאמים
+No phone. Turn on USB debugging on it and plug it in	אין טלפון. הפעל בו ניפוי באגים ב-USB וחבר אותו
+No place by that name	אין מקום בשם הזה
+No problems	אין בעיות
+No screenshot	אין צילום מסך
+No setting is saved that the maintenance changed	לא שמורה אף הגדרה שהתחזוקה שינתה
+No sound device	אין התקן קול
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	לא הגיעו ערכים. HWiNFO מוגדר כפי שהיה; המדריך מראה איך לעשות זאת ידנית.
+No wireless displays found	לא נמצאו צגים אלחוטיים
+None yet. Open the Wi-Fi address on a phone or tablet.	עדיין אין. פתח את כתובת ה-Wi-Fi בטלפון או בטאבלט.
+None. Use the bell-off button on a notification to mute its app.	אין. השתמש בלחצן הפעמון המושתק בהודעה כדי להשתיק את היישום שלה.
+None. Use the button on a clipboard item to skip its app.	אין. השתמש בלחצן שבפריט בלוח ההעתקה כדי לדלג על היישום שלו.
+Normal	רגיל
+Not all converted	לא הכול הומר
+Not at all	אף פעם
+Not available	לא זמין
+Not connected	לא מחובר
+Not converted	לא הומר
+Not converted: {}	לא הומר: {}
+Not converted: {} and {} more	לא הומרו: {} ועוד {}
+Not on this PC	לא במחשב הזה
+Not read yet	עדיין לא נקרא
+Not saved. Adareva can't write to its folder: {}	לא נשמר. Adareva לא יכול לכתוב לתיקייה שלו: {}
+Not saved. There is a mistake in config.toml.	לא נשמר. יש שגיאה ב-config.toml.
+Not set	לא הוגדר
+Not set up	לא הוגדר
+Not supported on this Windows build	לא נתמך בגרסת Windows זו
+Not there now	לא נמצא כרגע
+Notch	מגרעת
+Notes	פתקים
+Notes & tasks	פתקים ומטלות
+Nothing came out of that file	לא התקבל דבר מהקובץ
+Nothing copied yet	עדיין לא הועתק דבר
+Nothing counted here yet	עדיין לא נספר כאן דבר
+Nothing is sent before you send it yourself.	שום דבר לא נשלח לפני שאתה שולח אותו.
+Nothing on this day	אין דבר ביום זה
+Nothing playing	שום דבר לא מתנגן
+Nothing to do	אין מה לעשות
+Notification access is off	הגישה להודעות כבויה
+Notifications	הודעות
+Notifications aren't set up: {}. You can do it later in the Notifications tab.	ההודעות לא הוגדרו: {}. אפשר לעשות זאת מאוחר יותר בכרטיסיית ההודעות.
+Notifications couldn't be set up: {}	לא ניתן היה להגדיר הודעות: {}
+Notifications in the island	הודעות באי
+Notifications need your permission	ההודעות זקוקות להרשאתך
+Notifications: not set up yet: see the Notifications tab	הודעות: עדיין לא הוגדרו: ראה את כרטיסיית ההודעות
+Notifications: set up	הודעות: הוגדרו
+Now	עכשיו
+OK	אישור
+Ocean	אוקיינוס
+Of the time on the small island	של השעה על האי הקטן
+Of the words in the island, the dock and Settings	של המילים באי, בתחנת העגינה ובהגדרות
+Off	כבוי
+Off, with background recording	כבוי, עם הקלטה ברקע
+Off: nothing is counted. It never leaves your PC.	כבוי: שום דבר לא נספר. המידע לעולם לא יוצא מהמחשב שלך.
+Off: the Windows key still opens Start	כבוי: מקש Windows ממשיך לפתוח את התחל
+Off: they wait for the charger, and the battery lasts longer	כבוי: הם מחכים למטען, והסוללה מחזיקה יותר זמן
+Office couldn't be started	לא ניתן היה להפעיל את Office
+Office couldn't convert that file	Office לא הצליח להמיר את הקובץ
+Office took too long	Office לקח יותר מדי זמן
+Old update components	רכיבי עדכון ישנים
+On	מופעל
+On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
+On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
+On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
+On, with background recording	פעיל, עם הקלטה ברקע
+On: {}	פעילים: {}
+One PDF	קובץ PDF אחד
+One moment	רגע אחד
+One-click maintenance	תחזוקה בלחיצה אחת
+Only its clock stays	רק השעון נשאר
+Only looks, changes nothing	רק מסתכל, לא משנה דבר
+Only open apps	פתוחים בלבד
+Only read: Adareva never changes your calendar.	קריאה בלבד: Adareva לעולם לא משנה את לוח השנה שלך.
+Only that screen's	רק של אותו מסך
+Opacity	אטימות
+Open	פתח
+Open Adareva when you sign in	פתח את Adareva בעת הכניסה
+Open Google Calendar's settings with the button below.	פתח את ההגדרות של Google Calendar באמצעות הלחצן שלמטה.
+Open Outlook's shared calendar settings with the button below.	פתח את הגדרות לוחות השנה המשותפים של Outlook באמצעות הלחצן שלמטה.
+Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	פתח את Outlook: הגדרות (גלגל השיניים), לוח שנה, לוחות שנה משותפים. לא שם? אז בדפדפן.
+Open Todoist's integration settings with the button below.	פתח את הגדרות השילוב של Todoist באמצעות הלחצן שלמטה.
+Open after hovering	פתיחה אחרי ריחוף
+Open config file	פתח את קובץ התצורה
+Open corners	פינות במצב פתוח
+Open data folder	פתח את תיקיית הנתונים
+Open height	גובה במצב פתוח
+Open island	פתח אי
+Open island key	מקש לפתיחת האי
+Open network	רשת פתוחה
+Open ones are closed, updated and opened again; save your work first	תוכניות פתוחות נסגרות, מתעדכנות ונפתחות שוב; שמור קודם את העבודה
+Open the Maintenance window	פתח את חלון התחזוקה
+Open the panel	פתח את הלוח
+Open the report	פתח את הדוח
+Open the window	פתח את החלון
+Open the {} app	פתח את היישום {}
+Open width	רוחב במצב פתוח
+Open {}	פתח את {}
+Open, so skipped: {}	פתוחים, לכן מדלגים: {}
+Opens Windows' own pages	פותח את הדפים של Windows עצמו
+Opens Windows' search	פותח את החיפוש של Windows
+Opens or closes the island from any app	פותח או סוגר את האי מכל אפליקציה
+Opens the Search tab from any app	פותח את כרטיסיית החיפוש מכל יישום
+Optimisations for windowed games	מיטוב למשחקים בחלון
+Optimisations for windowed games on	מיטוב למשחקים בחלון פעיל
+Or copy a website's link or a program's path, then press Paste link.	או העתק קישור לאתר או נתיב של תוכנה, ולאחר מכן לחץ על "הדבק קישור".
+Other	אחר
+Other files	קבצים אחרים
+Other formats	פורמטים אחרים
+Other screen	מסך אחר
+Other settings	הגדרות אחרות
+Over USB	דרך USB
+Over Wi-Fi	דרך Wi-Fi
+PC screen only	מסך המחשב בלבד
+Paired	מותאם
+Partly cloudy	מעונן חלקית
+Passwords, history and open tabs stay; a browser that is open is skipped	סיסמאות, היסטוריה וכרטיסיות פתוחות נשארות; מדלגים על דפדפן פתוח
+Paste link	הדבק קישור
+Paste on click	הדבקה בלחיצה
+Pause notch	השהה את האי
+Paused	מושהה
+Performance settings	הגדרות ביצועים
+Permission wasn't given	ההרשאה לא ניתנה
+Permission wasn't given; nothing was done.	ההרשאה לא ניתנה; לא נעשה דבר.
+Phone sensor screen	מסך חיישנים בטלפון
+Photos	תמונות
+Pick an app there to turn its banners off: the boxes at the bottom right	בחר שם יישום כדי לכבות את הבאנרים שלו: התיבות בפינה הימנית התחתונה
+Pick an area or a window, from any app	בחר אזור או חלון, מכל יישום
+Pick the colours	בחירת הצבעים
+Pictures	תמונות
+Pictures, sound, video, documents, archives and more. The new file is saved beside the old one.	תמונות, צליל, וידאו, מסמכים, ארכיונים ועוד. הקובץ החדש נשמר ליד הישן.
+Pin to taskbar	הצמד לשורת המשימות
+Pinned	מוצמד
+Pinned items are always kept	פריטים מוצמדים נשמרים תמיד
+Plain line	קו פשוט
+Play	נגן
+Play the videos as the screen saver	נגן את הסרטונים כשומר מסך
+Player doesn't report progress	הנגן אינו מדווח על התקדמות
+Player to follow	נגן למעקב
+Point at the closed island, or click it	הצבע על האי הסגור, או לחץ עליו
+Point the phone's camera here	כוונו לכאן את מצלמת הטלפון
+Pointer gone	המצביע התרחק
+Pointer gone: until you push the pointer against the edge. Window maximised: while a window fills the screen.	המצביע התרחק: עד שתדחוף את המצביע אל הקצה. חלון מוגדל: כל עוד חלון ממלא את המסך.
+Popup time	משך החלון הקופץ
+Popups	חלונות קופצים
+Power	חשמל
+Power and battery	צריכת חשמל וסוללה
+Power mode	מצב צריכת חשמל
+Power plan	תוכנית צריכת חשמל
+Power plans	תוכניות צריכת חשמל
+Power supply	ספק כוח
+Press Enter to save	הקש Enter כדי לשמור
+Preview files with Space	תצוגה מקדימה של קבצים עם רווח
+Print Screen	Print Screen
+Printers	מדפסות
+Printers and scanners	מדפסות וסורקים
+Privacy and security	פרטיות ואבטחה
+Processor	מעבד
+Processor, at most	מעבד, לכל היותר
+Program updates	עדכון תוכניות
+Programs and Features	תוכניות ותכונות
+Programs and scripts	תוכניות וסקריפטים
+Programs that start with the PC by themselves	תוכניות שמופעלות מעצמן עם המחשב
+Project	הקרנה
+Project page	דף הפרויקט
+Put back	החזר
+Put settings back	החזר הגדרות
+Puts the PC to sleep	מעביר את המחשב למצב שינה
+Putting settings back	מחזיר הגדרות
+QR code	קוד QR
+Quick	מהיר
+Quick Controls	פקדים מהירים
+Quick clean-up	ניקוי מהיר
+Quick settings	הגדרות מהירות
+Quick settings button	לחצן ההגדרות המהירות
+Quietly; a program may close for a moment while it is updated	בשקט; תוכנית עשויה להיסגר לרגע בזמן העדכון
+Quit	יציאה
+Rain	גשם
+Ready choices	בחירות מוכנות
+Ready to paste; each one is saved in your Screenshots folder too	מוכן להדבקה; כל אחד נשמר גם בתיקיית צילומי המסך שלך
+Rebuild the search index	בנה מחדש את אינדקס החיפוש
+Recent	אחרונים
+Recording in the background is turned off; recording by hand still works	ההקלטה ברקע נכבית; הקלטה ידנית עדיין עובדת
+Recovery	שחזור
+Recycle Bin	סל המיחזור
+Red light from	אור אדום מ-
+Refresh rate	קצב רענון
+Reliability history	היסטוריית מהימנות
+Remind me monthly	הזכר לי כל חודש
+Reminder	תזכורת
+Remote Desktop	שולחן עבודה מרוחק
+Remove	הסר
+Remove Adareva	הסר את Adareva
+Remove Adareva from this PC?	להסיר את Adareva ממחשב זה?
+Remove {}	הסר את {}
+Removed: {}.	הוסר: {}.
+Removing. Windows may ask for your permission…	מסיר. ייתכן ש-Windows יבקש את הרשאתך…
+Repair	תיקון
+Repair disk errors at the next start	תקן שגיאות דיסק בהפעלה הבאה
+Repairs it if the same error keeps coming back; else leaves it alone	מתקן אם אותה שגיאה חוזרת; אחרת לא נוגע
+Replaces damaged system files with good ones	מחליף קובצי מערכת פגומים בתקינים
+Report a problem	דווח על בעיה
+Reports	דוחות
+Reports only	דוחות בלבד
+Reset	אפס
+Reset Windows Update	אפס את Windows Update
+Reset the network settings	אפס את הגדרות הרשת
+Reset the shader cache	אפס את מטמון ההצללה
+Resets it if the Store doesn't open; then the Store opens	מאפס אם ה-Store לא נפתח; אחר כך ה-Store נפתח
+Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	השאר את המצביע על האי בראש המסך כדי לפתוח אותו. הוא מופעל עם Windows; את זה ואת כל השאר אפשר לשנות בהגדרות שלו.
+Restart	הפעל מחדש
+Restart if needed	הפעל מחדש אם צריך
+Restart…	הפעל מחדש…
+Restore	שחזור
+Restore and restart	שחזור והפעלה מחדש
+Ribbon of light	סרט אור
+Right	ימין
+Right-click menus and submenus open at once; they look the same	תפריטי לחיצה ימנית ותפריטי משנה נפתחים מיד; המראה לא משתנה
+Right-click the island, then Settings	לחיצה ימנית על האי, ואז הגדרות
+Rose	ורד
+Runs, but sends nothing	פועל, אך לא שולח דבר
+Same as Windows	כמו ב-Windows
+Save your open files, or call it off below.	שמור את הקבצים הפתוחים, או בטל למטה.
+Save your open files, or call it off.	שמור את הקבצים הפתוחים, או בטל.
+Saved as {}	נשמר בשם {}
+Saved just now	נשמר כרגע
+Saved {} ago	נשמר לפני {}
+Saved. Anyone who has the file can read the notes in it.	נשמר. כל מי שהקובץ אצלו יכול לקרוא את הפתקים שבו.
+Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
+Scanned today	נסרק היום
+Scanned yesterday	נסרק אתמול
+Scanned {} days ago	נסרק לפני {} ימים
+Screen	מסך
+Screen layout	סידור המסכים
+Screen time	זמן מסך
+Screen {}	מסך {}
+Screens	מסכים
+Screenshot	צילום מסך
+Screenshot key	מקש צילום מסך
+Screenshot taken	צילום המסך בוצע
+Scroll over the dock to turn the volume	גלול מעל תחנת העגינה כדי לשנות את עוצמת הקול
+Search	חיפוש
+Search & AI	חיפוש ובינה מלאכותית
+Search has room for no more: hide one to add another.	אין מקום לעוד בחיפוש: הסתר אחד כדי להוסיף אחר.
+Search key	מקש חיפוש
+Search on the dock	חיפוש בתחנת העגינה
+Search the web for “{}”	חפש באינטרנט את "{}"
+Second screen only	מסך שני בלבד
+Secured	מאובטח
+See what others reported	ראה על מה אחרים דיווחו
+Sends its readings	שולח את הקריאות
+Sensor screen	מסך חיישנים
+Set HWiNFO up	הגדרת HWiNFO
+Set up	הגדר
+Setting up	מגדיר
+Settings	הגדרות
+Settings and clipboard history live here	ההגדרות והיסטוריית לוח ההעתקה נשמרות כאן
+Settings error	שגיאה בהגדרות
+Settings › Sensor screen › Set HWiNFO up	הגדרות › מסך החיישנים › הגדרת HWiNFO
+Settings, notes, tasks and reminders in one file	הגדרות, פתקים, משימות ותזכורות בקובץ אחד
+Shape	צורה
+Show Windows taskbar	הצג את שורת המשימות של Windows
+Show Windows' taskbar	הצג את שורת המשימות של Windows
+Show desktop	הצג את שולחן העבודה
+Show hidden icons	הצג סמלים מוסתרים
+Show it	הצג
+Show notch	הצג את האי
+Show notifications	הצג הודעות
+Show the current line on the closed island while playing	הצגת השורה הנוכחית באי הסגורה בזמן הניגון
+Show the file in its folder	הצג את הקובץ בתיקייה שלו
+Show the records	הצג את הרישומים
+Show the result	הצג את התוצאה
+Show tray icon	הצג סמל במגש המערכת
+Show what Windows doesn't pop up	הצג את מה ש-Windows לא מקפיץ
+Showers	ממטרים
+Showing on {}	מוצג ב-{}
+Shown beside the time; Windows means your short date	מוצג לצד השעה; Windows פירושו התאריך הקצר שלך
+Shown when you have more than one; a click switches	מוצגת כשיש יותר משפה אחת; לחיצה מחליפה
+Shows crashes and errors day by day	מציג קריסות ושגיאות יום אחר יום
+Shows when it's muted or in use; a click opens its settings	מוצג כשהוא מושתק או בשימוש; לחיצה פותחת את ההגדרות שלו
+Shut down	כבה
+Side	צד
+Sign-in options	אפשרויות כניסה
+Sign-ins, settings and games stay; what is open is skipped	חשבונות, הגדרות ומשחקים נשארים; מדלגים על מה שפתוח
+Signs you out of every site; you have to sign in again	מנתק אותך מכל האתרים; תצטרך להתחבר שוב
+Size	גודל
+Sleep	שינה
+Snow	שלג
+So that the cause of a crash can be found afterwards	כדי שאפשר יהיה למצוא אחר כך את סיבת הקריסה
+Solid when closed	אטום במצב סגור
+Some changes are completed when the PC restarts.	חלק מהשינויים יושלמו כשהמחשב יופעל מחדש.
+Some changes need a restart.	חלק מהשינויים דורשים הפעלה מחדש.
+Some files are still in use: {}	חלק מהקבצים עדיין בשימוש: {}
+Something doesn't work? A form on the project's page takes it	משהו לא עובד? יש לכך טופס בדף הפרויקט
+Something else	משהו אחר
+Something unexpected went wrong	משהו לא צפוי השתבש
+Sound	קול
+Sound devices	התקני שמע
+Sound on the dock	קול בתחנת העגינה
+Sound output	פלט קול
+Sound wave	גל קול
+Space	חלל
+Space between an island dock and the screen edge	המרווח בין תחנת עגינה צפה לקצה המסך
+Speakers	רמקולים
+Start	התחל
+Start HWiNFO	הפעל את HWiNFO
+Start at the top and add below, or centred along the side	להתחיל מלמעלה ולהוסיף מתחת, או למרכז לאורך הצד
+Start button	לחצן התחל
+Start on the dock	התחל בתחנת העגינה
+Start settings	הגדרות התחל
+Start with Windows	הפעל עם Windows
+Started at {}, {} so far	התחיל ב-{}, עד כה {}
+Startup and where the island shows	הפעלה והמקום שבו האי מוצג
+Startup apps	יישומי אתחול
+Stay on	השאר דלוק
+Stays	נשאר
+Step by step, for sound, network, printer and other problems	צעד אחר צעד, לקול, רשת, מדפסת ובעיות אחרות
+Sticky keys	מקשים דביקים
+Sticky keys aren't available	מקשים דביקים אינם זמינים
+Stop	עצור
+Stopped; the rest wasn't converted	נעצר; השאר לא הומר
+Stopping…	עוצר…
+Storage	אחסון
+Storage Sense	חיישן אחסון
+Storage Sense on	חיישן אחסון פעיל
+Subtitles	כתוביות
+Sunset	שקיעה
+Switch on what you want. The rest stays out of the way.	הפעל את מה שאתה רוצה. השאר לא יפריע.
+Synced lyrics	מילים מסונכרנות
+System	מערכת
+System Restore	שחזור המערכת
+System file repair (SFC)	תיקון קובצי מערכת (SFC)
+System properties	מאפייני מערכת
+System repair	תיקון המערכת
+System sounds	צלילי מערכת
+TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM ל-SSD; דיסק קשיח עובר איחוי אם צריך
+Tables and data	טבלאות ונתונים
+Tabs	כרטיסיות
+Takes the PC back to a restore point	מחזיר את המחשב לנקודת שחזור
+Task Manager	מנהל המשימות
+Task Manager order	סדר במנהל המשימות
+Taskbar	שורת המשימות
+Taskbar settings	הגדרות שורת המשימות
+Tasks	משימות
+Telemetry service	שירות טלמטריה
+Temperature	טמפרטורה
+Temporary files	קבצים זמניים
+Temporary files, caches and old update files are deleted	קבצים זמניים, מטמונים וקובצי עדכון ישנים נמחקים
+Tests the RAM; runs when the PC restarts	בודק את ה-RAM; פועל כשהמחשב מופעל מחדש
+Text	טקסט
+Text size	גודל טקסט
+That PDF can't be read	לא ניתן לקרוא את קובץ ה-PDF
+That calendar is here already.	לוח השנה הזה כבר נמצא כאן.
+That device can only be connected from Windows' Bluetooth settings	ניתן לחבר את ההתקן הזה רק מהגדרות ה-Bluetooth של Windows
+That didn't work	זה לא הצליח
+That file can't be read	לא ניתן לקרוא את הקובץ
+That file has a password	הקובץ מוגן בסיסמה
+That file has no name	לקובץ אין שם
+That file is empty	הקובץ הזה ריק
+That folder can't be written to	לא ניתן לכתוב לתיקייה זו
+That isn't a calendar link: copy the link first, then press Paste link.	זה לא קישור ללוח שנה: העתק קודם את הקישור, ולאחר מכן לחץ על "הדבק קישור".
+That kind of file can't be converted	לא ניתן להמיר קובץ מסוג זה
+That link gives a web page, not a calendar: copy the secret (iCal) address.	הקישור מוביל לדף אינטרנט ולא ללוח שנה: העתק את הכתובת הסודית (iCal).
+That picture couldn't be written	לא ניתן היה לשמור את התמונה
+That time is over	הזמן הזה כבר עבר
+The PC restarts in {}	המחשב יופעל מחדש בעוד {}
+The PC shuts down in {}	המחשב ייכבה בעוד {}
+The PC went off, or the maintenance was ended from outside.	המחשב כבה, או שהתחזוקה נסגרה מבחוץ.
+The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	המחשב כבה, או שהתחזוקה נסגרה מבחוץ. משימה אחרונה: {}. אפשר להתחיל שוב; מה שבוצע נשאר.
+The Windows logo in your accent colour, or in Windows' blue	הסמל של Windows בצבע ההדגשה שלך, או בכחול של Windows
+The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	לא ניתן היה להעביר את תיקיית האפליקציה, ולכן שום דבר לא השתנה. סגור את מה שפתוח בה ונסה שוב: {}
+The backup couldn't be restored. Nothing was changed.	לא ניתן היה לשחזר את הגיבוי. דבר לא השתנה.
+The backup couldn't be saved.	לא ניתן היה לשמור את הגיבוי.
+The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	הכפתור מסמן רק את מה שהלוח מציג, כך ש-HWiNFO לא שולח יותר מזה. אפשר לחזור למצב הקודם.
+The clipboard has no link or program path.	אין בלוח ההעתקה קישור או נתיב של תוכנה.
+The converter couldn't be downloaded. Check the internet connection and try again.	לא ניתן היה להוריד את הממיר. בדוק את החיבור לאינטרנט ונסה שוב.
+The converter couldn't be unpacked	לא ניתן היה לחלץ את הממיר
+The crash logs are read, and likely causes told	יומני הקריסות נקראים, והסיבות הסבירות נאמרות
+The disk is checked again, and its repair planned for the next start	הדיסק נבדק שוב, ותיקונו נקבע להפעלה הבאה
+The dock sits in the middle of this edge	תחנת העגינה ממוקמת באמצע הקצה הזה
+The file couldn't be opened. Was it moved or deleted?	לא ניתן היה לפתוח את הקובץ. האם הוא הועבר או נמחק?
+The first time, the converter is downloaded once: {} MB	בפעם הראשונה הממיר יורד פעם אחת: {} MB
+The fix didn't start	התיקון לא התחיל
+The form opens with this and the program's latest records.	הטופס נפתח עם זה ועם הרישומים האחרונים של התוכנית.
+The island	האי
+The island changes at once	האי משתנה מיד
+The island in fullscreen	האי במסך מלא
+The island over maximised windows	האי מעל חלונות מוגדלים
+The jobs that take longest	המשימות הארוכות ביותר
+The keys, and a few things to try first	המקשים וכמה דברים לנסות קודם
+The language, the parts, the colours and the keys, one after another	השפה, החלקים, הצבעים והמקשים, בזה אחר זה
+The large island that opens under the pointer. It opens as you move this, to show what changes.	האי הגדול שנפתח מתחת למצביע. הוא נפתח בזמן שאתה מזיז את זה, כדי להראות מה משתנה.
+The last full scan was broken off	הסריקה המלאה האחרונה הופסקה באמצע
+The last ones show here	האחרונים מוצגים כאן
+The link didn't answer: check the internet connection, or copy it again.	הקישור לא הגיב: בדוק את החיבור לאינטרנט, או העתק אותו שוב.
+The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	התחזוקה לא הצליחה להתחיל (קוד {}). ייתכן ש-PowerShell חסום במחשב הזה.
+The maintenance didn't start	התחזוקה לא התחילה
+The maintenance ended before it began.	התחזוקה הסתיימה לפני שהתחילה.
+The maintenance ended with an error	התחזוקה הסתיימה בשגיאה
+The maintenance is done	התחזוקה הסתיימה
+The maintenance is starting	התחזוקה מתחילה
+The maintenance was broken off	התחזוקה הופסקה באמצע
+The maintenance was stopped	התחזוקה נעצרה
+The new file is saved beside the old one, which stays as it is	הקובץ החדש נשמר ליד הישן, שנשאר ללא שינוי
+The notch already shows the time when nothing is playing	האי כבר מציג את השעה כששום דבר לא מתנגן
+The offline scan is under Scan options	הסריקה הלא מקוונת נמצאת באפשרויות סריקה
+The old values are kept; one button puts them back	הערכים הישנים נשמרים; לחצן אחד מחזיר אותם
+The one playing	זה שמתנגן
+The panel opens with no code to type.	הלוח נפתח בלי להקליד קוד.
+The picture service didn't answer	שירות התמונות לא הגיב
+The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	הגלולה בראש המסך. הצבע עליה: מוזיקה, לוח שנה, פתקים, חיפוש ועוד.
+The previous Windows (Windows.old)	ה-Windows הקודם (Windows.old)
+The processor stays at its quickest; uses a little more electricity	המעבד נשאר תמיד במהירות המרבית; צורך מעט יותר חשמל
+The same move of the mouse always goes the same distance	אותה תנועת עכבר עוברת תמיד אותו מרחק
+The saving one	החסכוני
+The shelf is full	המדף מלא
+The small island, as it rests at the top of the screen while music plays	האי הקטן בראש המסך, בזמן שמוזיקה מתנגנת
+The strong one	החזק
+The update couldn't be put in place. Nothing has changed.	לא ניתן היה להתקין את העדכון. לא שונה דבר.
+The update is being fetched again	העדכון מורד שוב
+The video can't be read	לא ניתן לקרוא את הסרטון
+The video couldn't be saved	לא ניתן היה לשמור את הסרטון
+The weather service didn't answer	שירות מזג האוויר לא הגיב
+The window couldn't be opened.	לא ניתן היה לפתוח את החלון.
+Their copies stay out of the history	ההעתקות שלהם לא נשמרות בהיסטוריה
+Theme	ערכת נושא
+Theme, shape and size of the island	ערכת הנושא, הצורה והגודל של האי
+Themes	ערכות נושא
+Themes without an accent of their own use it, and follow when it changes	ערכות נושא ללא צבע הדגשה משלהן משתמשות בו, ומשתנות כשהוא משתנה
+There are no tables in that file	אין טבלאות בקובץ הזה
+There is no room for the converter	אין מקום לממיר
+There is no room for the pictures	אין מקום לתמונות
+There is no room to work in	אין מספיק מקום פנוי לעבודה
+There is no sound in that file	אין צליל בקובץ הזה
+There is no update	אין עדכון
+There is no wallpaper of your own to go back to	אין תמונת רקע משלך לחזור אליה
+There was no full maintenance yet	עדיין לא הייתה תחזוקה מלאה
+These never pop up	אלה לעולם לא קופצים
+They appear here once something reads them.	הם יופיעו כאן ברגע שמשהו יקרא אותם.
+They aren't told again unless they happen again.	לא יודיעו עליהן שוב, אלא אם יקרו שוב.
+They begin below	מתחילים מתחתיו
+Thin line	קו דק
+Thin line thickness	עובי הקו הדק
+This PC	המחשב הזה
+This PC doesn't measure: {}.	המחשב הזה לא מודד: {}.
+This PC has no winget	במחשב הזה אין winget
+This PC's temperatures, load and fans on a phone or tablet	הטמפרטורות, העומס והמאווררים של המחשב הזה בטלפון או בטאבלט
+This file can't be made into that format	לא ניתן להמיר את הקובץ לפורמט הזה
+This file can't be read: {}	לא ניתן לקרוא את הקובץ: {}
+This file couldn't be converted	לא ניתן היה להמיר את הקובץ
+This file isn't whole ({} names)	הקובץ אינו שלם ({} שמות)
+This is Adareva {}	זוהי גרסה {} של Adareva
+This is no Adareva backup, or it is damaged.	זה אינו גיבוי של Adareva, או שהוא פגום.
+This is the newest	זו הגרסה העדכנית ביותר
+This needs Microsoft Office or LibreOffice	לשם כך נדרש Microsoft Office או LibreOffice
+This replaces your settings, notes, tasks and reminders.	הפעולה מחליפה את ההגדרות, הפתקים, המשימות והתזכורות שלך.
+Thunderstorm	סופת רעמים
+Time for a full maintenance	הגיע הזמן לתחזוקה מלאה
+Time for the monthly maintenance	הגיע הזמן לתחזוקה החודשית
+Time's up	הזמן נגמר
+Timer	טיימר
+To a wireless screen	למסך אלחוטי
+To drag out again anywhere	כדי לגרור החוצה שוב לכל מקום
+Today	היום
+Today {} to {}	היום {} עד {}
+Today's	של היום
+Todo	מטלות
+Tomorrow	מחר
+Tools	כלים
+Top	למעלה
+Touchpad	משטח מגע
+Town or city	יישוב או עיר
+Tray icons	סמלים במגש המערכת
+Troubleshoot	פתרון בעיות
+Troubleshooting	פתרון בעיות
+Try again	נסה שוב
+Try another word, or another tab	נסה מילה אחרת, או כרטיסייה אחרת
+Turn auto-hide off	בטל הסתרה אוטומטית
+Turn auto-hide on	הפעל הסתרה אוטומטית
+Turn on location for desktop apps to see networks	הפעל מיקום עבור יישומי שולחן עבודה כדי לראות רשתות
+Turns update services back on that were turned off, and sets the clock	מפעיל שוב שירותי עדכון שכובו ומכוון את השעון
+Type your town to see it here	הקלד את שם היישוב שלך כדי לראות אותו כאן
+Typing	הקלדה
+Ultimate Performance power plan	תוכנית הביצועים האולטימטיבית
+Under “Publish a calendar”, pick a calendar and “Can view all details”, then Publish.	תחת "Publish a calendar", בחר לוח שנה ואת "Can view all details", ולאחר מכן Publish.
+Unknown title	כותרת לא ידועה
+Unpack	חילוץ
+Unpacking the archive	מחלץ את הארכיון
+Unpacking the converter	מכין את הממיר
+Unpin from taskbar	בטל הצמדה משורת המשימות
+Unread badges	סימוני הודעות שלא נקראו
+Until {}	עד {}
+Untitled window	חלון ללא כותרת
+Up to 8 calendars can be followed.	ניתן לעקוב אחר עד 8 לוחות שנה.
+Update	עדכן
+Update by itself	עדכון אוטומטי
+Update programs (winget)	עדכן תוכניות (winget)
+Update ready	העדכון מוכן
+Updated	עודכן
+Updates	עדכונים
+Updates and security	עדכונים ואבטחה
+Updates: {}	עדכונים: {}
+Use Adareva's taskbar	השתמש בשורת המשימות של Adareva
+User guide	מדריך למשתמש
+VPN	VPN
+Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	ערכים שהתחזוקה שינתה ויחזרו לקדמותם: {}. קבצים שנוקו לא יחזרו
+Version	גרסה
+Version {}	גרסה {}
+Version {}. It is on this PC already	גרסה {}. היא כבר במחשב הזה
+Version {}. On this PC: {}	גרסה {}. במחשב הזה: {}
+Version {}. This PC has a newer one: {}	גרסה {}. במחשב הזה יש גרסה חדשה יותר: {}
+Video	וידאו
+Video wallpapers	רקעי וידאו
+Video wallpapers can't be shown on this PC	לא ניתן להציג רקעי וידאו במחשב זה
+Video wallpapers can't be shown on this desktop	לא ניתן להציג רקעי וידאו בשולחן עבודה זה
+Videos	סרטונים
+Videos as wallpaper	סרטונים כתמונת רקע
+Videos on the battery too	סרטונים גם על סוללה
+Videos on the desktop, on the lock screen and as the screen saver	סרטונים על שולחן העבודה, במסך הנעילה וכשומר מסך
+Violet	סגול
+Virus & threat protection	הגנה מפני וירוסים ואיומים
+Virus scan	סריקת וירוסים
+Virus scan (all disks)	סריקת וירוסים (כל הדיסקים)
+Voice access	גישה קולית
+Volume	עוצמת קול
+Volume mixer	מערבל עוצמת קול
+Volume with the wheel	עוצמת קול עם הגלגלת
+Volume, Wi-Fi and more in one click	עוצמת קול, Wi-Fi ועוד בלחיצה אחת
+Wait for this one first	המתן קודם לזה
+Wallpaper	תמונת רקע
+Wallpapers	תמונות רקע
+Warnings	אזהרות
+Warnings: {}	אזהרות: {}
+Wavy line	קו גלי
+Weather	מזג אוויר
+Web results in Start	תוצאות אינטרנט ב'התחל'
+Web results in Start's search too; Xbox and Game Pass aren't affected	גם תוצאות אינטרנט בחיפוש של 'התחל'; Xbox ו-Game Pass לא מושפעים
+Website	אתר אינטרנט
+Weekday	יום בשבוע
+Welcome to Adareva	ברוכים הבאים ל-Adareva
+What drops down from the island	מה יורד מהאי
+What fills the disk, Storage Sense	מה ממלא את הדיסק, חיישן אחסון
+What goes along	מה מצורף
+What goes back	מה יחזור
+What is in it is deleted for good	מה שבו נמחק לצמיתות
+What the closed island shows	מה האי הסגור מציג
+What will be done is written under each. Windows asks for an administrator's permission once.	מה שייעשה כתוב מתחת לכל אחת. Windows מבקש פעם אחת הרשאת מנהל.
+What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך
+Whatever you start shows up here	כל מה שתפעיל יופיע כאן
+When a network connects or disconnects	כשרשת מתחברת או מתנתקת
+When nothing is playing	כששום דבר לא מתנגן
+When several apps have music, the island shows this one	כשכמה יישומים מנגנים מוזיקה, האי מציג את זה
+When the dock hides	מתי תחנת העגינה מוסתרת
+Where Adareva goes	לאן Adareva יותקן
+Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	היכן הפסים מלאים והאור משתנה. מספרים אפורים נמצאו לבד ותקפים כל עוד השדה ריק. את של ספק הכוח אף תוכנה לא יכולה לקרוא: הוא כתוב על התווית שלו.
+Where the island is. On every screen, it opens on the one you point at.	היכן האי נמצא. בכל המסכים, הוא נפתח במסך שעליו אתה מצביע.
+Where things are kept, and the version	איפה הדברים נשמרים, והגרסה
+Whether a Chinese, Japanese or Korean keyboard types its own letters or English	האם מקלדת סינית, יפנית או קוריאנית כותבת באותיות שלה או באנגלית
+Whether the router, DNS and the web work	האם הנתב, ה-DNS והאינטרנט עובדים
+Which assistants Search shows above its field	אילו עוזרים מוצגים בחיפוש מעל שדה החיפוש
+Which one?	איזה מהם?
+Which tabs the open island has, and their keys	אילו כרטיסיות יש באי הפתוח, ומקשי הקיצור שלהן
+While a game or a video fills its screen	בזמן שמשחק או סרטון ממלא את המסך שלו
+While music plays	בזמן נגינת מוזיקה
+While nothing plays, the Music tab has buttons that open your players: with this on, only their icons. While something plays they aren't there.	כשלא מתנגן דבר, בכרטיסייה מוזיקה יש לחצנים שפותחים את הנגנים שלך: עם זה, רק הסמלים שלהם. בזמן שמשהו מתנגן הם לא שם.
+While something plays	בזמן שמשהו מתנגן
+While the island is on one screen, the others show the time at the top	כשהאי במסך אחד, האחרים מציגים את השעה למעלה
+Wi-Fi	Wi-Fi
+Wi-Fi is off	Wi-Fi כבוי
+Wi-Fi or cable; a click shows how fast it is	Wi-Fi או כבל; לחיצה מציגה את המהירות
+Widgets	ווידג'טים
+Window maximised	חלון מוגדל
+Windows	Windows
+Windows Firewall keeps other devices out.	חומת האש של Windows לא נותנת למכשירים אחרים להיכנס.
+Windows Security	אבטחת Windows
+Windows Update	Windows Update
+Windows Update check	בדיקת Windows Update
+Windows Update is reset; a restart is needed afterwards	Windows Update מאופס; אחר כך צריך להפעיל מחדש
+Windows Update repair	תיקון Windows Update
+Windows Update's download cache	מטמון ההורדות של Windows Update
+Windows Update's optional updates	העדכונים האופציונליים של Windows Update
+Windows accent colour	צבע ההדגשה של Windows
+Windows asks for an administrator's permission. With Yes the maintenance starts; with No nothing is done.	Windows מבקש הרשאת מנהל. עם כן התחזוקה מתחילה; עם לא לא נעשה דבר.
+Windows asks for permission	Windows מבקש הרשאה
+Windows asks for permission: say Yes.	Windows מבקש אישור: יש לבחור כן.
+Windows asks for your PIN or password when you come back	Windows יבקש את ה-PIN או הסיסמה שלך כשתחזור
+Windows asks for your permission once	Windows מבקש את הרשאתך פעם אחת
+Windows asks once; Adareva then restarts	Windows שואל פעם אחת; לאחר מכן Adareva מופעל מחדש
+Windows behind don't show through; music colours still do	חלונות מאחור לא נראים דרכו; צבעי המוזיקה עדיין כן
+Windows blocked a part of the converter	Windows חסם חלק מהממיר
+Windows blue	כחול של Windows
+Windows can't read that picture	Windows לא יכול לקרוא את התמונה
+Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows לא יכול לקרוא את הסרטון הזה. לחץ כאן כדי להתקין את FFmpeg, שיכול (פעם אחת, בערך 100 MB)
+Windows couldn't join {}	Windows לא הצליח להתחבר אל {}
+Windows couldn't list Wi-Fi networks	Windows לא הצליח להציג רשתות Wi-Fi
+Windows couldn't make the video smaller	Windows לא הצליח להקטין את הסרטון
+Windows couldn't play this video	Windows לא הצליח לנגן את הסרטון הזה
+Windows couldn't start the maintenance.	Windows לא הצליח להתחיל את התחזוקה.
+Windows couldn't start the maintenance: {}	Windows לא הצליח להתחיל את התחזוקה: {}
+Windows couldn't switch the display mode	Windows לא הצליח להחליף את מצב התצוגה
+Windows didn't allow it just now	Windows לא אפשר זאת כרגע
+Windows didn't change the mobile hotspot	Windows לא שינה את הנקודה החמה לנייד
+Windows didn't take the certificate	Windows לא קיבל את האישור
+Windows didn't take the picture	Windows לא קיבל את התמונה
+Windows didn't turn {} on	Windows לא הפעיל את {}
+Windows features	תכונות Windows
+Windows go under the dock	חלונות נכנסים מתחת לתחנת העגינה
+Windows has no support for this file's format	Windows לא תומך בפורמט של הקובץ
+Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows לא מצא את התקני ה-Bluetooth שלך. אם גם דף ה-Bluetooth שלו ממשיך לחפש, Windows יכול לאתר את הבעיה.
+Windows image repair (DISM)	תיקון תמונת Windows (DISM)
+Windows kept {} on	Windows השאיר את {} מופעל
+Windows notifications in the island	הודעות Windows באי
+Windows refused the change	Windows דחה את השינוי
+Windows refused the change ({})	Windows דחה את השינוי ({})
+Windows services and clock	שירותי Windows והשעון
+Windows settings	הגדרות Windows
+Windows starts it when the PC is idle: each screen's video, with the clock on top	Windows מפעיל אותו כשהמחשב במנוחה: הסרטון של כל מסך, עם השעון למעלה
+Windows tool	כלי של Windows
+Windows troubleshooters	פותרי הבעיות של Windows
+Windows' disk	הדיסק של Windows
+Windows' folder wasn't found	התיקייה של Windows לא נמצאה
+Windows' notification settings	הגדרות ההתראות של Windows
+Windows' own repair tools	כלי התיקון של Windows עצמו
+Windows' own tool; leaves the Downloads folder alone	הכלי של Windows עצמו; לא נוגע בתיקיית ההורדות
+Windows' picture support is missing	התמיכה של Windows בתמונות חסרה
+Windows' search isn't running, so files are left out	החיפוש של Windows לא פועל, ולכן קבצים לא נכללים
+Wired	קווי
+With USB debugging on, the panel opens on the phone by itself and its screen stays on	כשניפוי באגים ב-USB פעיל, הלוח נפתח בטלפון מעצמו והמסך שלו נשאר דלוק
+With Yes it starts.	עם כן היא מתחילה.
+Without it the panel shows what Windows tells. It adds the processor's temperature, the fans, voltages and the frame rate.	בלעדיו הלוח מציג את מה ש-Windows מוסר. הוא מוסיף את טמפרטורת המעבד, המאווררים, המתחים וקצב הפריימים.
+Without it you can't go back to the earlier version of Windows	בלעדיו אי אפשר לחזור לגרסה הקודמת של Windows
+Without it, right-click the island for Settings and Quit	בלעדיו, לחץ לחיצה ימנית על האי עבור הגדרות ויציאה
+Without it, the strip lights up only under the pointer	בלעדיו, הפס מואר רק מתחת למצביע
+Without the mouse or the keyboard	בלי עכבר ומקלדת
+Working on it…	עובד על זה…
+Write something down…	רשום משהו…
+Write the report	כתוב את הדיווח
+W{}	שבוע {}
+Yellow light from	אור צהוב מ-
+Yes, restart now	כן, הפעל מחדש עכשיו
+Yesterday	אתמול
+You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	אפשר לסגור את החלון והתחזוקה תמשיך. הכרטיסייה תחזוקה באי מציגה את מצבה.
+You're all caught up	אין הודעות חדשות
+Your calendars	לוחות השנה שלך
+Your info	המידע שלך
+Your name, the PC's name, network addresses and the names of your files are left out.	השם שלך, שם המחשב, כתובות רשת ושמות הקבצים שלך מושמטים.
+Your {} minute timer	הטיימר שלך ל-{} דקות
+Yours	שלך
+at most {} min	לכל היותר {} דק'
+ffmpeg couldn't make the video smaller	ffmpeg לא הצליח להקטין את הסרטון
+min	דק'
+needs one more download	נדרשת עוד הורדה
+no room for it on the panel	אין לזה מקום בלוח
+none	אין
+not on this PC yet	עדיין לא במחשב זה
+now	עכשיו
+permission wasn't given	ההרשאה לא ניתנה
+since {}	מאז {}
+suggestions	הצעות
+telemetry	טלמטריה
+there is no app to update	אין יישום לעדכן
+took {}	נמשך {}
+under 1 min	פחות מדקה
+up to {} W	עד {} W
+web results	תוצאות אינטרנט
+winget couldn't install it ({}). Is there an internet connection?	winget לא הצליח להתקין ({}). האם יש חיבור לאינטרנט?
+{} GB	{} GB
+{} GB memory	{} GB זיכרון
+{} GB/s	{} GB/s
+{} KB/s	{} KB/s
+{} MB	{} MB
+{} MB/s	{} MB/s
+{} PDFs	{} קובצי PDF
+{} a day	{} ביום
+{} bytes	{} בתים
+{} couldn't be downloaded. Check the internet connection and try again.	לא ניתן היה להוריד את {}. בדוק את החיבור לאינטרנט ונסה שוב.
+{} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	לא ניתן היה להסיר את {}; אפשר להסיר אותו בהגדרות Windows, תחת אפליקציות מותקנות.
+{} days	{} ימים
+{} days ago	לפני {} ימים
+{} documents	{} מסמכים
+{} done	{} הושלמו
+{} events	{} אירועים
+{} files	{} קבצים
+{} files saved	{} קבצים נשמרו
+{} free	{} פנויים
+{} freed	התפנו {}
+{} h	{} שע'
+{} h {} min	{} שע' {} דק'
+{} is done	{}: הסתיים
+{} is needed for it	לשם כך דרוש {}
+{} is out of range	{} מחוץ לטווח
+{} is ready	{} מוכן
+{} is running	{}: פועל
+{} is still there: permission wasn't given.	{} עדיין כאן: ההרשאה לא ניתנה.
+{} is taken by another app. Pick other keys in Settings.	{} תפוס על ידי יישום אחר. בחר מקשים אחרים בהגדרות.
+{} items, {}	{} פריטים, {}
+{} min	{} דק'
+{} min – {} h	{} דק' – {} שע'
+{} months	{} חודשים
+{} months ago	לפני {} חודשים
+{} more, scroll here	עוד {}, גלול כאן
+{} needs {}	{} דורש {}
+{} of {}	{} מתוך {}
+{} of {} GB	{} מתוך {} GB
+{} pictures	{} תמונות
+{} presentations	{} מצגות
+{} rpm	{} סל"ד
+{} sound files	{} קובצי שמע
+{} spreadsheets	{} גיליונות אלקטרוניים
+{} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} ערכים מגיעים מ-HWiNFO, ו-Adareva בחר אותם. הוא נפתח לבד עם Windows.
+{} videos	{} סרטונים
+{} — {} windows	{} — {} חלונות
+{}, and 1–4 h for the virus scan	{}, ועוד 1–4 שעות לסריקת הווירוסים
+{}, feels like {}	{}, מרגיש כמו {}
+{}: Settings › Data & about	{}: הגדרות › נתונים ואודות
+{}; the last one was broken off	{}; האחרונה הופסקה באמצע
+{}d	{} ימ'
+{}h	{} שע'
+{}m	{} דק'
