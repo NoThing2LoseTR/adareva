@@ -1,6 +1,6 @@
-<p align="center"><img src="resimler/afis.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
+<p align="center"><img src="resimler/afis-tr.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
 
-<p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
+<p align="center"><a href="README.en.md"><img src="resimler/dil-en.svg" alt="Read in English" height="46"></a></p>
 
 <p align="center">
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>

@@ -1,113 +1,113 @@
-<p align="center"><img src="resimler/afis.jpg" alt="Adareva: an island at the top of your screen, a dock below, a video wallpaper behind and a phone as a sensor screen" width="100%"></p>
+<p align="center"><img src="resimler/afis-tr.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
 
-<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="README.en.md"><img src="resimler/dil-en.svg" alt="Read in English" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
 </p>
 
 # Adareva
 
-A small island lives at the top of your screen. It shows the time and the song that is playing; rest the pointer on it and it opens into your music, notes, files, apps, quick settings and the state of your PC. A dock can sit below, a video can play behind your windows, and an old phone can become the PC's sensor screen.
+Ekranının üstünde küçük bir ada durur. Saati ve çalan şarkıyı gösterir; fareyle üzerine gelince açılır, içinden müziğin, notların, dosyaların, uygulamaların, hızlı ayarların ve bilgisayarının durumu çıkar. İstersen altta kendi görev çubuğu, pencerelerin arkasında oynayan bir video, yanında da bilgisayarın sensör ekranı olmuş eski bir telefon durur.
 
-It is one light program written in Rust, for **Windows 11** and for **CachyOS** (KDE Plasma 6). It is free, open source, has no account and sends nothing about you anywhere.
+Rust ile yazılmış tek ve hafif bir programdır; **Windows 11** ve **CachyOS** (KDE Plasma 6) içindir. Ücretsiz ve açık kaynaklıdır, hesap istemez, hakkında hiçbir yere bir şey göndermez.
 
-<p align="center"><img src="resimler/video-en.webp" alt="Scenes from the video" width="100%"></p>
+<p align="center"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler" width="100%"></p>
 
 <details>
-<summary><b>Watch the whole video, with sound</b> (1 minute 20 seconds)</summary>
+<summary><b>Tanıtım videosunun tamamını sesli izle</b> (1 dakika 20 saniye)</summary>
 
-https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b
+https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
 
-<p align="center">It starts muted; the speaker on the player turns the sound on. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Promo.mp4">Download it in full size (40 MB)</a></p>
+<p align="center">Ses kapalı başlar; oynatıcıdaki hoparlöre basınca açılır. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (40 MB)</a></p>
 
 </details>
 
-If something doesn't work on your PC, tell us from **Settings → Report a problem** or [here](https://github.com/NoThing2LoseTR/adareva/issues).
+Çalışmayan bir şey olursa **Ayarlar → Sorun bildir**'den ya da [buradan](https://github.com/NoThing2LoseTR/adareva/issues) yazabilirsin.
 
-<p align="center"><img src="resimler/ada-en.jpg" alt="Tabs of the island: music, search with AI assistants, quick controls, files, task manager and notes" width="100%"></p>
+<p align="center"><img src="resimler/ada-tr.jpg" alt="Adanın sekmeleri: müzik, yapay zekâ yardımcılarıyla arama, hızlı denetimler, dosyalar, görev yöneticisi ve notlar" width="100%"></p>
 
-## What is in it
+## İçinde neler var
 
 | | |
 | --- | --- |
-| **Music** | The playing song with a line that moves to its sound, in seven drawings. Synced lyrics if you turn them on. |
-| **Search and AI** | Apps, files, settings and sums in one field; ChatGPT, Claude, Gemini and others one click above it. |
-| **Files** | Drop a file on the island: it shows what it can become, about 200 formats, converted on your own PC. A shelf for things on their way elsewhere, and screenshots. |
-| **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi, Bluetooth, night light. |
-| **Notes, tasks, calendar** | "Pay the bill tomorrow" goes to tomorrow by itself. |
-| **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. |
-| **Maintenance** | Cleaning, repairs, updates, a virus scan and settings; you choose what is done, and it ends in a single report. |
-| **Screen time, clipboard, notifications, weather, timers, apps** | Each a tab; turn off the ones you don't need and put the rest in your order. |
-| **Video wallpapers** | A different one on each monitor. They stop by themselves behind a game or a full window, and while a laptop runs on its battery. |
-| **Dock** | An island of its own for your windows, or your usual taskbar: your choice. |
-| **Phone sensor screen** | See below. |
+| **Müzik** | Çalan şarkı ve sesine göre oynayan bir çizgi, yedi ayrı çizimle. Açarsan şarkının sözleri de akar. |
+| **Arama ve yapay zekâ** | Uygulama, dosya, ayar ve hesap tek kutuda; ChatGPT, Claude, Gemini ve diğerleri hemen üstünde. |
+| **Dosyalar** | Dosyayı adaya sürükle: neye çevrilebileceğini gösterir, 200'e yakın biçim, hepsi kendi bilgisayarında. Başka yere taşıyacakların için raf ve ekran görüntüsü de burada. |
+| **Hızlı denetimler** | Ses, her uygulamanın kendi sesi, her ekranın parlaklığı, Wi-Fi, Bluetooth, gece ışığı. |
+| **Notlar, yapılacaklar, takvim** | "Yarın faturayı öde" yazınca kendisi yarına koyar. |
+| **Görev yöneticisi** | İşlemci, ekran kartı, bellek, diskler, ağ ve onları kullananlar. |
+| **Bakım** | Temizlik, onarım, güncelleme, virüs taraması ve ayarlar; ne yapılacağını sen seçersin, sonunda tek bir rapor çıkar. |
+| **Ekran süresi, pano, bildirimler, hava durumu, sayaç, uygulamalar** | Her biri bir sekme; istemediğini kapatır, kalanı istediğin sıraya koyarsın. |
+| **Video duvar kâğıtları** | Her ekrana ayrı video. Oyun ya da büyütülmüş pencere varken ve dizüstü pildeyken kendiliğinden durur. |
+| **Görev çubuğu** | Pencerelerin için ayrı bir ada ya da alıştığın görev çubuğu: seçim senin. |
+| **Telefonda sensör ekranı** | Aşağıda. |
 
-**Guides with pictures:** [User guide (PDF)](windows/res/guides/guide-en.pdf) · [Sensor panel guide (PDF)](windows/res/guides/sensors-en.pdf). Arrows show where to press; they open from the program's settings too.
+**Resimli rehberler:** [Kullanım rehberi (PDF)](windows/res/guides/guide-tr.pdf) · [Sensör paneli rehberi (PDF)](windows/res/guides/sensors-tr.pdf). Nereye basacağını oklarla gösterir; programın ayarlarından da açılır.
 
-On CachyOS it is part of KDE Plasma 6: the island, the dock and the video wallpaper sit on your own desktop, and removing Adareva brings your old panels back.
+CachyOS'ta KDE Plasma 6'nın içinde çalışır: ada, görev çubuğu ve video duvar kâğıdı kendi masaüstünde durur; Adareva'yı kaldırınca eski panellerin geri gelir.
 
-<p align="center"><img src="resimler/kde-en.jpg" alt="Adareva on CachyOS: the island opened on a KDE Plasma desktop with a video wallpaper" width="100%"></p>
+<p align="center"><img src="resimler/kde-tr.jpg" alt="CachyOS'ta Adareva: video duvar kâğıtlı KDE Plasma masaüstünde açılmış ada" width="100%"></p>
 
-## An old phone as a sensor screen
+## Eski telefondan sensör ekranı
 
-Plug an unused Android phone into the PC, or scan the QR code with a phone, a tablet or an iPhone on your home Wi-Fi: it shows temperatures, load, fans, memory and (on Windows) the frame rate, in four looks that fit a screen of any size. The screen goes dark when the PC sleeps or shuts down.
+Boşta duran bir Android telefonu bilgisayara tak ya da evdeki Wi-Fi'den bir telefonla, tabletle ya da iPhone'la karekodu okut: sıcaklıkları, yükü, fanları, belleği ve (Windows'ta) kare hızını dört ayrı görünümle, ekranın boyu ne olursa olsun tam sığarak gösterir. Bilgisayar uyuyunca ya da kapanınca telefonun ekranı da kararır.
 
-This part is off until you switch it on, in the first steps or in Settings; what it needs (HWiNFO, adb) is then installed and set up with one button.
+Bu bölüm sen açana kadar kapalıdır. İlk adımlardan ya da ayarlardan açınca gereken programları (HWiNFO, adb) tek düğmeyle kurar ve ayarlar.
 
-**The phone can only look.** Neither over Wi-Fi nor through the cable can it, or anything else on the network, make the PC do something. A new device on Wi-Fi has to scan the QR code on your PC's screen or type the code that stands there; without them it sees nothing. The page goes over Wi-Fi unencrypted, so somebody inside your home network with the right tools could read the temperatures, and that is all there is to read.
+**Telefon yalnız bakabilir.** Ne Wi-Fi'den ne kablodan, ne telefon ne de ağdaki başka bir cihaz bilgisayara bir şey yaptırabilir. Wi-Fi'den bağlanan yeni bir cihaz bilgisayarın ekranındaki karekodu okutur ya da orada yazan kodu girer; bunları görmeyen hiçbir şey göremez. Sayfa Wi-Fi'de şifrelenmeden gider: evindeki ağa girmiş ve özel araç kullanan biri sıcaklıkları okuyabilir; okunacak başka bir şey de yoktur.
 
-<p align="center"><img src="resimler/telefon-en.jpg" alt="The four looks of the phone sensor screen" width="100%"></p>
+<p align="center"><img src="resimler/telefon-tr.jpg" alt="Telefondaki sensör ekranının dört görünümü" width="100%"></p>
 
-The moment it is on it finds the parts in your PC (processor, graphics card, memory and its speed, disks, the fans that turn) and lays the screen out for them; nothing you don't have leaves a gap. You can give fans and disks names of your own in the settings.
+Açtığın anda takılı parçaları kendisi bulur (işlemci, ekran kartı, bellek ve hızı, diskler, dönen fanlar) ve ekranı ona göre hazırlar; sende olmayan bir şeyin yeri boş durmaz. Fanlara ve disklere ayarlardan kendi adını verebilirsin.
 
-On Windows load, clocks, power, the graphics card, memory and NVMe temperatures show at once; the processor's temperature, fans, voltages and the frame rate need [HWiNFO](https://www.hwinfo.com) (free); one button in Settings installs it, chooses in it what the panel needs and makes it start with Windows. On CachyOS everything is read straight from Linux.
+Windows'ta yük, saat, güç, ekran kartı, bellek ve NVMe disklerin sıcaklığı hemen görünür; işlemcinin sıcaklığı, fanlar, gerilimler ve kare hızı için ücretsiz [HWiNFO](https://www.hwinfo.com) gerekir; ayarlardaki tek düğme onu kurar, içinde panele gereken değerleri kendisi seçer ve Windows'la birlikte açılmasını sağlar. CachyOS'ta hepsi doğrudan Linux'tan okunur.
 
-## Installing
+## Kurulum
 
-**Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
+**Windows 11** (Windows 10'un 2004 ve sonrasında da çalışır; camı daha sade olur, başka uygulamaların bildirimleri görünmez)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip), open it and run `Adareva-Setup`.
-2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
-3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
+1. [Zip dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip), aç ve içindeki `Adareva-Setup`'ı çalıştır.
+2. Windows **"Windows kişisel bilgisayarınızı korudu"** diyebilir: program henüz ücretli bir sertifikayla imzalı değil. **Ek bilgi → Yine de çalıştır** ile açılır.
+3. Bir kez yönetici izni ister; yalnız başka uygulamaların bildirimlerini adada gösterebilmek içindir. Hayır dersen de gerisi çalışır.
 
-**CachyOS** (Arch with KDE Plasma 6 should do too)
+**CachyOS** (KDE Plasma 6 kullanan Arch'ta da çalışması beklenir)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz) and unpack it.
-2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
+1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz) ve bir klasöre çıkar.
+2. O klasörde boş bir yere sağ tıkla, **Burada Uçbirim Aç** de ve `bash kur.sh` yaz. Ne yapacağını söyler, yalnız şifreni sorar. Bugünkü panellerin saklanır; kaldırırsan geri gelir (`bash /usr/local/share/adareva/kaldir.sh`).
 
-The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.
+İlk açılışta **dört kısa adım** gelir: dil, hangi parçaları istediğin, görünüşü ve tuşlar. Ayarlardan istediğin zaman yeniden açılır.
 
-After that Adareva **keeps itself up to date**: it looks once a day. On Windows it updates while you are away from the PC, on CachyOS it tells you and asks for your password. **If a new version doesn't work on your PC, the one before comes back by itself.** You can turn it off in its settings.
+Bundan sonra Adareva **kendini günceller**: günde bir kez bakar. Windows'ta sen bilgisayarın başında değilken kurar, CachyOS'ta haber verip şifreni sorar. **Yeni bir sürüm bilgisayarında çalışmazsa önceki kendiliğinden geri gelir.** İstersen ayarlardan kapatabilirsin.
 
-## What leaves your PC
+## Bilgisayarından ne çıkıyor
 
-Nothing about you, and no statistics. It goes online only for what you use:
+Seninle ilgili hiçbir şey; kullanım istatistiği de toplanmaz. Yalnız kullandığın şey için internete çıkar:
 
-- the weather of the town you typed ([Open-Meteo](https://open-meteo.com)), and lyrics if you turn them on ([LRCLIB](https://lrclib.net)),
-- wallpapers you browse (Bing, Picsum, Wallhaven), and calendars you add by their link,
-- the file converter, fetched once from [its own page](https://github.com/KnifeLemon/Filee),
-- the update servers of your own system when you run the maintenance window; on CachyOS also ClamAV's definitions for the virus scan, and for the check of AUR packages the names of the ones you have (aur.archlinux.org) and Arch's list of those that were taken over,
-- this page, once a day, to see whether there is a new version.
+- yazdığın şehrin hava durumu ([Open-Meteo](https://open-meteo.com)), açarsan şarkı sözleri ([LRCLIB](https://lrclib.net)),
+- göz attığın duvar kâğıtları (Bing, Picsum, Wallhaven), bağlantısıyla eklediğin takvimler,
+- dosya dönüştürücü; bir kez [kendi sayfasından](https://github.com/KnifeLemon/Filee) iner,
+- Bakım'ı çalıştırınca kendi sisteminin güncelleme sunucuları; CachyOS'ta virüs taraması için ClamAV'ın tanımları, AUR denetimi için kurulu AUR paketlerinin adları (aur.archlinux.org) ve Arch'ın ele geçirilen paketler listesi,
+- yeni sürüm var mı diye günde bir kez bu sayfa.
 
-The phone page is off until you turn it on. Notes, clipboard and settings stay in files on your PC.
+Telefon sayfası sen açana kadar kapalıdır. Notların, panon ve ayarların bilgisayarındaki dosyalarda durur.
 
-**If you report a problem**, a form on this page opens in your browser with your version, your system and the program's latest records already in it. Your name, the PC's name, network addresses and the names of your files are taken out first, and you can look at the records before. It is sent when you press the button there, not before.
+**Sorun bildirirsen** bu sayfadaki form; sürümün, sistemin ve programın son kayıtları yazılı olarak tarayıcında açılır. Adın, bilgisayarın adı, ağ adresleri ve dosyalarının adları önce çıkarılır; kayıtlara göndermeden bakabilirsin. Oradaki düğmeye sen basınca gönderilir, ondan önce gönderilmez.
 
-## Languages
+## Diller
 
-- **Windows:** English, Turkish, German, French, Spanish, Portuguese, Russian, Chinese, Japanese, Korean, Vietnamese, Hindi, Hebrew.
-- **CachyOS:** English and Turkish.
+- **Windows:** Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, Rusça, Çince, Japonca, Korece, Vietnamca, Hintçe, İbranice.
+- **CachyOS:** Türkçe ve İngilizce.
 
-It takes your system's language by itself; you can change it in the settings. The phone screen and the report at the end of a maintenance are in English or Turkish.
+Kendiliğinden sisteminin dilini alır, ayarlardan değişir. Telefon ekranı ve Bakım'ın sonunda çıkan rapor Türkçe ya da İngilizcedir.
 
-## Building it
+## Kendin derlemek istersen
 
-- Windows: `windows/scripts/build-gnu.sh` builds the setup on Linux (Rust, MinGW-w64).
-- CachyOS: `cachyos/paketle.sh` makes the package (Rust, Python 3).
+- Windows: `windows/scripts/build-gnu.sh` kurulumu Linux'ta derler (Rust, MinGW-w64).
+- CachyOS: `cachyos/paketle.sh` paketi yapar (Rust, Python 3).
 
-## Thanks and licences
+## Teşekkür ve lisanslar
 
-Adareva is under the [MIT licence](LICENSE). The Windows version is built on [PixelPerch](https://github.com/Rover1218/PixelPerch) by Rover1218 (MIT): the island and the dock there began as its work. Files are converted by [Filee](https://github.com/KnifeLemon/Filee) by KnifeLemon (MIT). Weather data by Open-Meteo.com (CC BY 4.0). Fonts: Inter and Saira (SIL OFL). Logos of the assistants: Lobe Icons and Simple Icons; they belong to their owners. The libraries inside are listed in [KUTUPHANELER.txt](KUTUPHANELER.txt).
+Adareva [MIT lisanslıdır](LICENSE). Windows sürümü, Rover1218'in [PixelPerch](https://github.com/Rover1218/PixelPerch) programının (MIT) üstüne kuruludur: oradaki ada ve görev çubuğu onun işiyle başladı. Dosyaları KnifeLemon'ın [Filee](https://github.com/KnifeLemon/Filee) programı (MIT) çevirir. Hava durumu: Open-Meteo.com (CC BY 4.0). Yazı tipleri: Inter ve Saira (SIL OFL). Yapay zekâ yardımcılarının simgeleri: Lobe Icons ve Simple Icons; hakları sahiplerinindir. Programın içindeki kütüphaneler [KUTUPHANELER.txt](KUTUPHANELER.txt) dosyasında yazar.
