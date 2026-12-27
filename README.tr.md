@@ -1,7 +1,3 @@
-
-
-Uploading Adareva-Promo-720p.mp4…
-
 <p align="center"><img src="resimler/afis.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
