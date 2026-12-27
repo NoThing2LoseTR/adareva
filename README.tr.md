@@ -1,3 +1,11 @@
+
+
+https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
+
+
+
+https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b
+
 <p align="center"><img src="resimler/afis.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
