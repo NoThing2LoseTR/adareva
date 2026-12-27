@@ -14,14 +14,14 @@ A small island lives at the top of your screen. It shows the time and the song t
 
 It is one light program written in Rust, for **Windows 11** and for **CachyOS** (KDE Plasma 6). It is free, open source, has no account and sends nothing about you anywhere.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b"><img src="resimler/video-en.webp" alt="Scenes from the video; a click opens the whole of it, with sound" width="100%"></a></p>
+<p align="center"><img src="resimler/video-en.webp" alt="Scenes from the video" width="100%"></p>
 
 <details>
 <summary><b>Watch the whole video, with sound</b> (1 minute 20 seconds)</summary>
 
 https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b
 
-<p align="center"><a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Promo.mp4">Download it in full size (40 MB)</a></p>
+<p align="center">It starts muted; the speaker on the player turns the sound on. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Promo.mp4">Download it in full size (40 MB)</a></p>
 
 </details>
 

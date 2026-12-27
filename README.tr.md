@@ -14,14 +14,14 @@ Ekranının üstünde küçük bir ada durur. Saati ve çalan şarkıyı göster
 
 Rust ile yazılmış tek ve hafif bir programdır; **Windows 11** ve **CachyOS** (KDE Plasma 6) içindir. Ücretsiz ve açık kaynaklıdır, hesap istemez, hakkında hiçbir yere bir şey göndermez.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler; tıklayınca tamamı sesli açılır" width="100%"></a></p>
+<p align="center"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler" width="100%"></p>
 
 <details>
 <summary><b>Tanıtım videosunun tamamını sesli izle</b> (1 dakika 20 saniye)</summary>
 
 https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
 
-<p align="center"><a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (40 MB)</a></p>
+<p align="center">Ses kapalı başlar; oynatıcıdaki hoparlöre basınca açılır. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (40 MB)</a></p>
 
 </details>
 
