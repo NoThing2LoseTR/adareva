@@ -1,11 +1,3 @@
-
-
-https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
-
-
-
-https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b
-
 <p align="center"><img src="resimler/afis.jpg" alt="Adareva: ekranın üstünde bir ada, altta görev çubuğu, arkada video duvar kâğıdı ve sensör ekranı olmuş bir telefon" width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
@@ -22,9 +14,16 @@ Ekranının üstünde küçük bir ada durur. Saati ve çalan şarkıyı göster
 
 Rust ile yazılmış tek ve hafif bir programdır; **Windows 11** ve **CachyOS** (KDE Plasma 6) içindir. Ücretsiz ve açık kaynaklıdır, hesap istemez, hakkında hiçbir yere bir şey göndermez.
 
-<p align="center"><a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim-720p.mp4"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler" width="100%"></a></p>
+<p align="center"><a href="https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler; tıklayınca tamamı sesli açılır" width="100%"></a></p>
 
-<p align="center"><b>Tanıtım videosu</b> (1 dakika 20 saniye, sesli), indirmek için: <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim-720p.mp4">küçük boy, 9 MB</a> · <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">büyük boy, 40 MB</a></p>
+<details>
+<summary><b>Tanıtım videosunun tamamını sesli izle</b> (1 dakika 20 saniye)</summary>
+
+https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
+
+<p align="center"><a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (40 MB)</a></p>
+
+</details>
 
 Çalışmayan bir şey olursa **Ayarlar → Sorun bildir**'den ya da [buradan](https://github.com/NoThing2LoseTR/adareva/issues) yazabilirsin.
 
