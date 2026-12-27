@@ -8,6 +8,8 @@
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
+<p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
+
 # Adareva
 
 A small island lives at the top of your screen. It shows the time and the song that is playing; rest the pointer on it and it opens into your music, notes, files, apps, quick settings and the state of your PC. A dock can sit below, a video can play behind your windows, and an old phone can become the PC's sensor screen.
@@ -45,7 +47,7 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Dock** | An island of its own for your windows, or your usual taskbar: your choice. |
 | **Phone sensor screen** | See below. |
 
-**Guides with pictures:** [User guide (PDF)](windows/res/guides/guide-en.pdf) · [Sensor panel guide (PDF)](windows/res/guides/sensors-en.pdf). Arrows show where to press; they open from the program's settings too.
+**[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 47 pages with pictures. Arrows show where to press.
 
 On CachyOS it is part of KDE Plasma 6: the island, the dock and the video wallpaper sit on your own desktop, and removing Adareva brings your old panels back.
 

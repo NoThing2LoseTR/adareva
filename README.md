@@ -8,6 +8,8 @@
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
 </p>
 
+<p align="center"><a href="kilavuz/Adareva-Kullanim-Kilavuzu.pdf"><img src="resimler/kilavuz-tr.svg" alt="Kullanım kılavuzu (PDF)" height="58"></a></p>
+
 # Adareva
 
 Ekranının üstünde küçük bir ada durur. Saati ve çalan şarkıyı gösterir; fareyle üzerine gelince açılır, içinden müziğin, notların, dosyaların, uygulamaların, hızlı ayarların ve bilgisayarının durumu çıkar. İstersen altta kendi görev çubuğu, pencerelerin arkasında oynayan bir video, yanında da bilgisayarın sensör ekranı olmuş eski bir telefon durur.
@@ -45,7 +47,7 @@ https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
 | **Görev çubuğu** | Pencerelerin için ayrı bir ada ya da alıştığın görev çubuğu: seçim senin. |
 | **Telefonda sensör ekranı** | Aşağıda. |
 
-**Resimli rehberler:** [Kullanım rehberi (PDF)](windows/res/guides/guide-tr.pdf) · [Sensör paneli rehberi (PDF)](windows/res/guides/sensors-tr.pdf). Nereye basacağını oklarla gösterir; programın ayarlarından da açılır.
+**[Kullanım kılavuzu (PDF)](kilavuz/Adareva-Kullanim-Kilavuzu.pdf):** kurmaktan sensör paneline kadar her şey tek belgede, 47 resimli sayfa. Nereye basacağını oklarla gösterir.
 
 CachyOS'ta KDE Plasma 6'nın içinde çalışır: ada, görev çubuğu ve video duvar kâğıdı kendi masaüstünde durur; Adareva'yı kaldırınca eski panellerin geri gelir.
 
