@@ -3,7 +3,11 @@
 0 min	0 分
 1 event	1 件の予定
 1 item, {}	1 項目、{}
+1 year	1 年
 1–4 h, depending on how full the disks are	1～4 時間（ディスクの使用量によります）
+2 weeks	2 週間
+2 years	2 年
+3 months	3 か月
 7 days	7 日間
 A disk shared with Linux may be damaged while it is on	オンの間、Linux と共有しているディスクが壊れることがあります
 A few GB	数 GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} はこの
 Adareva {} is running	Adareva {} は実行中です
 Adareva's controls on the island, or Windows' quick settings	アイランドの Adareva コントロール、または Windows のクイック設定
 Adareva's own dock	Adareva 独自のドック
+Adareva's own share of this PC, as in Task Manager	この PC で Adareva が使っている量（タスク マネージャーと同じ数え方）
 Add a reminder, e.g. Meeting 15:30	リマインダーを追加 (例: 会議 15:30)
 Add a task, e.g. Pay rent friday	タスクを追加 (例: 家賃を払う 18:00)
 Add a time, like 6pm or tomorrow	6pm や tomorrow のように時刻を追加してください
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
+Cut	切り取り
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation に必要です。再起動が必要です
 DNS and icon caches	DNS とアイコンのキャッシュ
 Daily	毎日
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	アプリごとの音量は Ada
 Each gives a code once that only this PC shows. All of them can only look.	この PC だけに表示されるコードを、それぞれ一度入力します。どれも見るだけです。
 Earlier reports	以前のレポート
 Empty	空です
+Empty Recycle Bin	ごみ箱を空にする
 Empty pill	空のピル
 End	終了
 End task	タスクの終了
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	ハードウェア アクセラレータ�
 Has stopped sending	送信が止まりました
 Health report	状態レポート
 Heartbeat	鼓動
+Heat warning	高温の警告
 Heavy rain	大雨
 Hidden	非表示
 Hidden (password). Click to copy it again.	非表示（パスワード）。クリックすると再度コピーします。
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	つかんで好きな場所へドラッグ
 Hold it down and drag	押したままドラッグ
 Hopping dots	はねる点
 Hover	ホバー
+How everything is done, step by step	すべての使い方を順番に説明します
 How fast the dock moves	ドックが動く速さ
 How large the app icons are	アプリ アイコンの大きさ
 How long the pointer rests before it opens	開くまでポインターを置いておく時間
@@ -401,6 +410,7 @@ IME mode	IME モード
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	手入力した IP と DNS も消えます。その後、再起動が必要です
 Icon size	アイコンのサイズ
 Icon zoom	アイコンの拡大
+Icons by the clock	時計の横のアイコン
 Icons grow under the pointer	ポインターの下のアイコンが大きくなります
 Icons on a side dock	サイドのDockのアイコン
 If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK がエラーを見つけたら、次に PC が起動するときに直します
@@ -461,6 +471,7 @@ Jobs: {} · {}	作業: {} · {}
 Just before that	その直前
 Keep on the shelf	シェルフに置く
 Keep password copies	コピーしたパスワードを保持
+Keep screen time	スクリーン タイムの保存期間
 Keep the apps you use most here	よく使うアプリをここに置きましょう
 Keep what you copy	コピーした内容を保持
 Kept in the Files tab	ファイル タブに保存しました
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice でそのファイルを変�
 LibreOffice isn't there any more	LibreOffice が見つからなくなりました
 LibreOffice took too long	LibreOffice の処理に時間がかかりすぎました
 Light	ライト
+Light under the pointer	ポインターの下の光
 Limits	上限
 Line on Show desktop	デスクトップの表示の線
 Line under the song	曲の下のライン
@@ -519,6 +531,7 @@ Memory	メモリ
 Memory integrity	メモリ整合性
 Memory speed	メモリの速度
 Memory test	メモリのテスト
+Memory: {} MB	メモリ: {} MB
 Menu delay	メニューの遅延
 Menus without delay	メニューの遅延なし
 Microphone	マイク
@@ -528,6 +541,7 @@ Microphone mute	マイクのミュート
 Microphone on the dock	ドックのマイク
 Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender のフル スキャン。接続中の USB ディスクも対象です
 Microsoft Store cache	Microsoft Store のキャッシュ
+Middle-click closes an app	中クリックでアプリを閉じる
 Minimal	ミニマル
 Minutes before it starts	開始までの分数
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
@@ -535,6 +549,7 @@ Mobile hotspot	モバイル ホットスポット
 Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
 Mono	モノクロ
 Mono audio	モノラル オーディオ
+Month	月
 Monthly maintenance	毎月のメンテナンス
 Monthly reminder	毎月の通知
 More Bluetooth settings	その他の Bluetooth 設定
@@ -580,6 +595,7 @@ Night light	夜間モード
 Night light can't be changed on this Windows build	この Windows ビルドでは夜間モードを変更できません
 No AI apps found on this PC.	この PC に AI アプリは見つかりませんでした。
 No Wi-Fi adapter	Wi-Fi アダプターがありません
+No app has an icon there now.	今そこにアイコンのあるアプリはありません。
 No app matches	一致するアプリはありません
 No cookies to delete	削除する Cookie はありません
 No dock here	ここにはドックを出さない
@@ -643,13 +659,16 @@ Of the time on the small island	小さいアイランドの時刻の大きさ
 Of the words in the island, the dock and Settings	アイランド、ドック、設定の表示言語
 Off	オフ
 Off, with background recording	オフ、バックグラウンド録画あり
+Off: it opens a new window, as on Windows' taskbar	オフ: Windows のタスクバーのように新しいウィンドウを開きます
 Off: nothing is counted. It never leaves your PC.	オフにするとスクリーン タイムの記録が停止します。データは PC 内にのみ保存されます。
+Off: switch Play on to see it	オフ：表示するには「再生」をオンにします
 Off: the Windows key still opens Start	オフ: Windows キーでスタートは引き続き開きます
 Off: they wait for the charger, and the battery lasts longer	オフ：充電器をつなぐまで止まり、バッテリーが長持ちします
 Office couldn't be started	Office を起動できませんでした
 Office couldn't convert that file	Office でそのファイルを変換できませんでした
 Office took too long	Office の処理に時間がかかりすぎました
 Old update components	古い更新コンポーネント
+Older days go at the next start or the next day	それより古い日は、次の起動時か翌日に削除されます
 On	オン
 On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
 On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
@@ -692,6 +711,7 @@ Opens Windows' own pages	Windows のページを開きます
 Opens Windows' search	Windows の検索を開きます
 Opens or closes the island from any app	どのアプリからでもアイランドを開閉します
 Opens the Search tab from any app	どのアプリからでも検索タブを開きます
+Opens with a click; drop files on it to delete them	クリックで開きます。ファイルをドロップすると削除できます
 Optimisations for windowed games	ウィンドウ ゲームの最適化
 Optimisations for windowed games on	ウィンドウ ゲームの最適化をオン
 Or copy a website's link or a program's path, then press Paste link.	または Web サイトのリンクかプログラムのパスをコピーして「リンクを貼り付け」を押してください。
@@ -702,14 +722,19 @@ Other screen	別の画面
 Other settings	その他の設定
 Over USB	USB で
 Over Wi-Fi	Wi-Fi で
+Over its red limit ({} °C) for a minute	1 分間、赤の上限 ({} °C) を超えています
 PC screen only	PC 画面のみ
 Paired	ペアリング済み
 Partly cloudy	晴れ時々くもり
 Passwords, history and open tabs stay; a browser that is open is skipped	パスワード、履歴、開いているタブは残ります。開いているブラウザーは対象外です
+Paste	貼り付け
 Paste link	リンクを貼り付け
 Paste on click	クリックで貼り付け
 Pause notch	ノッチを一時停止
 Paused	一時停止中
+Paused: a program is fullscreen	一時停止中：全画面のプログラムがあります
+Paused: a window is in front of it	一時停止中：ウィンドウが前にあります
+Paused: the PC is on its battery	一時停止中：PC はバッテリーで動作しています
 Performance settings	パフォーマンスの設定
 Permission wasn't given	許可されませんでした
 Permission wasn't given; nothing was done.	許可されなかったため、何もしていません。
@@ -748,6 +773,8 @@ Printers and scanners	プリンターとスキャナー
 Privacy and security	プライバシーとセキュリティ
 Processor	プロセッサ
 Processor, at most	プロセッサ、上限
+Processor: {} now, {} on average	プロセッサ: 現在 {}、平均 {}
+Processor: {} on average	プロセッサ: 平均 {}
 Program updates	プログラムの更新
 Programs and Features	プログラムと機能
 Programs and scripts	プログラムとスクリプト
@@ -811,6 +838,7 @@ Right-click the island, then Settings	アイランドを右クリックして「
 Rose	ローズ
 Runs, but sends nothing	動作中ですが、何も送っていません
 Same as Windows	Windows と同じ
+Same as before	前と同じ
 Save your open files, or call it off below.	開いているファイルを保存するか、下で取りやめてください。
 Save your open files, or call it off.	開いているファイルを保存するか、取りやめてください。
 Saved as {}	{} として保存しました
@@ -839,6 +867,7 @@ Search the web for “{}”	「{}」を Web で検索
 Second screen only	セカンド スクリーンのみ
 Secured	セキュリティ保護あり
 See what others reported	ほかの人の報告を見る
+Select all	すべて選択
 Sends its readings	値を送信中
 Sensor screen	センサー画面
 Set HWiNFO up	HWiNFO を設定
@@ -954,6 +983,7 @@ That kind of file can't be converted	その種類のファイルは変換でき�
 That link gives a web page, not a calendar: copy the secret (iCal) address.	そのリンクはカレンダーではなく Web ページです。非公開（iCal）アドレスをコピーしてください。
 That picture couldn't be written	その画像を書き込めませんでした
 That time is over	その時刻は過ぎています
+The AI apps on this PC are all in the AI tab.	この PC の AI アプリはすべて AI タブに追加済みです。
 The PC restarts in {}	{} 後に PC が再起動します
 The PC shuts down in {}	{} 後に PC の電源が切れます
 The PC went off, or the maintenance was ended from outside.	PC の電源が切れたか、メンテナンスが外から終了されました。
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	ファイルを開けま�
 The first time, the converter is downloaded once: {} MB	初回のみコンバーターをダウンロードします: {} MB
 The fix didn't start	修正を開始できませんでした
 The form opens with this and the program's latest records.	フォームはこの内容とプログラムの最新の記録が入った状態で開きます。
+The graphics card is very hot: {} °C	グラフィックス カードがとても熱くなっています: {} °C
 The island	アイランド
 The island changes at once	アイランドにすぐ反映されます
 The island in fullscreen	全画面表示のときのアイランド
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	言語、�
 The large island that opens under the pointer. It opens as you move this, to show what changes.	ポインターの下で開く大きいアイランドです。動かすと開き、変化をすぐに確認できます。
 The last full scan was broken off	前回のフル スキャンは中断されました
 The last ones show here	最近のスクリーンショットがここに表示されます
+The light square behind the icon you point at	ポインターを合わせたアイコンの後ろの明るい四角
 The link didn't answer: check the internet connection, or copy it again.	リンクから応答がありません。インターネット接続を確認するか、もう一度コピーしてください。
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	メンテナンスを開始できませんでした（コード {}）。この PC では PowerShell がブロックされているかもしれません。
 The maintenance didn't start	メンテナンスを開始できませんでした
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	コードを入力せずにパネルが開
 The picture service didn't answer	画像サービスから応答がありません
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	画面上部のカプセルです。ポイントすると音楽、カレンダー、メモ、検索などが開きます。
 The previous Windows (Windows.old)	以前の Windows (Windows.old)
+The processor is very hot: {} °C	プロセッサがとても熱くなっています: {} °C
 The processor stays at its quickest; uses a little more electricity	プロセッサが常に最速で応答します。電気を少し多く使います
 The same move of the mouse always goes the same distance	同じマウスの動きが、いつも同じ距離になります
 The saving one	省電力のほう
@@ -1046,6 +1079,7 @@ This is the newest	最新バージョンです
 This needs Microsoft Office or LibreOffice	Microsoft Office または LibreOffice が必要です
 This replaces your settings, notes, tasks and reminders.	現在の設定、メモ、タスク、リマインダーが置き換えられます。
 Thunderstorm	雷雨
+Ticked ones stay on the dock, the others go under ^	チェックしたものはドックに残り、ほかは ^ の中に入ります
 Time for a full maintenance	フル メンテナンスの時期です
 Time for the monthly maintenance	毎月のメンテナンスの時期です
 Time's up	時間です
@@ -1068,6 +1102,7 @@ Try again	再試行
 Try another word, or another tab	別の言葉か、別のタブで試してください
 Turn auto-hide off	自動的に隠すをオフ
 Turn auto-hide on	自動的に隠すをオン
+Turn on Adareva's taskbar to choose them here.	ここで選ぶには Adareva のタスクバーをオンにしてください。
 Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
 Turns update services back on that were turned off, and sets the clock	オフにされた更新サービスをオンに戻し、時計を合わせます
 Type your town to see it here	市区町村を入力するとここに表示されます
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	ディスクを占めているもの、スト
 What goes along	添えられる内容
 What goes back	元に戻るもの
 What is in it is deleted for good	中身は完全に削除されます
+What it takes	使用量
 What the closed island shows	閉じたアイランドに表示するもの
 What will be done is written under each. Windows asks for an administrator's permission once.	行う内容はそれぞれの下に書いてあります。Windows が一度だけ管理者の許可を求めます。
 What you copy, kept for later	コピーした内容を後で使えるよう保持
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	ネットワークの接続時と切断�
 When nothing is playing	何も再生していないとき
 When several apps have music, the island shows this one	複数のアプリで音楽を再生しているときに、アイランドに表示するプレーヤーを選びます
 When the dock hides	ドックを隠すとき
+When the processor or the graphics card stays over its red limit for a minute	プロセッサまたはグラフィックス カードが 1 分間赤の上限を超えているとき
 Where Adareva goes	Adareva のインストール先
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	バーが満ちる値と、色が変わる値です。灰色の数字は自動で見つかった値で、空欄の間はそれが使われます。電源の値はどのプログラムにも読めません。ラベルに書いてあります。
 Where the island is. On every screen, it opens on the one you point at.	アイランドの場所です。すべての画面では、ポイントした画面で開きます。
@@ -1227,6 +1264,7 @@ Working on it…	処理中…
 Write something down…	何か書き留めましょう…
 Write the report	報告を書く
 W{}	第 {} 週
+Year	年
 Yellow light from	黄色になる値
 Yes, restart now	はい、今すぐ再起動
 Yesterday	昨日
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO から {} 個の値が届いています（Adareva が選択）。Windows と一緒に自動で起動します。
 {} videos	{} 本の動画
 {} — {} windows	{} — {} 個のウィンドウ
+{}% less	{}% 減
+{}% more	{}% 増
 {}, and 1–4 h for the virus scan	{}、ウイルススキャンに 1～4 時間
 {}, feels like {}	{}、体感 {}
 {}: Settings › Data & about	{}: 設定 › データと情報

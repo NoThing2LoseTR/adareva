@@ -409,7 +409,7 @@ impl Panel for ToolsPanel {
                 }
             }
             ToolAction::Folder => {
-                let dir = capture::folder();
+                let dir = self.shots.first().and_then(|(file, ..)| file.parent().map(Path::to_path_buf)).unwrap_or_else(capture::folder);
                 if let Err(e) = std::fs::create_dir_all(&dir) {
                     log::debug(&format!("screenshots folder: {e}"));
                 }

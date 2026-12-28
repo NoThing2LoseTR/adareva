@@ -9,7 +9,7 @@ use windows::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{
     CopyIcon, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyWindow, DispatchMessageW, FindWindowW, GetMessageW,
-    GetPropW, GetWindowThreadProcessId, HICON, HWND_TOPMOST, InSendMessage, IsWindow, MSG, PostMessageW, PostQuitMessage, RegisterClassExW, RemovePropW,
+    GetPropW, GetWindowThreadProcessId, HICON, HWND_BOTTOM, HWND_TOPMOST, InSendMessage, IsWindow, MSG, PostMessageW, PostQuitMessage, RegisterClassExW, RemovePropW,
     SMTO_ABORTIFHUNG, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetPropW, SetWindowPos, TranslateMessage,
     WINDOW_EX_STYLE, WM_CLOSE, WM_COMMAND, WM_COPYDATA, WM_DESTROY, WM_USER, WNDCLASSEXW, WNDPROC, WS_CHILD, WS_EX_TOOLWINDOW,
     WS_EX_TOPMOST, WS_POPUP,
@@ -127,6 +127,7 @@ impl TrayHost {
                 if shared.stopping.load(Ordering::SeqCst) {
                     return;
                 }
+                sweep_dead(&shared);
                 follow_explorer(&shared, HWND(hwnd as *mut _), &mut finder, whose_turn(look));
             }
         });
@@ -162,12 +163,31 @@ impl TrayHost {
         come_first(self.hwnd())
     }
 
+    pub fn aside<R>(&self, ask: impl FnOnce() -> R) -> R {
+        unsafe {
+            let _ = SetWindowPos(self.hwnd(), Some(HWND_BOTTOM), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        }
+        let answer = ask();
+        self.ensure_first();
+        answer
+    }
+
     pub fn remove_window(&self, hwnd: u32) -> bool {
         lock(&self.shared.store).remove_window(hwnd)
     }
 
     pub fn remove_dead(&self) -> bool {
-        lock(&self.shared.store).remove_dead(|h| unsafe { IsWindow(Some(HWND(wide_handle(h) as *mut _))) }.as_bool())
+        remove_dead_in(&self.shared.store)
+    }
+}
+
+fn remove_dead_in(store: &Mutex<TrayStore<Arc<OwnedIcon>>>) -> bool {
+    lock(store).remove_dead(|h| h == 0 || unsafe { IsWindow(Some(HWND(wide_handle(h) as *mut _))) }.as_bool())
+}
+
+fn sweep_dead(shared: &Shared) {
+    if remove_dead_in(&shared.store) {
+        shared.tx.send(AppEvent::TrayChanged);
     }
 }
 
@@ -233,7 +253,14 @@ fn ask_silent(shared: &Shared, hwnd: HWND) {
 fn follow_explorer(shared: &Shared, hwnd: HWND, finder: &mut Finder, whose: Whose) {
     let Some(explorer) = explorer::explorer_main_tray() else { return };
     let adopted = lock(&shared.store).adopted();
-    let gone: Vec<TrayId> = adopted.into_iter().filter(|&(_, hwnd, uid)| held::still_holds(explorer, hwnd, uid) == Some(false)).map(|(id, ..)| id).collect();
+    let gone: Vec<TrayId> = adopted
+        .into_iter()
+        .filter(|&(id, hwnd, uid)| match id {
+            TrayId::Guid(g) => held::still_holds_guid(explorer, g) == Some(false),
+            TrayId::Window(..) => held::still_holds(explorer, hwnd, uid) == Some(false),
+        })
+        .map(|(id, ..)| id)
+        .collect();
     if !gone.is_empty() && lock(&shared.store).drop_adopted(&gone) {
         log::debug(&format!("tray: {} icon(s) Windows' taskbar let go of", gone.len()));
         shared.tx.send(AppEvent::TrayChanged);
@@ -495,7 +522,7 @@ mod tests {
             count(&|i| i.callback != 0),
             count(&|i| i.hidden),
             count(&|i| matches!(i.id, TrayId::Guid(_))),
-            count(&|i| super::super::settings::is_promoted(&settings, match i.id { TrayId::Guid(g) => Some(g), _ => None }, i.uid, &i.exe)),
+            count(&|i| super::super::settings::is_promoted(settings.as_deref(), match i.id { TrayId::Guid(g) => Some(g), _ => None }, i.uid, &i.exe)),
         );
         assert!(!icons.is_empty());
     }

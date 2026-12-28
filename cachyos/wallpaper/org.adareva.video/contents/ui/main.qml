@@ -21,8 +21,17 @@ WallpaperItem {
 
     readonly property bool covered: windows.item ? windows.item.covered : false
     readonly property bool locked: lock.item ? lock.item.locked : false
-    readonly property bool resting: battery.item ? battery.item.onBattery : false
-    readonly property bool still: desktop && (covered || locked || resting)
+    readonly property bool onBattery: battery.item ? battery.item.onBattery : false
+    readonly property double askedAt: Number(root.configuration.Istendi || 0)
+    property bool asked: false
+    readonly property bool resting: onBattery && !asked
+    function ask() {
+        asked = onBattery && Date.now() - askedAt < 60000;
+    }
+    onAskedAtChanged: ask()
+    onOnBatteryChanged: ask()
+    readonly property bool stopped: root.configuration.Durdu === true
+    readonly property bool still: desktop && (stopped || covered || locked || resting)
     onStillChanged: go()
 
     function go() {
@@ -86,5 +95,8 @@ WallpaperItem {
             left = tries;
         }
     }
-    Component.onCompleted: go()
+    Component.onCompleted: {
+        ask();
+        go();
+    }
 }

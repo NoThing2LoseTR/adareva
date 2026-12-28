@@ -1,7 +1,7 @@
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use super::widgets::{self, INSET, Pointer, WHITE, faint};
+use super::widgets::{self, INSET, Pointer, ink, faint};
 use crate::config::Config;
 use crate::i18n::tr;
 use crate::layout::RectF;
@@ -118,7 +118,7 @@ pub fn height(details: &Details) -> f32 {
 pub fn draw(p: &mut Painter, ptr: &Pointer, r: RectF, details: &Details, hits: &mut Vec<(RectF, ReportHit)>) {
     let (x, w) = (r.x + INSET, r.w - 2.0 * INSET);
     let label = TextStyle { size: 12.5, color: faint(0xA8), ..TextStyle::default() };
-    let words = TextStyle { size: 12.5, color: WHITE, ..TextStyle::default() };
+    let words = TextStyle { size: 12.5, color: ink(), ..TextStyle::default() };
     let mut y = r.y + TOP;
     for (what, said) in details {
         p.text(tr(what), RectF { x, y, w: WORDS_X - 10.0, h: 18.0 }, &label);

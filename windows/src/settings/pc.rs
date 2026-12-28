@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use windows::Win32::UI::Input::KeyboardAndMouse::{VIRTUAL_KEY, VK_DELETE, VK_END, VK_HOME, VK_LEFT, VK_RIGHT};
 
 use super::edit::toml_string;
-use super::widgets::{self, INSET, Pointer, R_CONTROL, WHITE, faint};
+use super::widgets::{self, INSET, Pointer, R_CONTROL, ink, faint};
 use crate::config::{OwnName, PcCfg};
 use crate::helpers::{self, Getting, Helper};
 use crate::i18n::{tr, trf};
@@ -357,7 +357,7 @@ pub fn found_height(seen: &Overview) -> f32 {
 pub fn draw_found(p: &mut Painter, ptr: &Pointer, r: RectF, seen: &Overview, hits: &mut Vec<(RectF, PcHit)>) {
     let (x, w) = (r.x + INSET, r.w - 2.0 * INSET);
     let label = TextStyle { size: 12.5, color: faint(0xA8), ..TextStyle::default() };
-    let words = TextStyle { size: 12.5, color: WHITE, ..TextStyle::default() };
+    let words = TextStyle { size: 12.5, color: ink(), ..TextStyle::default() };
     let mut y = r.y + BLOCK_TOP;
     for (what, said) in found(seen) {
         p.text(tr(what), RectF { x, y, w: WORDS_X - 10.0, h: 18.0 }, &label);
@@ -495,7 +495,7 @@ pub fn draw_names(p: &mut Painter, ptr: &Pointer, r: RectF, seen: &Overview, typ
 fn draw_thing(p: &mut Painter, ptr: &Pointer, r: RectF, t: &Thing, typing: Option<&Typing>, hits: &mut Vec<(RectF, PcHit)>) {
     let field = RectF { x: r.x + r.w - 2.0 * ARROW - 14.0 - NAME_W, w: NAME_W, ..r };
     let words = RectF { w: field.x - r.x - 16.0, ..r };
-    let (name, now) = (TextStyle { size: 13.0, color: if t.left_out { faint(0x80) } else { WHITE }, ..TextStyle::default() }, TextStyle { size: 11.5, color: faint(0x8C), ..TextStyle::default() });
+    let (name, now) = (TextStyle { size: 13.0, color: if t.left_out { faint(0x80) } else { ink() }, ..TextStyle::default() }, TextStyle { size: 11.5, color: faint(0x8C), ..TextStyle::default() });
     let what = if t.what.is_empty() || t.what == t.plain { t.plain.clone() } else { format!("{} · {}", t.plain, t.what) };
     let reads = match t.kind {
         ThingKind::Fan => trf("{} rpm", &[&t.now]),
@@ -526,7 +526,7 @@ pub fn draw_devices(p: &mut Painter, ptr: &Pointer, r: RectF, devices: &[Device]
     for d in devices.iter().rev() {
         let row = RectF { x, y, w, h: 28.0 };
         p.icon('\u{E8EA}', RectF { w: 18.0, ..row }, 14.0, faint(0xA8));
-        p.text(&d.name, RectF { x: x + 28.0, w: w * 0.55, ..row }, &TextStyle { size: 13.0, color: WHITE, ..TextStyle::default() });
+        p.text(&d.name, RectF { x: x + 28.0, w: w * 0.55, ..row }, &TextStyle { size: 13.0, color: ink(), ..TextStyle::default() });
         let since = chrono::DateTime::from_timestamp(d.since, 0).map(|t| t.with_timezone(&chrono::Local).date_naive());
         if let Some(day) = since {
             use chrono::Datelike;
@@ -570,11 +570,11 @@ pub fn draw_numbers(p: &mut Painter, ptr: &Pointer, r: RectF, seen: &Overview, c
 
 fn draw_field(p: &mut Painter, ptr: &Pointer, r: RectF, text: &str, hint: &str, typing: Option<&Typing>) {
     let inner = RectF { x: r.x + 10.0, w: r.w - 20.0, ..r };
-    let st = TextStyle { size: 13.0, color: WHITE, ..TextStyle::default() };
+    let st = TextStyle { size: 13.0, color: ink(), ..TextStyle::default() };
     let Some(t) = typing else {
         p.round_rect(r, R_CONTROL, widgets::lit(0x0F, ptr.look(r)));
         p.round_rect_stroke(r, R_CONTROL, 1.0, faint(0x18));
-        let (said, color) = if text.is_empty() { (hint, faint(0x70)) } else { (text, WHITE) };
+        let (said, color) = if text.is_empty() { (hint, faint(0x70)) } else { (text, ink()) };
         p.text(said, inner, &TextStyle { color, ..st });
         return;
     };
@@ -599,7 +599,7 @@ fn draw_field(p: &mut Painter, ptr: &Pointer, r: RectF, text: &str, hint: &str, 
         let w = width(p, now, &st) + 4.0;
         p.text(now, RectF { x: inner.x - shift, w: w.max(inner.w), ..inner }, &st);
     }
-    p.round_rect(RectF { x: inner.x - shift + caret, y: r.y + 8.0, w: 1.5, h: r.h - 16.0 }, 0.75, WHITE);
+    p.round_rect(RectF { x: inner.x - shift + caret, y: r.y + 8.0, w: 1.5, h: r.h - 16.0 }, 0.75, ink());
     p.pop_clip();
 }
 

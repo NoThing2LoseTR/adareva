@@ -3,7 +3,11 @@
 0 min	0 मिनट
 1 event	1 इवेंट
 1 item, {}	1 आइटम, {}
+1 year	1 साल
 1–4 h, depending on how full the disks are	1–4 घंटे, डिस्क कितनी भरी हैं इस पर निर्भर
+2 weeks	2 हफ़्ते
+2 years	2 साल
+3 months	3 महीने
 7 days	7 दिन
 A disk shared with Linux may be damaged while it is on	इसके चालू रहने पर Linux के साथ साझा डिस्क ख़राब हो सकती है
 A few GB	कुछ GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} इस PC
 Adareva {} is running	Adareva {} चल रहा है
 Adareva's controls on the island, or Windows' quick settings	आइलैंड पर Adareva के नियंत्रण या Windows की त्वरित सेटिंग्स
 Adareva's own dock	Adareva का अपना डॉक
+Adareva's own share of this PC, as in Task Manager	इस PC में Adareva का अपना हिस्सा, जैसा टास्क मैनेजर में दिखता है
 Add a reminder, e.g. Meeting 15:30	रिमाइंडर जोड़ें, जैसे मीटिंग 15:30
 Add a task, e.g. Pay rent friday	कार्य जोड़ें, जैसे किराया भरना 18:00
 Add a time, like 6pm or tomorrow	समय जोड़ें, जैसे 6pm या tomorrow
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
+Cut	काटें
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation को इसकी ज़रूरत है; पुनः प्रारंभ करना होगा
 DNS and icon caches	DNS और आइकन कैश
 Daily	रोज़ाना
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	हर ऐप की आवा�
 Each gives a code once that only this PC shows. All of them can only look.	हर डिवाइस एक बार वह कोड देता है जो केवल यह PC दिखाता है। सभी केवल देख सकते हैं।
 Earlier reports	पुरानी रिपोर्ट
 Empty	ख़ाली
+Empty Recycle Bin	रीसायकल बिन खाली करें
 Empty pill	खाली कैप्सूल
 End	समाप्त करें
 End task	कार्य समाप्त करें
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	हार्डवेयर-त्वर�
 Has stopped sending	भेजना बंद कर दिया
 Health report	स्थिति रिपोर्ट
 Heartbeat	धड़कन
+Heat warning	गर्मी की चेतावनी
 Heavy rain	भारी बारिश
 Hidden	छिपा हुआ
 Hidden (password). Click to copy it again.	छिपा है (पासवर्ड)। फिर से कॉपी करने के लिए क्लिक करें।
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	पकड़कर जहाँ चाह�
 Hold it down and drag	दबाए रखें और खींचें
 Hopping dots	उछलते बिंदु
 Hover	होवर
+How everything is done, step by step	सब कुछ कैसे करें, कदम दर कदम
 How fast the dock moves	डॉक कितनी तेज़ी से चलता है
 How large the app icons are	ऐप आइकन कितने बड़े हों
 How long the pointer rests before it opens	खुलने से पहले पॉइंटर कितनी देर रुके
@@ -401,6 +410,7 @@ IME mode	IME मोड
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	हाथ से लिखे IP और DNS भी हटते हैं; बाद में पुनः प्रारंभ करना होगा
 Icon size	आइकन का आकार
 Icon zoom	आइकन ज़ूम
+Icons by the clock	घड़ी के पास के आइकन
 Icons grow under the pointer	पॉइंटर के नीचे आइकन बड़े होते हैं
 Icons on a side dock	किनारे के डॉक पर आइकन
 If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK को त्रुटियाँ मिलें तो PC के अगले स्टार्ट पर ठीक होती हैं
@@ -461,6 +471,7 @@ Jobs: {} · {}	काम: {} · {}
 Just before that	ठीक उससे पहले
 Keep on the shelf	शेल्फ़ पर रखें
 Keep password copies	पासवर्ड की कॉपी रखें
+Keep screen time	स्क्रीन टाइम रखें
 Keep the apps you use most here	जो ऐप्स आप सबसे ज़्यादा इस्तेमाल करते हैं, उन्हें यहाँ रखें
 Keep what you copy	कॉपी की गई चीज़ें रखें
 Kept in the Files tab	फ़ाइलें टैब में रखा गया
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice वह फ़ाइल कन
 LibreOffice isn't there any more	LibreOffice अब मौजूद नहीं है
 LibreOffice took too long	LibreOffice ने बहुत समय लिया
 Light	हल्का
+Light under the pointer	पॉइंटर के नीचे रोशनी
 Limits	सीमाएँ
 Line on Show desktop	डेस्कटॉप दिखाएँ पर लाइन
 Line under the song	गाने के नीचे की रेखा
@@ -519,6 +531,7 @@ Memory	मेमोरी
 Memory integrity	मेमोरी अखंडता
 Memory speed	मेमोरी की गति
 Memory test	मेमोरी टेस्ट
+Memory: {} MB	मेमोरी: {} MB
 Menu delay	मेन्यू की देरी
 Menus without delay	बिना देरी के मेन्यू
 Microphone	माइक्रोफ़ोन
@@ -528,6 +541,7 @@ Microphone mute	माइक्रोफ़ोन म्यूट
 Microphone on the dock	डॉक पर माइक्रोफ़ोन
 Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender का पूरा स्कैन, लगी हुई USB डिस्क समेत
 Microsoft Store cache	Microsoft Store कैश
+Middle-click closes an app	मिडिल-क्लिक से ऐप बंद होता है
 Minimal	न्यूनतम
 Minutes before it starts	शुरू होने से पहले मिनट
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
@@ -535,6 +549,7 @@ Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
 Mono	मोनो
 Mono audio	मोनो ऑडियो
+Month	महीना
 Monthly maintenance	मासिक रखरखाव
 Monthly reminder	मासिक याद
 More Bluetooth settings	अधिक Bluetooth सेटिंग्स
@@ -580,6 +595,7 @@ Night light	रात्रि प्रकाश
 Night light can't be changed on this Windows build	इस Windows बिल्ड पर रात्रि प्रकाश नहीं बदला जा सकता
 No AI apps found on this PC.	इस पीसी पर कोई AI ऐप नहीं मिला।
 No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
+No app has an icon there now.	अभी वहाँ किसी ऐप का आइकन नहीं है।
 No app matches	कोई ऐप नहीं मिला
 No cookies to delete	हटाने के लिए कोई कुकी नहीं
 No dock here	यहाँ डॉक नहीं
@@ -643,13 +659,16 @@ Of the time on the small island	छोटे आइलैंड पर समय
 Of the words in the island, the dock and Settings	आइलैंड, डॉक और सेटिंग्स में दिखने वाले शब्दों की
 Off	बंद
 Off, with background recording	बंद, बैकग्राउंड रिकॉर्डिंग के साथ
+Off: it opens a new window, as on Windows' taskbar	बंद: Windows टास्कबार की तरह नई विंडो खुलती है
 Off: nothing is counted. It never leaves your PC.	टैब बंद होने पर स्क्रीन टाइम दर्ज नहीं होता। डेटा आपके PC पर ही रहता है।
+Off: switch Play on to see it	बंद है: देखने के लिए “चलाएँ” चालू करें
 Off: the Windows key still opens Start	बंद: Windows कुंजी से Start अब भी खुलता है
 Off: they wait for the charger, and the battery lasts longer	बंद: वीडियो चार्जर लगने तक रुके रहते हैं, और बैटरी ज़्यादा चलती है
 Office couldn't be started	Office प्रारंभ नहीं हो सका
 Office couldn't convert that file	Office वह फ़ाइल कन्वर्ट नहीं कर सका
 Office took too long	Office ने बहुत समय लिया
 Old update components	पुराने अपडेट घटक
+Older days go at the next start or the next day	इससे पुराने दिन अगली शुरुआत या अगले दिन हट जाते हैं
 On	चालू
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
@@ -692,6 +711,7 @@ Opens Windows' own pages	Windows के अपने पेज खोलता �
 Opens Windows' search	Windows खोज खोलता है
 Opens or closes the island from any app	किसी भी ऐप से आइलैंड को खोलता या बंद करता है
 Opens the Search tab from any app	किसी भी ऐप से खोज टैब खोलता है
+Opens with a click; drop files on it to delete them	एक क्लिक से खुलता है; फ़ाइलें हटाने के लिए उन्हें इस पर छोड़ें
 Optimisations for windowed games	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन
 Optimisations for windowed games on	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन चालू
 Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
@@ -702,14 +722,19 @@ Other screen	दूसरी स्क्रीन
 Other settings	अन्य सेटिंग
 Over USB	USB से
 Over Wi-Fi	Wi-Fi से
+Over its red limit ({} °C) for a minute	एक मिनट से लाल सीमा ({} °C) से ऊपर
 PC screen only	केवल PC स्क्रीन
 Paired	युग्मित
 Partly cloudy	आंशिक बादल
 Passwords, history and open tabs stay; a browser that is open is skipped	पासवर्ड, इतिहास और खुले टैब रहते हैं; खुला ब्राउज़र छोड़ दिया जाता है
+Paste	पेस्ट करें
 Paste link	लिंक पेस्ट करें
 Paste on click	क्लिक पर पेस्ट करें
 Pause notch	नॉच रोकें
 Paused	रुका हुआ
+Paused: a program is fullscreen	रुका है: एक प्रोग्राम पूरी स्क्रीन पर है
+Paused: a window is in front of it	रुका है: इसके आगे एक विंडो है
+Paused: the PC is on its battery	रुका है: PC बैटरी पर चल रहा है
 Performance settings	प्रदर्शन सेटिंग
 Permission wasn't given	अनुमति नहीं दी गई
 Permission wasn't given; nothing was done.	अनुमति नहीं मिली; कुछ नहीं किया गया।
@@ -748,6 +773,8 @@ Printers and scanners	प्रिंटर और स्कैनर
 Privacy and security	गोपनीयता और सुरक्षा
 Processor	प्रोसेसर
 Processor, at most	प्रोसेसर, अधिकतम
+Processor: {} now, {} on average	प्रोसेसर: अभी {}, औसतन {}
+Processor: {} on average	प्रोसेसर: औसतन {}
 Program updates	प्रोग्राम अपडेट
 Programs and Features	प्रोग्राम और सुविधाएँ
 Programs and scripts	प्रोग्राम और स्क्रिप्ट
@@ -811,6 +838,7 @@ Right-click the island, then Settings	आइलैंड पर राइट-क
 Rose	गुलाबी
 Runs, but sends nothing	चल रहा है, पर कुछ नहीं भेजता
 Same as Windows	Windows के समान
+Same as before	पहले जितना
 Save your open files, or call it off below.	अपनी खुली फ़ाइलें सहेजें, या नीचे रद्द करें।
 Save your open files, or call it off.	अपनी खुली फ़ाइलें सहेजें, या रद्द करें।
 Saved as {}	{} के रूप में सहेजा गया
@@ -839,6 +867,7 @@ Search the web for “{}”	वेब पर “{}” खोजें
 Second screen only	केवल दूसरी स्क्रीन
 Secured	सुरक्षित
 See what others reported	देखें औरों ने क्या बताया
+Select all	सभी चुनें
 Sends its readings	अपनी रीडिंग भेज रहा है
 Sensor screen	सेंसर स्क्रीन
 Set HWiNFO up	HWiNFO सेट करें
@@ -954,6 +983,7 @@ That kind of file can't be converted	इस प्रकार की फ़ा�
 That link gives a web page, not a calendar: copy the secret (iCal) address.	वह लिंक कैलेंडर नहीं, वेब पेज देता है: गुप्त (iCal) पता कॉपी करें।
 That picture couldn't be written	वह चित्र लिखा नहीं जा सका
 That time is over	वह समय बीत चुका है
+The AI apps on this PC are all in the AI tab.	इस पीसी के सभी AI ऐप पहले से AI टैब में हैं।
 The PC restarts in {}	PC {} में पुनः प्रारंभ होगा
 The PC shuts down in {}	PC {} में बंद होगा
 The PC went off, or the maintenance was ended from outside.	PC बंद हो गया, या रखरखाव बाहर से रोका गया।
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	फ़ाइल नही�
 The first time, the converter is downloaded once: {} MB	पहली बार कन्वर्टर एक बार डाउनलोड होता है: {} MB
 The fix didn't start	सुधार शुरू नहीं हुआ
 The form opens with this and the program's latest records.	फ़ॉर्म इसके और प्रोग्राम के नवीनतम रिकॉर्ड के साथ खुलता है।
+The graphics card is very hot: {} °C	ग्राफ़िक्स कार्ड बहुत गर्म है: {} °C
 The island	आइलैंड
 The island changes at once	आइलैंड तुरंत बदल जाता है
 The island in fullscreen	फ़ुल स्क्रीन में आइलैंड
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	भाष�
 The large island that opens under the pointer. It opens as you move this, to show what changes.	बड़ा आइलैंड, जो पॉइंटर के नीचे खुलता है। इसे खिसकाते ही वह खुलता है, ताकि बदलाव दिखे।
 The last full scan was broken off	पिछला पूरा स्कैन बीच में रुक गया
 The last ones show here	हाल के स्क्रीनशॉट यहाँ दिखेंगे
+The light square behind the icon you point at	जिस आइकन पर पॉइंटर है उसके पीछे का हल्का चौकोर
 The link didn't answer: check the internet connection, or copy it again.	लिंक ने जवाब नहीं दिया: इंटरनेट कनेक्शन जाँचें या इसे फिर से कॉपी करें।
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	रखरखाव शुरू नहीं हो सका (कोड {})। हो सकता है इस PC पर PowerShell अवरुद्ध हो।
 The maintenance didn't start	रखरखाव शुरू नहीं हुआ
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	पैनल बिना कोड टा
 The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	स्क्रीन के ऊपर की पिल। इस पर पॉइंट करें: संगीत, कैलेंडर, नोट्स, खोज और बहुत कुछ।
 The previous Windows (Windows.old)	पिछला Windows (Windows.old)
+The processor is very hot: {} °C	प्रोसेसर बहुत गर्म है: {} °C
 The processor stays at its quickest; uses a little more electricity	प्रोसेसर हमेशा सबसे तेज़ रहता है; थोड़ी ज़्यादा बिजली लेता है
 The same move of the mouse always goes the same distance	माउस की एक जैसी हरकत हमेशा एक जितनी दूरी तय करती है
 The saving one	किफ़ायती वाला
@@ -1046,6 +1079,7 @@ This is the newest	यह नवीनतम है
 This needs Microsoft Office or LibreOffice	इसके लिए Microsoft Office या LibreOffice चाहिए
 This replaces your settings, notes, tasks and reminders.	यह आपकी सेटिंग्स, नोट्स, कार्य और रिमाइंडर को बदल देगा।
 Thunderstorm	आँधी-तूफ़ान
+Ticked ones stay on the dock, the others go under ^	चुने हुए डॉक पर रहते हैं, बाकी ^ के नीचे जाते हैं
 Time for a full maintenance	पूरे रखरखाव का समय
 Time for the monthly maintenance	मासिक रखरखाव का समय
 Time's up	समय समाप्त
@@ -1068,6 +1102,7 @@ Try again	फिर से प्रयास करें
 Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
 Turn auto-hide off	स्वतः छिपाना बंद करें
 Turn auto-hide on	स्वतः छिपाना चालू करें
+Turn on Adareva's taskbar to choose them here.	इन्हें यहाँ चुनने के लिए Adareva का टास्कबार चालू करें।
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turns update services back on that were turned off, and sets the clock	बंद की गई अपडेट सेवाएँ फिर चालू करता है और घड़ी मिलाता है
 Type your town to see it here	यहाँ देखने के लिए अपना शहर लिखें
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	डिस्क किससे भरी ह
 What goes along	साथ क्या जाता है
 What goes back	क्या वापस होगा
 What is in it is deleted for good	इसमें जो है हमेशा के लिए हट जाता है
+What it takes	यह कितना लेता है
 What the closed island shows	बंद आइलैंड क्या दिखाता है
 What will be done is written under each. Windows asks for an administrator's permission once.	क्या होगा, हर एक के नीचे लिखा है। Windows एक बार एडमिनिस्ट्रेटर की अनुमति माँगता है।
 What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	जब कोई नेटवर्क �
 When nothing is playing	जब कुछ नहीं चल रहा हो
 When several apps have music, the island shows this one	कई ऐप में संगीत चलने पर आइलैंड में चुना हुआ प्लेयर दिखता है
 When the dock hides	डॉक कब छिपे
+When the processor or the graphics card stays over its red limit for a minute	जब प्रोसेसर या ग्राफ़िक्स कार्ड एक मिनट तक अपनी लाल सीमा से ऊपर रहे
 Where Adareva goes	Adareva कहाँ इंस्टॉल हो
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	जहाँ पट्टियाँ भर जाती हैं और रोशनी बदलती है। स्लेटी संख्याएँ अपने आप मिलीं और ख़ाली होने पर वही रहती हैं। पावर सप्लाई की संख्या कोई प्रोग्राम नहीं पढ़ सकता: वह उसके लेबल पर है।
 Where the island is. On every screen, it opens on the one you point at.	आइलैंड कहाँ रहे। हर स्क्रीन पर, यह उसी पर खुलता है जिस पर आप पॉइंट करते हैं।
@@ -1227,6 +1264,7 @@ Working on it…	काम चल रहा है…
 Write something down…	कुछ लिखें…
 Write the report	रिपोर्ट लिखें
 W{}	सप्ताह {}
+Year	साल
 Yellow light from	पीली रोशनी यहाँ से
 Yes, restart now	हाँ, अभी पुनः प्रारंभ करें
 Yesterday	बीता कल
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO से {} मान आ रहे हैं, Adareva ने चुने हैं। यह Windows के साथ खुद खुलता है।
 {} videos	{} वीडियो
 {} — {} windows	{} — {} विंडो
+{}% less	{}% कम
+{}% more	{}% ज़्यादा
 {}, and 1–4 h for the virus scan	{}, और वायरस स्कैन के लिए 1–4 घंटे
 {}, feels like {}	{}, महसूस होता है {}
 {}: Settings › Data & about	{}: सेटिंग्स › डेटा और परिचय

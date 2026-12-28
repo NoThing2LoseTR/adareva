@@ -3,7 +3,11 @@
 0 min	0 Min.
 1 event	1 Termin
 1 item, {}	1 Element, {}
+1 year	1 Jahr
 1–4 h, depending on how full the disks are	1–4 Std., je nachdem, wie voll die Laufwerke sind
+2 weeks	2 Wochen
+2 years	2 Jahre
+3 months	3 Monate
 7 days	7 Tage
 A disk shared with Linux may be damaged while it is on	Ist er an, kann ein mit Linux geteiltes Laufwerk beschädigt werden
 A few GB	Ein paar GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} lief hier
 Adareva {} is running	Adareva {} wird ausgeführt
 Adareva's controls on the island, or Windows' quick settings	Adareva-Steuerelemente in der Insel oder die Schnelleinstellungen von Windows
 Adareva's own dock	Das eigene Dock von Adareva
+Adareva's own share of this PC, as in Task Manager	Adarevas eigener Anteil an diesem PC, wie im Task-Manager
 Add a reminder, e.g. Meeting 15:30	Erinnerung hinzufügen, z. B. Besprechung 15:30
 Add a task, e.g. Pay rent friday	Aufgabe hinzufügen, z. B. Miete zahlen 18:00
 Add a time, like 6pm or tomorrow	Uhrzeit angeben, z. B. 18:00 oder „tomorrow“
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Strg+Druck
 Ctrl+Shift+S	Strg+Umschalt+S
 Ctrl+Shift+Space	Strg+Umschalt+Leertaste
 Ctrl+Space	Strg+Leertaste
+Cut	Ausschneiden
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation braucht sie; erfordert einen Neustart
 DNS and icon caches	DNS- und Symbolcache
 Daily	Täglich
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	Die Lautstärke jeder App steht
 Each gives a code once that only this PC shows. All of them can only look.	Jedes gibt einmal einen Code ein, den nur dieser PC zeigt. Alle können nur zusehen.
 Earlier reports	Frühere Berichte
 Empty	Leer
+Empty Recycle Bin	Papierkorb leeren
 Empty pill	Leere Pille
 End	Beenden
 End task	Task beenden
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	Hardwarebeschleunigte GPU-Planung an
 Has stopped sending	Sendet nicht mehr
 Health report	Zustandsbericht
 Heartbeat	Herzschlag
+Heat warning	Hitzewarnung
 Heavy rain	Starkregen
 Hidden	Ausgeblendet
 Hidden (password). Click to copy it again.	Ausgeblendet (Kennwort). Zum erneuten Kopieren klicken.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	Festhalten und dorthin ziehen, wo Sie sie 
 Hold it down and drag	Gedrückt halten und ziehen
 Hopping dots	Hüpfende Punkte
 Hover	Darüberfahren
+How everything is done, step by step	Wie alles geht, Schritt für Schritt
 How fast the dock moves	Wie schnell sich das Dock bewegt
 How large the app icons are	Größe der App-Symbole
 How long the pointer rests before it opens	Verweildauer des Zeigers vor dem Öffnen
@@ -401,6 +410,7 @@ IME mode	IME-Modus
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	Von Hand eingetragene IP und DNS werden auch gelöscht; danach ist ein Neustart nötig
 Icon size	Symbolgröße
 Icon zoom	Symbolzoom
+Icons by the clock	Symbole neben der Uhr
 Icons grow under the pointer	Symbole vergrößern sich unter dem Zeiger
 Icons on a side dock	Symbole an der Seite des Docks
 If CHKDSK finds errors, they are repaired when the PC starts next	Findet CHKDSK Fehler, werden sie beim nächsten Start des PCs behoben
@@ -461,6 +471,7 @@ Jobs: {} · {}	Aufgaben: {} · {}
 Just before that	Kurz davor
 Keep on the shelf	In der Ablage behalten
 Keep password copies	Kopierte Kennwörter behalten
+Keep screen time	Bildschirmzeit behalten
 Keep the apps you use most here	Legen Sie hier Ihre meistgenutzten Apps ab
 Keep what you copy	Kopiertes behalten
 Kept in the Files tab	Im Tab „Dateien“ gespeichert
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice konnte die Datei nicht konver
 LibreOffice isn't there any more	LibreOffice ist nicht mehr vorhanden
 LibreOffice took too long	LibreOffice hat zu lange gebraucht
 Light	Hell
+Light under the pointer	Licht unter dem Zeiger
 Limits	Grenzen
 Line on Show desktop	Linie bei Desktop anzeigen
 Line under the song	Linie unter dem Titel
@@ -519,6 +531,7 @@ Memory	Speicher
 Memory integrity	Speicherintegrität
 Memory speed	Speichertakt
 Memory test	Speichertest
+Memory: {} MB	Arbeitsspeicher: {} MB
 Menu delay	Menüverzögerung
 Menus without delay	Menüs ohne Verzögerung
 Microphone	Mikrofon
@@ -528,6 +541,7 @@ Microphone mute	Mikrofon stumm
 Microphone on the dock	Mikrofon im Dock
 Microsoft Defender's full scan, with the USB disks that are plugged in	Vollständige Überprüfung mit Microsoft Defender, auch angeschlossene USB-Laufwerke
 Microsoft Store cache	Cache des Microsoft Store
+Middle-click closes an app	Mittelklick schließt eine App
 Minimal	Minimal
 Minutes before it starts	Minuten bis zum Start
 Mirror Windows notifications in the island	Windows-Benachrichtigungen in der Insel spiegeln
@@ -535,6 +549,7 @@ Mobile hotspot	Mobiler Hotspot
 Mobile hotspot isn't available on this connection	Mobiler Hotspot ist bei dieser Verbindung nicht verfügbar
 Mono	Grau
 Mono audio	Monoaudio
+Month	Monat
 Monthly maintenance	Monatliche Wartung
 Monthly reminder	Monatliche Erinnerung
 More Bluetooth settings	Weitere Bluetooth-Einstellungen
@@ -580,6 +595,7 @@ Night light	Nachtmodus
 Night light can't be changed on this Windows build	Nachtmodus kann in diesem Windows-Build nicht geändert werden
 No AI apps found on this PC.	Keine KI-Apps auf diesem PC gefunden.
 No Wi-Fi adapter	Kein WLAN-Adapter
+No app has an icon there now.	Im Moment hat dort keine App ein Symbol.
 No app matches	Keine App passt
 No cookies to delete	Keine Cookies zu löschen
 No dock here	Hier kein Dock
@@ -643,13 +659,16 @@ Of the time on the small island	Der Uhrzeit auf der kleinen Insel
 Of the words in the island, the dock and Settings	Der Texte in Insel, Dock und Einstellungen
 Off	Aus
 Off, with background recording	Aus, mit Hintergrundaufnahme
+Off: it opens a new window, as on Windows' taskbar	Aus: Er öffnet ein neues Fenster, wie in der Windows-Taskleiste
 Off: nothing is counted. It never leaves your PC.	Bei ausgeschaltetem Tab wird keine Bildschirmzeit erfasst. Die Daten bleiben auf Ihrem PC.
+Off: switch Play on to see it	Aus: „Abspielen“ einschalten, um es zu sehen
 Off: the Windows key still opens Start	Aus: Die Windows-Taste öffnet Start weiterhin
 Off: they wait for the charger, and the battery lasts longer	Aus: Sie warten auf das Ladegerät, und der Akku hält länger
 Office couldn't be started	Office konnte nicht gestartet werden
 Office couldn't convert that file	Office konnte die Datei nicht konvertieren
 Office took too long	Office hat zu lange gebraucht
 Old update components	Alte Update-Komponenten
+Older days go at the next start or the next day	Älteres wird beim nächsten Start oder Tag gelöscht
 On	Ein
 On the closed island, between the cover and the bars	Auf der geschlossenen Insel, zwischen Cover und Balken
 On the island, 10 minutes before each one starts	In der Insel, 10 Minuten vor Beginn
@@ -692,6 +711,7 @@ Opens Windows' own pages	Öffnet die Seiten von Windows
 Opens Windows' search	Öffnet die Windows-Suche
 Opens or closes the island from any app	Öffnet oder schließt die Insel aus jeder beliebigen App
 Opens the Search tab from any app	Öffnet den Tab „Suche“ aus jeder App
+Opens with a click; drop files on it to delete them	Öffnet sich mit einem Klick; Dateien zum Löschen darauf ziehen
 Optimisations for windowed games	Optimierungen für Spiele im Fenster
 Optimisations for windowed games on	Optimierungen für Spiele im Fenster an
 Or copy a website's link or a program's path, then press Paste link.	Oder kopieren Sie den Link einer Website oder den Pfad eines Programms und klicken Sie dann auf „Link einfügen“.
@@ -702,14 +722,19 @@ Other screen	Anderer Bildschirm
 Other settings	Weitere Einstellungen
 Over USB	Über USB
 Over Wi-Fi	Über WLAN
+Over its red limit ({} °C) for a minute	Seit einer Minute über der roten Grenze ({} °C)
 PC screen only	Nur PC-Bildschirm
 Paired	Gekoppelt
 Partly cloudy	Teilweise bewölkt
 Passwords, history and open tabs stay; a browser that is open is skipped	Passwörter, Verlauf und offene Tabs bleiben; ein offener Browser wird übersprungen
+Paste	Einfügen
 Paste link	Link einfügen
 Paste on click	Beim Klicken einfügen
 Pause notch	Notch pausieren
 Paused	Pausiert
+Paused: a program is fullscreen	Pausiert: Ein Programm läuft im Vollbild
+Paused: a window is in front of it	Pausiert: Ein Fenster ist davor
+Paused: the PC is on its battery	Pausiert: Der PC läuft mit Akku
 Performance settings	Leistungseinstellungen
 Permission wasn't given	Keine Erlaubnis erteilt
 Permission wasn't given; nothing was done.	Die Erlaubnis wurde nicht erteilt; es wurde nichts getan.
@@ -748,6 +773,8 @@ Printers and scanners	Drucker und Scanner
 Privacy and security	Datenschutz und Sicherheit
 Processor	Prozessor
 Processor, at most	Prozessor, höchstens
+Processor: {} now, {} on average	Prozessor: jetzt {}, im Schnitt {}
+Processor: {} on average	Prozessor: im Schnitt {}
 Program updates	Programmupdates
 Programs and Features	Programme und Features
 Programs and scripts	Programme und Skripte
@@ -811,6 +838,7 @@ Right-click the island, then Settings	Rechtsklick auf die Insel, dann Einstellun
 Rose	Rosé
 Runs, but sends nothing	Läuft, sendet aber nichts
 Same as Windows	Wie Windows
+Same as before	Wie zuvor
 Save your open files, or call it off below.	Speichern Sie Ihre offenen Dateien, oder brechen Sie unten ab.
 Save your open files, or call it off.	Speichern Sie Ihre offenen Dateien, oder brechen Sie ab.
 Saved as {}	Gespeichert als {}
@@ -839,6 +867,7 @@ Search the web for “{}”	Im Web nach „{}“ suchen
 Second screen only	Nur zweiter Bildschirm
 Secured	Gesichert
 See what others reported	Was andere gemeldet haben
+Select all	Alles auswählen
 Sends its readings	Sendet seine Messwerte
 Sensor screen	Sensoranzeige
 Set HWiNFO up	HWiNFO einrichten
@@ -954,6 +983,7 @@ That kind of file can't be converted	Dieser Dateityp kann nicht konvertiert werd
 That link gives a web page, not a calendar: copy the secret (iCal) address.	Dieser Link führt zu einer Webseite, nicht zu einem Kalender: Kopieren Sie die geheime (iCal-)Adresse.
 That picture couldn't be written	Das Bild konnte nicht geschrieben werden
 That time is over	Diese Zeit ist vorbei
+The AI apps on this PC are all in the AI tab.	Alle KI-Apps auf diesem PC sind schon im KI-Tab.
 The PC restarts in {}	Der PC startet in {} neu
 The PC shuts down in {}	Der PC fährt in {} herunter
 The PC went off, or the maintenance was ended from outside.	Der PC ging aus, oder die Wartung wurde von außen beendet.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	Die Datei konnte nicht ge�
 The first time, the converter is downloaded once: {} MB	Beim ersten Mal wird der Konverter einmalig geladen: {} MB
 The fix didn't start	Die Korrektur ist nicht gestartet
 The form opens with this and the program's latest records.	Das Formular öffnet sich damit und mit den letzten Aufzeichnungen des Programms.
+The graphics card is very hot: {} °C	Die Grafikkarte ist sehr heiß: {} °C
 The island	Die Insel
 The island changes at once	Die Insel ändert sich sofort
 The island in fullscreen	Die Insel im Vollbild
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	Sprache, Te
 The large island that opens under the pointer. It opens as you move this, to show what changes.	Die große Insel, die sich unter dem Zeiger öffnet. Sie öffnet sich beim Verschieben und zeigt, was sich ändert.
 The last full scan was broken off	Die letzte vollständige Überprüfung wurde abgebrochen
 The last ones show here	Hier erscheinen Ihre letzten Screenshots
+The light square behind the icon you point at	Das helle Quadrat hinter dem Symbol, auf das du zeigst
 The link didn't answer: check the internet connection, or copy it again.	Der Link antwortet nicht: Prüfen Sie die Internetverbindung oder kopieren Sie ihn erneut.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	Die Wartung konnte nicht starten (Code {}). Vielleicht ist PowerShell auf diesem PC gesperrt.
 The maintenance didn't start	Die Wartung ist nicht gestartet
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	Das Panel öffnet sich, ohne dass ein Code
 The picture service didn't answer	Der Bilderdienst antwortet nicht
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Die Pille oben am Bildschirm. Zeigen Sie darauf: Musik, Kalender, Notizen, Suche und mehr.
 The previous Windows (Windows.old)	Das vorige Windows (Windows.old)
+The processor is very hot: {} °C	Der Prozessor ist sehr heiß: {} °C
 The processor stays at its quickest; uses a little more electricity	Der Prozessor bleibt auf dem schnellsten Stand; braucht etwas mehr Strom
 The same move of the mouse always goes the same distance	Dieselbe Mausbewegung legt immer dieselbe Strecke zurück
 The saving one	Die sparsame
@@ -1046,6 +1079,7 @@ This is the newest	Das ist die neueste Version
 This needs Microsoft Office or LibreOffice	Dafür ist Microsoft Office oder LibreOffice nötig
 This replaces your settings, notes, tasks and reminders.	Das ersetzt deine Einstellungen, Notizen, Aufgaben und Erinnerungen.
 Thunderstorm	Gewitter
+Ticked ones stay on the dock, the others go under ^	Markierte bleiben im Dock, die anderen kommen unter ^
 Time for a full maintenance	Zeit für eine vollständige Wartung
 Time for the monthly maintenance	Zeit für die monatliche Wartung
 Time's up	Zeit abgelaufen
@@ -1068,6 +1102,7 @@ Try again	Erneut versuchen
 Try another word, or another tab	Anderes Wort oder anderen Tab versuchen
 Turn auto-hide off	Automatisch ausblenden aus
 Turn auto-hide on	Automatisch ausblenden ein
+Turn on Adareva's taskbar to choose them here.	Schalte die Taskleiste von Adareva ein, um sie hier auszuwählen.
 Turn on location for desktop apps to see networks	Aktivieren Sie den Standort für Desktop-Apps, um Netzwerke zu sehen
 Turns update services back on that were turned off, and sets the clock	Schaltet abgeschaltete Updatedienste wieder ein und stellt die Uhr
 Type your town to see it here	Geben Sie Ihren Ort ein, um ihn hier zu sehen
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	Was das Laufwerk füllt, Speicheroptimierung
 What goes along	Was mitgeht
 What goes back	Was zurückgesetzt wird
 What is in it is deleted for good	Sein Inhalt wird endgültig gelöscht
+What it takes	Was es braucht
 What the closed island shows	Was die geschlossene Insel zeigt
 What will be done is written under each. Windows asks for an administrator's permission once.	Was geschieht, steht unter jeder Aufgabe. Windows fragt einmal nach der Erlaubnis eines Administrators.
 What you copy, kept for later	Was Sie kopieren, für später aufbewahrt
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	Wenn ein Netzwerk verbunden oder getrennt
 When nothing is playing	Wenn nichts läuft
 When several apps have music, the island shows this one	Wenn mehrere Apps Musik abspielen, zeigt die Insel diesen Player an
 When the dock hides	Wann sich das Dock ausblendet
+When the processor or the graphics card stays over its red limit for a minute	Wenn Prozessor oder Grafikkarte eine Minute lang über der roten Grenze bleiben
 Where Adareva goes	Installationsordner für Adareva
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Wo die Balken voll sind und das Licht wechselt. Graue Zahlen wurden selbst gefunden und gelten, solange ein Feld leer ist. Die des Netzteils kann kein Programm lesen: Sie steht auf seinem Etikett.
 Where the island is. On every screen, it opens on the one you point at.	Wo die Insel ist. Auf allen Bildschirmen öffnet sie sich dort, wohin Sie zeigen.
@@ -1227,6 +1264,7 @@ Working on it…	Wird ausgeführt…
 Write something down…	Etwas notieren…
 Write the report	Bericht schreiben
 W{}	KW {}
+Year	Jahr
 Yellow light from	Gelbes Licht ab
 Yes, restart now	Ja, jetzt neu starten
 Yesterday	Gestern
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget konnte 
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} Werte kommen von HWiNFO, von Adareva ausgewählt. Es startet von selbst mit Windows.
 {} videos	{} Videos
 {} — {} windows	{} — {} Fenster
+{}% less	{} % weniger
+{}% more	{} % mehr
 {}, and 1–4 h for the virus scan	{}, und 1–4 Std. für den Virenscan
 {}, feels like {}	{}, gefühlt {}
 {}: Settings › Data & about	{}: Einstellungen › Daten & Info

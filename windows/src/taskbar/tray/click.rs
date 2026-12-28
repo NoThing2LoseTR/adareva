@@ -42,6 +42,9 @@ pub fn callback_messages(version: u32, click: TrayClick, uid: u32, x: i16, y: i1
 }
 
 pub fn post_click(icon: &Icon, click: TrayClick, anchor: (i32, i32)) -> bool {
+    if icon.hwnd == 0 {
+        return true;
+    }
     let hwnd = HWND(wide_handle(icon.hwnd) as *mut _);
     if !unsafe { IsWindow(Some(hwnd)) }.as_bool() {
         return false;
@@ -104,5 +107,21 @@ mod tests {
     fn a_pointer_left_of_the_main_screen_keeps_its_sign() {
         let (wp, _) = callback_messages(4, TrayClick::Hover, 1, -5, 7)[0];
         assert_eq!(((wp & 0xFFFF) as u16 as i16, (wp >> 16) as u16 as i16), (-5, 7));
+    }
+
+    #[test]
+    fn guid_adopted_icon_without_hwnd_is_not_treated_as_dead() {
+        let icon = Icon {
+            id: super::super::parse::TrayId::Guid(1),
+            hwnd: 0,
+            uid: 0,
+            callback: 0,
+            icon: None,
+            tip: String::new(),
+            hidden: false,
+            version: VERSION_3,
+            exe: String::new(),
+        };
+        assert!(post_click(&icon, TrayClick::Left, (0, 0)));
     }
 }

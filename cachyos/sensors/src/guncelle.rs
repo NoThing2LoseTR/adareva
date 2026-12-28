@@ -20,6 +20,10 @@ fn feed() -> Option<String> {
     std::env::var("ADAREVA_FEED").ok().or_else(|| brand::FEED.map(str::to_string))
 }
 
+fn page_to_read(page: &str, turkish: bool) -> String {
+    if turkish || page.is_empty() { page.to_string() } else { format!("{page}/blob/main/README.en.md") }
+}
+
 pub fn page() -> String {
     std::env::var("ADAREVA_PAGE").unwrap_or_else(|_| brand::PAGE.to_string())
 }
@@ -314,7 +318,7 @@ pub fn json() -> Value {
         Stage::Trouble(w) => ("olmadi", 0.0, w.clone()),
     };
     json!({
-        "var": feed().is_some(), "surum": env!("ADAREVA_VERSION"), "sayfa": page(),
+        "var": feed().is_some(), "surum": env!("ADAREVA_VERSION"), "sayfa": page(), "oku": page_to_read(&page(), dil::turkish()),
         "durum": stage, "pay": part, "neden": why,
         "yeni": now.offer.map(|o| json!({"surum": o.version, "notlar": o.notes, "calismadi": std::fs::read_to_string(failed_file()).is_ok_and(|v| v.trim() == o.version)})),
         "kendisi": c.updates,
@@ -350,6 +354,13 @@ mod tests {
 
     fn find(release: Value, now: &str) -> Result<Option<String>, String> {
         read(&json!({"windows": null, "cachyos": release}), now, PAGE).map(|o| o.map(|o| o.version))
+    }
+
+    #[test]
+    fn who_reads_no_turkish_gets_the_english_page() {
+        assert_eq!(page_to_read(PAGE, true), PAGE);
+        assert_eq!(page_to_read(PAGE, false), format!("{PAGE}/blob/main/README.en.md"));
+        assert_eq!(page_to_read("", false), "");
     }
 
     #[test]

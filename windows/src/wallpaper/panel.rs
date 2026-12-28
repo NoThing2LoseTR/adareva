@@ -330,13 +330,16 @@ impl WallPanel {
             p.round_rect(c, 9.0, SHADE);
             p.icon(g, c, 9.5, WHITE);
         }
-        if has && card.progress.is_none() {
+        if has && (card.raw || card.progress.is_none()) {
             let x = RectF { x: r.x + 7.0, y: r.y + 7.0, w: 18.0, h: 18.0 };
             p.round_rect(x, 9.0, SHADE);
             p.icon(GLYPH_REMOVE, x, 8.5, WHITE);
             hits.push(HitRegion { rect: x.inset(-4.0), action: Action::Wall(WallAction::RemoveVideo(card.screen.clone())), drag: false });
         }
-        if let Some(done) = card.progress {
+        let ready = card.progress.filter(|_| card.raw);
+        if let Some(done) = ready {
+            p.progress(RectF { x: r.x + 8.0, y: r.y + r.h - 4.0, w: (r.w - 16.0).max(1.0), h: 2.0 }, done, theme.accent);
+        } else if let Some(done) = card.progress {
             p.round_rect(r, RADIUS, SHADE);
             let pct = (done * 100.0).round() as u32;
             p.text(&trf("Getting it ready… {}%", &[&pct]), RectF { y: r.y + r.h / 2.0 - 18.0, h: 20.0, ..r }, &TextStyle { size: 12.0, ..small });
@@ -355,6 +358,18 @@ impl WallPanel {
         let mut info = format!("{} × {}", card.size.0, card.size.1);
         if let Some((before, after)) = card.shrunk.filter(|(b, a)| a < b) {
             info = format!("{info} · {} → {}", size_text(before), size_text(after));
+        }
+        if let Some(done) = ready {
+            info = trf("Getting it ready… {}%", &[&((done * 100.0).round() as u32)]);
+        }
+        let still = match card.state {
+            _ if !has || card.trouble.is_some() => None,
+            _ if !on => Some(tr("Off: switch Play on to see it")),
+            Some(State::Paused(why)) => why.text(),
+            _ => None,
+        };
+        if let Some(why) = still {
+            info = why.into();
         }
         let color = if card.trouble.is_some() { WARN } else { theme.subtext };
         p.text(&info, line(r.y + r.h + 21.0, 15.0), &TextStyle { size: 11.0, color, align: Align::Left, ..TextStyle::default() });
@@ -517,9 +532,7 @@ impl Panel for WallPanel {
                     return false;
                 }
                 self.trouble = None;
-                if video::is_on() && video::has_films() {
-                    video::set_on(false);
-                }
+                video::make_way();
                 if let Some(now) = self.changes.click(pick) {
                     choose(ctx.tx.clone(), now, self.size);
                 }
@@ -695,6 +708,25 @@ mod tests {
             w.video_thumbs.insert("a".into(), look);
             w.draw(p, area, hits);
         });
+    }
+
+    #[test]
+    #[ignore = "pictures to look at"]
+    fn picture_wallpaper_video_words() {
+        use crate::ui::painter::shot;
+        shot::speak();
+        let states = [("making", Some(0.42), None, true), ("covered", None, Some(video::Why::Covered), true), ("battery", None, Some(video::Why::Battery), true), ("full", None, Some(video::Why::Fullscreen), true), ("off", None, None, false)];
+        for (name, making, why, on) in states {
+            video::pretend(crate::i18n::samples::made_up("Lake.mp4"));
+            video::pretend_still(making, why, on);
+            let mut w = WallPanel::new();
+            w.videos = true;
+            shot::tab_as(&format!("video-{name}"), PanelId::Wallpapers, |p, area, hits| {
+                let look = shot::landscape(p, 640, 360, 2);
+                w.video_thumbs.insert("a".into(), look);
+                w.draw(p, area, hits);
+            });
+        }
     }
 
     #[test]

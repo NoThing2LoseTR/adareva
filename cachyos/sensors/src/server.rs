@@ -361,8 +361,13 @@ fn serve_panel(mut stream: TcpStream, peer: IpAddr) -> io::Result<()> {
             let bye = crate::usb::resting();
             if !is_here(peer) {
                 page_asks(peer, bye);
-            } else if first.contains("?dokun=1 ") {
-                crate::usb::tap_wanted();
+            } else {
+                if head.agent.contains("Android") {
+                    crate::usb::page_on_cable(!first.contains("?gizli=1 "));
+                }
+                if first.contains("?dokun=1 ") {
+                    crate::usb::tap_wanted();
+                }
             }
             answer(&mut stream, "200 OK", "application/json; charset=utf-8", if bye { "X-Adareva-Bye: 1\r\n" } else { "" }, crate::snapshot_json().as_bytes())
         }

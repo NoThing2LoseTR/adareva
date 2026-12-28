@@ -3,7 +3,11 @@
 0 min
 1 event
 1 item, {}
+1 year
 1–4 h, depending on how full the disks are
+2 weeks
+2 years
+3 months
 7 days
 A disk shared with Linux may be damaged while it is on
 A few GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.
 Adareva {} is running
 Adareva's controls on the island, or Windows' quick settings
 Adareva's own dock
+Adareva's own share of this PC, as in Task Manager
 Add a reminder, e.g. Meeting 15:30
 Add a task, e.g. Pay rent friday
 Add a time, like 6pm or tomorrow
@@ -211,6 +216,7 @@ Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Shift+Space
 Ctrl+Space
+Cut
 DLSS Frame Generation needs it; takes a restart
 DNS and icon caches
 Daily
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls
 Each gives a code once that only this PC shows. All of them can only look.
 Earlier reports
 Empty
+Empty Recycle Bin
 Empty pill
 End
 End task
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on
 Has stopped sending
 Health report
 Heartbeat
+Heat warning
 Heavy rain
 Hidden
 Hidden (password). Click to copy it again.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it
 Hold it down and drag
 Hopping dots
 Hover
+How everything is done, step by step
 How fast the dock moves
 How large the app icons are
 How long the pointer rests before it opens
@@ -401,6 +410,7 @@ IME mode
 IP and DNS typed by hand are deleted too; a restart is needed afterwards
 Icon size
 Icon zoom
+Icons by the clock
 Icons grow under the pointer
 Icons on a side dock
 If CHKDSK finds errors, they are repaired when the PC starts next
@@ -461,6 +471,7 @@ Jobs: {} · {}
 Just before that
 Keep on the shelf
 Keep password copies
+Keep screen time
 Keep the apps you use most here
 Keep what you copy
 Kept in the Files tab
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file
 LibreOffice isn't there any more
 LibreOffice took too long
 Light
+Light under the pointer
 Limits
 Line on Show desktop
 Line under the song
@@ -519,6 +531,7 @@ Memory
 Memory integrity
 Memory speed
 Memory test
+Memory: {} MB
 Menu delay
 Menus without delay
 Microphone
@@ -528,6 +541,7 @@ Microphone mute
 Microphone on the dock
 Microsoft Defender's full scan, with the USB disks that are plugged in
 Microsoft Store cache
+Middle-click closes an app
 Minimal
 Minutes before it starts
 Mirror Windows notifications in the island
@@ -535,6 +549,7 @@ Mobile hotspot
 Mobile hotspot isn't available on this connection
 Mono
 Mono audio
+Month
 Monthly maintenance
 Monthly reminder
 More Bluetooth settings
@@ -580,6 +595,7 @@ Night light
 Night light can't be changed on this Windows build
 No AI apps found on this PC.
 No Wi-Fi adapter
+No app has an icon there now.
 No app matches
 No cookies to delete
 No dock here
@@ -643,13 +659,16 @@ Of the time on the small island
 Of the words in the island, the dock and Settings
 Off
 Off, with background recording
+Off: it opens a new window, as on Windows' taskbar
 Off: nothing is counted. It never leaves your PC.
+Off: switch Play on to see it
 Off: the Windows key still opens Start
 Off: they wait for the charger, and the battery lasts longer
 Office couldn't be started
 Office couldn't convert that file
 Office took too long
 Old update components
+Older days go at the next start or the next day
 On
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
@@ -692,6 +711,7 @@ Opens Windows' own pages
 Opens Windows' search
 Opens or closes the island from any app
 Opens the Search tab from any app
+Opens with a click; drop files on it to delete them
 Optimisations for windowed games
 Optimisations for windowed games on
 Or copy a website's link or a program's path, then press Paste link.
@@ -702,14 +722,19 @@ Other screen
 Other settings
 Over USB
 Over Wi-Fi
+Over its red limit ({} °C) for a minute
 PC screen only
 Paired
 Partly cloudy
 Passwords, history and open tabs stay; a browser that is open is skipped
+Paste
 Paste link
 Paste on click
 Pause notch
 Paused
+Paused: a program is fullscreen
+Paused: a window is in front of it
+Paused: the PC is on its battery
 Performance settings
 Permission wasn't given
 Permission wasn't given; nothing was done.
@@ -748,6 +773,8 @@ Printers and scanners
 Privacy and security
 Processor
 Processor, at most
+Processor: {} now, {} on average
+Processor: {} on average
 Program updates
 Programs and Features
 Programs and scripts
@@ -811,6 +838,7 @@ Right-click the island, then Settings
 Rose
 Runs, but sends nothing
 Same as Windows
+Same as before
 Save your open files, or call it off below.
 Save your open files, or call it off.
 Saved as {}
@@ -839,6 +867,7 @@ Search the web for “{}”
 Second screen only
 Secured
 See what others reported
+Select all
 Sends its readings
 Sensor screen
 Set HWiNFO up
@@ -954,6 +983,7 @@ That kind of file can't be converted
 That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
+The AI apps on this PC are all in the AI tab.
 The PC restarts in {}
 The PC shuts down in {}
 The PC went off, or the maintenance was ended from outside.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?
 The first time, the converter is downloaded once: {} MB
 The fix didn't start
 The form opens with this and the program's latest records.
+The graphics card is very hot: {} °C
 The island
 The island changes at once
 The island in fullscreen
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another
 The large island that opens under the pointer. It opens as you move this, to show what changes.
 The last full scan was broken off
 The last ones show here
+The light square behind the icon you point at
 The link didn't answer: check the internet connection, or copy it again.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.
 The maintenance didn't start
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.
 The picture service didn't answer
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.
 The previous Windows (Windows.old)
+The processor is very hot: {} °C
 The processor stays at its quickest; uses a little more electricity
 The same move of the mouse always goes the same distance
 The saving one
@@ -1046,6 +1079,7 @@ This is the newest
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
 Thunderstorm
+Ticked ones stay on the dock, the others go under ^
 Time for a full maintenance
 Time for the monthly maintenance
 Time's up
@@ -1068,6 +1102,7 @@ Try again
 Try another word, or another tab
 Turn auto-hide off
 Turn auto-hide on
+Turn on Adareva's taskbar to choose them here.
 Turn on location for desktop apps to see networks
 Turns update services back on that were turned off, and sets the clock
 Type your town to see it here
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense
 What goes along
 What goes back
 What is in it is deleted for good
+What it takes
 What the closed island shows
 What will be done is written under each. Windows asks for an administrator's permission once.
 What you copy, kept for later
@@ -1142,6 +1178,7 @@ When a network connects or disconnects
 When nothing is playing
 When several apps have music, the island shows this one
 When the dock hides
+When the processor or the graphics card stays over its red limit for a minute
 Where Adareva goes
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.
 Where the island is. On every screen, it opens on the one you point at.
@@ -1227,6 +1264,7 @@ Working on it…
 Write something down…
 Write the report
 W{}
+Year
 Yellow light from
 Yes, restart now
 Yesterday
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.
 {} videos
 {} — {} windows
+{}% less
+{}% more
 {}, and 1–4 h for the virus scan
 {}, feels like {}
 {}: Settings › Data & about

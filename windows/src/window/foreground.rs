@@ -63,6 +63,13 @@ fn snapped_under_island(w: &AppWindow, screen: RectI) -> bool {
     w.snapped && w.rect.top <= screen.top + SNAP_TOP_SLACK && w.rect.left < mid + ISLAND_BAND && w.rect.right > mid - ISLAND_BAND
 }
 
+const SAVER_CLASS: &str = "WindowsScreenSaverClass";
+
+pub fn without_savers(mut windows: Vec<AppWindow>) -> Vec<AppWindow> {
+    windows.retain(|w| w.class != SAVER_CLASS);
+    windows
+}
+
 pub fn screen_state(windows: &[AppWindow], screen: RectI) -> (bool, bool) {
     let fills = |w: &AppWindow| fills_screen(w, screen);
     let windows = windows.split(|w| is_desktop(&w.class)).next().unwrap_or_default();
@@ -331,6 +338,14 @@ mod tests {
         for chat in ["Discord.exe", "WhatsApp.exe", "WhatsApp.Root.exe"] {
             assert!(!is_video_app(chat), "{chat}");
         }
+    }
+
+    #[test]
+    fn a_screen_saver_hides_no_game_and_is_none() {
+        let saver = AppWindow { class: SAVER_CLASS.into(), topmost: true, framed: false, ..app(SCREEN, false) };
+        assert_eq!(screen_state(&[saver.clone()], SCREEN), (true, true), "it covers the screen like a game");
+        assert_eq!(screen_state(&without_savers(vec![saver.clone()]), SCREEN), (false, false));
+        assert_eq!(screen_state(&without_savers(vec![saver, app(SCREEN, false)]), SCREEN), (true, true), "the game behind it");
     }
 
     fn snapped(rect: RectI) -> AppWindow {

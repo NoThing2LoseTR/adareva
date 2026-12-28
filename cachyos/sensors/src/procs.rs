@@ -48,7 +48,11 @@ fn page() -> u64 {
     (unsafe { sysconf(SC_PAGESIZE) }).max(4096) as u64
 }
 
-fn ticks_per_second() -> f64 {
+pub fn me() -> u32 {
+    unsafe { getuid() }
+}
+
+pub fn ticks_per_second() -> f64 {
     (unsafe { sysconf(SC_CLK_TCK) }).max(1) as f64
 }
 

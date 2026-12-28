@@ -24,6 +24,8 @@ pub struct DockParts {
     pub search: Option<RectF>,
     pub tasks: Vec<RectF>,
     pub more: Option<RectF>,
+    pub bin_divider: Option<RectF>,
+    pub bin: Option<RectF>,
     pub divider: RectF,
     pub chevron: Option<RectF>,
     pub tray: Vec<RectF>,
@@ -42,6 +44,7 @@ pub struct Contents {
     pub no_start: bool,
     pub search: bool,
     pub tasks: usize,
+    pub bin: bool,
     pub tray: usize,
     pub chevron: bool,
     pub mic: bool,
@@ -58,7 +61,7 @@ pub struct Contents {
 
 impl Contents {
     const EMPTY: Self = Self {
-        no_start: false, search: false, tasks: 0, tray: 0, chevron: false,
+        no_start: false, search: false, tasks: 0, bin: false, tray: 0, chevron: false,
         mic: false, lang: false, net: false, net_speed: false, sound: false,
         quick: false, battery: false, clock: false, desktop: false,
         status_order: DEFAULT_STATUS_ORDER,
@@ -72,34 +75,38 @@ impl Default for Contents {
 }
 
 pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents, button: f32) -> DockParts {
-    let Contents { no_start, search, tasks, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, desktop, status_order } = contents;
+    let Contents { no_start, search, tasks, bin, tray, chevron, mic, lang, net, net_speed, sound, quick, battery, clock, desktop, status_order } = contents;
+    let k = button / BUTTON_W;
+    let (chevron_w, tray_w) = (CHEVRON_W * k, TRAY_W * k);
     let cell = |at: f32, size: f32| {
         if vertical { RectF { x: 0.0, y: at, w: thick, h: size } } else { RectF { x: at, y: 0.0, w: size, h: thick } }
     };
     let (battery_len, clock_len) = if vertical { (BATTERY_LEN_V, CLOCK_LEN_V) } else { (BATTERY_LEN, CLOCK_LEN) };
+    let (battery_len, clock_len) = (battery_len * k, clock_len * k);
     let battery_len = if battery { battery_len } else { 0.0 };
     let clock_len = if clock { clock_len } else { 0.0 };
-    let divider_len = if tray > 0 || chevron || mic || lang || net || sound || quick || battery || clock || desktop { DIVIDER } else { 0.0 };
+    let divider_len = if bin || tray > 0 || chevron || mic || lang || net || sound || quick || battery || clock || desktop { DIVIDER } else { 0.0 };
     let desktop_len = if desktop { DESKTOP_W } else { 0.0 };
-    let mic_len = if mic { TRAY_W } else { 0.0 };
+    let mic_len = if mic { tray_w } else { 0.0 };
     let net_len = match (net, net_speed, vertical) {
-        (_, false, _) => TRAY_W,
-        (true, true, false) => TRAY_W + SPEED_LEN,
-        (true, true, true) => TRAY_W + SPEED_LEN_V,
-        (false, true, false) => SPEED_ALONE_LEN,
-        (false, true, true) => SPEED_LEN_V,
+        (_, false, _) => tray_w,
+        (true, true, false) => tray_w + SPEED_LEN * k,
+        (true, true, true) => tray_w + SPEED_LEN_V * k,
+        (false, true, false) => SPEED_ALONE_LEN * k,
+        (false, true, true) => SPEED_LEN_V * k,
     };
     let net = net || net_speed;
-    let icons_len = if net { net_len } else { 0.0 } + TRAY_W * (usize::from(sound) + usize::from(quick)) as f32;
+    let icons_len = if net { net_len } else { 0.0 } + tray_w * (usize::from(sound) + usize::from(quick)) as f32;
     let lang_len = match (lang, vertical) {
         (false, _) => 0.0,
-        (true, false) => LANG_LEN,
-        (true, true) => LANG_LEN_V,
+        (true, false) => LANG_LEN * k,
+        (true, true) => LANG_LEN_V * k,
     };
-    let tail = divider_len + if chevron { CHEVRON_W } else { 0.0 } + TRAY_W * tray as f32 + mic_len + lang_len + icons_len + battery_len + clock_len + desktop_len;
+    let tail = divider_len + if chevron { chevron_w } else { 0.0 } + tray_w * tray as f32 + mic_len + lang_len + icons_len + battery_len + clock_len + desktop_len;
     let search_len = if search { button } else { 0.0 };
     let start_len = if no_start { 0.0 } else { button };
-    let fixed = DOCK_PAD + start_len + search_len + tail + DOCK_PAD;
+    let bin_len = if bin { DIVIDER + button } else { 0.0 };
+    let fixed = DOCK_PAD + start_len + search_len + bin_len + tail + DOCK_PAD;
 
     let (shown, more) = if fixed + button * tasks as f32 <= max_len {
         (tasks, false)
@@ -117,19 +124,21 @@ pub fn layout_dock(thick: f32, max_len: f32, vertical: bool, contents: Contents,
     let search = search.then(|| take(search_len));
     let task_cells = (0..shown).map(|_| take(button)).collect();
     let more = more.then(|| take(button));
+    let bin_divider = bin.then(|| take(DIVIDER));
+    let bin = bin.then(|| take(button));
     let divider = take(divider_len);
-    let mut parts = DockParts { start, search, tasks: task_cells, more, divider, ..DockParts::default() };
+    let mut parts = DockParts { start, search, tasks: task_cells, more, bin_divider, bin, divider, ..DockParts::default() };
     for item in status_order {
         match item {
             StatusItem::Tray => {
-                parts.chevron = chevron.then(|| take(CHEVRON_W));
-                parts.tray = (0..tray).map(|_| take(TRAY_W)).collect();
+                parts.chevron = chevron.then(|| take(chevron_w));
+                parts.tray = (0..tray).map(|_| take(tray_w)).collect();
             }
             StatusItem::Mic => parts.mic = mic.then(|| take(mic_len)),
             StatusItem::Language => parts.lang = lang.then(|| take(lang_len)),
             StatusItem::Network => parts.net = net.then(|| take(net_len)),
-            StatusItem::Sound => parts.sound = sound.then(|| take(TRAY_W)),
-            StatusItem::Quick => parts.quick = quick.then(|| take(TRAY_W)),
+            StatusItem::Sound => parts.sound = sound.then(|| take(tray_w)),
+            StatusItem::Quick => parts.quick = quick.then(|| take(tray_w)),
             StatusItem::Battery => parts.battery = battery.then(|| take(battery_len)),
             StatusItem::Clock => parts.clock = clock.then(|| take(clock_len)),
         }
@@ -157,6 +166,8 @@ pub fn stretch(parts: &DockParts, span: f32, vertical: bool, top: bool) -> DockP
         search: parts.search.map(h),
         tasks: parts.tasks.iter().copied().map(h).collect(),
         more: parts.more.map(h),
+        bin_divider: parts.bin_divider.map(t),
+        bin: parts.bin.map(t),
         divider: t(parts.divider),
         chevron: parts.chevron.map(t),
         tray: parts.tray.iter().copied().map(t).collect(),
@@ -180,6 +191,8 @@ impl DockParts {
             search: self.search.map(m),
             tasks: self.tasks.iter().copied().map(m).collect(),
             more: self.more.map(m),
+            bin_divider: self.bin_divider.map(m),
+            bin: self.bin.map(m),
             divider: m(self.divider),
             chevron: self.chevron.map(m),
             tray: self.tray.iter().copied().map(m).collect(),
@@ -231,6 +244,58 @@ mod tests {
         }
     }
 
+    #[test]
+    fn the_recycle_bin_stands_between_two_lines_after_the_apps_and_never_makes_way_for_them() {
+        for vertical in [false, true] {
+            let at = |r: RectF| if vertical { (r.y, r.h) } else { (r.x, r.w) };
+            let with = |tasks, max| layout_dock(48.0, max, vertical, Contents { tasks, bin: true, clock: true, ..Contents::default() }, BUTTON_W);
+            let p = with(3, 2000.0);
+            let (last, line, bin, divider) = (at(p.tasks[2]), at(p.bin_divider.unwrap()), at(p.bin.unwrap()), at(p.divider));
+            assert_eq!(line, (last.0 + last.1, DIVIDER));
+            assert_eq!(bin, (line.0 + line.1, BUTTON_W));
+            assert_eq!(divider, (bin.0 + bin.1, DIVIDER));
+            let alone = layout_dock(48.0, 2000.0, vertical, Contents { tasks: 3, bin: true, ..Contents::default() }, BUTTON_W);
+            assert_eq!(at(alone.divider).1, DIVIDER, "with nothing after it too");
+            let without = layout_dock(48.0, 2000.0, vertical, Contents { tasks: 3, clock: true, ..Contents::default() }, BUTTON_W);
+            assert_eq!((p.len, without.bin, without.bin_divider), (without.len + DIVIDER + BUTTON_W, None, None));
+            let full = with(30, 500.0);
+            let (more, line) = (at(full.more.unwrap()), at(full.bin_divider.unwrap()));
+            assert_eq!(line.0, more.0 + more.1);
+            assert!(full.len <= 500.0 && !full.tasks.is_empty());
+        }
+    }
+
+    #[test]
+    fn on_a_full_width_dock_the_recycle_bin_keeps_both_its_lines() {
+        for vertical in [false, true] {
+            let at = |r: RectF| if vertical { r.y } else { r.x };
+            let fit = layout_dock(48.0, 2000.0, vertical, Contents { tasks: 3, bin: true, clock: true, ..Contents::default() }, BUTTON_W);
+            let full = stretch(&fit, 1500.0, vertical, false);
+            let bin = at(full.bin.unwrap());
+            assert_eq!((at(full.bin_divider.unwrap()), at(full.divider)), (bin - DIVIDER, bin + BUTTON_W));
+            let (start, end) = (at(full.start), at(full.tasks[2]) + BUTTON_W);
+            assert!((start + end - 1500.0).abs() < 0.01, "the apps alone are centred: {start} {end}");
+        }
+    }
+
+    #[test]
+    fn status_items_grow_with_the_icon_size() {
+        for vertical in [false, true] {
+            let normal = layout_dock(48.0, 2000.0, vertical, all_status_items(), BUTTON_W);
+            let bigger = layout_dock(48.0, 2000.0, vertical, all_status_items(), BUTTON_W * 1.5);
+            let lengths = |p: &DockParts| {
+                let len = |r: RectF| if vertical { r.h } else { r.w };
+                [
+                    len(p.chevron.unwrap()), len(p.tray[0]), len(p.mic.unwrap()),
+                    len(p.lang.unwrap()), len(p.net.unwrap()), len(p.sound.unwrap()),
+                    len(p.quick.unwrap()), len(p.battery.unwrap()), len(p.clock.unwrap()),
+                ]
+            };
+            assert_eq!(lengths(&bigger), lengths(&normal).map(|l| l * 1.5), "vertical={vertical}");
+            let len = |r: RectF| if vertical { r.h } else { r.w };
+            assert_eq!(len(bigger.desktop.unwrap()), len(normal.desktop.unwrap()));
+        }
+    }
     fn reordered_dock(vertical: bool) -> DockParts {
         use StatusItem::*;
         let status_order = [Clock, Quick, Battery, Sound, Tray, Network, Language, Mic];

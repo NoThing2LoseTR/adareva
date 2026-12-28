@@ -7,5 +7,6 @@ pub mod model;
 pub mod pc;
 pub mod qr;
 pub mod report;
+pub mod tray;
 pub mod widgets;
 pub mod window;

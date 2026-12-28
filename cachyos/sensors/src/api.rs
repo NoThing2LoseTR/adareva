@@ -186,7 +186,7 @@ fn fetch_picture(url: &str, name: &str, progress: &Progress) -> Result<String, S
     Ok(out.to_string_lossy().into_owned())
 }
 
-pub const KEPT_NAMES: [&str; 6] = ["notlar", "yapilacaklar", "raf", "ekran-suresi", "yapay-zeka", "hava"];
+pub const KEPT_NAMES: [&str; 7] = ["notlar", "yapilacaklar", "raf", "ekran-suresi", "ekran-suresi-eski", "yapay-zeka", "hava"];
 const MOST_KEPT: usize = 2 * 1024 * 1024;
 
 fn kept_file(name: &str) -> Option<PathBuf> {
@@ -228,7 +228,7 @@ pub fn settings_json() -> Value {
     let kind = |of: &str| if of.contains("fan") { "fan" } else if of.starts_with("dimm") { "bellek" } else { "disk" };
     names.extend(rest.into_iter().filter(|(_, name)| !name.is_empty()).map(|(of, name)| json!({"ne": of, "asil": of, "simdi": "", "ad": name, "tur": kind(of), "yer": true, "sigmadi": false})));
     json!({
-        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "adlar": names, "dosya": config::file().to_string_lossy(),
+        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "isi": c.heat, "adlar": names, "dosya": config::file().to_string_lossy(),
         "guc": c.own.psu, "islemci": c.own.cpu_max, "ekran": c.own.gpu_max, "bellek": memory_speed(&c.own.ram), "isik": c.own.light, "olagan": LIGHT,
         "dil": c.language.name(), "bulunan": crate::parts_json(), "pil": crate::pil::now().portable,
     })
@@ -238,7 +238,7 @@ fn memory_speed(set: &str) -> u32 {
     set.trim().chars().take_while(char::is_ascii_digit).collect::<String>().parse().unwrap_or(0)
 }
 
-const LIGHT: [u32; 2] = [70, 85];
+pub const LIGHT: [u32; 2] = [70, 85];
 
 fn devices_json() -> Value {
     let (state, says) = crate::usb_says();
@@ -255,6 +255,9 @@ pub fn save_settings(v: &Value) -> Result<(), String> {
     }
     if let Some(b) = v.get("usb").and_then(Value::as_bool) {
         c.usb = b;
+    }
+    if let Some(b) = v.get("isi").and_then(Value::as_bool) {
+        c.heat = b;
     }
     if let Some(all) = v.get("adlar").and_then(Value::as_array) {
         let line = |s: &str| s.replace(['\n', '\r'], " ").trim().to_string();
@@ -298,6 +301,7 @@ pub fn handle(r: &Request) -> Reply {
     let body: Value = if r.body.is_empty() { json!({}) } else { serde_json::from_slice(r.body).unwrap_or(json!({})) };
     match (r.method, r.path) {
         ("GET", "/api/oturum") => json_reply(json!({"surum": env!("ADAREVA_VERSION"), "jeton": token(), "dil": dil::code()})),
+        ("GET", "/api/kullanim") => json_reply(crate::pay::json()),
         ("GET", "/api/surecler") => json_reply(procs::list_json()),
         ("GET", "/api/uygulamalar") => json_reply(apps::list_json()),
         ("POST", "/api/uygulamalar/dosya") => apps::file_json(&body).map_or_else(|e| problem("400 Bad Request", &e), json_reply),

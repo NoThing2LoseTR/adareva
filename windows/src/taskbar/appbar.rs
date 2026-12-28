@@ -2,6 +2,7 @@ use windows::Win32::Foundation::{HWND, LPARAM, RECT};
 use windows::Win32::UI::Shell::{ABE_BOTTOM, ABE_LEFT, ABE_RIGHT, ABE_TOP, ABM_NEW, ABM_REMOVE, ABM_SETPOS, APPBARDATA, SHAppBarMessage};
 
 use super::geometry::Side;
+use super::tray::host::TrayHost;
 use super::workarea;
 use crate::events::WM_APP_APPBAR;
 use crate::layout::RectI;
@@ -53,9 +54,11 @@ pub fn apply(hwnd: HWND, side: Side, held: Option<RectI>, want: Option<RectI>) -
         Step::Hold { strip, new } => {
             let mut d = data(hwnd, side, strip);
             if new && unsafe { SHAppBarMessage(ABM_NEW, &mut d) } == 0 {
+                log::debug("taskbar: Windows refused the dock as an app bar");
                 return None;
             }
-            unsafe { SHAppBarMessage(ABM_SETPOS, &mut d) };
+            let answer = unsafe { SHAppBarMessage(ABM_SETPOS, &mut d) };
+            log::debug(&format!("taskbar: app bar holds {strip:?} (new {new}, answer {answer}, given {}..{})", d.rc.top, d.rc.bottom));
             Some(strip)
         }
     }
@@ -103,9 +106,11 @@ pub struct Held {
 }
 
 impl Held {
-    pub fn keep(&mut self, hwnd: HWND, side: Side, want: Option<RectI>, now: u64) -> Option<u64> {
+    pub fn keep(&mut self, hwnd: HWND, side: Side, want: Option<RectI>, now: u64, tray: Option<&TrayHost>) -> Option<u64> {
         let want = want.filter(|_| self.heed != Heed::No);
-        self.strip = apply(hwnd, side, self.strip, want);
+        if step(self.strip, want) != Step::Nothing {
+            self.strip = asked(tray, || apply(hwnd, side, self.strip, want));
+        }
         let clear = self.strip.is_none_or(workarea::clear_of);
         let (heed, then) = self.heed.next(clear, now);
         self.heed = heed;
@@ -114,8 +119,10 @@ impl Held {
             Then::Look(ms) => Some(ms),
             Then::Tell(ms) => {
                 log::debug("taskbar: Windows doesn't keep the dock's strip clear; told anew");
-                remove(hwnd);
-                self.strip = apply(hwnd, side, None, want);
+                self.strip = asked(tray, || {
+                    remove(hwnd);
+                    apply(hwnd, side, None, want)
+                });
                 Some(ms)
             }
             Then::Take => {
@@ -135,6 +142,13 @@ impl Held {
     pub fn anew(&mut self, hwnd: HWND) {
         self.let_go(hwnd);
         self.heed = Heed::default();
+    }
+}
+
+fn asked<R>(tray: Option<&TrayHost>, ask: impl FnOnce() -> R) -> R {
+    match tray {
+        Some(t) => t.aside(ask),
+        None => ask(),
     }
 }
 
@@ -213,7 +227,7 @@ mod tests {
         assert!(r.bottom >= screen.bottom, "it lies under the dock: {r:?}");
         let (mut held, mut guard) = (Held::default(), workarea::Guard::default());
         let mut at = |now: u64| {
-            let wait = held.keep(dock, Side::Bottom, Some(strip), now);
+            let wait = held.keep(dock, Side::Bottom, Some(strip), now, None);
             let (ours, here): (Vec<RectI>, Vec<RectI>) = if held.strip.is_some() { (vec![strip], vec![]) } else { (vec![], vec![strip]) };
             workarea::keep(&[], &here, &ours, &mut guard, now);
             (wait, held.strip.is_some(), work(None).bottom)

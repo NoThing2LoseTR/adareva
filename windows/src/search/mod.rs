@@ -8,7 +8,7 @@ pub mod shell;
 
 use std::collections::HashMap;
 
-use crate::i18n::{Lang, tr, trf};
+use crate::i18n::{Lang, fold, tr, trf};
 use pages::{PAGES, TOOLS};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -65,7 +65,7 @@ const FILE_AFTER: u32 = 4;
 const SAME_NAME: usize = 2;
 
 pub fn score(name: &str, query: &str) -> Option<u32> {
-    let (name, query) = (name.to_lowercase(), query.trim().to_lowercase());
+    let (name, query) = (fold(name), fold(query.trim()));
     if query.is_empty() {
         return None;
     }
@@ -144,6 +144,16 @@ fn local_page(lang: Lang, query: &str) -> Option<&'static str> {
         (Lang::ZhCn, "节电模式") => Some("Power and battery"),
         (Lang::ZhCn, "字号") => Some("Text size"),
         (Lang::ZhCn, "时区") => Some("Date and time"),
+        (Lang::ZhTw, "解除安裝應用程式") => Some("Installed apps"),
+        (Lang::ZhTw, "解析度") => Some("Display"),
+        (Lang::ZhTw, "深色模式") => Some("Colors"),
+        (Lang::ZhTw, "桌布") => Some("Background"),
+        (Lang::ZhTw, "音訊輸出") => Some("Sound"),
+        (Lang::ZhTw, "聲音輸出") => Some("Sound"),
+        (Lang::ZhTw, "無線網路") => Some("Wi-Fi"),
+        (Lang::ZhTw, "省電模式") => Some("Power and battery"),
+        (Lang::ZhTw, "文字大小") => Some("Text size"),
+        (Lang::ZhTw, "時區") => Some("Date and time"),
         (Lang::Vi, "gỡ ứng dụng") => Some("Installed apps"),
         (Lang::Vi, "độ phân giải") => Some("Display"),
         (Lang::Vi, "chế độ tối") => Some("Colors"),
@@ -243,6 +253,19 @@ fn local_page(lang: Lang, query: &str) -> Option<&'static str> {
         (Lang::He, "חיסכון בסוללה") => Some("Power and battery"),
         (Lang::He, "גודל גופן") => Some("Text size"),
         (Lang::He, "אזור זמן") => Some("Date and time"),
+        (Lang::Tr, "kılavuz" | "kilavuz" | "rehber" | "yardım" | "yardim" | "nasıl yapılır") => Some("User guide"),
+        (Lang::De, "hilfe" | "handbuch" | "anleitung") => Some("User guide"),
+        (Lang::Es, "ayuda" | "manual" | "guía") => Some("User guide"),
+        (Lang::Fr, "aide" | "mode d’emploi" | "mode d'emploi" | "guide") => Some("User guide"),
+        (Lang::PtBr, "ajuda" | "manual" | "guia") => Some("User guide"),
+        (Lang::Ru, "помощь" | "справка" | "руководство") => Some("User guide"),
+        (Lang::Vi, "trợ giúp" | "hướng dẫn") => Some("User guide"),
+        (Lang::Hi, "मदद" | "सहायता") => Some("User guide"),
+        (Lang::Ja, "ヘルプ" | "使い方") => Some("User guide"),
+        (Lang::Ko, "도움말" | "사용법") => Some("User guide"),
+        (Lang::ZhCn, "帮助" | "说明书" | "教程") => Some("User guide"),
+        (Lang::ZhTw, "說明" | "幫助" | "教學") => Some("User guide"),
+        (Lang::He, "עזרה" | "מדריך") => Some("User guide"),
         _ => None,
     }
 }
@@ -288,7 +311,7 @@ fn rank_in(apps: &[AppItem], files: &[String], query: &str, lang: Lang) -> Vec<F
     let mut all: Vec<(u32, Found)> = of_apps.chain(of_pages).chain(of_tools).chain(of_files).collect();
     all.sort_by_key(|(s, _)| *s);
     let web = Found { name: trf("Search the web for “{}”", &[&query]), detail: String::new(), target: Target::Web(query.into()) };
-    let answer = calc::eval(query).map(|v| Found { name: format!("= {}", calc::shown(v)), detail: k!("Copy").into(), target: Target::Answer(calc::shown(v)) });
+    let answer = calc::answer(query).map(|a| Found { name: format!("= {a}"), detail: k!("Copy").into(), target: Target::Answer(a) });
     answer.into_iter().chain(all.into_iter().map(|(_, f)| f).take(MOST)).chain([web]).collect()
 }
 
@@ -312,6 +335,15 @@ mod tests {
 
     fn app(name: &str) -> AppItem {
         AppItem { name: name.into(), id: format!("id-{name}") }
+    }
+
+    #[test]
+    fn turkish_names_are_found_typed_in_either_case() {
+        for (name, typed) in [("İpuçları", "ipuçları"), ("IŞIK", "ışık"), ("Işık", "IŞIK"), ("ısı", "ISI")] {
+            assert_eq!(score(name, typed), Some(0), "{name} {typed}");
+        }
+        assert_eq!(score("İş Bankası", "iş"), Some(10));
+        assert_eq!(rank(&[app("İpuçları")], &[], "ipuç")[0].name, "İpuçları");
     }
 
     #[test]
@@ -433,6 +465,18 @@ mod tests {
     fn a_path_splits_into_name_and_folder() {
         assert_eq!(split_path("C:\\a\\b.txt"), ("b.txt", "C:\\a"));
         assert_eq!(split_path("b.txt"), ("b.txt", ""));
+    }
+
+    #[test]
+    fn the_guide_is_found_by_what_people_type() {
+        let first = |q, lang| rank_in(&[], &[], q, lang)[0].target.clone();
+        for q in ["kılavuz", "KILAVUZ", "kilavuz", "rehber", "yardım", "Yardım"] {
+            assert_eq!(first(q, Lang::Tr), Target::Page(pages::GUIDE), "{q}");
+        }
+        for q in ["guide", "help", "manual"] {
+            assert_eq!(first(q, Lang::En), Target::Page(pages::GUIDE), "{q}");
+        }
+        assert_eq!(first("hilfe", Lang::De), Target::Page(pages::GUIDE));
     }
 
     #[test]

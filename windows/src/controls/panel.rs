@@ -6,6 +6,7 @@ use super::bluetooth;
 use super::project::{self, ProjectMode};
 use super::service::{ControlAction, ControlsState, DetailKind, Service};
 use super::system::KEYS_CAST;
+use super::wifi::LOCATION_OFF;
 use crate::config::{IslandCfg, Rgba, Theme};
 use crate::events::AppEvent;
 use crate::i18n::{percent, tr, trf};
@@ -215,6 +216,7 @@ fn detail_empty(kind: DetailKind, st: &ControlsState) -> &'static str {
         DetailKind::Wifi if !st.list_ready => tr("Looking… Windows may ask for your location first"),
         _ if !st.list_ready => tr("Looking…"),
         DetailKind::Wifi if st.wifi == Some(false) => tr("Wi-Fi is off"),
+        DetailKind::Wifi if location_off(kind, st) => tr(LOCATION_OFF),
         DetailKind::Wifi => tr("No networks found"),
         DetailKind::Bluetooth if st.bluetooth == Some(false) => tr("Bluetooth is off"),
         DetailKind::Bluetooth => tr("No paired devices"),
@@ -223,9 +225,19 @@ fn detail_empty(kind: DetailKind, st: &ControlsState) -> &'static str {
     }
 }
 
+fn location_off(kind: DetailKind, st: &ControlsState) -> bool {
+    let empty = st.list_ready && st.wifi != Some(false) && st.networks.is_empty();
+    kind == DetailKind::Wifi && empty && st.error.as_deref() == Some(LOCATION_OFF)
+}
+
+const LOCATION_PAGE: &str = "ms-settings:privacy-location";
+
 const TROUBLESHOOT: &str = "ms-settings:troubleshoot";
 
 fn detail_help(kind: DetailKind, st: &ControlsState) -> Option<(&'static str, &'static str)> {
+    if location_off(kind, st) {
+        return Some((tr("Location"), LOCATION_PAGE));
+    }
     (kind == DetailKind::Bluetooth && !st.list_ready && st.list_slow).then_some((tr("Troubleshoot"), TROUBLESHOOT))
 }
 
@@ -261,6 +273,7 @@ pub struct TileSpec {
     pub icon: LineIcon,
     pub title: &'static str,
     pub note: String,
+    pub suffix: Option<String>,
     pub state: TileState,
     pub kind: TileKind,
 }
@@ -358,15 +371,15 @@ fn stands(v: Option<bool>) -> &'static str {
 }
 
 pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
-    let says = |id, icon, title, v: Option<bool>, note: String, kind| TileSpec { id, icon, title, note, state: switch(v), kind };
+    let says = |id, icon, title, v: Option<bool>, note: String, kind| TileSpec { id, icon, title, note, suffix: None, state: switch(v), kind };
     let t = |id, icon, title, v: Option<bool>| says(id, icon, title, v, stands(v).into(), TileKind::Switch);
     let does = |id, icon, title, note: &str, kind| says(id, icon, title, Some(false), note.into(), kind);
     let network = st.wifi_name.clone().filter(|n| st.wifi == Some(true) && !n.is_empty()).unwrap_or(stands(st.wifi).into());
-    let device = bluetooth::tile_label(st.bluetooth, st.bt_connected.as_ref(), stands(st.bluetooth));
+    let (device, battery) = bluetooth::tile_label(st.bluetooth, st.bt_connected.as_ref(), stands(st.bluetooth));
     let help = format!("{}, {}", tr("Magnifier"), tr("Narrator"));
     vec![
         says(TileId::Wifi, LineIcon::Wifi, tr("Wi-Fi"), st.wifi, network, TileKind::Split),
-        says(TileId::Bluetooth, LineIcon::Bluetooth, tr("Bluetooth"), st.bluetooth, device, TileKind::Split),
+        TileSpec { suffix: battery, ..says(TileId::Bluetooth, LineIcon::Bluetooth, tr("Bluetooth"), st.bluetooth, device, TileKind::Split) },
         t(TileId::NightLight, LineIcon::Moon, tr("Night light"), st.night_light),
         t(TileId::Quiet, if st.quiet == Some(true) { LineIcon::BellOff } else { LineIcon::Bell }, tr("Do not disturb"), st.quiet),
         does(TileId::Lock, LineIcon::Lock, tr("Lock the screen"), "Win + L", TileKind::Press),
@@ -809,7 +822,7 @@ impl ControlsPanel {
         let lr = RectF { w: kit::chip_w(p, true, link).min(foot.w * 0.6), ..foot };
         kit::chip(p, lr, Some(LineIcon::Gear), link, false);
         hits.push(HitRegion { rect: lr, action: Action::Ctl(CtlAction::MoreSettings), drag: false });
-        if let Some(e) = &st.error {
+        if let Some(e) = st.error.as_ref().filter(|_| !location_off(kind, st)) {
             let et = TextStyle { size: 11.0, color: DANGER, align: Align::Right, ..TextStyle::default() };
             let x = lr.x + lr.w + 12.0;
             p.text(tr(e), RectF { x, w: foot.x + foot.w - 36.0 - x, ..foot }, &et);
@@ -1036,6 +1049,14 @@ fn draw_slider(p: &mut Painter, bar: RectF, value: f32, live: bool, which: Slide
     }
 }
 
+fn tile_label_rects(r: RectF, name_w: f32, suffix_w: f32) -> Option<(RectF, RectF)> {
+    if name_w + suffix_w <= r.w {
+        return None;
+    }
+    let sw = suffix_w.min(r.w);
+    Some((RectF { w: (r.w - sw).max(0.0), ..r }, RectF { x: r.x + r.w - sw, w: sw, ..r }))
+}
+
 fn draw_tile(p: &mut Painter, r: RectF, t: &TileSpec, hits: &mut Vec<HitRegion>) {
     let theme = p.theme.clone();
     let (on, live) = (t.state == TileState::On, t.state != TileState::Missing);
@@ -1050,8 +1071,19 @@ fn draw_tile(p: &mut Painter, r: RectF, t: &TileSpec, hits: &mut Vec<HitRegion>)
     let w = r.x + r.w - x - if arrow { ARROW_W } else { 8.0 };
     let title = kit::fitting(p, t.title, TextStyle { size: 12.5, weight: 700, color: ink(theme.text), ..TextStyle::default() }, w, 10.0);
     p.text(t.title, RectF { x, y: r.y + 6.0, w, h: 17.0 }, &title);
-    let note = kit::fitting(p, &t.note, TextStyle { size: 11.0, color: ink(theme.subtext), ..TextStyle::default() }, w, 10.0);
-    p.text(&t.note, RectF { x, y: r.y + 23.0, w, h: 15.0 }, &note);
+    let line = RectF { x, y: r.y + 23.0, w, h: 15.0 };
+    let whole = format!("{}{}", t.note, t.suffix.as_deref().unwrap_or(""));
+    let note = kit::fitting(p, &whole, TextStyle { size: 11.0, color: ink(theme.subtext), ..TextStyle::default() }, w, 10.0);
+    let wide = |p: &Painter, s: &str| p.text_width(s, &note).ceil();
+    match t.suffix.as_deref().and_then(|s| Some((s, tile_label_rects(line, wide(p, &t.note), wide(p, s))?))) {
+        Some((suffix, (name, end))) => {
+            if name.w > 0.0 {
+                p.text(&t.note, name, &note);
+            }
+            p.text(suffix, end, &TextStyle { align: Align::Right, ..note });
+        }
+        None => p.text(&whole, line, &note),
+    }
     if !live {
         return;
     }
@@ -1355,6 +1387,28 @@ mod tests {
     }
 
     #[test]
+    fn with_location_off_the_wifi_page_says_so_and_opens_its_settings() {
+        let off = ControlsState { list_ready: true, error: Some(LOCATION_OFF.into()), ..state() };
+        assert_eq!(detail_empty(DetailKind::Wifi, &off), LOCATION_OFF);
+        assert_eq!(detail_help(DetailKind::Wifi, &off), Some(("Location", "ms-settings:privacy-location")));
+        assert_eq!(detail_help(DetailKind::Bluetooth, &off), None);
+        for error in [None, Some("Windows couldn't list Wi-Fi networks".to_string())] {
+            let st = ControlsState { error, ..off.clone() };
+            assert_eq!(detail_empty(DetailKind::Wifi, &st), "No networks found");
+            assert_eq!(detail_help(DetailKind::Wifi, &st), None);
+        }
+        let net = super::super::wifi::WifiNet { ssid: "Home".into(), bars: 4, secure: true, connected: false };
+        assert!(!location_off(DetailKind::Wifi, &ControlsState { networks: vec![net], ..off.clone() }));
+        assert!(!location_off(DetailKind::Wifi, &ControlsState { wifi: Some(false), ..off.clone() }));
+        assert!(!location_off(DetailKind::Wifi, &ControlsState { list_ready: false, ..off.clone() }));
+        let mut c = ControlsPanel::new();
+        (c.state, c.detail) = (Some(off), Some(DetailKind::Wifi));
+        let mut hits = Vec::new();
+        crate::ui::painter::shot::take("controls-wifi-location-off", 528, 202, |p| c.draw(p, RectF { x: 0.0, y: 0.0, w: 528.0, h: 202.0 }, &mut hits));
+        assert!(hits.iter().any(|h| matches!(&h.action, Action::Ctl(CtlAction::Help))), "the button can be clicked");
+    }
+
+    #[test]
     fn slider_values_go_out_at_most_every_33ms_but_always_on_release() {
         assert!(should_send(None, 1000, false));
         assert!(!should_send(Some(1000), 1020, false));
@@ -1399,7 +1453,8 @@ mod tests {
         assert_eq!((tile(&off, TileId::Wifi).title, tile(&off, TileId::Wifi).note.as_str()), ("Wi-Fi", "Off"));
         assert_eq!(tile(&off, TileId::Wifi).state, TileState::Off);
         let buds = ControlsState { bluetooth: Some(true), bt_connected: Some(("Buds".into(), Some(80))), ..state() };
-        assert_eq!(tile(&buds, TileId::Bluetooth).note, "Buds \u{00B7} 80%");
+        let t = tile(&buds, TileId::Bluetooth);
+        assert_eq!((t.note.as_str(), t.suffix.as_deref()), ("Buds", Some(" \u{00B7} 80%")));
         assert_eq!(tile(&state(), TileId::Hotspot).note, "Not available");
         let extended = ControlsState { project: Some(ProjectMode::Extend), ..state() };
         assert_eq!(tile(&extended, TileId::Project).note, "Extend");
@@ -1714,5 +1769,17 @@ mod tests {
         assert!(c.toggle_app_mute(1));
         assert!(!c.state.as_ref().unwrap().apps[1].muted);
         assert!(!c.toggle_app_mute(99));
+    }
+
+    #[test]
+    fn long_tile_labels_keep_their_battery_suffix_visible() {
+        let r = RectF { x: 10.0, y: 20.0, w: 88.0, h: 18.0 };
+        assert_eq!(tile_label_rects(r, 30.0, 32.0), None);
+        let (left, right) = tile_label_rects(r, 140.0, 32.0).unwrap();
+        assert_eq!((left.x, left.w), (10.0, 56.0));
+        assert_eq!((right.x, right.w), (66.0, 32.0));
+        let (left, right) = tile_label_rects(r, 50.0, 120.0).unwrap();
+        assert_eq!(left.w, 0.0);
+        assert_eq!((right.x, right.w), (10.0, 88.0));
     }
 }

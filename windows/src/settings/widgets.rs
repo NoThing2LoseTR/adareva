@@ -1,11 +1,36 @@
+use std::cell::Cell;
+
 use crate::config::Rgba;
 use crate::layout::RectF;
 use crate::ui::painter::{Align, Painter, TextStyle};
 
 pub const WHITE: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xFF);
+const BLACK: Rgba = Rgba(0, 0, 0, 0xFF);
+
+thread_local! {
+    static LIGHT: Cell<bool> = const { Cell::new(false) };
+}
+
+pub fn set_light(on: bool) {
+    LIGHT.set(on);
+}
+
+pub fn is_light() -> bool {
+    LIGHT.get()
+}
+
+pub fn ink() -> Rgba {
+    if is_light() { Rgba(0x1C, 0x1C, 0x1E, 0xFF) } else { WHITE }
+}
 
 pub fn faint(a: u8) -> Rgba {
-    Rgba(0xFF, 0xFF, 0xFF, a)
+    let Rgba(r, g, b, _) = if is_light() { BLACK } else { WHITE };
+    Rgba(r, g, b, a)
+}
+
+pub fn window_accent(c: Rgba) -> Rgba {
+    let c = Rgba(c.0, c.1, c.2, 0xFF);
+    if is_light() { blend(c, BLACK, 0.4) } else { c }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
@@ -40,6 +65,8 @@ pub const INSET: f32 = 18.0;
 
 const CARD_FILL: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0x0D);
 const CARD_EDGE: Rgba = Rgba(0, 0, 0, 0x38);
+const CARD_FILL_LIGHT: Rgba = Rgba(0xFF, 0xFF, 0xFF, 0xB3);
+const CARD_EDGE_LIGHT: Rgba = Rgba(0, 0, 0, 0x14);
 const INK: Rgba = Rgba(0, 0, 0, 0xFF);
 const THUMB: Rgba = Rgba(0x45, 0x45, 0x45, 0xFF);
 
@@ -52,8 +79,8 @@ pub fn lit(a: u8, look: Look) -> Rgba {
 }
 
 pub fn card(p: &mut Painter, r: RectF) {
-    p.round_rect(r, R_CARD, CARD_FILL);
-    p.round_rect_stroke(r, R_CARD, 1.0, CARD_EDGE);
+    p.round_rect(r, R_CARD, if is_light() { CARD_FILL_LIGHT } else { CARD_FILL });
+    p.round_rect_stroke(r, R_CARD, 1.0, if is_light() { CARD_EDGE_LIGHT } else { CARD_EDGE });
 }
 
 pub fn card_lit(p: &mut Painter, r: RectF, look: Look) {
@@ -128,12 +155,12 @@ pub fn switch_at(p: &mut Painter, right: f32, cy: f32, on: f32, look: Look) -> R
     }
     let (k, kr) = knob(t, on, look);
     let off = faint(if look == Look::Idle { 0xC5 } else { 0xE6 });
-    p.round_rect(k, kr, blend(off, INK, on));
+    p.round_rect(k, kr, blend(off, if is_light() { WHITE } else { INK }, on));
     t
 }
 
 pub fn switch_words(p: &mut Painter, right: f32, cy: f32, words: &str) {
-    let st = TextStyle { size: 14.0, color: WHITE, align: Align::Right, ..TextStyle::default() };
+    let st = TextStyle { size: 14.0, color: ink(), align: Align::Right, ..TextStyle::default() };
     let w = p.text_width(words, &st).ceil() + 1.0;
     p.text(words, RectF { x: right - SWITCH_W - SWITCH_WORDS_GAP - w, y: cy - 10.0, w, h: 20.0 }, &st);
 }
@@ -155,7 +182,7 @@ const SEG_PAD: f32 = 3.0;
 const SEG_ROOM: f32 = 14.0;
 
 fn seg_style(on: bool) -> TextStyle {
-    TextStyle { size: 13.0, weight: if on { 600 } else { 400 }, color: if on { WHITE } else { faint(0xC8) }, align: Align::Center, ..TextStyle::default() }
+    TextStyle { size: 13.0, weight: if on { 600 } else { 400 }, color: if on { ink() } else { faint(0xC8) }, align: Align::Center, ..TextStyle::default() }
 }
 
 fn segment_widths(p: &Painter, labels: &[&str]) -> Vec<f32> {
@@ -213,7 +240,7 @@ pub fn slider(p: &mut Painter, track: RectF, frac: f32, look: Look) {
     p.round_rect(bar, 2.0, faint(0x60));
     let x = track.x + track.w * frac.clamp(0.0, 1.0);
     p.round_rect(RectF { w: (x - track.x).max(4.0), ..bar }, 2.0, accent);
-    p.circle(x, cy, THUMB_R, THUMB);
+    p.circle(x, cy, THUMB_R, if is_light() { WHITE } else { THUMB });
     let ring = RectF { x: x - THUMB_R, y: cy - THUMB_R, w: 2.0 * THUMB_R, h: 2.0 * THUMB_R };
     p.round_rect_stroke(ring, THUMB_R, 1.0, faint(0x14));
     let dot = match look {
@@ -227,21 +254,23 @@ pub fn slider(p: &mut Painter, track: RectF, frac: f32, look: Look) {
 const BUTTON_H: f32 = 30.0;
 const BUTTON_ROOM: f32 = 16.0;
 
-pub fn button(p: &mut Painter, ptr: &Pointer, x: f32, y: f32, label: &str) -> RectF {
+pub fn button_w(p: &Painter, label: &str) -> f32 {
     let st = TextStyle { size: 13.0, color: WHITE, align: Align::Center, ..TextStyle::default() };
-    let b = RectF { x, y, w: p.text_width(label, &st).ceil() + 2.0 * BUTTON_ROOM, h: BUTTON_H };
+    p.text_width(label, &st).ceil() + 2.0 * BUTTON_ROOM
+}
+
+pub fn button(p: &mut Painter, ptr: &Pointer, x: f32, y: f32, label: &str) -> RectF {
+    let b = RectF { x, y, w: button_w(p, label), h: BUTTON_H };
     button_in(p, ptr, b, label);
     b
 }
 
 pub fn button_at(p: &mut Painter, ptr: &Pointer, right: f32, cy: f32, label: &str) -> RectF {
-    let st = TextStyle { size: 13.0, color: WHITE, align: Align::Center, ..TextStyle::default() };
-    let w = p.text_width(label, &st).ceil() + 2.0 * BUTTON_ROOM;
-    button(p, ptr, right - w, cy - BUTTON_H / 2.0, label)
+    button(p, ptr, right - button_w(p, label), cy - BUTTON_H / 2.0, label)
 }
 
 pub fn button_in(p: &mut Painter, ptr: &Pointer, b: RectF, label: &str) {
-    let st = TextStyle { size: 13.0, color: WHITE, align: Align::Center, ..TextStyle::default() };
+    let st = TextStyle { size: 13.0, color: ink(), align: Align::Center, ..TextStyle::default() };
     let look = ptr.look(b);
     let fill = match look {
         Look::Idle => 0x0F,
@@ -267,17 +296,27 @@ pub fn main_button(p: &mut Painter, ptr: &Pointer, b: RectF, label: &str) {
     p.text(label, b, &TextStyle { size: 13.0, weight: 600, color, align: Align::Center, ..TextStyle::default() });
 }
 
+pub const PICTURE: f32 = 18.0;
+
 pub const OWN: Rgba = Rgba(0x8A, 0x6C, 0xF0, 0xFF);
 
 pub fn chip(p: &mut Painter, ptr: &Pointer, r: RectF, name: &str, sub: Option<&str>, on: bool) {
-    chip_as(p, ptr, r, name, sub, on.then_some(p.theme.accent), on)
+    chip_as(p, ptr, r, 0.0, name, sub, on.then_some(p.theme.accent), on)
 }
 
 pub fn own_chip(p: &mut Painter, ptr: &Pointer, r: RectF, name: &str, sub: Option<&str>) {
-    chip_as(p, ptr, r, name, sub, Some(OWN), false)
+    chip_as(p, ptr, r, 0.0, name, sub, Some(OWN), false)
 }
 
-fn chip_as(p: &mut Painter, ptr: &Pointer, r: RectF, name: &str, sub: Option<&str>, tone: Option<Rgba>, tick: bool) {
+pub fn picture_chip(p: &mut Painter, ptr: &Pointer, r: RectF, picture: Option<&windows::Win32::Graphics::Direct2D::ID2D1Bitmap1>, name: &str, sub: Option<&str>, on: bool) {
+    chip_as(p, ptr, r, PICTURE + 8.0, name, sub, on.then_some(p.theme.accent), on);
+    if let Some(b) = picture {
+        p.crisp_image(b, RectF { x: r.x + 12.0, y: r.y + (r.h - PICTURE) / 2.0, w: PICTURE, h: PICTURE });
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn chip_as(p: &mut Painter, ptr: &Pointer, r: RectF, lead: f32, name: &str, sub: Option<&str>, tone: Option<Rgba>, tick: bool) {
     let look = ptr.look(r);
     let marked = tone.is_some();
     match tone {
@@ -291,9 +330,9 @@ fn chip_as(p: &mut Painter, ptr: &Pointer, r: RectF, name: &str, sub: Option<&st
         }
     }
     let check = if tick { 22.0 } else { 0.0 };
-    let words = RectF { x: r.x + 12.0, w: r.w - 24.0, ..r };
+    let words = RectF { x: r.x + 12.0 + lead, w: r.w - 24.0 - lead, ..r };
     let short = RectF { w: words.w - check, ..words };
-    let st = TextStyle { size: 12.5, weight: if marked { 600 } else { 400 }, color: if marked { WHITE } else { faint(0xDC) }, ..TextStyle::default() };
+    let st = TextStyle { size: 12.5, weight: if marked { 600 } else { 400 }, color: if marked { ink() } else { faint(0xDC) }, ..TextStyle::default() };
     match sub {
         Some(sub) => {
             p.text(name, RectF { y: r.y + r.h / 2.0 - 16.0, h: 17.0, ..short }, &st);

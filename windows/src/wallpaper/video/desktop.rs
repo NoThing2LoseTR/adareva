@@ -9,13 +9,14 @@ use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWi
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, EVENT_OBJECT_CREATE, EVENT_OBJECT_REORDER, EnumWindows, FindWindowExW, FindWindowW, GW_CHILD, GW_HWNDLAST,
     GW_HWNDNEXT, GWL_EXSTYLE, GWL_STYLE, GWLP_USERDATA, GetParent, GetWindow, GetWindowLongPtrW, GetWindowLongW, GetWindowRect, GetWindowThreadProcessId,
-    HTTRANSPARENT, HWND_BOTTOM, IsWindow, LWA_ALPHA, MA_NOACTIVATE, OBJID_WINDOW, PostMessageW, RegisterClassExW, SMTO_NORMAL, SW_HIDE, SW_SHOWNA,
+    HTTRANSPARENT, HWND_BOTTOM, IsWindow, IsWindowVisible, LWA_ALPHA, MA_NOACTIVATE, OBJID_WINDOW, PostMessageW, RegisterClassExW, SMTO_NORMAL, SW_HIDE, SW_SHOWNA,
     SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetLayeredWindowAttributes, SetParent, SetWindowLongPtrW,
     SetWindowPos, ShowWindow, WINEVENT_OUTOFCONTEXT, WM_DESTROY, WM_MOUSEACTIVATE, WM_NCHITTEST, WNDCLASSEXW, WS_CHILD, WS_CLIPSIBLINGS, WS_EX_LAYERED,
     WS_EX_NOACTIVATE, WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TRANSPARENT, WS_POPUP, WS_VISIBLE,
 };
 use windows::core::{BOOL, PCWSTR, Result, w};
 
+use crate::i18n::either;
 use crate::layout::RectI;
 use crate::log;
 use crate::taskbar::winwatch::class_of;
@@ -39,6 +40,14 @@ impl Layer {
             Layer::Classic { picture } => picture,
         }
     }
+
+    pub fn is_hidden(self) -> bool {
+        matches!(self, Layer::Classic { picture } if !is_on(picture))
+    }
+}
+
+fn is_on(hwnd: HWND) -> bool {
+    unsafe { IsWindowVisible(hwnd) }.as_bool()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,20 +66,32 @@ pub fn forget(engine: HWND) {
     let _ = ENGINE.compare_exchange(engine.0 as isize, 0, Ordering::AcqRel, Ordering::Acquire);
 }
 
+pub fn is_there() -> bool {
+    unsafe { FindWindowW(w!("Progman"), PCWSTR::null()) }.is_ok_and(|progman| layer(progman).is_some())
+}
+
 pub fn find(into_worker: bool) -> Option<Layer> {
     let progman = unsafe { FindWindowW(w!("Progman"), PCWSTR::null()) }.ok()?;
     let mut answer = 0usize;
     unsafe {
         let _ = SendMessageTimeoutW(progman, SPAWN_LAYER, WPARAM(0xD), LPARAM(1), SMTO_NORMAL, 1000, Some(&mut answer));
     }
+    let mut hidden = None;
     for _ in 0..20 {
-        if let Some(l) = layer(progman) {
-            return Some(match l {
-                Layer::Raised { picture, .. } if into_worker => Layer::Classic { picture },
-                l => l,
-            });
+        let there = layer(progman).map(|l| match l {
+            Layer::Raised { picture, .. } if into_worker => Layer::Classic { picture },
+            l => l,
+        });
+        if there.is_some_and(|l| !l.is_hidden()) {
+            return there;
         }
+        hidden = there;
         std::thread::sleep(Duration::from_millis(100));
+    }
+    if let Some(l) = hidden {
+        super::note(either("Windows videoların katmanını gizli bıraktı, açıldı", "Windows left the layer for the videos hidden, it was switched on"));
+        show(l.parent());
+        return hidden;
     }
     log::debug("video: no layer under the desktop icons");
     None
@@ -96,7 +117,7 @@ fn classic_picture() -> Option<HWND> {
         let found = unsafe { &mut *(lp.0 as *mut Option<HWND>) };
         unsafe {
             if FindWindowExW(Some(top), None, w!("SHELLDLL_DefView"), PCWSTR::null()).is_ok() {
-                *found = FindWindowExW(None, Some(top), w!("WorkerW"), PCWSTR::null()).ok();
+                *found = picture_behind(top);
                 return BOOL(0);
             }
         }
@@ -107,6 +128,35 @@ fn classic_picture() -> Option<HWND> {
         let _ = EnumWindows(Some(each), LPARAM(&mut found as *mut Option<HWND> as isize));
     }
     found
+}
+
+fn picture_behind(top: HWND) -> Option<HWND> {
+    let next = |after: HWND| {
+        let mut at = after;
+        for _ in 0..5000 {
+            at = unsafe { GetWindow(at, GW_HWNDNEXT) }.ok()?;
+            if class_of(at) == "WorkerW" {
+                return Some(at);
+            }
+        }
+        None
+    };
+    let size = |of: HWND| {
+        let mut r = RECT::default();
+        let _ = unsafe { GetWindowRect(of, &mut r) };
+        i64::from(r.right - r.left) * i64::from(r.bottom - r.top)
+    };
+    let first = next(top)?;
+    let least = size(top) / 2;
+    let mut at = Some(first);
+    for _ in 0..100 {
+        let Some(h) = at else { break };
+        if is_on(h) && size(h) >= least {
+            return Some(h);
+        }
+        at = next(h);
+    }
+    Some(first)
 }
 
 fn register() {
@@ -165,7 +215,7 @@ fn look_in(progman: HWND, layer: Layer, ours: &[(HWND, RectI)]) -> Place {
             if in_front(&order, icons, &ours, |h| class_of(h) == "WorkerW") { Place::Right(now) } else { Place::Covered(now) }
         }
         (Layer::Raised { progman: was, .. }, None) if was == progman && is_raised(progman) => Place::Making,
-        (Layer::Classic { picture }, Some(Layer::Classic { picture: now } | Layer::Raised { picture: now, .. })) if picture == now => Place::Right(layer),
+        (Layer::Classic { picture }, Some(Layer::Classic { picture: now } | Layer::Raised { picture: now, .. })) if picture == now && !layer.is_hidden() => Place::Right(layer),
         _ => Place::Gone,
     }
 }
@@ -424,6 +474,38 @@ mod tests {
         unsafe {
             DestroyWindow(d.progman).unwrap();
             DestroyWindow(other.progman).unwrap();
+        }
+    }
+
+    #[test]
+    fn a_film_in_a_layer_that_explorer_hid_is_as_good_as_gone() {
+        let top = |name: PCWSTR, r: RectI, on: bool| {
+            class(name);
+            let style = if on { WS_POPUP | WS_VISIBLE } else { WS_POPUP };
+            unsafe {
+                let w = CreateWindowExW(WS_EX_TOOLWINDOW, name, PCWSTR::null(), style, r.left, r.top, r.width(), r.height(), None, None, None, None).unwrap();
+                SetWindowPos(w, Some(HWND_TOP), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE).unwrap();
+                w
+            }
+        };
+        let old = top(w!("WorkerW"), ALL, true);
+        let fade = top(w!("WorkerW"), ALL, true);
+        let helper = top(w!("WorkerW"), RectI { left: 0, top: 0, right: 8, bottom: 8 }, true);
+        let icons = top(w!("AdarevaTestIcons"), ALL, true);
+        assert_eq!(picture_behind(icons), Some(fade), "not the helper");
+        let layer = Layer::Classic { picture: fade };
+        let film = host(layer, LEFT).unwrap();
+        show(film);
+        assert!(is_shown(film) && is_on(film) && !layer.is_hidden());
+        hide(fade);
+        assert!(is_shown(film) && !is_on(film), "the film itself is as it was, but nobody sees it");
+        assert!(layer.is_hidden());
+        assert_eq!(picture_behind(icons), Some(old), "the one that is seen now");
+        hide(old);
+        assert_eq!(picture_behind(icons), Some(helper), "none is: the first, whatever it is");
+        assert!(!Layer::Raised { progman: old, icons, picture: fade }.is_hidden());
+        for w in [old, fade, helper, icons] {
+            unsafe { DestroyWindow(w).unwrap() };
         }
     }
 

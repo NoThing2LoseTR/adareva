@@ -16,7 +16,6 @@ if ! grep -q '^ESKI_AD=""' "$here/kur.sh"; then install -m755 "$here/devral.sh" 
 install -m644 "$here/README.md" "$here/BENIOKU.md" "$stage/"
 for d in tr en; do
     install -m644 "$here/../windows/res/guides/guide-$d.pdf" "$stage/rehber/kullanim-$d.pdf"
-    install -m644 "$here/../windows/res/guides/sensors-$d.pdf" "$stage/rehber/sensor-$d.pdf"
 done
 install -m644 "$here/kde/adareva-duzen.js" "$here/kde/adareva-paneller.js" "$here/kde/"*.desktop "$stage/kde/"
 for f in "$here/kde/"*.svg; do [[ -e $f ]] && install -m644 "$f" "$stage/kde/"; done

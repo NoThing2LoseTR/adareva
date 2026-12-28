@@ -17,15 +17,22 @@ const WHEEL_STEP: f32 = 48.0;
 const CARET_W: f32 = 1.5;
 const MAX_LINES: usize = 64;
 
-const CTRL_A: char = '\u{1}';
-const CTRL_C: char = '\u{3}';
-const CTRL_V: char = '\u{16}';
-const CTRL_X: char = '\u{18}';
+pub const CTRL_A: char = '\u{1}';
+pub const CTRL_C: char = '\u{3}';
+pub const CTRL_V: char = '\u{16}';
+pub const CTRL_X: char = '\u{18}';
 const CTRL_Z: char = '\u{1a}';
 const CTRL_BACKSPACE: char = '\u{7f}';
 
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Clicked {
+    pub selected: bool,
+    pub any: bool,
+}
+
 #[derive(Default)]
 pub struct TextBox {
+    mirrored: bool,
     text: Text,
     pub keys: Keyboard,
     area: RectF,
@@ -82,12 +89,28 @@ impl TextBox {
         true
     }
 
+    pub fn right_click(&mut self, x: f32, y: f32) -> Option<Clicked> {
+        if !self.area.contains(x, y) {
+            return None;
+        }
+        let s = self.text.selection();
+        let kept = !s.is_empty() && self.under(x, y).is_some_and(|at| s.start <= at && at <= s.end);
+        if !kept {
+            self.point(x, y, false);
+        }
+        Some(Clicked { selected: !self.text.selection().is_empty(), any: !self.text().is_empty() })
+    }
+
     pub fn drag(&mut self, x: f32, y: f32) {
         self.point(x, y, true);
     }
 
+    fn under(&self, x: f32, y: f32) -> Option<usize> {
+        self.at(self.across(x - self.area.x, 0.0), y - self.area.y + self.scroll)
+    }
+
     fn point(&mut self, x: f32, y: f32, select: bool) {
-        if let Some(at) = self.at(x - self.area.x, y - self.area.y + self.scroll) {
+        if let Some(at) = self.under(x, y) {
             self.text.go_to(at, select);
             self.moved();
         }
@@ -173,7 +196,7 @@ impl TextBox {
         if self.text.selection().is_empty() {
             return;
         }
-        if let Err(e) = watch::write(hwnd, Payload::Text(&self.text.selected().replace('\n', "\r\n"))) {
+        if let Err(e) = watch::write(hwnd, Payload::Text(&self.text.selected().replace('\n', "\r\n")), false) {
             log::debug(&format!("copying from a note failed: {e}"));
         }
     }
@@ -182,7 +205,12 @@ impl TextBox {
         self.scroll -= delta as f32 / 120.0 * WHEEL_STEP;
     }
 
+    fn across(&self, x: f32, w: f32) -> f32 {
+        if self.mirrored { self.area.w - x - w } else { x }
+    }
+
     pub fn draw(&mut self, p: &mut Painter, r: RectF, hint: &str, size: f32) {
+        self.mirrored = p.mirrored().is_some();
         let theme = p.theme.clone();
         let st = TextStyle { size, color: theme.text, ..TextStyle::default() };
         self.area = r;
@@ -196,13 +224,14 @@ impl TextBox {
         p.push_clip(r);
         let origin = (r.x, r.y - self.scroll);
         if self.keys.active() {
-            for s in self.selected_lines(&lines, origin) {
+            for mut s in self.selected_lines(&lines, origin) {
+                s.x = r.x + self.across(s.x - r.x, s.w);
                 p.round_rect(s, 2.0, Rgba(theme.accent.0, theme.accent.1, theme.accent.2, 0x55));
             }
         }
         p.draw_lines(&lines, origin.0, origin.1, theme.text);
         if let Some((x, y, h)) = caret.filter(|_| self.keys.active()) {
-            let x = (origin.0 + x).min(r.x + r.w - CARET_W);
+            let x = (r.x + self.across(x, 0.0)).clamp(r.x, r.x + r.w - CARET_W);
             p.round_rect(RectF { x, y: origin.1 + y, w: CARET_W, h }, CARET_W / 2.0, theme.text);
         }
         p.pop_clip();
@@ -259,6 +288,19 @@ mod tests {
         assert_eq!(b.text.selected(), "one\ntwo");
         b.press(129.0, 69.0);
         assert_eq!(b.text.caret(), b.text().len());
+    }
+
+    #[test]
+    fn a_right_click_keeps_the_selection_it_is_on_and_else_moves_the_caret() {
+        let mut b = with("one\ntwo\nthree");
+        assert_eq!(b.right_click(5.0, 5.0), None, "beside the text");
+        b.press(11.0, 12.0);
+        b.drag(129.0, 12.0);
+        assert_eq!(b.right_click(14.0, 14.0), Some(Clicked { selected: true, any: true }));
+        assert_eq!(b.text.selected(), "one");
+        assert_eq!(b.right_click(129.0, 69.0), Some(Clicked { selected: false, any: true }));
+        assert_eq!(b.text.caret(), b.text().len());
+        assert_eq!(with("").right_click(14.0, 14.0), Some(Clicked { selected: false, any: false }));
     }
 
     #[test]

@@ -1,4 +1,4 @@
-use super::widgets::{INSET, Look, Pointer, R_CONTROL, WHITE, faint, lit};
+use super::widgets::{INSET, Look, Pointer, R_CONTROL, ink, faint, lit};
 use crate::config::{MusicLine, Rgba};
 use crate::i18n::tr;
 use crate::layout::RectF;
@@ -36,7 +36,7 @@ pub fn draw(p: &mut Painter, ptr: &Pointer, r: RectF, chosen: MusicLine, m: &Mom
         p.push_clip(card);
         line::draw(p, at, &line::Look { line: kind, played: 0.6, seed: line::seed("Adareva", ""), accent: a, held: false }, m);
         p.pop_clip();
-        let st = TextStyle { size: 12.5, weight: if on { 600 } else { 400 }, color: if on { WHITE } else { faint(0xDC) }, ..TextStyle::default() };
+        let st = TextStyle { size: 12.5, weight: if on { 600 } else { 400 }, color: if on { ink() } else { faint(0xDC) }, ..TextStyle::default() };
         let words = RectF { x: card.x + 14.0, y: card.y + H - 28.0, w: card.w - 28.0 - if on { 20.0 } else { 0.0 }, h: 18.0 };
         p.text(tr(kind.title()), words, &st);
         if on {

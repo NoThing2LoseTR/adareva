@@ -13,6 +13,14 @@
       <label>When the desktop's video stops: buyuk (a maximised or full screen window), tam (full screen only), hic (never)</label>
       <default>buyuk</default>
     </entry>
+    <entry name="Durdu" type="Bool">
+      <label>The desktop's video was stopped by the user, in the island's quick controls</label>
+      <default>false</default>
+    </entry>
+    <entry name="Istendi" type="String">
+      <label>When the user last asked for the video (picked it, or let it go on), in milliseconds since 1970</label>
+      <default></default>
+    </entry>
     <entry name="PildeDur" type="Bool">
       <label>The desktop's video stops while a laptop runs on its battery</label>
       <default>true</default>

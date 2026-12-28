@@ -39,6 +39,11 @@ PlasmaConfig.ConfigModel {
         source: "config/ConfigYapayZeka.qml"
     }
     PlasmaConfig.ConfigCategory {
+        name: Ui.Dil.t("Kullanım kılavuzu")
+        icon: "help-contents"
+        source: "config/ConfigKilavuz.qml"
+    }
+    PlasmaConfig.ConfigCategory {
         name: Ui.Dil.t("Yedek ve durum")
         icon: "dialog-information"
         source: "config/ConfigHakkinda.qml"

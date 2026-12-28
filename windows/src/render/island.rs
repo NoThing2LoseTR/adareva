@@ -150,7 +150,7 @@ impl IslandVisual {
         kids.InsertAtTop(&content)?;
         let bars = c.CreateContainerVisual()?;
         bars.SetIsVisible(false)?;
-        kids.InsertAtTop(&bars)?;
+        content.Children()?.InsertAtTop(&bars)?;
         let bar_layer = c.CreateContainerVisual()?;
         let bar = c.CreateSpriteVisual()?;
         bar.SetOpacity(0.0)?;
@@ -231,7 +231,7 @@ impl IslandVisual {
     pub fn set_theme(&mut self, t: &Theme) -> Result<()> {
         let c = &self.dev_compositor;
         match t.backdrop {
-            Backdrop::Glass if !super::transparency_enabled() => {
+            Backdrop::Glass if !super::blur_behind() => {
                 let tint: CompositionBrush = c.CreateColorBrushWithColor(color(super::glass_tint(t.tint, t.chosen)))?.cast()?;
                 self.backdrop.SetBrush(None::<&CompositionBrush>)?;
                 self.tint.SetBrush(&tint)?;
@@ -440,7 +440,7 @@ impl IslandVisual {
 
     pub fn set_bars(&mut self, place: Option<(f32, f32, f32, f32, Rgba)>) -> Result<()> {
         const DURATIONS_MS: [i64; 4] = [820, 640, 960, 720];
-        let Some((x, y, h, scale, col)) = place else {
+        let Some((x, y, h, scale, col)) = place.filter(|_| self.content_after.is_none()) else {
             if self.bars_on {
                 for b in &self.bar_sprites {
                     b.StopAnimation(&HSTRING::from("Scale.Y"))?;
@@ -716,6 +716,29 @@ mod tests {
             }
         }
         assert!(wrong.is_empty(), "(gap, seen): {wrong:?}");
+    }
+
+    #[test]
+    #[ignore = "shows a window and reads its pixels"]
+    fn live_bars_stay_put_while_the_island_shrinks() {
+        let (stage, mut v) = Stage::new();
+        v.content_from_island();
+        v.set_theme(&solid(Rgba(0, 0, 0, 255))).unwrap();
+        v.set_shape(Vector2 { x: 400.0, y: 50.0 }, Vector2 { x: 10.0, y: 5.0 }, 0.0, None, 0.0, false).unwrap();
+        wait(300);
+        v.set_shape(Vector2 { x: 100.0, y: 30.0 }, Vector2 { x: 160.0, y: 10.0 }, 0.0, None, 0.0, true).unwrap();
+        v.settle_content().unwrap();
+        v.set_bars(Some((70.0, 8.0, 14.0, 1.0, RED))).unwrap();
+        let start = Instant::now();
+        let mut seen = Vec::new();
+        while start.elapsed() < Duration::from_millis(600) {
+            if let Some(r) = red(stage.at) {
+                seen.push((start.elapsed().as_millis(), r.0));
+            }
+            wait(4);
+        }
+        assert!(!seen.is_empty(), "no bars seen");
+        assert!(seen.iter().all(|s| s.1 == 230), "(ms, left): {seen:?}");
     }
 
     #[test]

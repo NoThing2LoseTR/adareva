@@ -3,7 +3,11 @@
 0 min	0 分钟
 1 event	1 个日程
 1 item, {}	1 项，{}
+1 year	1 年
 1–4 h, depending on how full the disks are	1–4 小时，取决于磁盘占用
+2 weeks	2 周
+2 years	2 年
+3 months	3 个月
 7 days	7 天
 A disk shared with Linux may be damaged while it is on	开启时，与 Linux 共用的磁盘可能会损坏
 A few GB	几 GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} 无法在
 Adareva {} is running	Adareva {} 正在运行
 Adareva's controls on the island, or Windows' quick settings	灵动岛上的 Adareva 控件，或 Windows 快速设置
 Adareva's own dock	Adareva 自己的程序坞
+Adareva's own share of this PC, as in Task Manager	Adareva 自身占用的电脑资源，与任务管理器一致
 Add a reminder, e.g. Meeting 15:30	添加提醒，例如：会议 15:30
 Add a task, e.g. Pay rent friday	添加待办，例如：交房租 18:00
 Add a time, like 6pm or tomorrow	请加上时间，例如 6pm 或 tomorrow
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
+Cut	剪切
 DLSS Frame Generation needs it; takes a restart	DLSS 帧生成需要它；需要重启
 DNS and icon caches	DNS 和图标缓存
 Daily	每日
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	每个应用的音量都在 Ada
 Each gives a code once that only this PC shows. All of them can only look.	每台设备输入一次只在这台电脑上显示的代码。它们都只能查看。
 Earlier reports	以前的报告
 Empty	空
+Empty Recycle Bin	清空回收站
 Empty pill	空胶囊
 End	结束
 End task	结束任务
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	开启硬件加速 GPU 计划
 Has stopped sending	已停止发送
 Health report	健康报告
 Heartbeat	心跳
+Heat warning	高温提醒
 Heavy rain	大雨
 Hidden	隐藏
 Hidden (password). Click to copy it again.	已隐藏（密码）。单击可再次复制。
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	按住并拖到任意位置
 Hold it down and drag	按住并拖动
 Hopping dots	跳动的圆点
 Hover	悬停
+How everything is done, step by step	一步一步说明每项操作
 How fast the dock moves	程序坞的移动速度
 How large the app icons are	应用图标的大小
 How long the pointer rests before it opens	指针停留多久后打开
@@ -401,6 +410,7 @@ IME mode	输入法模式
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	手动输入的 IP 和 DNS 也会删除；之后需要重启
 Icon size	图标大小
 Icon zoom	图标放大
+Icons by the clock	时钟旁的图标
 Icons grow under the pointer	指针下方的图标会放大
 Icons on a side dock	侧边程序坞上的图标
 If CHKDSK finds errors, they are repaired when the PC starts next	如果 CHKDSK 发现错误，会在下次开机时修复
@@ -461,6 +471,7 @@ Jobs: {} · {}	任务：{} · {}
 Just before that	在那之前
 Keep on the shelf	放到文件架
 Keep password copies	保留复制的密码
+Keep screen time	屏幕使用时间保留期限
 Keep the apps you use most here	把最常用的应用放在这里
 Keep what you copy	保留复制的内容
 Kept in the Files tab	已保存在“文件”标签页中
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice 无法转换该文件
 LibreOffice isn't there any more	LibreOffice 已不存在
 LibreOffice took too long	LibreOffice 耗时过长
 Light	浅色
+Light under the pointer	指针下的亮块
 Limits	上限
 Line on Show desktop	显示桌面上的线条
 Line under the song	歌曲下方的线条
@@ -519,6 +531,7 @@ Memory	内存
 Memory integrity	内存完整性
 Memory speed	内存速度
 Memory test	内存测试
+Memory: {} MB	内存：{} MB
 Menu delay	菜单延迟
 Menus without delay	菜单无延迟
 Microphone	麦克风
@@ -528,6 +541,7 @@ Microphone mute	麦克风静音
 Microphone on the dock	程序坞上的麦克风
 Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender 完全扫描，包括已连接的 USB 磁盘
 Microsoft Store cache	Microsoft Store 缓存
+Middle-click closes an app	中键点击关闭应用
 Minimal	极简
 Minutes before it starts	开始前的分钟数
 Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
@@ -535,6 +549,7 @@ Mobile hotspot	移动热点
 Mobile hotspot isn't available on this connection	此连接无法使用移动热点
 Mono	黑白
 Mono audio	单声道音频
+Month	月
 Monthly maintenance	每月维护
 Monthly reminder	每月提醒
 More Bluetooth settings	更多蓝牙设置
@@ -580,6 +595,7 @@ Night light	夜间模式
 Night light can't be changed on this Windows build	此 Windows 版本无法更改夜间模式
 No AI apps found on this PC.	此电脑上未找到 AI 应用。
 No Wi-Fi adapter	没有 WLAN 适配器
+No app has an icon there now.	目前没有应用在那里显示图标。
 No app matches	没有匹配的应用
 No cookies to delete	没有可删除的 Cookie
 No dock here	此处不显示程序坞
@@ -643,13 +659,16 @@ Of the time on the small island	小灵动岛上时间的大小
 Of the words in the island, the dock and Settings	灵动岛、程序坞和设置中的文字
 Off	关
 Off, with background recording	关，后台录制开启
+Off: it opens a new window, as on Windows' taskbar	关闭：像 Windows 任务栏一样打开新窗口
 Off: nothing is counted. It never leaves your PC.	关闭此标签页后将停止统计屏幕使用时间。数据仅保存在本机。
+Off: switch Play on to see it	已关闭：打开“播放”即可显示
 Off: the Windows key still opens Start	关闭：仍可用 Windows 键打开“开始”
 Off: they wait for the charger, and the battery lasts longer	关闭：视频会等到接通电源再播放，电池更耐用
 Office couldn't be started	无法启动 Office
 Office couldn't convert that file	Office 无法转换该文件
 Office took too long	Office 耗时过长
 Old update components	旧的更新组件
+Older days go at the next start or the next day	更早的记录会在下次启动时或第二天删除
 On	开
 On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
 On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
@@ -692,6 +711,7 @@ Opens Windows' own pages	打开 Windows 自带的页面
 Opens Windows' search	打开 Windows 搜索
 Opens or closes the island from any app	从任何应用程序打开或关闭岛屿
 Opens the Search tab from any app	在任何应用中打开“搜索”标签页
+Opens with a click; drop files on it to delete them	单击即可打开；将文件拖放到上面即可删除
 Optimisations for windowed games	窗口化游戏优化
 Optimisations for windowed games on	开启窗口化游戏优化
 Or copy a website's link or a program's path, then press Paste link.	或复制网站链接或程序路径，然后按“粘贴链接”。
@@ -702,14 +722,19 @@ Other screen	其他屏幕
 Other settings	其他设置
 Over USB	通过 USB
 Over Wi-Fi	通过 Wi-Fi
+Over its red limit ({} °C) for a minute	已超过红色上限（{} °C）一分钟
 PC screen only	仅电脑屏幕
 Paired	已配对
 Partly cloudy	多云
 Passwords, history and open tabs stay; a browser that is open is skipped	保留密码、历史记录和打开的标签页；已打开的浏览器会跳过
+Paste	粘贴
 Paste link	粘贴链接
 Paste on click	单击即粘贴
 Pause notch	暂停刘海
 Paused	已暂停
+Paused: a program is fullscreen	已暂停：有程序正在全屏运行
+Paused: a window is in front of it	已暂停：前面有窗口
+Paused: the PC is on its battery	已暂停：电脑正在使用电池
 Performance settings	性能设置
 Permission wasn't given	未获得许可
 Permission wasn't given; nothing was done.	未获得许可；没有执行任何操作。
@@ -748,6 +773,8 @@ Printers and scanners	打印机和扫描仪
 Privacy and security	隐私和安全性
 Processor	处理器
 Processor, at most	处理器，最高
+Processor: {} now, {} on average	处理器：当前 {}，平均 {}
+Processor: {} on average	处理器：平均 {}
 Program updates	程序更新
 Programs and Features	程序和功能
 Programs and scripts	程序和脚本
@@ -811,6 +838,7 @@ Right-click the island, then Settings	右键单击灵动岛，然后选择“设
 Rose	玫瑰
 Runs, but sends nothing	正在运行，但没有发送数据
 Same as Windows	与 Windows 相同
+Same as before	与之前相同
 Save your open files, or call it off below.	请保存打开的文件，或在下方取消。
 Save your open files, or call it off.	请保存打开的文件，或取消。
 Saved as {}	已另存为 {}
@@ -839,6 +867,7 @@ Search the web for “{}”	在网上搜索“{}”
 Second screen only	仅第二屏幕
 Secured	安全
 See what others reported	查看他人的报告
+Select all	全选
 Sends its readings	正在发送读数
 Sensor screen	传感器屏幕
 Set HWiNFO up	设置 HWiNFO
@@ -954,6 +983,7 @@ That kind of file can't be converted	无法转换此类文件
 That link gives a web page, not a calendar: copy the secret (iCal) address.	该链接指向网页而非日历：请复制私密（iCal）地址。
 That picture couldn't be written	无法写入该图片
 That time is over	该时间已过
+The AI apps on this PC are all in the AI tab.	此电脑上的 AI 应用都已在 AI 标签页中。
 The PC restarts in {}	电脑将在 {} 后重启
 The PC shuts down in {}	电脑将在 {} 后关机
 The PC went off, or the maintenance was ended from outside.	电脑已关机，或维护被外部终止。
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	无法打开该文件。�
 The first time, the converter is downloaded once: {} MB	首次使用时会下载一次转换器：{} MB
 The fix didn't start	修复未能开始
 The form opens with this and the program's latest records.	表单打开时会带有这些内容和程序的最新记录。
+The graphics card is very hot: {} °C	显卡温度很高：{} °C
 The island	灵动岛
 The island changes at once	灵动岛会立即变化
 The island in fullscreen	全屏时的灵动岛
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	依次设�
 The large island that opens under the pointer. It opens as you move this, to show what changes.	指针移上去时展开的大灵动岛。拖动时会自动展开，方便立即看到变化。
 The last full scan was broken off	上次完全扫描中途中断
 The last ones show here	最近的截图会显示在这里
+The light square behind the icon you point at	指针所指图标后面的浅色方块
 The link didn't answer: check the internet connection, or copy it again.	链接无响应：请检查网络连接，或重新复制。
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	维护无法开始（代码 {}）。这台电脑可能禁用了 PowerShell。
 The maintenance didn't start	维护未能开始
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	无需输入代码即可打开面板。
 The picture service didn't answer	图片服务无响应
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	屏幕顶部的胶囊。指向它即可打开音乐、日历、笔记、搜索等。
 The previous Windows (Windows.old)	以前的 Windows (Windows.old)
+The processor is very hot: {} °C	处理器温度很高：{} °C
 The processor stays at its quickest; uses a little more electricity	处理器始终以最快速度响应；耗电略多
 The same move of the mouse always goes the same distance	同样的鼠标移动始终移动同样的距离
 The saving one	节能显卡
@@ -1046,6 +1079,7 @@ This is the newest	已是最新版本
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 This replaces your settings, notes, tasks and reminders.	这会替换你的设置、笔记、任务和提醒。
 Thunderstorm	雷暴
+Ticked ones stay on the dock, the others go under ^	勾选的留在程序坞上，其余的放到 ^ 下
 Time for a full maintenance	该做全面维护了
 Time for the monthly maintenance	该做每月维护了
 Time's up	时间到
@@ -1068,6 +1102,7 @@ Try again	重试
 Try another word, or another tab	换个词，或换个标签页试试
 Turn auto-hide off	关闭自动隐藏
 Turn auto-hide on	开启自动隐藏
+Turn on Adareva's taskbar to choose them here.	打开 Adareva 的任务栏后即可在此选择。
 Turn on location for desktop apps to see networks	开启桌面应用的位置访问权限以查看网络
 Turns update services back on that were turned off, and sets the clock	重新开启被关闭的更新服务，并校准时间
 Type your town to see it here	输入你所在的城镇即可在此显示
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	磁盘被什么占用、存储感知
 What goes along	附带的内容
 What goes back	将还原的项目
 What is in it is deleted for good	其中的内容会永久删除
+What it takes	占用情况
 What the closed island shows	灵动岛收起时显示的内容
 What will be done is written under each. Windows asks for an administrator's permission once.	每一项下面写明了要做什么。Windows 会请求一次管理员许可。
 What you copy, kept for later	保留你复制的内容，供以后使用
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	网络连接或断开时
 When nothing is playing	未播放时
 When several apps have music, the island shows this one	多个应用同时播放音乐时，灵动岛会显示所选播放器
 When the dock hides	程序坞何时隐藏
+When the processor or the graphics card stays over its red limit for a minute	处理器或显卡超过红色上限达一分钟时
 Where Adareva goes	Adareva 的安装位置
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	进度条满格和颜色变化的数值。灰色数字是自动找到的，留空时使用它们。电源的功率任何程序都无法读取，请看其标签。
 Where the island is. On every screen, it opens on the one you point at.	灵动岛所在的位置。选择所有屏幕时，会在指针所在的屏幕上展开。
@@ -1227,6 +1264,7 @@ Working on it…	正在处理…
 Write something down…	写点什么…
 Write the report	撰写报告
 W{}	第 {} 周
+Year	年
 Yellow light from	黄色起点
 Yes, restart now	是，立即重启
 Yesterday	昨天
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget 无法�
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	来自 HWiNFO 的数值共 {} 个，由 Adareva 选择。它会随 Windows 自动启动。
 {} videos	{} 个视频
 {} — {} windows	{} — {} 个窗口
+{}% less	减少 {}%
+{}% more	增加 {}%
 {}, and 1–4 h for the virus scan	{}，病毒扫描另需 1–4 小时
 {}, feels like {}	{}，体感 {}
 {}: Settings › Data & about	{}: 设置 › 数据和关于

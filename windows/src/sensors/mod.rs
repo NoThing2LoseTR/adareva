@@ -3,6 +3,7 @@ pub mod arrange;
 mod card;
 pub mod disks;
 pub mod guests;
+mod heat;
 pub mod hwinfo;
 mod itself;
 pub mod panel;
@@ -306,11 +307,12 @@ struct Watch {
     turned: HashSet<String>,
     itself: itself::Itself,
     phone: Option<Instant>,
+    aside: bool,
 }
 
 impl Watch {
     fn new() -> Watch {
-        Watch { last: Vec::new(), since: Instant::now(), made: None, fps: None, quiet: None, turned: HashSet::new(), itself: itself::Itself::default(), phone: None }
+        Watch { last: Vec::new(), since: Instant::now(), made: None, fps: None, quiet: None, turned: HashSet::new(), itself: itself::Itself::default(), phone: None, aside: false }
     }
 
     fn watched(&self) -> bool {
@@ -382,7 +384,8 @@ fn readings(w: &mut Watch) -> (Vec<hwinfo::Entry>, &'static str) {
     }
     w.turned.extend(panel::turning(&entries));
     let state = state_of(entries.len(), w.since.elapsed(), hwinfo::runs, hwinfo::known);
-    if say_quiet(&mut w.quiet, state, Instant::now())
+    if !w.aside
+        && say_quiet(&mut w.quiet, state, Instant::now())
         && let Some(tx) = TELL.get()
     {
         tx.send(AppEvent::SensorsQuiet);
@@ -430,6 +433,57 @@ fn snapshot() -> String {
 pub fn values<const N: usize>(names: [&str; N]) -> [Option<f64>; N] {
     let all: serde_json::Value = serde_json::from_str(&snapshot()).unwrap_or_default();
     pick(&all, names)
+}
+
+const HEAT_EVERY: Duration = Duration::from_secs(10);
+const HEAT_SPARING: Duration = Duration::from_secs(30);
+const RED: u32 = 85;
+
+static MIND: AtomicBool = AtomicBool::new(false);
+static MINDER: Mutex<Option<std::thread::Thread>> = Mutex::new(None);
+
+pub fn mind_heat(on: bool) {
+    if MIND.swap(on, Ordering::SeqCst) == on || !on {
+        return;
+    }
+    let Ok(mut minder) = MINDER.lock() else { return };
+    if let Some(t) = &*minder {
+        t.unpark();
+        return;
+    }
+    let begun = std::thread::Builder::new().name("heat".into()).spawn(|| {
+        let (mut cpu, mut card) = (heat::Heat::default(), heat::Heat::default());
+        loop {
+            if !MIND.load(Ordering::SeqCst) {
+                (cpu, card) = Default::default();
+                std::thread::park();
+                continue;
+            }
+            std::thread::sleep(if crate::power::on_battery() { HEAT_SPARING } else { HEAT_EVERY });
+            let light = OWN.lock().ok().and_then(|o| o.as_ref().map(|p| p.light.clone())).unwrap_or_default();
+            let red = if light.len() == 2 { light[1] } else { RED };
+            let ([c, g], now) = (aside(["cpu.temp", "gpu.temp"]), Instant::now());
+            for (part, temp, red, is_card) in [(&mut cpu, c, red, false), (&mut card, g, heat::CARD_RED, true)] {
+                if let Some(most) = part.step(temp, red, now) {
+                    log::debug(&format!("heat: {} {most} °C, red at {red}", if is_card { "graphics card" } else { "processor" }));
+                    tell(AppEvent::Heat { card: is_card, most, red });
+                }
+            }
+        }
+    });
+    *minder = begun.ok().map(|t| t.thread().clone());
+}
+
+fn aside<const N: usize>(names: [&str; N]) -> [Option<f64>; N] {
+    let set = |on: bool| {
+        if let Ok(mut w) = WATCH.lock() {
+            w.get_or_insert_with(Watch::new).aside = on;
+        }
+    };
+    set(true);
+    let got = values(names);
+    set(false);
+    got
 }
 
 pub fn disk_heat() -> Vec<(String, f64)> {

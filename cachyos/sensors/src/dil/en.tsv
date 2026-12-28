@@ -212,6 +212,7 @@ telefon bağlandı: {}	phone connected: {}
 telefon takılı ama konuşulamıyor, bağlantısı yenileniyor	the phone is plugged in but doesn't answer; its connection is being renewed
 telefonun bilgisayara yolu kapanmıştı, yeniden açıldı	the phone's way to the PC had closed; it was opened again
 telefon cevap vermiyordu, bağlantısı yenilendi	the phone didn't answer; its connection was renewed
+telefondaki sayfa susmuştu (tarayıcısı takılmış olabilir), yeniden açıldı	the page on the phone had fallen silent (its browser may have got stuck) and was opened anew
   telefonun yazdığı: {}	  the phone's note: {}
   telefondan: {}	  from the phone: {}
 ekran kendiliğinden yandı, yine kapatıldı	the screen lit up by itself and was turned off again
@@ -832,3 +833,8 @@ Adareva {} · kayıtlar	Adareva {} · records
 Adınız, bilgisayarın adı, ağ adresleri ve dosyalarınızın adları çıkarıldı.	Your name, the PC's name, network addresses and the names of your files were taken out.
 Bu iş yönetici olarak çalışır; kendin çalıştırma.	This runs as the administrator; do not run it yourself.
 İlk adımlar	First steps
+İşlemci çok ısındı: {} °C	The processor is very hot: {} °C
+Ekran kartı çok ısındı: {} °C	The graphics card is very hot: {} °C
+Bir dakikadır kırmızı sınırın ({} °C) üstünde.	It has been over its red limit ({} °C) for a minute.
+Kullandığı	What it takes
+Kullanım kılavuzu	User guide

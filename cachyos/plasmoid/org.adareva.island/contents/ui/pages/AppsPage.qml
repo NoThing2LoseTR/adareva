@@ -7,6 +7,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import ".." as Ui
+import "../arama.js" as Arama
 import "../sira.js" as Sira
 
 Item {
@@ -39,8 +40,8 @@ Item {
     readonly property real wantedHeight: adding ? Kirigami.Units.gridUnit * 18 : column.implicitHeight + pad * 2
 
     readonly property var found: {
-        const q = search.trim().toLocaleLowerCase("tr");
-        return island.installedApps.filter(a => q === "" || (a.ad + " " + a.id + " " + (a.aciklama || "")).toLocaleLowerCase("tr").indexOf(q) >= 0);
+        const q = Arama.katla(search.trim());
+        return island.installedApps.filter(a => q === "" || Arama.katla(a.ad + " " + a.id + " " + (a.aciklama || "")).indexOf(q) >= 0);
     }
 
     FileDialog {

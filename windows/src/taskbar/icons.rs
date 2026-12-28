@@ -9,10 +9,10 @@ use windows::Win32::Graphics::Imaging::{
     CLSID_WICImagingFactory, GUID_WICPixelFormat32bppPBGRA, IWICBitmapSource, IWICImagingFactory, WICBitmapDitherTypeNone,
     WICBitmapInterpolationModeHighQualityCubic, WICBitmapPaletteTypeMedianCut, WICBitmapUsePremultipliedAlpha,
 };
-use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
+use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, IPersistFile, STGM_READ};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Shell::Common::ITEMIDLIST;
-use windows::Win32::UI::Shell::{ExtractIconExW, IShellItem, IShellItemImageFactory, SHCreateItemFromIDList, SHCreateItemFromParsingName, SHDefExtractIconW, SIGDN_NORMALDISPLAY, SIIGBF, SIIGBF_ICONONLY, SIIGBF_THUMBNAILONLY};
+use windows::Win32::UI::Shell::{ExtractIconExW, IShellItem, IShellItemImageFactory, IShellLinkW, ShellLink, SHCreateItemFromIDList, SHCreateItemFromParsingName, SHDefExtractIconW, SIGDN_NORMALDISPLAY, SIIGBF, SIIGBF_ICONONLY, SIIGBF_THUMBNAILONLY};
 use windows::Win32::UI::WindowsAndMessaging::{
     DestroyIcon, GCLP_HICON, GCLP_HICONSM, GetClassLongPtrW, HICON, IDI_APPLICATION, IMAGE_ICON, LR_DEFAULTCOLOR, LoadIconW, LoadImageW, SMTO_ABORTIFHUNG,
     SendMessageTimeoutW, WM_GETICON,
@@ -190,8 +190,19 @@ pub fn icon_pixels(source: &str, px: i32) -> Result<(u32, u32, Vec<u8>)> {
     let own = std::env::current_exe().map(|p| p.to_string_lossy().eq_ignore_ascii_case(source)).unwrap_or(false);
     let side = px.max(1) as u32;
     let wic: IWICImagingFactory = unsafe { CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)? };
+    if !own && let Some(logo) = bare_logo(&wic, source, side) {
+        return Ok(logo);
+    }
     let (w, h, buf) = if own { own_icon(&wic, px)? } else { shell_pixels(&wic, source, px, SIIGBF_ICONONLY)? };
     resized(&wic, (w, h, buf), side)
+}
+
+fn bare_logo(wic: &IWICImagingFactory, source: &str, side: u32) -> Option<(u32, u32, Vec<u8>)> {
+    super::logos::files(source, side as i32).iter().find_map(|file| {
+        let bytes = std::fs::read(file).ok()?;
+        let (w, h, px) = crate::render::image::decode_pixels(&bytes, u32::MAX).ok()?;
+        (w == h && super::logos::stands_alone(&px)).then(|| resized(wic, (w, h, px), side).ok())?
+    })
 }
 
 fn resized(wic: &IWICImagingFactory, (w, h, buf): (u32, u32, Vec<u8>), side: u32) -> Result<(u32, u32, Vec<u8>)> {
@@ -286,8 +297,42 @@ pub(super) fn pidl_icon(dev: &RenderDevice, pidl: &[u8], px: i32) -> Result<ID2D
 }
 
 fn shell_pixels(wic: &IWICImagingFactory, source: &str, px: i32, what: SIIGBF) -> Result<(u32, u32, Vec<u8>)> {
+    if shortcut_icon_gone(source) {
+        return Err(windows::core::Error::from_hresult(E_FAIL));
+    }
     let factory: IShellItemImageFactory = unsafe { SHCreateItemFromParsingName(&HSTRING::from(source), None)? };
     factory_pixels(wic, &factory, px, what)
+}
+
+fn shortcut_icon_gone(source: &str) -> bool {
+    if !source.to_ascii_lowercase().ends_with(".lnk") {
+        return false;
+    }
+    shortcut_icon_file(source).is_some_and(|f| !f.is_empty() && !std::path::Path::new(&f).exists())
+}
+
+fn shortcut_target(lnk: &str) -> Option<String> {
+    unsafe {
+        let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).ok()?;
+        link.cast::<IPersistFile>().ok()?.Load(&HSTRING::from(lnk), STGM_READ).ok()?;
+        let mut buf = [0u16; 1024];
+        link.GetPath(&mut buf, std::ptr::null_mut(), 0).ok()?;
+        let end = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+        let path = String::from_utf16_lossy(&buf[..end]);
+        (!path.is_empty()).then_some(path)
+    }
+}
+
+fn shortcut_icon_file(lnk: &str) -> Option<String> {
+    unsafe {
+        let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).ok()?;
+        link.cast::<IPersistFile>().ok()?.Load(&HSTRING::from(lnk), STGM_READ).ok()?;
+        let mut buf = [0u16; 1024];
+        let mut index = 0;
+        link.GetIconLocation(&mut buf, &mut index).ok()?;
+        let end = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+        Some(super::jumplist::expand_env(&String::from_utf16_lossy(&buf[..end])))
+    }
 }
 
 fn factory_pixels(wic: &IWICImagingFactory, factory: &IShellItemImageFactory, px: i32, what: SIIGBF) -> Result<(u32, u32, Vec<u8>)> {
@@ -469,6 +514,39 @@ mod tests {
     }
 
     #[test]
+    fn a_shortcut_whose_icon_file_is_gone_has_no_icon() {
+        use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
+        unsafe {
+            let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+        }
+        let d = std::env::temp_dir().join(format!("np-icon-gone-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let shortcut = |name: &str, icon: Option<&std::path::Path>| {
+            let lnk = d.join(name);
+            unsafe {
+                let link: IShellLinkW = CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER).unwrap();
+                link.SetPath(&HSTRING::from(r"C:\Windows\System32\notepad.exe")).unwrap();
+                if let Some(icon) = icon {
+                    link.SetIconLocation(&HSTRING::from(icon), 0).unwrap();
+                }
+                link.cast::<IPersistFile>().unwrap().Save(&HSTRING::from(lnk.as_path()), true).unwrap();
+            }
+            lnk.to_string_lossy().into_owned()
+        };
+        let gone = shortcut("gone.lnk", Some(&d.join("deleted.ico")));
+        let there = shortcut("there.lnk", Some(std::path::Path::new(r"C:\Windows\System32\notepad.exe")));
+        let plain = shortcut("plain.lnk", None);
+        assert!(shortcut_icon_gone(&gone) && icon_pixels(&gone, 32).is_err());
+        assert!(!shortcut_icon_gone(&there) && icon_pixels(&there, 32).is_ok());
+        assert!(!shortcut_icon_gone(&plain) && icon_pixels(&plain, 32).is_ok());
+        assert!(!shortcut_icon_gone(r"C:\Windows\System32\notepad.exe"));
+        let target = shortcut_target(&gone).unwrap();
+        assert!(target.eq_ignore_ascii_case(r"C:\Windows\System32\notepad.exe"), "{target}");
+        assert!(icon_pixels(&target, 32).is_ok());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
     #[ignore]
     fn live_pin_icons_have_soft_edges() {
         use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
@@ -543,7 +621,8 @@ impl IconCache {
                 None => shell_icon(dev, s, px).ok(),
             },
         });
-        if no_window_icon {
+        let bmp = bmp.or_else(|| sources.iter().filter(|s| shortcut_icon_gone(s)).find_map(|s| shortcut_target(s)).and_then(|t| shell_icon(dev, &t, px).ok()));
+        if no_window_icon || bmp.is_none() {
             let tries = self.waiting.get(&k).map_or(0, |&(_, t)| t + 1);
             self.waiting.insert(k.clone(), (Instant::now(), tries));
         } else {

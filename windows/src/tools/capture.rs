@@ -17,6 +17,7 @@ use super::News;
 use crate::clipboard::watch::dib_from_bgra;
 use crate::events::{AppEvent, EventSender};
 use crate::layout::RectI;
+use crate::log;
 use crate::net;
 use crate::render::picture::{self, Format};
 
@@ -143,7 +144,32 @@ fn edges(h: HWND) -> Option<RectI> {
 
 pub fn folder() -> PathBuf {
     let windows = crate::setup::install::known(&windows::Win32::UI::Shell::FOLDERID_Screenshots);
-    windows.unwrap_or_else(|| crate::config::data_dir().join("screenshots"))
+    windows.unwrap_or_else(own_folder)
+}
+
+fn own_folder() -> PathBuf {
+    crate::config::data_dir().join("screenshots")
+}
+
+fn folders() -> Vec<PathBuf> {
+    let mut all = vec![folder()];
+    let own = own_folder();
+    if !all.contains(&own) {
+        all.push(own);
+    }
+    all
+}
+
+fn keep_in(shot: &Shot, dirs: &[PathBuf]) -> std::result::Result<Saved, String> {
+    let mut last = Err("there is no folder for it".to_string());
+    for dir in dirs {
+        last = keep(shot, dir);
+        match &last {
+            Ok(_) => break,
+            Err(e) => log::debug(&format!("screenshot not kept in {}: {e}", dir.display())),
+        }
+    }
+    last
 }
 
 fn stem() -> String {
@@ -160,7 +186,7 @@ fn keep(shot: &Shot, dir: &Path) -> std::result::Result<Saved, String> {
 }
 
 pub fn save(shot: Shot, tx: EventSender) {
-    net::spawn("screenshot", move || tx.send(AppEvent::Tool(News::Shot(keep(&shot, &folder())))));
+    net::spawn("screenshot", move || tx.send(AppEvent::Tool(News::Shot(keep_in(&shot, &folders())))));
 }
 
 fn newest(mut files: Vec<(PathBuf, std::time::SystemTime)>) -> Vec<PathBuf> {
@@ -171,13 +197,17 @@ fn newest(mut files: Vec<(PathBuf, std::time::SystemTime)>) -> Vec<PathBuf> {
 
 pub fn look(tx: EventSender) {
     net::spawn("screenshots", move || {
-        let files = std::fs::read_dir(folder()).map(|d| d.flatten().filter_map(|e| Some((e.path(), e.metadata().ok()?.modified().ok()?))).collect());
+        let files: Vec<_> = folders()
+            .iter()
+            .filter_map(|dir| std::fs::read_dir(dir).ok())
+            .flat_map(|d| d.flatten().filter_map(|e| Some((e.path(), e.metadata().ok()?.modified().ok()?))).collect::<Vec<_>>())
+            .collect();
         let small = |file: PathBuf| -> Result<Thumb> {
             let wic = picture::factory()?;
             let (w, h, px) = picture::pixels(&wic, &picture::open(&wic, &file)?, THUMB_PX)?;
             Ok(Thumb { file, size: (w, h), px })
         };
-        let list = newest(files.unwrap_or_default()).into_iter().take(SHOWN).filter_map(|f| small(f).ok()).collect();
+        let list = newest(files).into_iter().take(SHOWN).filter_map(|f| small(f).ok()).collect();
         tx.send(AppEvent::Tool(News::Shots(list)));
     });
 }
@@ -220,5 +250,23 @@ mod tests {
         assert_eq!(picture::size(&picture::open(&wic, &s.file).unwrap()).unwrap(), (5, 3));
         assert!(s.file.file_name().unwrap().to_string_lossy().starts_with("Screenshot 2"));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_screenshot_goes_to_the_next_folder_when_the_first_cant_be_written() {
+        unsafe {
+            let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
+        }
+        let base = std::env::temp_dir().join(format!("np-shot-next-{}", std::process::id()));
+        std::fs::create_dir_all(&base).unwrap();
+        let blocker = base.join("a file");
+        std::fs::write(&blocker, b"x").unwrap();
+        let (bad, good) = (blocker.join("Screenshots"), base.join("own"));
+        let shot = numbered(RectI { left: 0, top: 0, right: 4, bottom: 2 });
+        let s = keep_in(&shot, &[bad.clone(), good.clone()]).unwrap();
+        assert_eq!(s.file.parent(), Some(good.as_path()));
+        assert!(keep_in(&shot, &[bad]).is_err(), "with nowhere to go it still says so");
+        assert!(keep_in(&shot, &[]).is_err());
+        let _ = std::fs::remove_dir_all(&base);
     }
 }

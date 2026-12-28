@@ -339,6 +339,11 @@ thread_local! {
 
 impl Painter<'_> {
     pub fn line_icon(&mut self, icon: LineIcon, r: RectF, size: f32, c: Rgba) {
+        let icon = match icon {
+            LineIcon::Left if self.mirrored().is_some() => LineIcon::Right,
+            LineIcon::Right if self.mirrored().is_some() => LineIcon::Left,
+            other => other,
+        };
         let Ok(factory) = (unsafe { self.ctx.GetFactory() }) else { return };
         let of = factory.as_raw() as usize;
         let found = SHAPES.with_borrow_mut(|(shapes, ends)| {
@@ -357,8 +362,10 @@ impl Painter<'_> {
         });
         let Some((geo, round)) = found else { return };
         let k = size / SIDE;
-        let (x, y) = (r.x + (r.w - size) / 2.0, r.y + (r.h - size) / 2.0);
-        self.stroke_geometry(&geo, Matrix3x2 { m11: k, m12: 0.0, m21: 0.0, m22: k, m31: x, m32: y }, LINE, round.as_ref(), c);
+        self.upright(r, |p, r| {
+            let (x, y) = (r.x + (r.w - size) / 2.0, r.y + (r.h - size) / 2.0);
+            p.stroke_geometry(&geo, Matrix3x2 { m11: k, m12: 0.0, m21: 0.0, m22: k, m31: x, m32: y }, LINE, round.as_ref(), c);
+        });
     }
 }
 

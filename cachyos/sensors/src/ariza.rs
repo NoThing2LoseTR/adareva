@@ -92,6 +92,7 @@ fn records(found: &[(String, String)]) -> Vec<(String, String)> {
         (t!("Çöken programlar").into(), crashed.collect::<Vec<_>>().join("\n")),
         (t!("Hizmetler").into(), [unit(&["--user"], "adareva-sensors.service"), unit(&[], "adareva-power.service"), settings()].join("\n")),
         (t!("Son güncelleme").into(), tail(&update, 60)),
+        (t!("Kullandığı").into(), crate::pay::records()),
         (t!("Sensörler").into(), found.iter().map(|(what, how)| format!("{what}: {how}")).collect::<Vec<_>>().join("\n")),
     ]
 }

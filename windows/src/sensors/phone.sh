@@ -12,6 +12,7 @@ exec 3<&0 </dev/null
 note() { echo "$(date '+%d.%m %H:%M:%S') $*" >>$l; } 2>/dev/null
 mine() { q=; read -r q <$w; [ "$q" = $$ ]; } 2>/dev/null
 off_after() { settings put system screen_off_timeout $1; }
+page() { am start -a android.intent.action.VIEW -d "$1" --es com.android.browser.application_id org.adareva.panel >/dev/null; }
 light() { input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; }
 
 ago() {
@@ -97,7 +98,11 @@ do
     exec >/dev/null 2>&1
     stay_dark
     ;;
-  sayfa*) am start -a android.intent.action.VIEW -d "${x#sayfa }" --es com.android.browser.application_id org.adareva.panel >/dev/null ;;
+  sayfa*) page "${x#sayfa }" ;;
+  yenile*)
+    u=${x#yenile }
+    look && [ $a -gt 15000 ] && page "$u" && echo yenilendi
+    ;;
   dokun)
     x=$(wm size)
     x=${x##*: }

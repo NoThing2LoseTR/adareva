@@ -31,6 +31,13 @@ Item {
     readonly property real fitHeight: (knock ? code.implicitHeight + Kirigami.Units.smallSpacing : 0)
         + (list.count > 0 ? head.implicitHeight + list.contentHeight + Kirigami.Units.smallSpacing * 3 + 2 : knock ? Kirigami.Units.smallSpacing * 2 : idle.implicitHeight + Kirigami.Units.largeSpacing * 6)
 
+    component QuietButton: PlasmaComponents.ToolButton {
+        icon.name: page.island.doNotDisturb ? "notifications-disabled" : "notifications"
+        text: Ui.Dil.t("Rahatsız etme")
+        checked: page.island.doNotDisturb
+        onClicked: page.island.setDoNotDisturb(!page.island.doNotDisturb)
+    }
+
     readonly property var knock: island.phoneKnock || null
     property int remaining: 0
     function count() {
@@ -114,6 +121,7 @@ Item {
                 text: list.count === 1 ? Ui.Dil.t("1 bildirim") : Ui.Dil.t("%1 bildirim").arg(list.count)
                 opacity: 0.7
             }
+            QuietButton {}
             PlasmaComponents.ToolButton {
                 icon.name: "edit-clear-history"
                 text: Ui.Dil.t("Temizle")
@@ -260,6 +268,9 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: Ui.Dil.t("Yeni bildirim yok")
             opacity: 0.7
+        }
+        QuietButton {
+            Layout.alignment: Qt.AlignHCenter
         }
     }
 }

@@ -23,6 +23,8 @@ pub const WM_APP_PINS: u32 = WM_APP + 13;
 pub const WM_APP_NET: u32 = WM_APP + 14;
 pub const WM_APP_FRAME: u32 = WM_APP + 15;
 pub const WM_APP_GPU_LOST: u32 = WM_APP + 16;
+pub const WM_APP_BIN: u32 = WM_APP + 17;
+pub const WM_APP_BIN_FULL: u32 = WM_APP + 18;
 
 #[derive(Debug)]
 pub enum AppEvent {
@@ -52,6 +54,7 @@ pub enum AppEvent {
     WallpaperColours,
     DailyWallpaper,
     TaskSample(crate::taskmgr::sampler::SystemSample),
+    ScreenTime(crate::screentime::News),
     ClipboardChanged,
     Notifications(Vec<crate::notifications::store::NotifItem>),
     NotificationAccess(bool),
@@ -69,6 +72,7 @@ pub enum AppEvent {
     Apps(crate::apps::News),
     Upkeep(crate::upkeep::News),
     SensorsQuiet,
+    Heat { card: bool, most: u32, red: u32 },
     SensorsCode(Option<String>, String),
     Shelf(crate::shelf::News),
     Screenshot { whole: bool },

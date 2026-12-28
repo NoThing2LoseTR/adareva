@@ -2,6 +2,7 @@ pub mod ear;
 pub mod empty;
 pub mod line;
 pub mod lyrics;
+pub mod newsong;
 pub mod panel;
 pub mod session;
 pub mod timeline;

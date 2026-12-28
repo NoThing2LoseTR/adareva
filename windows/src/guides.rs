@@ -3,33 +3,29 @@ use std::path::PathBuf;
 use crate::i18n::is_turkish;
 use crate::log;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Guide {
-    Use,
-    Sensors,
-}
-
-impl Guide {
-    fn file(self, turkish: bool) -> (&'static str, &'static [u8]) {
-        match (self, turkish) {
-            (Guide::Use, true) => ("Adareva-Kullanim-Rehberi.pdf", include_bytes!("../res/guides/guide-tr.pdf")),
-            (Guide::Use, false) => ("Adareva-User-Guide.pdf", include_bytes!("../res/guides/guide-en.pdf")),
-            (Guide::Sensors, true) => ("Adareva-Sensor-Rehberi.pdf", include_bytes!("../res/guides/sensors-tr.pdf")),
-            (Guide::Sensors, false) => ("Adareva-Sensor-Guide.pdf", include_bytes!("../res/guides/sensors-en.pdf")),
-        }
+fn guide(turkish: bool) -> (&'static str, &'static [u8]) {
+    if turkish {
+        ("Adareva-Kullanim-Kilavuzu.pdf", include_bytes!("../res/guides/guide-tr.pdf"))
+    } else {
+        ("Adareva-User-Guide.pdf", include_bytes!("../res/guides/guide-en.pdf"))
     }
 }
 
-pub fn open(which: Guide) {
-    match place(which, is_turkish()) {
+pub fn open() {
+    match place(is_turkish()) {
         Ok(file) => crate::controls::system::open(&file.to_string_lossy()),
         Err(e) => log::debug(&format!("the guide: {e}")),
     }
 }
 
-fn place(which: Guide, turkish: bool) -> std::io::Result<PathBuf> {
-    let (name, bytes) = which.file(turkish);
+const OLD: [&str; 3] = ["Adareva-Kullanim-Rehberi.pdf", "Adareva-Sensor-Rehberi.pdf", "Adareva-Sensor-Guide.pdf"];
+
+fn place(turkish: bool) -> std::io::Result<PathBuf> {
+    let (name, bytes) = guide(turkish);
     let folder = crate::config::data_dir().join("guides");
+    for old in OLD {
+        let _ = std::fs::remove_file(folder.join(old));
+    }
     let file = folder.join(name);
     if std::fs::read(&file).is_ok_and(|b| b == bytes) {
         return Ok(file);
@@ -44,17 +40,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn each_is_a_pdf_and_lands_in_adarevas_folder() {
-        for which in [Guide::Use, Guide::Sensors] {
-            for turkish in [true, false] {
-                let (name, bytes) = which.file(turkish);
-                assert!(bytes.starts_with(b"%PDF-") && bytes.len() < 2_500_000, "{name}: {}", bytes.len());
-                let file = place(which, turkish).unwrap();
-                assert!(file.ends_with(name) && std::fs::read(&file).unwrap() == bytes);
-                std::fs::write(&file, b"old").unwrap();
-                assert_eq!(std::fs::read(place(which, turkish).unwrap()).unwrap(), bytes, "a new version's takes its place");
-            }
+    fn it_is_a_pdf_and_lands_in_adarevas_folder() {
+        let folder = crate::config::data_dir().join("guides");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join(OLD[1]), b"%PDF-").unwrap();
+        for turkish in [true, false] {
+            let (name, bytes) = guide(turkish);
+            assert!(bytes.starts_with(b"%PDF-") && bytes.len() < 3_500_000, "{name}: {}", bytes.len());
+            let file = place(turkish).unwrap();
+            assert!(file.ends_with(name) && std::fs::read(&file).unwrap() == bytes);
+            std::fs::write(&file, b"old").unwrap();
+            assert_eq!(std::fs::read(place(turkish).unwrap()).unwrap(), bytes, "a new version's takes its place");
         }
-        let _ = std::fs::remove_dir_all(crate::config::data_dir().join("guides"));
+        assert!(!folder.join(OLD[1]).exists(), "the ones before it go");
+        let _ = std::fs::remove_dir_all(folder);
     }
 }

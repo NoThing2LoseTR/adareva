@@ -58,6 +58,7 @@ install -Dm755 "$here/bin/adareva-sensors" /usr/local/bin/adareva-sensors
 install -Dm644 "$here/README.md" /usr/local/share/adareva/README.md
 install -Dm644 "$here/BENIOKU.md" /usr/local/share/adareva/BENIOKU.md
 install -Dm755 "$here/kaldir.sh" /usr/local/share/adareva/kaldir.sh
+rm -f /usr/local/share/adareva/rehber/sensor-{tr,en}.pdf
 for f in "$here"/rehber/*.pdf; do
     if [[ -f $f ]]; then install -Dm644 "$f" "/usr/local/share/adareva/rehber/${f##*/}"; fi
 done

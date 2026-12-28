@@ -38,6 +38,7 @@ pub enum Control {
     SensorScreen,
     Backup,
     Version,
+    Usage,
     Calendars,
     AiAssistants,
     AiAdd,
@@ -54,6 +55,7 @@ pub enum Control {
     Book,
     OpenTab(PanelId),
     Windows(&'static str),
+    TrayIcons,
 }
 
 pub struct Row {
@@ -158,6 +160,7 @@ impl Control {
                 | Control::SensorScreen
                 | Control::Backup
                 | Control::Version
+                | Control::Usage
                 | Control::Calendars
                 | Control::Language
                 | Control::AiAssistants
@@ -169,6 +172,7 @@ impl Control {
                 | Control::PcNames
                 | Control::PcNumbers
                 | Control::Report
+                | Control::TrayIcons
         )
     }
 }
@@ -325,8 +329,6 @@ pub fn pages() -> Vec<Page> {
                     },
                 ),
                 row(k!("Language"), k!("Of the words in the island, the dock and Settings"), Control::Language),
-                row(k!("First steps"), k!("The language, the parts, the colours and the keys, one after another"), Control::Guide),
-                row(k!("User guide"), k!("Every part of Adareva with pictures and arrows. It opens as a PDF"), Control::Book),
                 row(k!("Graphics card"), kept(&cards_said()), Control::Choice {
                     table: "general",
                     key: "gpu",
@@ -428,6 +430,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Bluetooth devices disconnecting"), "", toggle("popups", "bluetooth_gone", |c| c.popups.bluetooth_gone)),
                 row(k!("Wi-Fi"), k!("When a network connects or disconnects"), toggle("popups", "wifi", |c| c.popups.wifi)),
                 row(k!("Notifications"), k!("New notifications drop down from the island"), toggle("popups", "notifications", |c| c.popups.notifications)),
+                row(k!("Heat warning"), k!("When the processor or the graphics card stays over its red limit for a minute"), toggle("popups", "heat", |c| c.popups.heat)),
             ],
         },
         Page {
@@ -540,6 +543,7 @@ pub fn pages() -> Vec<Page> {
                         },
                     },
                 ).when(several),
+                row(k!("Icons by the clock"), k!("Ticked ones stay on the dock, the others go under ^"), Control::TrayIcons),
                 row(k!("Unread badges"), k!("Counts an app's new notifications on its icon"), toggle("taskbar", "badges", |c| c.taskbar.badges)).apart(),
                 row(
                     k!("Start button"),
@@ -585,9 +589,12 @@ pub fn pages() -> Vec<Page> {
                 ),
                 row(k!("Clock on the dock"), k!("The notch already shows the time when nothing is playing"), toggle("taskbar", "clock", |c| c.taskbar.clock)),
                 row(k!("Volume with the wheel"), k!("Scroll over the dock to turn the volume"), toggle("taskbar", "wheel_volume", |c| c.taskbar.wheel_volume)),
+                row(k!("Middle-click closes an app"), k!("Off: it opens a new window, as on Windows' taskbar"), toggle("taskbar", "middle_close", |c| c.taskbar.middle_close)),
+                row(k!("Recycle Bin"), k!("Opens with a click; drop files on it to delete them"), toggle("taskbar", "recycle_bin", |c| c.taskbar.recycle_bin)),
                 row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
                 row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop && c.taskbar.desktop_line)),
                 row(k!("Icon zoom"), k!("Icons grow under the pointer"), toggle("taskbar", "zoom", |c| c.taskbar.zoom)).apart(),
+                row(k!("Light under the pointer"), k!("The light square behind the icon you point at"), toggle("taskbar", "highlight", |c| c.taskbar.highlight)),
                 row(
                     k!("Animation speed"),
                     k!("How fast the dock moves"),
@@ -677,6 +684,16 @@ pub fn pages() -> Vec<Page> {
                             key: "units",
                             options: &[("auto", k!("Auto")), ("celsius", "°C"), ("fahrenheit", "°F")],
                             get: |c| c.widgets.units.name(),
+                        },
+                    ),
+                    row(
+                        k!("Keep screen time"),
+                        k!("Older days go at the next start or the next day"),
+                        Control::Choice {
+                            table: "screentime",
+                            key: "keep",
+                            options: &[("2 weeks", k!("2 weeks")), ("3 months", k!("3 months")), ("1 year", k!("1 year")), ("2 years", k!("2 years"))],
+                            get: |c| c.screentime.keep.name(),
                         },
                     ),
                     row(
@@ -790,6 +807,16 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Limits"), k!("Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label."), Control::PcNumbers),
             ],
         },
+        Page {
+            title: k!("User guide"),
+            glyph: '\u{E897}',
+            subtitle: k!("How everything is done, step by step"),
+            colour: Rgba(0x4C, 0x8B, 0xF5, 0xFF),
+            rows: vec![
+                row(k!("User guide"), k!("Every part of Adareva with pictures and arrows. It opens as a PDF"), Control::Book),
+                row(k!("First steps"), k!("The language, the parts, the colours and the keys, one after another"), Control::Guide),
+            ],
+        },
         Page { title: k!("Data & about"), glyph: '\u{E946}', subtitle: k!("Where things are kept, and the version"), colour: Rgba(0xA0, 0x71, 0x4F, 0xFF), rows: about_rows() },
     ]
     .into_iter()
@@ -812,6 +839,7 @@ fn about_rows() -> Vec<Row> {
         rows.push(row(k!("Update by itself"), k!("Looks once a day, and puts it in place when nobody is at the PC"), toggle("general", "updates", |c| c.general.updates)));
     }
     rows.push(row(k!("Version"), "", Control::Version));
+    rows.push(row(k!("What it takes"), k!("Adareva's own share of this PC, as in Task Manager"), Control::Usage));
     rows
 }
 
@@ -926,7 +954,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "shape", "width", "edge", "vertical_align", "hide", "under", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "desktop", "desktop_line", "zoom", "speed", "height", "icons", "gap"]
+            ["enabled", "shape", "width", "edge", "vertical_align", "hide", "under", "apps", "tray", "badges", "start_logo", "start", "search", "mic", "network", "net_speed", "sound", "language", "ime", "battery", "quick", "clock", "wheel_volume", "middle_close", "recycle_bin", "desktop", "desktop_line", "zoom", "highlight", "speed", "height", "icons", "gap"]
         );
     }
 
@@ -997,7 +1025,7 @@ mod tests {
 
     #[test]
     fn rows_are_grouped_into_cards() {
-        assert_eq!(cards_of("General"), [0..2, 2..7, 7..10, 10..11, 11..13, 13..14]);
+        assert_eq!(cards_of("General"), [0..2, 2..7, 7..10, 10..11, 11..12]);
         assert_eq!(cards_of("Wallpapers"), [0..3, 3..6]);
         let mut c = Config::default();
         let mut with = |change: fn(&mut Config)| {
@@ -1012,7 +1040,7 @@ mod tests {
         assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..10, 10..13]);
         let behaviour = cards_of("Behaviour");
         assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
-        let about: &[std::ops::Range<usize>] = if crate::update::has_feed() { &[0..1, 1..2, 2..3, 3..4] } else { &[0..1, 1..2, 2..3] };
+        let about: &[std::ops::Range<usize>] = if crate::update::has_feed() { &[0..1, 1..2, 2..3, 3..4, 4..5] } else { &[0..1, 1..2, 2..3, 3..4] };
         assert_eq!(cards_of("Data & about"), about);
         let tabs = cards_of("Tabs");
         assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");
@@ -1092,10 +1120,11 @@ mod tests {
     #[test]
     fn every_language_is_offered_after_following_windows() {
         let all = languages();
-        assert_eq!(all.len(), 14);
+        assert_eq!(all.len(), 15);
         assert!(all.iter().any(|&(v, name)| v == "he" && name == "עברית"));
         assert_eq!(all[0], ("system", "Same as Windows"));
         assert!(all.iter().any(|&(v, name)| v == "zh-CN" && name == "简体中文"));
+        assert!(all.iter().any(|&(v, name)| v == "zh-TW" && name == "繁體中文"));
         for (v, _) in &all {
             let text = set_value("", "general", "language", &toml_string(v));
             assert_eq!(crate::config::parse(&text).expect("language parses").general.language, *v);

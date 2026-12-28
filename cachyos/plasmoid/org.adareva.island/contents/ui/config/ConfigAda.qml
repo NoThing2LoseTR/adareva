@@ -16,6 +16,7 @@ KCM.SimpleKCM {
     property alias cfg_hoverAcar: hover.checked
     property alias cfg_acilmaGecikmesi: delay.value
     property alias cfg_ekranSuresiAcik: screenTime.checked
+    property int cfg_ekranSuresiSakla: 14
     property bool cfg_adaTarih: true
     property string cfg_adaTarihBicimi: "tarih"
     property alias cfg_adaSaatBoyutu: clockSize.value
@@ -186,6 +187,14 @@ KCM.SimpleKCM {
             id: screenTime
             Kirigami.FormData.label: Ui.Dil.t("Ekran süresi:")
             text: Ui.Dil.t("Hangi uygulamanın ne kadar açık kaldığı sayılsın")
+        }
+        QQC2.ComboBox {
+            Kirigami.FormData.label: Ui.Dil.t("Ne kadar saklansın:")
+            enabled: screenTime.checked
+            model: [{text: Ui.Dil.t("2 hafta"), gun: 14}, {text: Ui.Dil.t("3 ay"), gun: 92}, {text: Ui.Dil.t("1 yıl"), gun: 366}, {text: Ui.Dil.t("2 yıl"), gun: 731}]
+            textRole: "text"
+            currentIndex: Math.max(0, model.findIndex(m => m.gun === root.cfg_ekranSuresiSakla))
+            onActivated: index => root.cfg_ekranSuresiSakla = model[index].gun
         }
 
         Item {

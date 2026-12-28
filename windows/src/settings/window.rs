@@ -1,5 +1,5 @@
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::ops::Range;
 use std::time::{Duration, Instant};
 
@@ -16,14 +16,14 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::WinRT::Composition::ICompositorDesktopInterop;
 use windows::Win32::UI::Controls::MARGINS;
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
-use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyState, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VIRTUAL_KEY, VK_CONTROL, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SHIFT};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetCapture, GetKeyState, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VIRTUAL_KEY, VK_CONTROL, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SHIFT};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::{
     CS_HREDRAW, CS_VREDRAW, KillTimer, SetTimer, WM_TIMER, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE, CW_USEDEFAULT, CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetClientRect,
     GetSystemMetrics, GetWindowLongPtrW, HICON, PostMessageW, IDC_ARROW, IMAGE_ICON, IsIconic, LR_DEFAULTCOLOR, LoadCursorW, LoadIconW, LoadImageW, MINMAXINFO,
     SM_CXSMICON, SM_CYSMICON, RegisterClassExW, SW_RESTORE, SW_SHOWNORMAL,
     SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, SetWindowTextW, ShowWindow, WM_ACTIVATE, WM_CAPTURECHANGED, WM_CHAR,
-    WM_CLOSE, WM_DPICHANGED, WM_GETMINMAXINFO, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY,
+    WM_APP, WM_CLOSE, WM_DPICHANGED, WM_GETMINMAXINFO, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY,
     WM_SIZE, WNDCLASSEXW, WS_EX_NOREDIRECTIONBITMAP, WS_OVERLAPPEDWINDOW,
 };
 use windows::core::{BOOL, HSTRING, Interface, PCWSTR, Result, w};
@@ -38,7 +38,8 @@ use super::model::{Control, Page, Row, cards, chosen_language, languages, needs,
 use super::pc::{self, Entry, PcHit, Step, Typing};
 use super::qr;
 use super::report::{self, ReportHit};
-use super::widgets::{self, INSET, Look, Pointer, R_CARD, R_CONTROL, WHITE, faint, lit};
+use super::tray::{self, TrayApp, TrayHit};
+use super::widgets::{self, INSET, Look, Pointer, R_CARD, R_CONTROL, faint, ink, lit};
 use crate::backup;
 use crate::clipboard::watch as clip;
 use crate::config::{self, Config, Rgba, Theme};
@@ -73,7 +74,7 @@ const BOTTOM_ROOM: f32 = 28.0;
 const WHEEL_STEP: f32 = 60.0;
 const NAV_TOP: f32 = 82.0;
 const NAV_STEP: f32 = 40.0;
-const NAV_GAP: f32 = 4.0;
+const NAV_GAP: f32 = 3.0;
 const FIELD_ROOM: f32 = 24.0;
 const NAV_X: f32 = 8.0;
 const NAV_ICON: f32 = 16.0;
@@ -85,7 +86,16 @@ const MK_LBUTTON: usize = 0x0001;
 
 thread_local! {
     static OPEN: Cell<isize> = const { Cell::new(0) };
+    static BUSY: Cell<bool> = const { Cell::new(false) };
+    static LATER: RefCell<VecDeque<(u32, WPARAM, LPARAM)>> = const { RefCell::new(VecDeque::new()) };
+    static DOOMED: Cell<*mut Win> = const { Cell::new(std::ptr::null_mut()) };
 }
+
+const WM_REDRAW_NOW: u32 = WM_APP + 1;
+const WM_REREAD_NOW: u32 = WM_APP + 2;
+const WM_TRAY_NOW: u32 = WM_APP + 3;
+const WM_GUIDE_NOW: u32 = WM_APP + 4;
+const MAX_LATER: usize = 64;
 
 #[derive(Clone, Debug)]
 enum Hit {
@@ -115,6 +125,7 @@ enum Hit {
     Project,
     Cal(CalHit),
     Apps(AppsHit),
+    Tray(TrayHit),
     Pc(PcHit),
     Report(ReportHit),
     Guide,
@@ -134,6 +145,8 @@ const TIMER_BACKUP: usize = 4;
 const TIMER_LINES: usize = 5;
 const LINES_FRAME_MS: u32 = 33;
 const TIMER_PC: usize = 6;
+const TIMER_USAGE: usize = 7;
+const USAGE_MS: u32 = 3000;
 const LOOK_MS: u32 = 2000;
 const COPIED_FOR: Duration = Duration::from_secs(3);
 const SLIDE_FRAME_MS: u32 = 15;
@@ -152,6 +165,7 @@ struct Win {
     tracking: bool,
     half: Option<u16>,
     scale: f32,
+    light: bool,
 }
 
 struct View {
@@ -167,6 +181,8 @@ struct View {
     ptr: Pointer,
     size: (f32, f32),
     flip: Option<(&'static str, &'static str, bool, Instant)>,
+    tray: Vec<TrayApp>,
+    usage: Option<(crate::footprint::Look, Option<f32>)>,
     motion: RefCell<Motion>,
     seen: Overview,
     code: Option<(String, u64)>,
@@ -190,9 +206,7 @@ struct Long {
 
 pub fn open_guide(dev: &RenderDevice, app: &EventSender) {
     open(dev, app);
-    if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
-        w.show(View::guide(read_config()));
-    }
+    tell(WM_GUIDE_NOW);
 }
 
 pub fn open(dev: &RenderDevice, app: &EventSender) {
@@ -217,17 +231,21 @@ pub fn is_open() -> bool {
 }
 
 pub fn refresh() {
-    if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
-        w.view.hear_guests();
-        w.redraw();
-    }
+    tell(WM_REDRAW_NOW);
 }
 
 pub fn reread() {
-    if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
-        w.view.take(read_config());
-        w.retitle();
-        w.redraw();
+    tell(WM_REREAD_NOW);
+}
+
+pub fn tray_changed() {
+    tell(WM_TRAY_NOW);
+}
+
+fn tell(msg: u32) {
+    let open = OPEN.get();
+    if open != 0 {
+        let _ = run(HWND(open as *mut _), msg, WPARAM(0), LPARAM(0));
     }
 }
 
@@ -264,15 +282,13 @@ fn create(dev: &RenderDevice, app: &EventSender) -> Result<()> {
         )?;
         let scale = GetDpiForWindow(hwnd) as f32 / 96.0;
         crate::window::fit::open(hwnd, (START_W, START_H), scale);
-        glass(hwnd);
+        glass(hwnd, false);
         let win = Win::new(hwnd, dev.clone(), app.clone(), scale)?;
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, Box::into_raw(Box::new(win)) as isize);
         OPEN.with(|o| o.set(hwnd.0 as isize));
         let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
         raise(hwnd);
-        if let Some(w) = state(hwnd) {
-            w.layout();
-        }
+        let _ = run(hwnd, WM_SIZE, WPARAM(0), LPARAM(0));
     }
     Ok(())
 }
@@ -289,10 +305,12 @@ const CAPTION: u32 = 0xFFFF_FFFF;
 const CAPTION_TEXT: u32 = 0xFFFF_FFFF;
 
 const SOLID: Rgba = Rgba(0x20, 0x20, 0x20, 0xFF);
+const SOLID_LIGHT: Rgba = Rgba(0xF3, 0xF3, 0xF3, 0xFF);
+const TROUBLE_LIGHT: Rgba = Rgba(0xC4, 0x2B, 0x1C, 0xFF);
 
-pub fn glass(hwnd: HWND) {
+pub fn glass(hwnd: HWND, light: bool) {
     unsafe {
-        let dark = BOOL(1);
+        let dark = BOOL::from(!light);
         let _ = DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, (&dark as *const BOOL).cast(), size_of::<BOOL>() as u32);
         for (attr, color) in [(DWMWA_CAPTION_COLOR, CAPTION), (DWMWA_TEXT_COLOR, CAPTION_TEXT)] {
             let _ = DwmSetWindowAttribute(hwnd, attr, (&color as *const u32).cast(), size_of::<u32>() as u32);
@@ -316,7 +334,11 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
     if msg == WM_NCDESTROY {
         let p = unsafe { SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0) } as *mut Win;
         if !p.is_null() {
-            drop(unsafe { Box::from_raw(p) });
+            if BUSY.get() {
+                DOOMED.set(p);
+            } else {
+                drop(unsafe { Box::from_raw(p) });
+            }
         }
         OPEN.with(|o| o.set(0));
         return unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) };
@@ -327,10 +349,40 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
         (info.ptMinTrackSize.x, info.ptMinTrackSize.y) = crate::window::fit::least(hwnd, (MIN_W, MIN_H), scale);
         return LRESULT(0);
     }
-    match state(hwnd) {
-        Some(w) => w.handle(msg, wparam, lparam).unwrap_or_else(|| unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }),
-        None => unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) },
+    if msg == WM_CLOSE {
+        unsafe {
+            let _ = DestroyWindow(hwnd);
+        }
+        return LRESULT(0);
     }
+    run(hwnd, msg, wparam, lparam).unwrap_or_else(|| unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) })
+}
+
+fn run(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
+    if BUSY.get() {
+        if matches!(msg, WM_SIZE | WM_CAPTURECHANGED | WM_ACTIVATE | WM_TIMER | WM_REDRAW_NOW | WM_REREAD_NOW | WM_TRAY_NOW | WM_GUIDE_NOW) {
+            LATER.with_borrow_mut(|q| q.push_back((msg, wparam, lparam)));
+        }
+        return None;
+    }
+    BUSY.set(true);
+    let answer = state(hwnd).and_then(|w| w.handle(msg, wparam, lparam));
+    for _ in 0..MAX_LATER {
+        let Some((m, w, l)) = LATER.with_borrow_mut(|q| q.pop_front()) else { break };
+        if m == WM_CAPTURECHANGED && unsafe { GetCapture() } == hwnd {
+            continue;
+        }
+        if let Some(win) = state(hwnd) {
+            let _ = win.handle(m, w, l);
+        }
+    }
+    LATER.with_borrow_mut(|q| q.clear());
+    BUSY.set(false);
+    let doomed = DOOMED.replace(std::ptr::null_mut());
+    if !doomed.is_null() {
+        drop(unsafe { Box::from_raw(doomed) });
+    }
+    answer
 }
 
 impl Win {
@@ -364,6 +416,7 @@ impl Win {
             tracking: false,
             half: None,
             scale,
+            light: false,
         })
     }
 
@@ -487,6 +540,10 @@ impl Win {
                 self.redraw();
             }
             WM_TIMER if wparam.0 == TIMER_PC => self.on_pc_seen(),
+            WM_TIMER if wparam.0 == TIMER_USAGE => {
+                self.look_at_usage();
+                self.redraw();
+            }
             WM_KEYDOWN if self.view.picture.is_some() && matches!(VIRTUAL_KEY(wparam.0 as u16), VK_ESCAPE | VK_RETURN) => {
                 self.hide_picture();
                 self.redraw();
@@ -519,6 +576,22 @@ impl Win {
                     let _ = DestroyWindow(self.hwnd);
                 }
             }
+            WM_GUIDE_NOW => self.show(View::guide(read_config())),
+            WM_REDRAW_NOW => {
+                self.view.hear_guests();
+                self.redraw();
+            }
+            WM_TRAY_NOW => {
+                if self.look_at_tray() {
+                    self.view.clamp_scroll();
+                    self.redraw();
+                }
+            }
+            WM_REREAD_NOW => {
+                self.view.take(read_config());
+                self.retitle();
+                self.redraw();
+            }
             _ => return None,
         }
         Some(LRESULT(0))
@@ -547,7 +620,8 @@ impl Win {
     fn dip(&self, lparam: LPARAM) -> (f32, f32) {
         let x = (lparam.0 & 0xFFFF) as i16 as f32;
         let y = ((lparam.0 >> 16) & 0xFFFF) as i16 as f32;
-        (x / self.scale, y / self.scale)
+        let x = x / self.scale;
+        (if crate::i18n::rtl() { self.view.size.0 - x } else { x }, y / self.scale)
     }
 
     fn on_hover(&mut self, at: (f32, f32), down: bool) {
@@ -613,18 +687,26 @@ impl Win {
     }
 
     fn redraw(&mut self) {
-        let accent = self.view.cfg.active_theme().accent;
-        let theme = Theme { text: WHITE, subtext: faint(0x9E), accent: Rgba(accent.0, accent.1, accent.2, 0xFF), ..Theme::default() };
+        let active = self.view.cfg.active_theme();
+        let accent = active.accent;
+        let light = is_light_theme(active);
+        if light != self.light {
+            self.light = light;
+            glass(self.hwnd, light);
+        }
+        widgets::set_light(light);
+        let theme = Theme { text: ink(), subtext: faint(0x9E), accent: widgets::window_accent(accent), ..Theme::default() };
         let mut hits = Vec::new();
         let surface = self.surface.clone();
         let dwrite = self.dev.dwrite.clone();
         self.view.clamp_scroll();
-        let blur = crate::render::transparency_enabled();
+        let blur = crate::render::blur_behind();
         let view = &self.view;
         let res = draw_on(&surface, &dwrite, &self.text, &theme, self.scale, |p| view.draw(p, !blur, &mut hits));
         if let Err(e) = res {
             log::debug(&format!("settings draw failed: {e}"));
         }
+        widgets::set_light(false);
         self.hits = hits;
         if self.view.moves() {
             unsafe {
@@ -659,7 +741,11 @@ impl Win {
                 self.view.page = i;
                 self.view.scroll = 0.0;
                 self.view.apps_said = None;
+                self.view.tray.clear();
+                self.look_at_tray();
                 self.look_at_pc();
+                self.view.usage = None;
+                self.look_at_usage();
                 if self.view.pages[i].rows.iter().any(|r| matches!(r.control, Control::AiAdd | Control::Calendars)) {
                     apps::look_again();
                     unsafe {
@@ -737,8 +823,8 @@ impl Win {
             Hit::CheckUpdate => crate::update::check_now(),
             Hit::InstallUpdate => crate::update::ask_install(),
             Hit::Project => {
-                if let Some(page) = crate::update::page() {
-                    shell_open(page);
+                if let Some(page) = crate::update::page_to_read() {
+                    shell_open(&page);
                 }
             }
             Hit::Slider(i, track) => {
@@ -749,7 +835,7 @@ impl Win {
                 self.on_drag(x);
                 return;
             }
-            Hit::Book => crate::guides::open(crate::guides::Guide::Use),
+            Hit::Book => crate::guides::open(),
             Hit::Guide => {
                 self.show(View::guide(read_config()));
                 return;
@@ -768,6 +854,10 @@ impl Win {
             }
             Hit::Cal(h) => self.on_calendar(h),
             Hit::Apps(h) => self.on_apps(h),
+            Hit::Tray(h) => {
+                let (shown, hidden) = h.lists(&self.view.cfg.taskbar);
+                self.write_all("taskbar", &[("tray_shown", &toml_array(&shown)), ("tray_hidden", &toml_array(&hidden))]);
+            }
             Hit::Pc(h) => self.on_pc(h),
             Hit::Report(h) => {
                 if let Some(page) = report::start(h, &self.view.details) {
@@ -796,6 +886,25 @@ impl Win {
             unsafe {
                 SetTimer(Some(self.hwnd), TIMER_PC, CHECK_MS, None);
             }
+        }
+    }
+
+    fn look_at_usage(&mut self) {
+        let v = &mut self.view;
+        let here = v.pages[v.page].rows.iter().any(|r| matches!(r.control, Control::Usage));
+        unsafe {
+            if !here {
+                let _ = KillTimer(Some(self.hwnd), TIMER_USAGE);
+                return;
+            }
+            SetTimer(Some(self.hwnd), TIMER_USAGE, USAGE_MS, None);
+            if IsIconic(self.hwnd).as_bool() {
+                return;
+            }
+        }
+        if let Some(now) = crate::footprint::look() {
+            let lately = v.usage.as_ref().and_then(|(before, _)| now.since(before));
+            v.usage = Some((now, lately));
         }
     }
 
@@ -862,7 +971,7 @@ impl Win {
             }
             PcHit::SetHwinfo => self.set_hwinfo(arrange::What::Set),
             PcHit::BackHwinfo => self.set_hwinfo(arrange::What::Back),
-            PcHit::Guide => crate::guides::open(crate::guides::Guide::Sensors),
+            PcHit::Guide => crate::guides::open(),
             PcHit::Forget(key) => {
                 guests::forget(&key);
                 self.view.hear_guests();
@@ -927,7 +1036,7 @@ impl Win {
             }
             Step::Copy | Step::Cut => {
                 let chosen = t.text.selected();
-                if !chosen.is_empty() && watch::write(self.hwnd, watch::Payload::Text(chosen)).is_ok() && step == Step::Cut {
+                if !chosen.is_empty() && watch::write(self.hwnd, watch::Payload::Text(chosen), false).is_ok() && step == Step::Cut {
                     t.text.backspace(false);
                 }
             }
@@ -1019,6 +1128,18 @@ impl Win {
         self.redraw();
     }
 
+    fn look_at_tray(&mut self) -> bool {
+        let v = &mut self.view;
+        if !v.pages[v.page].rows.iter().any(|r| matches!(r.control, Control::TrayIcons)) {
+            return false;
+        }
+        let hwnd = self.hwnd.0 as isize;
+        let named = move || unsafe {
+            let _ = PostMessageW(Some(HWND(hwnd as *mut _)), WM_TRAY_NOW, WPARAM(0), LPARAM(0));
+        };
+        tray::look(&mut v.tray, &self.dev, self.scale, !self.light, named)
+    }
+
     fn write(&mut self, table: &str, key: &str, value: &str) {
         self.write_all(table, &[(key, value)]);
     }
@@ -1066,6 +1187,8 @@ impl View {
             size: (0.0, 0.0),
             flip: None,
             motion: RefCell::new(Motion::going()),
+            tray: Vec::new(),
+            usage: None,
             seen: Overview::default(),
             code: None,
             devices: Vec::new(),
@@ -1128,8 +1251,11 @@ impl View {
 
     fn draw(&self, p: &mut Painter, backdrop: bool, hits: &mut Vec<(RectF, Hit)>) {
         let (w, h) = self.size;
+        if crate::i18n::rtl() {
+            p.mirror(w);
+        }
         if backdrop {
-            p.round_rect(RectF { x: 0.0, y: 0.0, w, h }, 0.0, SOLID);
+            p.round_rect(RectF { x: 0.0, y: 0.0, w, h }, 0.0, if widgets::is_light() { SOLID_LIGHT } else { SOLID });
         }
         self.draw_sidebar(p, hits);
         self.draw_page(p, RectF { x: SIDEBAR_W, y: 0.0, w: w - SIDEBAR_W, h: TOP + self.page_h() }, hits);
@@ -1161,6 +1287,7 @@ impl View {
 
     fn row_height(&self, r: &Row) -> f32 {
         self.taller(r) + match r.control {
+            Control::TrayIcons => tray::height(&self.tray, self.content_w()),
             Control::PcFound => pc::found_height(&self.seen),
             Control::PcNames => pc::names_height(&self.seen),
             Control::PcNumbers => pc::numbers_height(self.content_w()),
@@ -1229,10 +1356,10 @@ impl View {
     }
 
     fn clamp_scroll(&mut self) {
+        let view_h = self.page_h();
         let page = &self.pages[self.page];
         let (_, rows) = stack(&self.row_heights(), &cards(&page.rows));
         let total = Self::preview_room(page) + rows;
-        let view_h = self.page_h();
         self.scroll = self.scroll.clamp(0.0, (total - view_h + BOTTOM_ROOM).max(0.0));
     }
 
@@ -1360,12 +1487,18 @@ impl View {
             Control::DataFolder => draw_data(p, &self.ptr, r, hits),
             Control::Backup => draw_backup(p, &self.ptr, r, &backup::state(), hits),
             Control::SensorScreen => draw_sensors(p, &self.ptr, r, &self.cfg.sensors, self.code.as_ref(), self.copied.is_some(), hits),
+            Control::Usage => draw_usage(p, r, &self.usage),
             Control::Version => draw_version(p, &self.ptr, r, &crate::update::status(), hits),
             Control::Language => self.draw_languages(p, r, hits),
             Control::Calendars => {
                 let mut cal = Vec::new();
                 calendars::draw(p, &self.ptr, r, self.provider, &mut cal);
                 hits.extend(cal.into_iter().map(|(r, h)| (r, Hit::Cal(h))));
+            }
+            Control::TrayIcons => {
+                let mut got = Vec::new();
+                tray::draw(p, &self.ptr, r, &self.tray, &self.cfg.taskbar, &mut got);
+                hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Tray(h))));
             }
             Control::AiAssistants | Control::AiAdd | Control::Player => {
                 let mut got = Vec::new();
@@ -1421,9 +1554,9 @@ impl View {
             Some(l) => p.draw_lines(&l, r.x + INSET, y + 1.0, st.color),
             None => p.text(s, RectF { x: r.x + INSET, y, w, h }, st),
         };
-        write(tr(row.label), name, (top, 20.0), &NAME);
+        write(tr(row.label), name, (top, 20.0), &TextStyle { color: ink(), ..NAME });
         if has_desc {
-            write(tr(row.desc), words, (top + 1.0 + name_h, 18.0), &DESC);
+            write(tr(row.desc), words, (top + 1.0 + name_h, 18.0), &TextStyle { color: faint(0xA8), ..DESC });
         }
     }
 
@@ -1456,9 +1589,9 @@ impl View {
             } else if look != Look::Idle {
                 p.round_rect_stroke(ring, R_CARD + 2.0, 1.5, lit(0x40, look));
             }
-            let fill = Rgba(t.tint.0, t.tint.1, t.tint.2, t.tint.3.max(0xD0));
+            let fill = Rgba(t.tint.0, t.tint.1, t.tint.2, if widgets::is_light() { 0xFF } else { t.tint.3.max(0xD0) });
             p.round_rect(card, R_CARD - 1.0, fill);
-            p.sheen(card, R_CARD - 1.0, WHITE, 0x14);
+            p.sheen(card, R_CARD - 1.0, widgets::WHITE, 0x14);
             p.round_rect_stroke(card, R_CARD - 1.0, 1.0, faint(0x18));
             p.round_rect(RectF { x: card.x + 14.0, y: card.y + 14.0, w: 44.0, h: 10.0 }, 5.0, Rgba(t.text.0, t.text.1, t.text.2, 0xE0));
             p.circle(card.x + card.w - 18.0, card.y + 19.0, 5.0, t.accent);
@@ -1492,7 +1625,7 @@ impl View {
             p.text(hint, RectF { x: r.x + INSET, y, w: r.w - 2.0 * INSET, h: 20.0 }, &st);
             return;
         }
-        let st = TextStyle { size: 12.0, color: WHITE, ..TextStyle::default() };
+        let st = TextStyle { size: 12.0, color: ink(), ..TextStyle::default() };
         let mut x = r.x + INSET;
         for app in list {
             let w = p.text_width(app, &st).ceil() + 40.0;
@@ -1531,7 +1664,7 @@ pub fn nav_item(p: &mut Painter, r: RectF, look: Look, on: bool, colour: Rgba, g
         p.round_rect(bar, NAV_BAR_W / 2.0, p.theme.accent);
     }
     p.icon(glyph, RectF { x: r.x + 14.0, w: NAV_ICON, ..r }, NAV_ICON, colour);
-    let st = TextStyle { size: 14.0, color: WHITE, ..TextStyle::default() };
+    let st = TextStyle { size: 14.0, color: ink(), ..TextStyle::default() };
     p.text(name, RectF { x: r.x + 44.0, w: r.w - 50.0 - beside, ..r }, &st);
 }
 
@@ -1539,7 +1672,7 @@ fn draw_brand(p: &mut Painter, what: &str) {
     let accent = p.theme.accent;
     p.round_rect(RectF { x: 20.0, y: 32.0, w: 26.0, h: 10.0 }, 5.0, Rgba(0, 0, 0, 0xFF));
     p.circle(41.0, 37.0, 2.0, accent);
-    let title = TextStyle { size: 14.0, weight: 600, color: WHITE, ..TextStyle::default() };
+    let title = TextStyle { size: 14.0, weight: 600, color: ink(), ..TextStyle::default() };
     p.text("Adareva", RectF { x: 56.0, y: 22.0, w: 160.0, h: 20.0 }, &title);
     let sub = TextStyle { size: 12.0, color: faint(0xA8), ..TextStyle::default() };
     p.text(what, RectF { x: 56.0, y: 41.0, w: 160.0, h: 16.0 }, &sub);
@@ -1553,9 +1686,13 @@ fn why_unsaved(e: &SaveError) -> String {
 }
 
 fn draw_head(p: &mut Painter, page: &Page, trouble: Option<&str>, x: f32, w: f32) {
-    let title = TextStyle { size: 28.0, weight: 600, color: WHITE, ..TextStyle::default() };
+    let title = TextStyle { size: 28.0, weight: 600, color: ink(), ..TextStyle::default() };
     p.text(tr(page.title), RectF { x, y: TITLE_Y, w, h: 38.0 }, &title);
-    let sub = TextStyle { size: 13.0, color: if trouble.is_some() { TROUBLE } else { faint(0xA8) }, ..TextStyle::default() };
+    let sub = TextStyle { size: 13.0, color: match trouble {
+        Some(_) if widgets::is_light() => TROUBLE_LIGHT,
+        Some(_) => TROUBLE,
+        None => faint(0xA8),
+    }, ..TextStyle::default() };
     p.text(trouble.unwrap_or(tr(page.subtitle)), RectF { x, y: SUBTITLE_Y, w, h: 20.0 }, &sub);
 }
 
@@ -1576,7 +1713,7 @@ const ROW_DESC_H: f32 = 64.0;
 
 const DESC: TextStyle = TextStyle { size: 12.0, weight: 400, color: Rgba(0xFF, 0xFF, 0xFF, 0xA8), align: Align::Left, ellipsis: true, mono: false };
 const DESC_LINE: f32 = 16.0;
-const NAME: TextStyle = TextStyle { size: 14.0, weight: 400, color: WHITE, align: Align::Left, ellipsis: true, mono: false };
+const NAME: TextStyle = TextStyle { size: 14.0, weight: 400, color: widgets::WHITE, align: Align::Left, ellipsis: true, mono: false };
 const NAME_LINE: f32 = 18.0;
 const MOST_LINES: u32 = 5;
 const OF_THE_OPEN: [&str; 3] = ["expanded_w", "expanded_h", "radius_expanded"];
@@ -1616,6 +1753,7 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::DataFolder => 124.0,
         Control::Backup => if backup_words(&backup::state()).is_some() { 134.0 } else { 108.0 },
         Control::SensorScreen => SENSORS_H + if sensor_fixes(&cfg.sensors).is_empty() { 0.0 } else { FIX_STEP },
+        Control::Usage => 104.0,
         Control::Version => version_height(&crate::update::status()),
         Control::Calendars => calendars::height(feeds::feeds().len()),
         Control::Language => language_height(w),
@@ -1655,7 +1793,7 @@ fn draw_data(p: &mut Painter, ptr: &Pointer, r: RectF, hits: &mut Vec<(RectF, Hi
 
 fn copy_address(hwnd: HWND) -> bool {
     let Some(address) = crate::sensors::wifi_url() else { return false };
-    match clip::write(hwnd, clip::Payload::Text(&address)) {
+    match clip::write(hwnd, clip::Payload::Text(&address), false) {
         Ok(()) => true,
         Err(e) => {
             log::debug(&format!("copying the panel's address: {e}"));
@@ -1807,6 +1945,19 @@ fn version_height(s: &Status) -> f32 {
     112.0 + news * NEWS_LINE + if news > 0.0 { 4.0 } else { 0.0 }
 }
 
+fn draw_usage(p: &mut Painter, r: RectF, usage: &Option<(crate::footprint::Look, Option<f32>)>) {
+    let st = TextStyle { size: 12.0, color: faint(0xD8), ..TextStyle::default() };
+    let Some((all, lately)) = usage else { return };
+    let part = |v: f32| crate::i18n::percent(crate::i18n::decimal(f64::from(v), 1));
+    let work = match lately {
+        Some(now) => trf("Processor: {} now, {} on average", &[&part(*now), &part(all.work)]),
+        None => trf("Processor: {} on average", &[&part(all.work)]),
+    };
+    for (i, words) in [trf("Memory: {} MB", &[&(all.memory / (1 << 20))]), work].iter().enumerate() {
+        p.text(words, RectF { x: r.x + INSET, y: r.y + 54.0 + i as f32 * 20.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
+    }
+}
+
 fn draw_version(p: &mut Painter, ptr: &Pointer, r: RectF, s: &Status, hits: &mut Vec<(RectF, Hit)>) {
     let st = TextStyle { size: 12.0, color: faint(0xD8), ..TextStyle::default() };
     let version = format!("Adareva {}", env!("ADAREVA_VERSION"));
@@ -1855,6 +2006,11 @@ fn capitalise(s: &str) -> String {
     c.next().map(|f| f.to_uppercase().chain(c).collect()).unwrap_or_default()
 }
 
+fn is_light_theme(t: &Theme) -> bool {
+    let Rgba(r, g, b, _) = t.text;
+    u32::from(r) * 3 + u32::from(g) * 6 + u32::from(b) < 1280
+}
+
 fn read_config() -> Config {
     let text = std::fs::read_to_string(config::config_path()).unwrap_or_default();
     config::parse_most(&text).map(|(c, _)| c).unwrap_or_default()
@@ -1897,6 +2053,7 @@ mod tests {
         let pages = told(pages(), &Config::default());
         let page = pages.iter().position(|p| p.title == title).expect("page");
         let mut v = View { pages, page, ptr, size: (W, H), seen: pc::tests::some_pc(), ..View::new(Config::default()) };
+        v.usage = Some((crate::footprint::Look::pretend(148, 0.4), Some(0.2)));
         v.details = report::details(&v.cfg, &v.seen);
         v.clamp_scroll();
         v
@@ -1917,6 +2074,38 @@ mod tests {
                 assert!(r.x >= 0.0 && r.x + r.w <= W && r.y + r.h > 0.0, "{}: {h:?} at {r:?}", page.title);
             }
         }
+    }
+
+    #[test]
+    fn the_icons_by_the_clock_are_ticked_where_they_stay_on_the_dock() {
+        use super::super::tray::tests::app;
+        let mut v = view("Taskbar", Pointer::default());
+        let tray = |v: &View| {
+            let rows = &v.pages[v.page].rows;
+            let i = rows.iter().position(|r| matches!(r.control, Control::TrayIcons)).expect("its row");
+            let mut hits = Vec::new();
+            let h = v.row_height(&rows[i]);
+            crate::ui::painter::shot::take("settings-tray", 720, h as u32, |p| v.draw_row(p, RectF { x: 0.0, y: 0.0, w: v.content_w(), h }, i, &rows[i], &mut hits));
+            (h, hits)
+        };
+        let (empty, hits) = tray(&v);
+        assert!(hits.is_empty());
+        v.tray = vec![
+            app("chat.exe|1", "Chat", None, true),
+            app("cloud.exe|1", "Cloud Drive with quite a long name", Some("Up to date"), true),
+            app("hw.exe|1", "Sensors", Some("CPU 41 °C"), false),
+            app("hw.exe|2", "Sensors", Some("GPU 50 °C"), false),
+            app("vpn.exe|1", "VPN", None, false),
+        ];
+        v.cfg.taskbar.tray_hidden = vec!["chat.exe|1".into()];
+        v.cfg.taskbar.tray_shown = vec!["vpn.exe|1".into()];
+        let (full, hits) = tray(&v);
+        assert!(full > empty && hits.len() == 5);
+        for (r, _) in &hits {
+            assert!(r.x >= 0.0 && r.x + r.w <= v.content_w() && r.y + r.h <= full, "{r:?}");
+        }
+        let Hit::Tray(h) = &hits[0].1 else { panic!("{:?}", hits[0].1) };
+        assert_eq!(h.lists(&v.cfg.taskbar), (vec!["vpn.exe|1".to_string()], vec![]));
     }
 
     #[test]
@@ -1973,6 +2162,32 @@ mod tests {
                 crate::ui::painter::shot::take(&format!("whole-{code}-{i:02}"), W as u32, v.size.1 as u32, |p| v.draw(p, true, &mut Vec::new()));
             }
         }
+        set(Lang::En);
+    }
+
+    #[test]
+    #[ignore = "pictures to look at"]
+    fn picture_settings_hebrew() {
+        use crate::i18n::{Lang, set};
+        set(Lang::He);
+        for (theme, light) in [("dark", false), ("light", true)] {
+            widgets::set_light(light);
+            for (title, name) in [("Appearance", "appearance"), ("General", "general")] {
+                let mut v = view(title, Pointer::default());
+                if light {
+                    v.cfg = config::parse("theme = \"light\"").expect("config");
+                }
+                let mut hits = Vec::new();
+                let accent = widgets::window_accent(v.cfg.active_theme().accent);
+                crate::ui::painter::shot::take(&format!("settings-he-{theme}-{name}"), W as u32, H as u32, |p| {
+                    let t = Theme { text: ink(), subtext: faint(0x9E), accent, ..Theme::default() };
+                    let t: &'static Theme = Box::leak(Box::new(t));
+                    p.theme = t;
+                    v.draw(p, true, &mut hits);
+                });
+            }
+        }
+        widgets::set_light(false);
         set(Lang::En);
     }
 

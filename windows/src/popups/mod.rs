@@ -26,6 +26,7 @@ pub enum PopupKind {
     Reminder { what: String, when: String },
     Notification { app: String, title: String, body: String, aumid: String },
     Upkeep { glyph: char, title: String, detail: String },
+    Heat { card: bool, most: u32, red: u32 },
     Note { glyph: char, title: String, detail: String },
     Code { digits: Option<String>, device: String },
 }
@@ -43,7 +44,7 @@ impl PopupKind {
             PopupKind::Timer { .. } => TIMER_MS,
             PopupKind::Code { digits: Some(_), .. } => CODE_MS,
             PopupKind::Code { digits: None, .. } => TIMER_MS,
-            PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } => REMINDER_MS,
+            PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } => REMINDER_MS,
             PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } => LONG_MS,
             _ => configured,
         }
@@ -52,7 +53,7 @@ impl PopupKind {
     pub fn size(&self) -> SizeClass {
         match self {
             PopupKind::Volume { .. } | PopupKind::Brightness(_) | PopupKind::Mic(_) | PopupKind::Caps(_) => SizeClass::Level,
-            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Note { .. } | PopupKind::Code { .. } => {
+            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Code { .. } => {
                 SizeClass::Popup
             },
         }
@@ -63,7 +64,7 @@ impl PopupKind {
     }
 
     pub fn can_wait(&self) -> bool {
-        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Code { .. })
+        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Code { .. })
     }
 
     fn same_variant(&self, other: &PopupKind) -> bool {
@@ -98,12 +99,23 @@ impl PopupQueue {
     }
 
     pub fn current(&mut self, now_ms: u64) -> Option<&PopupKind> {
+        self.current_allowed(now_ms, |_| true)
+    }
+
+    pub fn current_allowed(&mut self, now_ms: u64, mut allow: impl FnMut(&PopupKind) -> bool) -> Option<&PopupKind> {
         while let Some((_, deadline)) = self.showing {
             if now_ms < deadline {
                 break;
             }
+            while self.waiting.front().is_some_and(|(k, _)| !allow(k)) {
+                self.waiting.pop_front();
+            }
             self.showing = self.waiting.pop_front().map(|(k, d)| (k, deadline + d));
         }
+        self.showing()
+    }
+
+    pub fn showing(&self) -> Option<&PopupKind> {
         self.showing.as_ref().map(|(k, _)| k)
     }
 
@@ -178,6 +190,10 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{EA8F}', head, line, None)
         }
         PopupKind::Note { glyph, title, detail } | PopupKind::Upkeep { glyph, title, detail } => (*glyph, title.clone(), detail.clone(), None),
+        PopupKind::Heat { card, most, red } => {
+            let what = if *card { trf("The graphics card is very hot: {} °C", &[most]) } else { trf("The processor is very hot: {} °C", &[most]) };
+            ('\u{E7BA}', what, trf("Over its red limit ({} °C) for a minute", &[red]), None)
+        }
         PopupKind::Code { digits: Some(_), device } => ('\u{E8EA}', tr("Code for the sensor screen").into(), trf("For {} on Wi-Fi", &[device]), None),
         PopupKind::Code { digits: None, device } => ('\u{E8EA}', tr("A new device sees the sensor screen").into(), device.clone(), None),
     };
@@ -196,7 +212,7 @@ fn line_icon(k: &PopupKind) -> Option<LineIcon> {
         PopupKind::Reminder { .. } => LineIcon::Calendar,
         PopupKind::Upkeep { .. } => LineIcon::Wrench,
         PopupKind::Notification { .. } => LineIcon::Bell,
-        PopupKind::Caps(_) | PopupKind::Error(_) | PopupKind::Note { .. } | PopupKind::Code { .. } => return None,
+        PopupKind::Caps(_) | PopupKind::Error(_) | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Code { .. } => return None,
     })
 }
 
@@ -412,5 +428,47 @@ mod tests {
         q.push(PopupKind::Volume { level: 0.1, muted: false }, 0, 1000);
         q.push(PopupKind::Volume { level: 0.9, muted: false }, 10, 1000);
         assert_eq!(q.current(1001), Some(&PopupKind::Volume { level: 0.9, muted: false }));
+    }
+
+    #[test]
+    fn waiting_notification_is_dropped_when_dnd_turns_on_while_reminders_stay() {
+        let notice = PopupKind::Notification { app: "Mail".into(), title: "Private".into(), body: "Body".into(), aumid: "a.b".into() };
+        let reminder = PopupKind::Reminder { what: "Stand up".into(), when: "10:00".into() };
+        let mut q = PopupQueue::default();
+        q.push(PopupKind::Volume { level: 0.5, muted: false }, 0, 1000);
+        q.push(notice, 100, 1000);
+        q.push(reminder.clone(), 200, 1000);
+
+        let no_notices = |k: &PopupKind| !matches!(k, PopupKind::Notification { .. });
+        assert_eq!(q.current_allowed(999, no_notices), Some(&PopupKind::Volume { level: 0.5, muted: false }));
+        assert_eq!(q.current_allowed(1000, no_notices), Some(&reminder));
+        assert_eq!(q.deadline(), Some(1000 + REMINDER_MS));
+    }
+
+    #[test]
+    fn waiting_notification_shows_when_dnd_stays_off_and_does_not_recheck_every_frame() {
+        let notice = PopupKind::Notification { app: "Mail".into(), title: "Hello".into(), body: String::new(), aumid: "a.b".into() };
+        let mut q = PopupQueue::default();
+        q.push(PopupKind::Caps(true), 0, 1000);
+        q.push(notice.clone(), 100, 1000);
+
+        let mut checks = 0;
+        assert_eq!(q.current_allowed(1000, |_| { checks += 1; true }), Some(&notice));
+        assert_eq!(checks, 1);
+        assert_eq!(q.deadline(), Some(1000 + LONG_MS));
+        for t in [1016, 1500, 1000 + LONG_MS - 1] {
+            assert_eq!(q.current_allowed(t, |_| { checks += 1; false }), Some(&notice));
+        }
+        assert_eq!(checks, 1);
+    }
+
+    #[test]
+    fn waiting_notification_alone_leaves_queue_empty_when_suppressed() {
+        let notice = PopupKind::Notification { app: "Mail".into(), title: "Private".into(), body: String::new(), aumid: "a.b".into() };
+        let mut q = PopupQueue::default();
+        q.push(PopupKind::Caps(true), 0, 1000);
+        q.push(notice, 100, 1000);
+        assert_eq!(q.current_allowed(1000, |k| !matches!(k, PopupKind::Notification { .. })), None);
+        assert_eq!(q.deadline(), None);
     }
 }

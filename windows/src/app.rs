@@ -19,11 +19,13 @@ use crate::config::{self, ClockDate, Config, ConfigHolder};
 use crate::events::{
     AppEvent, EventSender, WM_APP_ANIM_DONE, WM_APP_EVENT, WM_APP_FOREGROUND, WM_APP_FRAME, WM_APP_GPU_LOST, WM_APP_PICKER, WM_APP_PREVIEW, WM_APP_QUIT, WM_APP_SHOW, WM_APP_TRAY,
 };
+use crate::ui::painter::mirror_x;
 use crate::layout::{OPEN_EXTRA_MOST, RectF, RectI, SizeClass, corner_radius, frame_rect, island_rect_with, island_size_with};
 use crate::log;
 use crate::monitors::{self, MonitorInfo};
 
 use crate::music::panel::MusicPanel;
+use crate::notifications::windows_settings;
 use crate::panels::{Ctx, Panel, PanelId, panel_order};
 use crate::popups::sources::{self, AudioWatch, BluetoothWatch, WifiWatch};
 use crate::popups::volume_keys::{self, VolumeKeys};
@@ -36,7 +38,7 @@ use crate::render::island::IslandVisual;
 use crate::search::panel::SearchAction;
 use crate::taskbar::{self, clock};
 use crate::tools::{self, News, capture, picker::{self, Picked, Picker}};
-use crate::ui::hit::{Action, HitRegion, drag_action, drag_out, hit_test};
+use crate::ui::hit::{Action, HitRegion, drag_action, drag_out, hit_test, is_typing_box};
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::ui::tabs::{NameStep, TAB_ROW_HEIGHT, TabNames, TabNews, TabSlide, TabWheel, draw_edge, draw_tabs, step_tab, tab_at};
 use crate::ui::touch::{self, Lift, TouchDrag};
@@ -78,6 +80,7 @@ const ACCENT_WAIT_MS: u32 = 300;
 const TIMER_LYRIC: usize = 18;
 const TIMER_TAB_NAME: usize = 20;
 const TAB_NAME_MS: u32 = 450;
+const TIMER_REVEAL: usize = 21;
 const BAR_WAKE_MS: u64 = 500;
 const AREA_AGAIN_MS: u32 = 400;
 pub(crate) const BAR_CLEAR_DIP: f32 = 6.0;
@@ -107,6 +110,7 @@ const TRY_MS: u64 = 3000;
 const FADE_OUT_MS: i64 = 90;
 const FADE_IN_MS: i64 = 160;
 const FADE_IN_DELAY_MS: i64 = 90;
+const REVEAL_MS: u32 = FADE_OUT_MS as u32 + 16;
 
 pub struct App {
     pub cfg: ConfigHolder,
@@ -271,6 +275,15 @@ fn draw_live_title(p: &mut Painter, area: RectF, l: &crate::panels::Live, theme:
     p.text(sub, RectF { y: mid, h: 14.0, ..area }, &artist);
 }
 
+fn draw_live_title_and_clock(p: &mut Painter, area: RectF, l: &crate::panels::Live, theme: &crate::config::Theme) {
+    const GAP: f32 = 10.0;
+    let time = clock::clock_text().0;
+    let st = TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() };
+    let w = (p.text_width(&time, &st).ceil() + 1.0).min(area.w / 2.0);
+    draw_live_title(p, RectF { w: (area.w - w - GAP).max(0.0), ..area }, l, theme);
+    p.text(&time, RectF { x: area.x + area.w - w, w, ..area }, &st);
+}
+
 const STRIP_BADGE_H: f32 = 13.0;
 const STRIP_BADGE_TEXT: f32 = 8.5;
 const STRIP_BADGE_INK: crate::config::Rgba = crate::config::Rgba(0x10, 0x10, 0x12, 0xFF);
@@ -403,7 +416,9 @@ pub(crate) fn bars_place(island: &config::IslandCfg, size: SizeClass, scale: f32
     let l = live.filter(|_| matches!(size, SizeClass::Collapsed | SizeClass::Music))?;
     let (w, h) = crate::layout::island_size_dip(island, size);
     let sh = crate::layout::shoulder_dip(island, size);
-    Some(((w - sh - LIVE_PAD - 4.0 - LIVE_BARS_W) * scale, (h - LIVE_BARS_H) / 2.0 * scale, LIVE_BARS_H * scale, scale, l.color))
+    let x = w - sh - LIVE_PAD - 4.0 - LIVE_BARS_W;
+    let x = if crate::i18n::rtl() { w - x - LIVE_BARS_W } else { x };
+    Some((x * scale, (h - LIVE_BARS_H) / 2.0 * scale, LIVE_BARS_H * scale, scale, l.color))
 }
 
 fn idle_fit(w: f32, tw: f32, dw: f32, mark: f32) -> (f32, bool) {
@@ -466,11 +481,19 @@ fn tab_on_open(popup: Option<&PopupKind>, ids: &[PanelId], active: usize) -> usi
     }
 }
 
+fn popup_allowed(popup: &PopupKind, quiet: impl FnOnce() -> bool) -> bool {
+    !matches!(popup, PopupKind::Notification { .. }) || !quiet()
+}
+
 fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
     match popup {
         Some(PopupKind::Notification { aumid, app, .. }) if !aumid.is_empty() => Some((aumid, app)),
         _ => None,
     }
+}
+
+fn takes_click(popup: Option<&PopupKind>) -> bool {
+    app_of_popup(popup).is_some()
 }
 
 fn panel_ids(cfg: &Config) -> Vec<PanelId> {
@@ -517,6 +540,7 @@ impl App {
         let taskbar_created = unsafe { RegisterWindowMessageW(w!("TaskbarCreated")) };
         crate::calendar::feeds::set_notes(cfg.calendar.notes);
         crate::music::session::set_player(&cfg.music.player);
+        crate::screentime::watch::set_keep(cfg.screentime.keep.days());
         let panels = arrange_panels(&panel_ids(&cfg), Vec::new(), &tx);
         config::watch::spawn(config::data_dir(), tx.clone());
         crate::render::lost::tell(hwnd);
@@ -792,7 +816,7 @@ impl App {
             News::Shot(Ok(s)) => {
                 use crate::clipboard::watch::{Payload, write};
                 let copied = self.cfg.current.screenshots.copy
-                    && write(self.hwnd(), Payload::Image { png: &s.png, dib: &s.dib }).inspect_err(|e| log::debug(&format!("screenshot copy failed: {e}"))).is_ok();
+                    && write(self.hwnd(), Payload::Image { png: &s.png, dib: &s.dib }, false).inspect_err(|e| log::debug(&format!("screenshot copy failed: {e}"))).is_ok();
                 let detail = if copied { tr("Copied, and kept in the Files tab") } else { tr("Kept in the Files tab") };
                 self.note(tools::panel::GLYPH_SHOT, tr("Screenshot taken"), detail);
             }
@@ -814,7 +838,7 @@ impl App {
             self.held_until = Some(Self::now_ms() + DOCK_HOLD_MS);
         }
         let s = self.monitor.scale;
-        let (x, y) = ((x - self.target_rect.left) as f32 / s, (y - self.target_rect.top) as f32 / s);
+        let (x, y) = (self.from_left(*x) as f32 / s, (y - self.target_rect.top) as f32 / s);
         self.with_active(|p, _| p.on_hover(x, y));
     }
 
@@ -862,6 +886,9 @@ impl App {
         {
             return;
         }
+        if !popup_allowed(&k, windows_settings::popups_suppressed_now) {
+            return;
+        }
         if !allows_island_action(self.paused, self.presence) || self.size == SizeClass::Expanded {
             if k.can_wait() {
                 self.waiting.push(k);
@@ -882,9 +909,23 @@ impl App {
         }
     }
 
+    fn current_popup(&mut self, now: u64) -> Option<&PopupKind> {
+        let before = self.popups.deadline();
+        let mut quiet = None;
+        self.popups.current_allowed(now, |k| {
+            popup_allowed(k, || *quiet.get_or_insert_with(windows_settings::popups_suppressed_now))
+        });
+        if before.is_some() && self.popups.deadline() != before {
+            unsafe {
+                SetTimer(Some(self.hwnd()), TIMER_POPUP, 1, None);
+            }
+        }
+        self.popups.showing()
+    }
+
     fn show_current_popup(&mut self) {
         let now = Self::now_ms();
-        let showing = self.popups.current(now).map(PopupKind::size);
+        let showing = self.current_popup(now).map(PopupKind::size);
         let Some(size) = showing else {
             unsafe {
                 let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
@@ -921,7 +962,7 @@ impl App {
     }
 
     fn close_popup(&mut self) {
-        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        self.fade_out_content();
         if let Err(e) = self.place(self.rest_size(), true) {
             log::debug(&format!("popup close failed: {e}"));
         }
@@ -951,7 +992,7 @@ impl App {
         if !self.rest_changed() {
             return;
         }
-        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        self.fade_out_content();
         let _ = self.visual.set_bars(None);
         if let Err(e) = self.place(self.rest_size(), true) {
             log::debug(&format!("rest size failed: {e}"));
@@ -1033,6 +1074,13 @@ impl App {
         }
     }
 
+    fn stay_on_top(&self) {
+        if !taskbar::is_topmost(self.hwnd().0 as isize) {
+            log::debug("the island had lost its place on top");
+            self.come_to_front();
+        }
+    }
+
     fn move_window(&mut self, r: RectI) -> Result<()> {
         unsafe {
             SetWindowPos(self.hwnd(), Some(HWND_TOPMOST), r.left, r.top, r.width(), r.height(), SWP_NOACTIVATE)?;
@@ -1045,29 +1093,30 @@ impl App {
         !allows_island_action(self.paused, self.presence) || unseen(self.size, self.is_live(), self.cfg.current.island.idle)
     }
 
+    fn takes_clicks(&mut self) -> bool {
+        if self.size.is_popup() {
+            takes_click(self.current_popup(Self::now_ms()))
+        } else {
+            !closed_click_through(self.cfg.current.island.open_on, false, self.idle_hidden())
+        }
+    }
+
     fn sync_closed_input(&mut self, allow_region: bool) {
         let hwnd = self.hwnd();
-        let through = if self.size == SizeClass::Expanded {
-            false
-        } else if !allow_region {
-            true
-        } else if self.size.is_popup() {
-            app_of_popup(self.popups.current(Self::now_ms())).is_none()
-        } else {
-            closed_click_through(self.cfg.current.island.open_on, false, self.idle_hidden())
-        };
+        let through = self.size != SizeClass::Expanded && !(allow_region && self.takes_clicks());
         let region = (!through && self.size != SizeClass::Expanded).then(|| island_region(self.target_rect, self.window_rect));
         overlay::set_click_through(hwnd, through);
         overlay::set_region(hwnd, region);
     }
 
-    fn finish_shrink(&mut self) {
-        self.shape_animations = self.shape_animations.saturating_sub(1);
-        if self.shape_animations != 0 {
-            return;
+    fn fade_out_content(&self) {
+        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        unsafe {
+            SetTimer(Some(self.hwnd()), TIMER_REVEAL, REVEAL_MS, None);
         }
-        self.shrinking = false;
-        self.sync_closed_input(true);
+    }
+
+    fn reveal_closed(&mut self) {
         if let Err(e) = self.visual.settle_content() {
             log::debug(&format!("content settle failed: {e}"));
         }
@@ -1077,6 +1126,17 @@ impl App {
             let _ = self.visual.fade_content(1.0, FADE_IN_MS, 0);
         }
         self.update_bars();
+    }
+
+    fn finish_shrink(&mut self) {
+        self.shape_animations = self.shape_animations.saturating_sub(1);
+        if self.shape_animations != 0 {
+            return;
+        }
+        self.shrinking = false;
+        self.sync_closed_input(true);
+        self.fit_window();
+        self.reveal_closed();
     }
 
     fn fit_open(&mut self) -> bool {
@@ -1124,10 +1184,10 @@ impl App {
         let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
         let size = self.size;
         let active = self.active;
-        let marker = self.tab_slide.frame(Self::now_ms());
         let order: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
+        let marker = self.tab_slide.frame(Self::now_ms());
         let news: Vec<Option<TabNews>> = self.panels.iter().map(|p| p.news()).collect();
-        let popup_kind = self.popups.current(Self::now_ms()).cloned();
+        let popup_kind = self.current_popup(Self::now_ms()).cloned();
         let closed = self.closed();
         self.follow_music_colour(closed.colour());
         let cfg = &self.cfg.current;
@@ -1137,6 +1197,9 @@ impl App {
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
         let res = draw_on(self.visual.content_surface(), &self.dev.dwrite, &self.text, &theme, self.monitor.scale, |p| {
+            if crate::i18n::rtl() {
+                p.mirror(cw);
+            }
             match size {
                 SizeClass::Expanded => {
                     p.keep_shapes();
@@ -1190,7 +1253,8 @@ impl App {
         }
         self.bar_shown = thumb;
         let s = self.monitor.scale;
-        let px = thumb.map(|t| RectF { x: t.x * s, y: t.y * s, w: t.w * s, h: t.h * s });
+        let width = island_size_with(&self.cfg.current.island, self.size, self.open_extra).0;
+        let px = thumb.map(|t| if crate::i18n::rtl() { mirror_x(t, width) } else { t }).map(|t| RectF { x: t.x * s, y: t.y * s, w: t.w * s, h: t.h * s });
         let text = self.cfg.current.active_theme().text;
         let col = crate::config::Rgba(text.0, text.1, text.2, 0x8C);
         if let Err(e) = self.visual.set_scrollbar(px, crate::ui::scroll::THICK / 2.0 * s, col, wake, crate::ui::hover::animations_on()) {
@@ -1267,7 +1331,10 @@ impl App {
         }
         let s = self.monitor.scale;
         let text = self.cfg.current.active_theme().text;
-        let lit = self.hover.lit().map(|(r, radius)| (RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s }, radius * s));
+        let lit = self.hover.lit().map(|(r, radius)| {
+            let r = if crate::i18n::rtl() { mirror_x(r, cw) } else { r };
+            (RectF { x: r.x * s, y: r.y * s, w: r.w * s, h: r.h * s }, radius * s)
+        });
         let (r, radius) = lit.unzip();
         if let Err(e) = self.visual.set_hover(r, radius.unwrap_or(0.0), crate::config::Rgba(text.0, text.1, text.2, HOVER_ALPHA), crate::ui::hover::animations_on()) {
             log::debug(&format!("hover failed: {e}"));
@@ -1298,6 +1365,7 @@ impl App {
         }
         let Some((what, r)) = tab_at(&self.hits, self.hover.pointer()) else { return };
         let s = self.monitor.scale;
+        let r = if crate::i18n::rtl() { mirror_x(r, self.target_rect.width() as f32 / s) } else { r };
         let px = |from: i32, dip: f32| from + (dip * s).round() as i32;
         let (x, y) = (self.target_rect.left, self.target_rect.top);
         let anchor = RectI { left: px(x, r.x), top: px(y, r.y), right: px(x, r.x + r.w), bottom: px(y, r.y + r.h) };
@@ -1383,7 +1451,8 @@ impl App {
     fn open_from_closed(&mut self) {
         self.pick_first_tab();
         let ids: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
-        self.active = tab_on_open(self.popups.current(Self::now_ms()), &ids, self.active);
+        let active = self.active;
+        self.active = tab_on_open(self.current_popup(Self::now_ms()), &ids, active);
         self.expand();
     }
 
@@ -1391,7 +1460,6 @@ impl App {
         if !allows_island_action(self.paused, self.presence) || self.size == SizeClass::Expanded {
             return;
         }
-        self.tab_slide = TabSlide::default();
         self.waiting.extend(self.popups.clear());
         unsafe {
             let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
@@ -1431,7 +1499,7 @@ impl App {
             }
             let _ = KillTimer(Some(self.hwnd()), TIMER_TICK);
         }
-        let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+        self.fade_out_content();
         self.with_active(|p, ctx| p.on_close(ctx));
         if let Err(e) = self.place(self.rest_size(), true) {
             log::debug(&format!("collapse failed: {e}"));
@@ -1511,7 +1579,6 @@ impl App {
             return;
         }
         self.tab_drag = Some((id, start, true));
-        self.tab_slide = TabSlide::default();
         if !moved {
             self.select_tab(id);
         }
@@ -1549,9 +1616,15 @@ impl App {
         moved
     }
 
+    fn from_left(&self, x: i32) -> i32 {
+        if crate::i18n::rtl() { self.target_rect.right - x } else { x - self.target_rect.left }
+    }
+
     fn island_px(&self, lparam: LPARAM) -> (i32, i32) {
         let r = island_region(self.target_rect, self.window_rect);
-        ((lparam.0 & 0xFFFF) as i16 as i32 - r.left, ((lparam.0 >> 16) & 0xFFFF) as i16 as i32 - r.top)
+        let x = (lparam.0 & 0xFFFF) as i16 as i32 - r.left;
+        let x = if crate::i18n::rtl() { r.width() - x } else { x };
+        (x, ((lparam.0 >> 16) & 0xFFFF) as i16 as i32 - r.top)
     }
 
     fn dip_from_lparam(&self, lparam: LPARAM) -> (f32, f32) {
@@ -1652,6 +1725,7 @@ impl App {
                 crate::upkeep::window::refresh();
                 self.route_to_panels(&AppEvent::Upkeep(n));
             }
+            AppEvent::Heat { card, most, red } => self.push_popup(PopupKind::Heat { card, most, red }),
             AppEvent::SensorsQuiet => {
                 let (title, detail) = (tr("HWiNFO sends nothing to the panel"), tr("Settings › Sensor screen › Set HWiNFO up"));
                 self.push_popup(PopupKind::Upkeep { glyph: tools::panel::GLYPH_TROUBLE, title: title.into(), detail: detail.into() });
@@ -1675,7 +1749,9 @@ impl App {
             }
             AppEvent::WallpaperColours => self.on_wallpaper_colours(),
             AppEvent::Video(n) => {
-                crate::wallpaper::video::on_news(&n);
+                if crate::wallpaper::video::on_news(&n) {
+                    self.rest_later();
+                }
                 self.update_foreground_watch();
                 self.route_to_panels(&AppEvent::Video(n));
             }
@@ -1727,6 +1803,7 @@ impl App {
             | AppEvent::Search(_)
             | AppEvent::Apps(_)
             | AppEvent::TaskSample(_)
+            | AppEvent::ScreenTime(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
             | AppEvent::NotificationAccess(_)
@@ -1737,8 +1814,8 @@ impl App {
             | AppEvent::Brightness(_)
             | AppEvent::BluetoothConnected { .. }
             | AppEvent::BluetoothDisconnected { .. }
-            | AppEvent::WifiChanged { .. }
-            | AppEvent::TrayChanged => {}
+            | AppEvent::WifiChanged { .. } => {}
+            AppEvent::TrayChanged => crate::settings::window::tray_changed(),
         }
     }
 
@@ -1842,13 +1919,13 @@ impl App {
         self.set_island_theme();
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);
+        crate::screentime::watch::set_keep(self.cfg.current.screentime.keep.days());
         self.tray.set_visible(tray_visible(&self.cfg.current));
         let cfg = &self.cfg.current;
         taskbar::sync(cfg, &self.dev, &self.tx);
         let new_order = panel_ids(cfg);
         let old_order: Vec<PanelId> = self.panels.iter().map(|p| p.id()).collect();
         if new_order != old_order {
-            self.tab_slide = TabSlide::default();
             let active_id = old_order.get(self.active).copied();
             let old = std::mem::take(&mut self.panels);
             self.panels = arrange_panels(&new_order, old, &self.tx);
@@ -1967,6 +2044,7 @@ impl App {
 
     fn sync_saver(&mut self) {
         crate::sensors::sync(&self.cfg.current.sensors, &self.tx);
+        crate::sensors::mind_heat(self.cfg.current.popups.heat);
         if crate::power::set_videos_go_on(self.cfg.current.wallpapers.on_battery) {
             crate::wallpaper::video::look();
         }
@@ -1991,12 +2069,16 @@ impl App {
         if crate::wallpaper::video::saver::running() {
             return Presence::Hidden;
         }
+        self.presence_beneath_saver()
+    }
+
+    fn presence_beneath_saver(&self) -> Presence {
         let cfg = &self.cfg.current.island;
         let screen = self.monitor.rect;
         if foreground::snipping_on(screen) {
             return Presence::Hidden;
         }
-        let windows = foreground::app_windows(screen);
+        let windows = foreground::without_savers(foreground::app_windows(screen));
         let (fullscreen, maximized) = foreground::screen_state(&windows, screen);
         presence(fullscreen, maximized, cfg)
     }
@@ -2052,7 +2134,7 @@ impl App {
             self.redraw();
             let _ = self.visual.set_content_opacity(1.0);
         } else if self.size != SizeClass::Expanded {
-            let _ = self.visual.fade_content(0.0, FADE_OUT_MS, 0);
+            self.fade_out_content();
             if let Err(e) = self.place(self.rest_size(), !was_hidden) {
                 log::debug(&format!("presence place failed: {e}"));
             }
@@ -2102,6 +2184,10 @@ impl App {
                 self.schedule_collapse();
             }
             return;
+        }
+        if self.shrinking {
+            let on = self.target_rect.contains(pt.x, pt.y);
+            overlay::set_click_through(self.hwnd(), !(on && self.takes_clicks()));
         }
         if opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
             self.open_from_closed();
@@ -2174,7 +2260,7 @@ impl App {
     }
 
     fn on_quiet_update(&mut self) {
-        let shown = matches!(self.presence, Presence::Normal | Presence::Slim);
+        let shown = matches!(self.presence_beneath_saver(), Presence::Normal | Presence::Slim);
         let counting = self.panels.iter().any(|p| p.countdown().is_some());
         if shown && !counting && !tools::convert::busy() && !crate::upkeep::run::now().active() && !crate::settings::window::is_open() {
             self.install_update();
@@ -2247,6 +2333,30 @@ impl App {
         if let Some(cmd) = self.tray.show_menu(self.paused, taskbar::enabled(), matches!(update::status(), update::Status::Ready(_)), crate::window::tray::wants_dark_menu(self.cfg.current.active_theme())) {
             self.run_tray(cmd);
         }
+    }
+
+    fn show_text_menu(&mut self, lparam: LPARAM) -> bool {
+        if self.size != SizeClass::Expanded {
+            return false;
+        }
+        let (x, y) = self.dip_from_lparam(lparam);
+        let on = self.with_active(|p, ctx| p.on_right_click(x, y, ctx)).or_else(|| self.right_click_box(x, y));
+        let Some(on) = on else { return false };
+        self.redraw();
+        let dark = crate::window::tray::wants_dark_menu(self.cfg.current.active_theme());
+        if let Some(c) = crate::window::text_menu::show(self.hwnd(), on, crate::clipboard::watch::has_text(), dark)
+            && self.with_active(|p, ctx| p.on_char(c, ctx))
+        {
+            self.redraw();
+        }
+        true
+    }
+
+    fn right_click_box(&mut self, x: f32, y: f32) -> Option<crate::ui::textbox::Clicked> {
+        let a = hit_test(&self.hits, x, y).filter(|h| is_typing_box(&h.action))?.action.clone();
+        self.panels[self.active].field()?;
+        self.panel_action(&a);
+        self.panels[self.active].field().map(|f| f.clicked())
     }
 
     fn track_leave(&mut self) {
@@ -2344,6 +2454,7 @@ impl App {
                 if self.size != SizeClass::Expanded {
                     self.follow_cursor();
                 }
+                self.stay_on_top();
                 self.on_foreground();
                 self.show_clocks();
                 taskbar::on_foreground();
@@ -2460,6 +2571,13 @@ impl App {
                 if self.size != SizeClass::Expanded {
                     self.dev.rest();
                 }
+                Some(LRESULT(0))
+            }
+            WM_TIMER if wparam.0 == TIMER_REVEAL => {
+                unsafe {
+                    let _ = KillTimer(Some(self.hwnd()), TIMER_REVEAL);
+                }
+                self.reveal_closed();
                 Some(LRESULT(0))
             }
             WM_TIMER if wparam.0 == TIMER_LYRIC => {
@@ -2601,7 +2719,7 @@ impl App {
                 let delta = ((wparam.0 >> 16) & 0xFFFF) as i16 as i32;
                 let (sx, sy) = ((lparam.0 & 0xFFFF) as i16 as i32, ((lparam.0 >> 16) & 0xFFFF) as i16 as i32);
                 let s = self.monitor.scale;
-                let (x, y) = ((sx - self.target_rect.left) as f32 / s, (sy - self.target_rect.top) as f32 / s);
+                let (x, y) = (self.from_left(sx) as f32 / s, (sy - self.target_rect.top) as f32 / s);
                 if y < TAB_ROW_HEIGHT {
                     self.turn_tabs(-delta);
                     return Some(LRESULT(0));
@@ -2752,7 +2870,8 @@ impl App {
                 Some(LRESULT(1))
             }
             WM_LBUTTONUP if self.size.is_popup() => {
-                if let Some((id, name)) = app_of_popup(self.popups.current(Self::now_ms())) {
+                let popup = self.current_popup(Self::now_ms());
+                if let Some((id, name)) = app_of_popup(popup) {
                     crate::search::running::go_to(id, name);
                     self.waiting.extend(self.popups.clear());
                     unsafe {
@@ -2765,7 +2884,7 @@ impl App {
             }
             WM_LBUTTONUP if self.size != SizeClass::Expanded => {
                 let (x, y) = self.island_px(lparam);
-                if !opens_on_hover(self.cfg.current.island.open_on) && !self.idle_hidden() && !self.shrinking
+                if !opens_on_hover(self.cfg.current.island.open_on) && !self.idle_hidden()
                     && (0..self.target_rect.width()).contains(&x) && (0..self.target_rect.height()).contains(&y)
                 {
                     self.open_from_closed();
@@ -2838,7 +2957,9 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_RBUTTONUP => {
-                self.show_app_menu();
+                if !self.show_text_menu(lparam) {
+                    self.show_app_menu();
+                }
                 Some(LRESULT(0))
             }
             WM_APP_TRAY => {
@@ -2943,14 +3064,25 @@ fn colours_changed(lparam: LPARAM) -> bool {
 }
 
 pub fn load_startup_config() -> (Config, Option<config::ConfigError>) {
-    match config::parse_most(&read_config_text()) {
-        Ok((c, left_out)) => {
+    startup_config(&read_config_text())
+}
+
+fn startup_config(text: &str) -> (Config, Option<config::ConfigError>) {
+    match config::parse_most(text) {
+        Ok((mut c, left_out)) => {
             for e in &left_out {
                 log::debug(&format!("left out of the settings: {e}"));
             }
+            if !left_out.is_empty() && c.screentime.keep == config::KeepTime::TwoWeeks {
+                c.screentime.keep = config::KeepTime::TwoYears;
+            }
             (c, left_out.into_iter().find(config::ConfigError::is_slip))
         }
-        Err(e) => (Config::default(), Some(e)),
+        Err(e) => {
+            let mut c = Config::default();
+            c.screentime.keep = config::KeepTime::TwoYears;
+            (c, Some(e))
+        }
     }
 }
 
@@ -3012,6 +3144,16 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_config_with_a_mistake_lets_no_screen_time_go() {
+        let keep = |text: &str| startup_config(text).0.screentime.keep;
+        assert_eq!(keep("[screentime]\nkeep = \"1 year\"\n[general]\nno_such_key = 1"), config::KeepTime::OneYear);
+        assert_eq!(keep("[screentime]\nkeep = \"forever\""), config::KeepTime::TwoYears);
+        assert_eq!(keep("[screentime"), config::KeepTime::TwoYears);
+        let (cfg, e) = startup_config("");
+        assert!(e.is_none() && cfg.screentime.keep == config::KeepTime::TwoWeeks);
+    }
+
+    #[test]
     #[ignore = "opens an island for a minute"]
     fn live_memory_of_the_tabs() {
         use crate::render::device::tests::memory;
@@ -3032,7 +3174,7 @@ mod tests {
         cfg.general.updates = false;
         cfg.general.show_tray_icon = false;
         cfg.popups = crate::config::PopupsCfg {
-            volume: false, mic: false, caps_lock: false, brightness: false, bluetooth: false, bluetooth_gone: false, notifications: false, wifi: false, duration_ms: 1500,
+            volume: false, mic: false, caps_lock: false, brightness: false, bluetooth: false, bluetooth_gone: false, notifications: false, wifi: false, heat: false, duration_ms: 1500,
         };
         println!("at first: {}", memory());
         let _queue = crate::ui_thread().unwrap();
@@ -3221,6 +3363,27 @@ mod tests {
     }
 
     #[test]
+    fn the_clock_stands_beside_a_long_song_and_its_lyrics() {
+        let live = crate::panels::Live {
+            art: None,
+            color: crate::config::Rgba(0x7A, 0xC8, 0xFF, 0xFF),
+            playing: true,
+            title: "A song with quite a long name that goes on and on".into(),
+            artist: "Artist".into(),
+            lyric: Some("and a line of its lyrics that is longer than the island".into()),
+            next_lyric_ms: None,
+        };
+        let cfg = crate::config::IslandCfg::default();
+        let theme = Config::default().active_theme().clone();
+        let (w, h) = crate::layout::island_size_dip(&cfg, SizeClass::Music);
+        crate::ui::painter::shot::take("closed-song-clock", w as u32, 2 * h as u32, |p| {
+            let full = RectF { x: 0.0, y: 0.0, w, h };
+            draw_live_title_and_clock(p, live_title_area(full), &live, &theme);
+            draw_live_title(p, live_title_area(RectF { y: h, ..full }), &live, &theme);
+        });
+    }
+
+    #[test]
     fn closed_music_subtitle_prefers_lyric_and_falls_back_to_artist() {
         let mut live = crate::panels::Live {
             art: None,
@@ -3310,6 +3473,23 @@ mod tests {
         assert_eq!(app_of_popup(Some(&notice(""))), None, "nothing known to open");
         assert_eq!(app_of_popup(Some(&PopupKind::Error("x".into()))), None);
         assert_eq!(app_of_popup(None), None);
+    }
+
+    #[test]
+    fn only_a_notification_is_held_back_and_only_then_is_windows_asked() {
+        let asked = std::cell::Cell::new(0);
+        let check = |p: &PopupKind, quiet: bool| {
+            popup_allowed(p, || {
+                asked.set(asked.get() + 1);
+                quiet
+            })
+        };
+        assert!(check(&PopupKind::Reminder { what: "Dentist".into(), when: "10:00".into() }, true));
+        assert!(check(&PopupKind::Volume { level: 0.5, muted: false }, true));
+        assert_eq!(asked.get(), 0, "non-notification popups stay unaffected and never query DND");
+        assert!(!check(&notice("a.b"), true));
+        assert!(check(&notice("a.b"), false));
+        assert_eq!(asked.get(), 2);
     }
 
     #[test]

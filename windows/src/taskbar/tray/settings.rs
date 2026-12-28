@@ -16,10 +16,13 @@ pub struct IconSetting {
     pub promoted: bool,
 }
 
-pub fn read_settings() -> Vec<IconSetting> {
+pub fn read_settings() -> Option<Vec<IconSetting>> {
+    if !crate::winver::is_11() {
+        return None;
+    }
     let mut root = HKEY::default();
     if unsafe { RegOpenKeyExW(HKEY_CURRENT_USER, KEY, None, KEY_READ, &mut root) } != ERROR_SUCCESS {
-        return Vec::new();
+        return None;
     }
     let mut out = Vec::new();
     for i in 0.. {
@@ -42,10 +45,13 @@ pub fn read_settings() -> Vec<IconSetting> {
     unsafe {
         let _ = RegCloseKey(root);
     }
-    out
+    Some(out)
 }
 
 pub fn stamp() -> Option<(u32, u64)> {
+    if !crate::winver::is_11() {
+        return None;
+    }
     let mut root = HKEY::default();
     if unsafe { RegOpenKeyExW(HKEY_CURRENT_USER, KEY, None, KEY_READ, &mut root) } != ERROR_SUCCESS {
         return None;
@@ -65,7 +71,10 @@ pub fn read_look(key: &str) -> (String, Option<Vec<u8>>) {
     (tip, reg_bytes(HKEY_CURRENT_USER, sub, w!("IconSnapshot")))
 }
 
-pub fn is_promoted(s: &[IconSetting], guid: Option<u128>, uid: u32, exe: &str) -> bool {
+pub fn is_promoted(s: Option<&[IconSetting]>, guid: Option<u128>, uid: u32, exe: &str) -> bool {
+    let Some(s) = s else {
+        return true;
+    };
     let by_guid = guid.and_then(|g| s.iter().find(|x| x.guid == Some(g)));
     let by_exe = || s.iter().find(|x| x.exe.eq_ignore_ascii_case(exe) && x.uid.is_none_or(|u| u == uid));
     by_guid.or_else(by_exe).is_some_and(|x| x.promoted)
@@ -95,7 +104,7 @@ fn reg_dword(root: HKEY, sub: PCWSTR, name: PCWSTR) -> Option<u32> {
     (r == ERROR_SUCCESS).then_some(v)
 }
 
-fn reg_text(root: HKEY, sub: PCWSTR, name: PCWSTR) -> Option<String> {
+pub(in crate::taskbar) fn reg_text(root: HKEY, sub: PCWSTR, name: PCWSTR) -> Option<String> {
     let mut buf = [0u16; 1024];
     let mut len = (buf.len() * 2) as u32;
     let r = unsafe { RegGetValueW(root, sub, name, RRF_RT_REG_SZ, None, Some(buf.as_mut_ptr().cast()), Some(&mut len)) };
@@ -146,18 +155,27 @@ mod tests {
             setting(None, Some(2), r"C:\B\b.exe", false),
             setting(None, None, r"C:\C\c.exe", true),
         ];
-        assert!(is_promoted(&s, Some(9), 0, r"C:\Other\o.exe"));
-        assert!(is_promoted(&s, None, 1, r"c:\b\B.EXE"));
-        assert!(!is_promoted(&s, None, 2, r"C:\B\b.exe"));
-        assert!(!is_promoted(&s, None, 3, r"C:\B\b.exe"));
-        assert!(is_promoted(&s, None, 42, r"C:\C\c.exe"));
-        assert!(!is_promoted(&s, None, 1, r"C:\D\d.exe"));
+        assert!(is_promoted(Some(&s), Some(9), 0, r"C:\Other\o.exe"));
+        assert!(is_promoted(Some(&s), None, 1, r"c:\b\B.EXE"));
+        assert!(!is_promoted(Some(&s), None, 2, r"C:\B\b.exe"));
+        assert!(!is_promoted(Some(&s), None, 3, r"C:\B\b.exe"));
+        assert!(is_promoted(Some(&s), None, 42, r"C:\C\c.exe"));
+        assert!(!is_promoted(Some(&s), None, 1, r"C:\D\d.exe"));
+    }
+
+    #[test]
+    fn missing_settings_promote_icons_by_default() {
+        assert!(is_promoted(None, Some(9), 0, r"C:\A\a.exe"));
+        assert!(is_promoted(None, None, 1, r"C:\B\b.exe"));
+        assert!(is_promoted(None, None, 0, ""));
+        assert!(!is_promoted(Some(&[]), Some(9), 0, r"C:\A\a.exe"));
+        assert!(!is_promoted(Some(&[]), None, 1, r"C:\B\b.exe"));
     }
 
     #[test]
     #[ignore]
     fn live_icon_settings_read() {
-        let s = read_settings();
+        let s = read_settings().unwrap_or_default();
         let promoted = s.iter().filter(|x| x.promoted).count();
         let guids = s.iter().filter(|x| x.guid.is_some()).count();
         let paths = s.iter().filter(|x| !x.exe.is_empty() && !x.exe.starts_with('{')).count();

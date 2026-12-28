@@ -111,6 +111,13 @@ fn taken(s: PWSTR) -> String {
 }
 
 pub fn now() -> Result<Vec<Slot>> {
+    match now_desktop() {
+        Ok(slots) if !slots.is_empty() => Ok(slots),
+        _ => now_spi(),
+    }
+}
+
+fn now_desktop() -> Result<Vec<Slot>> {
     let d = desktop()?;
     unsafe {
         let mut out = Vec::new();
@@ -124,6 +131,21 @@ pub fn now() -> Result<Vec<Slot>> {
         }
         Ok(out)
     }
+}
+
+fn now_spi() -> Result<Vec<Slot>> {
+    let mut buf = [0u16; 1024];
+    unsafe {
+        SystemParametersInfoW(
+            SPI_GETDESKWALLPAPER,
+            buf.len() as u32,
+            Some(buf.as_mut_ptr().cast()),
+            SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0),
+        )?;
+    }
+    let len = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+    let path = String::from_utf16_lossy(&buf[..len]);
+    Ok(vec![Slot { screen: String::new(), path }])
 }
 
 pub fn on_virtual_desktops() -> Vec<String> {
@@ -175,8 +197,14 @@ pub fn for_all<'a>(slots: &'a [Slot], main: Option<&str>) -> Option<&'a Slot> {
     slots.iter().filter(with).find(|s| main.is_some_and(|m| s.screen.eq_ignore_ascii_case(m))).or_else(|| slots.iter().find(with))
 }
 
+fn set_spi(path: &str) -> Result<()> {
+    let wide = HSTRING::from(path);
+    unsafe { SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, Some(wide.as_ptr() as *mut _), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE) }
+}
+
 pub fn set_all(path: &str) -> Result<()> {
-    unsafe { desktop()?.SetWallpaper(PCWSTR::null(), &HSTRING::from(path)) }
+    let res = desktop().and_then(|d| unsafe { d.SetWallpaper(PCWSTR::null(), &HSTRING::from(path)) });
+    res.or_else(|_| set_spi(path))
 }
 
 pub fn set_each(slots: &[Slot]) -> Result<()> {
@@ -184,11 +212,10 @@ pub fn set_each(slots: &[Slot]) -> Result<()> {
         return Ok(());
     }
     let Some(first) = for_all(slots, main_screen().as_deref()) else {
-        let none = HSTRING::new();
-        return unsafe { SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, Some(none.as_ptr() as *mut _), SPIF_UPDATEINIFILE | SPIF_SENDCHANGE) };
+        return set_spi("");
     };
     set_all(&first.path)?;
-    let d = desktop()?;
+    let Ok(d) = desktop() else { return Ok(()) };
     let mut done = Ok(());
     for s in slots.iter().filter(|s| !s.path.is_empty() && s.path != first.path) {
         let r = unsafe { d.SetWallpaper(&HSTRING::from(&s.screen), &HSTRING::from(&s.path)) };
@@ -210,6 +237,15 @@ mod tests {
         assert_eq!(for_all(&both, None).unwrap().path, r"C:\side.jpg", "Windows doesn't say which is the main one");
         assert_eq!(for_all(&[slot("Main", ""), slot("Side", r"C:\side.jpg")], Some("Main")).unwrap().path, r"C:\side.jpg");
         assert!(for_all(&[slot("Main", "")], Some("Main")).is_none(), "only a colour");
+    }
+
+    #[test]
+    fn now_returns_at_least_one_slot() {
+        unsafe {
+            let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
+        }
+        let slots = now().expect("now() should fall back to SystemParametersInfoW if IDesktopWallpaper is unavailable");
+        assert!(!slots.is_empty());
     }
 
     #[test]

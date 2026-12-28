@@ -1,5 +1,6 @@
 pub mod desktop;
 pub mod engine;
+mod eyes;
 pub mod lock;
 pub mod optimize;
 pub mod saver;
@@ -9,7 +10,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use windows::Win32::Graphics::Gdi::{DISPLAY_DEVICEW, EnumDisplayDevicesW};
@@ -28,6 +29,9 @@ use crate::window::foreground::{self, AppWindow};
 const EDD_GET_DEVICE_INTERFACE_NAME: u32 = 1;
 const KINDS: &str = "*.mp4;*.m4v;*.mov;*.mkv;*.webm;*.avi;*.wmv";
 const END_WAIT: Duration = Duration::from_millis(800);
+const ANEW_WAIT: Duration = Duration::from_millis(400);
+const ANEW: u32 = 2;
+const CALM: Duration = Duration::from_secs(12);
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -37,6 +41,14 @@ pub struct Film {
     pub file: String,
     pub w: u32,
     pub h: u32,
+    pub raw: bool,
+    pub calm: bool,
+}
+
+impl Film {
+    pub(super) fn same(&self, other: &Film) -> bool {
+        self.screen == other.screen && self.file.eq_ignore_ascii_case(&other.file)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -70,18 +82,41 @@ impl Screen {
 pub enum State {
     Starting,
     Playing,
-    Paused,
+    Paused(Why),
     Failed,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Why {
+    #[default]
+    Covered,
+    Fullscreen,
+    Battery,
+    Away,
+}
+
+impl Why {
+    pub fn text(self) -> Option<&'static str> {
+        match self {
+            Why::Covered => Some(tr("Paused: a window is in front of it")),
+            Why::Fullscreen => Some(tr("Paused: a program is fullscreen")),
+            Why::Battery => Some(tr("Paused: the PC is on its battery")),
+            Why::Away => None,
+        }
+    }
 }
 
 #[derive(Debug)]
 pub enum News {
     Picked { screen: String, path: String },
+    Known { screen: String, job: u64, source: String, size: (u32, u32) },
     Progress { screen: String, job: u64, done: f32 },
     Prepared { screen: String, job: u64, source: String, result: Result<optimize::Made, String> },
     States(Vec<(String, State)>),
+    OnScreen { screen: String, moves: bool },
     Trouble(String),
     Screens,
+    Framed,
     Ffmpeg(Result<(), String>),
     Thumb { screen: String, w: u32, h: u32, px: Vec<u8> },
 }
@@ -92,6 +127,7 @@ pub struct Card {
     pub label: String,
     pub size: (u32, u32),
     pub film: Option<String>,
+    pub raw: bool,
     pub progress: Option<f32>,
     pub trouble: Option<String>,
     pub ffmpeg: bool,
@@ -117,6 +153,10 @@ struct Here {
     progress: HashMap<String, f32>,
     trouble: HashMap<String, String>,
     unread: HashMap<String, String>,
+    before: HashMap<String, Film>,
+    told: Option<Instant>,
+    stuck: HashMap<String, u32>,
+    asked: bool,
     states: HashMap<String, State>,
     shrunk: HashMap<String, (u64, u64)>,
     general: Option<String>,
@@ -140,6 +180,9 @@ pub fn films_dir() -> PathBuf {
 }
 
 fn save(s: &Saved) {
+    if cfg!(test) {
+        return;
+    }
     if let Err(e) = crate::kept::save(&kept_file(), s) {
         log::debug(&format!("video.json: {e}"));
     }
@@ -159,6 +202,7 @@ pub fn start(tx: &EventSender) {
         }
     });
     sync_engine(true);
+    finish_raw();
 }
 
 fn adopt(films: &mut [Film], screens: &[Screen]) -> bool {
@@ -241,6 +285,10 @@ fn found_again(films: &mut [Film], dir: &Path, there: impl Fn(&Path) -> bool) ->
 }
 
 fn sync_engine(tell: bool) {
+    tell_engine(tell, false);
+}
+
+fn tell_engine(tell: bool, anew: bool) {
     HERE.with_borrow_mut(|h| {
         let films: Vec<Film> = if h.saved.on { h.saved.films.clone() } else { Vec::new() };
         if films.is_empty() {
@@ -262,7 +310,9 @@ fn sync_engine(tell: bool) {
         if let Some(e) = &h.engine
             && (tell || fresh)
         {
-            e.send(engine::Command::Show { films, into_worker: h.saved.host == "worker" });
+            let asked = std::mem::take(&mut h.asked);
+            e.send(engine::Command::Show { films, into_worker: h.saved.host == "worker", anew, asked });
+            h.told = Some(Instant::now());
         }
     });
 }
@@ -274,19 +324,41 @@ pub fn set_stills(on: bool) {
 }
 
 fn look_stills(changed: bool) {
-    let (lock_screen, films, want) = HERE.with_borrow(|h| {
-        let on = h.stills == Some(true);
-        let films = if on && h.saved.on { h.saved.films.clone() } else { Vec::new() };
-        let want = frames_wanted(&h.screens, &films);
-        (main_film(&h.screens, &h.saved.films).filter(|_| on), films, want)
-    });
+    let (tx, stills, lock_screen, asked) = HERE.with_borrow(|h| (h.tx.clone(), h.stills, h.lock_screen(), h.frames(changed)));
     match lock_screen {
         Some(f) if !changed => lock::set(f),
-        None if HERE.with_borrow(|h| h.stills == Some(false)) => lock::give_back(),
+        None if stills == Some(false) => lock::give_back(),
         _ => {}
     }
-    if !want.is_empty() || films.is_empty() {
-        frames::sync(frames::Ask { want, films, changed });
+    if let Some(ask) = asked {
+        frames::sync(ask, move || {
+            if let Some(tx) = tx {
+                tx.send(AppEvent::Video(News::Framed));
+            }
+        });
+    }
+}
+
+impl Here {
+    fn lock_screen(&self) -> Option<Film> {
+        main_film(&self.screens, &self.ready()).filter(|_| self.stills == Some(true))
+    }
+
+    fn ready(&self) -> Vec<Film> {
+        self.saved.films.iter().filter(|f| !f.raw).cloned().collect()
+    }
+
+    fn frames(&self, changed: bool) -> Option<frames::Ask> {
+        let on = self.stills == Some(true);
+        let films = if on { self.ready() } else { Vec::new() };
+        let shown = self.saved.on && !films.is_empty();
+        let want = if shown { frames_wanted(&self.screens, &films) } else { Vec::new() };
+        if shown && want.is_empty() {
+            return None;
+        }
+        let up = self.told.map_or(CALM, |t| t.elapsed());
+        let wait = if shown && !changed { CALM.saturating_sub(up) } else { Duration::ZERO };
+        Some(frames::Ask { want, films, changed, wait })
     }
 }
 
@@ -337,6 +409,7 @@ pub fn displays_changed() {
     });
     sync_engine(renamed);
     look_stills(false);
+    finish_raw();
 }
 
 pub fn shutdown() {
@@ -351,9 +424,22 @@ pub fn shutdown() {
 }
 
 pub fn set_on(on: bool) {
+    if switch(on) {
+        note(if on { either("Oynat açıldı", "Play was switched on") } else { either("Oynat kapatıldı", "Play was switched off") });
+    }
+}
+
+pub fn make_way() {
+    if has_films() && switch(false) {
+        note(either("duvar kâğıdı olarak bir resim seçildi, videolar kapandı", "a picture was picked as the wallpaper, the videos went off"));
+    }
+}
+
+fn switch(on: bool) -> bool {
     let changed = HERE.with_borrow_mut(|h| {
         let changed = h.saved.on != on;
         h.saved.on = on;
+        h.asked = on;
         if changed {
             save(&h.saved);
         }
@@ -363,6 +449,7 @@ pub fn set_on(on: bool) {
         sync_engine(true);
         look_stills(false);
     }
+    changed
 }
 
 pub fn pick(screen: &str) {
@@ -380,13 +467,15 @@ pub fn remove(screen: &str) {
         h.unread.remove(screen);
         h.shrunk.remove(screen);
         h.states.remove(screen);
-        let old: Vec<Film> = h.saved.films.iter().filter(|f| f.screen == screen).cloned().collect();
+        let mut old: Vec<Film> = h.saved.films.iter().filter(|f| f.screen == screen).cloned().collect();
+        old.extend(h.before.remove(screen));
         h.saved.films.retain(|f| f.screen != screen);
         save(&h.saved);
         for f in old {
             forget_copy(&f.file, &h.saved.films);
         }
     });
+    note(either("bir ekranın videosu kaldırıldı", "a screen's video was taken away"));
     sync_engine(true);
     look_stills(false);
 }
@@ -399,31 +488,68 @@ pub fn ask_thumbs() {
     }
 }
 
-pub fn on_news(n: &News) {
+pub fn on_news(n: &News) -> bool {
     match n {
         News::Picked { screen, path } => prepare(screen, path),
+        News::Known { screen, job, source, size } => on_known(screen, *job, source, *size),
         News::Progress { screen, job, done } => HERE.with_borrow_mut(|h| {
             if h.jobs.get(screen).is_some_and(|(j, _)| j == job) {
                 h.progress.insert(screen.clone(), *done);
             }
         }),
         News::Prepared { screen, job, source, result } => on_prepared(screen, *job, source, result),
-        News::States(list) => HERE.with_borrow_mut(|h| {
-            h.states = list.iter().cloned().collect();
-            let failed = tr("Windows couldn't play this video");
-            for (screen, state) in list {
-                if *state == State::Failed {
-                    h.trouble.insert(screen.clone(), failed.to_string());
-                } else if h.trouble.get(screen).is_some_and(|t| t == failed) {
-                    h.trouble.remove(screen);
-                }
-            }
-        }),
+        News::States(list) => return on_states(list),
+        News::OnScreen { screen, moves } => on_screen(screen, *moves),
         News::Trouble(why) => HERE.with_borrow_mut(|h| h.general = (!why.is_empty()).then(|| why.clone())),
         News::Screens => displays_changed(),
+        News::Framed => tell_engine(true, true),
         News::Ffmpeg(how) => on_ffmpeg(how),
         News::Thumb { .. } => {}
     }
+    false
+}
+
+fn on_screen(screen: &str, moves: bool) {
+    let anew = HERE.with_borrow_mut(|h| {
+        let Some(film) = h.saved.films.iter_mut().find(|f| f.screen == screen) else { return false };
+        if moves {
+            h.stuck.remove(&film.file);
+            return false;
+        }
+        let times = h.stuck.entry(film.file.clone()).or_default();
+        *times += 1;
+        if *times <= ANEW {
+            return true;
+        }
+        film.calm = true;
+        save(&h.saved);
+        false
+    });
+    if anew {
+        note(either("Oynat kapatılıp açılıyormuş gibi yeniden başlatılıyor", "begun anew, as if Play were switched off and on"));
+        if let Some(e) = HERE.with_borrow_mut(|h| h.engine.take()) {
+            e.stop(ANEW_WAIT);
+        }
+        sync_engine(true);
+    }
+}
+
+fn on_states(list: &[(String, State)]) -> bool {
+    HERE.with_borrow_mut(|h| {
+        let came = |(screen, now): &(String, State)| matches!(now, State::Playing | State::Paused(_)) && matches!(h.states.get(screen), None | Some(State::Starting));
+        let up = list.iter().any(came);
+        h.states = list.iter().cloned().collect();
+        let failed = tr("Windows couldn't play this video");
+        for (screen, state) in list {
+            let raw = h.saved.films.iter().any(|f| f.raw && f.screen == *screen);
+            if *state == State::Failed && !raw {
+                h.trouble.insert(screen.clone(), failed.to_string());
+            } else if h.trouble.get(screen).is_some_and(|t| t == failed) {
+                h.trouble.remove(screen);
+            }
+        }
+        up
+    })
 }
 
 pub fn get_ffmpeg() {
@@ -455,7 +581,10 @@ fn on_ffmpeg(how: &Result<(), String>) {
 
 fn prepare(screen: &str, path: &str) {
     HERE.with_borrow_mut(|h| {
-        let Some(size) = h.screens.iter().find(|s| s.id == screen).map(Screen::size) else { return };
+        let Some(size) = h.screens.iter().find(|s| s.id == screen).map(Screen::size) else {
+            note(either("video seçilen ekran artık bağlı değil", "the screen the video was picked for is gone"));
+            return;
+        };
         let Some(tx) = h.tx.clone() else { return };
         if let Some((_, old)) = h.jobs.remove(screen) {
             old.store(true, Ordering::Relaxed);
@@ -472,21 +601,69 @@ fn prepare(screen: &str, path: &str) {
     });
 }
 
+fn finish_raw() {
+    let left: Vec<(String, String)> = HERE.with_borrow(|h| {
+        let left = |f: &&Film| f.raw && !h.jobs.contains_key(&f.screen) && h.screens.iter().any(|s| s.id == f.screen);
+        h.saved.films.iter().filter(left).map(|f| (f.screen.clone(), f.source.clone())).collect()
+    });
+    for (screen, source) in left {
+        prepare(&screen, &source);
+    }
+}
+
+impl Here {
+    fn current(&self, screen: &str, job: u64) -> bool {
+        self.jobs.get(screen).is_some_and(|(j, stop)| *j == job && !stop.load(Ordering::Relaxed))
+    }
+
+    fn give(&mut self, film: Film) -> Vec<Film> {
+        let (old, mut others): (Vec<Film>, Vec<Film>) = std::mem::take(&mut self.saved.films).into_iter().partition(|f| f.screen == film.screen);
+        others.push(film);
+        self.saved.films = others;
+        old
+    }
+}
+
+fn on_known(screen: &str, job: u64, source: &str, (w, h): (u32, u32)) {
+    let shown = HERE.with_borrow_mut(|here| {
+        let film = Film { screen: screen.to_string(), source: source.to_string(), file: source.to_string(), w, h, raw: true, calm: false };
+        if !here.current(screen, job) || here.saved.films.contains(&film) {
+            return false;
+        }
+        for old in here.give(film).into_iter().filter(|f| !f.raw) {
+            here.before.insert(screen.to_string(), old);
+        }
+        here.saved.on = true;
+        here.asked = true;
+        save(&here.saved);
+        true
+    });
+    if shown {
+        sync_engine(true);
+        ask_thumbs();
+    }
+}
+
 fn on_prepared(screen: &str, job: u64, source: &str, result: &Result<optimize::Made, String>) {
-    let shown = HERE.with_borrow_mut(|h| {
-        let current = h.jobs.get(screen).is_some_and(|(j, s)| *j == job && !s.load(Ordering::Relaxed));
-        if !current {
+    let mut again = false;
+    let changed = HERE.with_borrow_mut(|h| {
+        if !h.current(screen, job) {
             return false;
         }
         h.jobs.remove(screen);
         h.progress.remove(screen);
+        let up = h.saved.films.iter().position(|f| f.raw && f.screen == screen && f.source == source);
         match result {
             Ok(made) => {
-                let film = Film { screen: screen.to_string(), source: source.to_string(), file: made.file.clone(), w: made.w, h: made.h };
-                let old: Vec<Film> = h.saved.films.iter().filter(|f| f.screen == screen).cloned().collect();
-                h.saved.films.retain(|f| f.screen != screen);
-                h.saved.films.push(film);
-                h.saved.on = true;
+                let film = Film { screen: screen.to_string(), source: source.to_string(), file: made.file.clone(), w: made.w, h: made.h, ..Film::default() };
+                h.stuck.remove(&film.file);
+                let mut old = h.give(film.clone());
+                again = old.iter().any(|f| f.same(&film));
+                old.extend(h.before.remove(screen));
+                if up.is_none() {
+                    h.saved.on = true;
+                    h.asked = true;
+                }
                 save(&h.saved);
                 for f in old {
                     forget_copy(&f.file, &h.saved.films);
@@ -496,18 +673,36 @@ fn on_prepared(screen: &str, job: u64, source: &str, result: &Result<optimize::M
                 true
             }
             Err(why) => {
-                if !why.is_empty() {
+                let unread = why == tr(optimize::GET_FFMPEG);
+                let plays = !unread && h.states.get(screen) != Some(&State::Failed);
+                match up {
+                    Some(i) if plays => {
+                        h.saved.films[i].raw = false;
+                        if let Some(old) = h.before.remove(screen) {
+                            forget_copy(&old.file, &h.saved.films);
+                        }
+                    }
+                    Some(i) => {
+                        h.saved.films.remove(i);
+                        h.saved.films.extend(h.before.remove(screen));
+                    }
+                    None => {}
+                }
+                if up.is_some() {
+                    save(&h.saved);
+                }
+                if !why.is_empty() && !(up.is_some() && plays) {
                     h.trouble.insert(screen.to_string(), why.clone());
                 }
-                if why == tr(optimize::GET_FFMPEG) {
+                if unread {
                     h.unread.insert(screen.to_string(), source.to_string());
                 }
-                false
+                up.is_some()
             }
         }
     });
-    if shown {
-        sync_engine(true);
+    if changed {
+        tell_engine(true, again);
         ask_thumbs();
         look_stills(false);
     }
@@ -538,6 +733,19 @@ pub fn pretend(film: &str) {
     });
 }
 
+#[cfg(test)]
+pub fn pretend_still(making: Option<f32>, why: Option<Why>, on: bool) {
+    HERE.with_borrow_mut(|h| {
+        h.saved.on = on;
+        h.saved.films[0].raw = making.is_some();
+        h.progress = making.map(|m| ("a".to_string(), m)).into_iter().collect();
+        h.states.insert("a".into(), why.map_or(State::Playing, State::Paused));
+        if making.is_some() {
+            h.shrunk.clear();
+        }
+    });
+}
+
 pub fn view() -> View {
     HERE.with_borrow(|h| {
         let cards = h
@@ -551,6 +759,7 @@ pub fn view() -> View {
                     label: monitors::ScreenName::of(i, s.primary, h.screens.len()).text(),
                     size: s.size(),
                     film: film.map(|f| file_name(&f.source)),
+                    raw: film.is_some_and(|f| f.raw),
                     progress: h.progress.get(&s.id).copied(),
                     trouble: h.trouble.get(&s.id).cloned(),
                     ffmpeg: h.unread.contains_key(&s.id) && helpers::state(Helper::Ffmpeg) != Getting::Now,
@@ -732,13 +941,13 @@ mod tests {
         let old = r"C:\Users\B\AppData\Local\Programs\Before\data\wallpapers\video\sea-2560x1440-ab12cd34.mp4";
         let mine = r"C:\Users\B\Videos\sea.mp4";
         let dir = Path::new(r"C:\Users\B\AppData\Local\Programs\Adareva\data\wallpapers\video");
-        let mut films = vec![Film { screen: "a".into(), source: mine.into(), file: old.into(), w: 2560, h: 1440 }];
+        let mut films = vec![Film { screen: "a".into(), source: mine.into(), file: old.into(), w: 2560, h: 1440, ..Film::default() }];
         let there = |p: &Path| p.starts_with(dir) || p == Path::new(mine);
         assert!(found_again(&mut films, dir, there));
         assert_eq!(films[0].file, dir.join("sea-2560x1440-ab12cd34.mp4").to_string_lossy());
         assert_eq!(films[0].source, mine, "the user's own file is never moved");
         assert!(!found_again(&mut films, dir, there), "once is enough");
-        let mut gone = vec![Film { screen: "a".into(), source: mine.into(), file: old.into(), w: 2560, h: 1440 }];
+        let mut gone = vec![Film { screen: "a".into(), source: mine.into(), file: old.into(), w: 2560, h: 1440, ..Film::default() }];
         assert!(!found_again(&mut gone, dir, |_| false), "a copy that is nowhere stays as it was");
         assert_eq!(gone[0].file, old);
     }
@@ -764,9 +973,139 @@ mod tests {
         assert!(!adopt(&mut films, &[screen(TV), screen(TV_AGAIN), screen(&third)]));
     }
 
+    fn two_screens(job: u64) {
+        HERE.with_borrow_mut(|h| {
+            *h = Here::default();
+            let at = |id: &str, left: i32, primary| Screen { id: id.into(), rect: RectI { left, right: left + 1920, bottom: 1080, top: 0 }, primary };
+            h.screens = vec![at("main", 0, true), at("side", 1920, false)];
+            h.saved.films = vec![film_of("main", "old.mp4", r"C:\n\old-1920x1080.mp4", false), film_of("side", "b.mp4", r"C:\n\b-1920x1080.mp4", false)];
+            h.jobs.insert("main".into(), (job, Arc::new(AtomicBool::new(false))));
+        });
+    }
+
+    fn film_of(screen: &str, source: &str, file: &str, raw: bool) -> Film {
+        Film { screen: screen.into(), source: source.into(), file: file.into(), w: 3840, h: 2160, raw, ..Film::default() }
+    }
+
+    fn main_screen() -> (Option<Film>, bool, Card) {
+        let film = HERE.with_borrow(|h| h.saved.films.iter().find(|f| f.screen == "main").cloned());
+        let v = view();
+        (film, v.on, v.cards[0].clone())
+    }
+
+    fn made(file: &str) -> Result<optimize::Made, String> {
+        Ok(optimize::Made { file: file.into(), w: 1920, h: 1080, before: 400, after: 60 })
+    }
+
+    #[test]
+    fn a_picked_film_is_shown_at_once_and_its_copy_later() {
+        two_screens(7);
+        HERE.with_borrow_mut(|h| h.saved.on = false);
+        on_news(&News::Known { screen: "main".into(), job: 7, source: "new.mov".into(), size: (3840, 2160) });
+        let (film, on, card) = main_screen();
+        assert_eq!((film, on, card.raw), (Some(film_of("main", "new.mov", "new.mov", true)), true, true), "as it is, and films are on");
+        assert!(HERE.with_borrow_mut(|h| std::mem::take(&mut h.asked)), "on the battery, too");
+        on_news(&News::Progress { screen: "main".into(), job: 7, done: 0.4 });
+        assert_eq!(main_screen().2.progress, Some(0.4));
+        HERE.with_borrow_mut(|h| h.stills = Some(true));
+        assert_eq!(HERE.with_borrow(|h| h.frames(false)).unwrap().want.iter().map(|w| w.screen.clone()).collect::<Vec<_>>(), ["side"]);
+        HERE.with_borrow_mut(|h| h.saved.on = false);
+        on_news(&News::Prepared { screen: "main".into(), job: 7, source: "new.mov".into(), result: made(r"C:\n\new-1920x1080.mp4") });
+        let (film, on, card) = main_screen();
+        assert_eq!(film.map(|f| (f.file, f.raw, f.w)), Some((r"C:\n\new-1920x1080.mp4".into(), false, 1920)));
+        assert!(!on && !card.raw && card.progress.is_none() && card.shrunk == Some((400, 60)));
+        assert!(!HERE.with_borrow(|h| h.asked), "nobody asked for that");
+        assert_eq!(HERE.with_borrow(|h| (h.saved.films.len(), h.before.len())), (2, 0));
+    }
+
+    #[test]
+    fn a_film_that_is_ready_at_once_switches_films_on() {
+        two_screens(1);
+        HERE.with_borrow_mut(|h| h.saved.on = false);
+        on_news(&News::Prepared { screen: "main".into(), job: 1, source: "small.mp4".into(), result: made("small.mp4") });
+        assert!(main_screen().1);
+    }
+
+    #[test]
+    fn what_was_there_comes_back_when_the_new_film_cant_be_shown() {
+        let known = |job| on_news(&News::Known { screen: "main".into(), job, source: "new.mov".into(), size: (3840, 2160) });
+        let not = |job, why: &str| on_news(&News::Prepared { screen: "main".into(), job, source: "new.mov".into(), result: Err(why.into()) });
+        two_screens(3);
+        known(3);
+        on_news(&News::States(vec![("main".into(), State::Failed)]));
+        assert_eq!(main_screen().2.trouble, None, "it isn't lost yet: its copy may play");
+        not(3, tr(optimize::GET_FFMPEG));
+        let (film, _, card) = main_screen();
+        assert_eq!(film, Some(film_of("main", "old.mp4", r"C:\n\old-1920x1080.mp4", false)));
+        assert!(card.trouble.is_some() && card.ffmpeg);
+        two_screens(4);
+        known(4);
+        on_news(&News::States(vec![("main".into(), State::Playing)]));
+        not(4, "Windows couldn't make the video smaller");
+        let (film, on, card) = main_screen();
+        assert_eq!(film, Some(film_of("main", "new.mov", "new.mov", false)));
+        assert!(on && card.trouble.is_none());
+        two_screens(6);
+        known(5);
+        not(5, "x");
+        assert_eq!(main_screen().0, Some(film_of("main", "old.mp4", r"C:\n\old-1920x1080.mp4", false)));
+    }
+
+    #[test]
+    fn a_film_that_stands_still_on_the_screen_is_begun_anew_a_few_times() {
+        let say = |moves| on_news(&News::OnScreen { screen: "side".into(), moves });
+        let side = || HERE.with_borrow(|h| (h.stuck.values().sum::<u32>(), h.saved.films.iter().find(|f| f.screen == "side").unwrap().calm));
+        two_screens(1);
+        say(false);
+        assert_eq!(side(), (1, false));
+        say(true);
+        assert_eq!(side(), (0, false));
+        for _ in 0..ANEW {
+            say(false);
+        }
+        assert_eq!(side(), (ANEW, false));
+        say(false);
+        assert_eq!(side(), (ANEW + 1, true));
+        assert!(!HERE.with_borrow(|h| h.saved.films[0].calm), "the other screen's isn't");
+        HERE.with_borrow_mut(|h| h.jobs.insert("side".into(), (9, Arc::new(AtomicBool::new(false)))));
+        on_news(&News::Prepared { screen: "side".into(), job: 9, source: "b.mp4".into(), result: made(r"C:\n\b-1920x1080.mp4") });
+        assert_eq!(side(), (0, false));
+        on_news(&News::OnScreen { screen: "gone".into(), moves: false });
+    }
+
+    #[test]
+    fn memory_is_handed_back_after_films_came_up() {
+        two_screens(1);
+        let say = |s: State| on_news(&News::States(vec![("main".into(), s)]));
+        assert!(!say(State::Starting));
+        assert!(say(State::Playing));
+        assert!(!say(State::Paused(Why::Covered)) && !say(State::Playing), "a window came and went");
+    }
+
+    #[test]
+    fn frames_wait_until_the_films_are_up_and_their_files_outlive_the_switch() {
+        two_screens(1);
+        HERE.with_borrow_mut(|h| {
+            h.stills = Some(true);
+            h.told = Some(Instant::now());
+        });
+        let ask = |changed| HERE.with_borrow(|h| h.frames(changed)).unwrap();
+        assert!(ask(false).want.len() == 2 && ask(false).wait > CALM / 2);
+        assert_eq!(ask(true).wait, Duration::ZERO, "somebody else's picture");
+        HERE.with_borrow_mut(|h| h.told = None);
+        assert_eq!(ask(false).wait, Duration::ZERO);
+        HERE.with_borrow_mut(|h| {
+            h.saved.on = false;
+            h.told = Some(Instant::now());
+        });
+        assert_eq!((ask(false).want.len(), ask(false).films.len(), ask(false).wait), (0, 2, Duration::ZERO));
+        HERE.with_borrow_mut(|h| h.stills = Some(false));
+        assert!(ask(false).films.is_empty());
+    }
+
     #[test]
     fn kept_films_read_back_and_unknown_keys_are_fine() {
-        let s = Saved { on: false, films: vec![Film { screen: "a".into(), source: "b".into(), file: "c".into(), w: 2560, h: 1440 }], host: "worker".into() };
+        let s = Saved { on: false, films: vec![Film { screen: "a".into(), source: "b".into(), file: "c".into(), w: 2560, h: 1440, ..Film::default() }], host: "worker".into() };
         let back: Saved = serde_json::from_slice(&serde_json::to_vec(&s).unwrap()).unwrap();
         assert_eq!(back, s);
         let old: Saved = serde_json::from_str(r#"{"films":[{"screen":"a","later":1}]}"#).unwrap();

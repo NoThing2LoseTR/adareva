@@ -3,7 +3,11 @@
 0 min	0 мин
 1 event	1 событие
 1 item, {}	1 объект, {}
+1 year	1 год
 1–4 h, depending on how full the disks are	1–4 ч, смотря насколько заполнены диски
+2 weeks	2 недели
+2 years	2 года
+3 months	3 месяца
 7 days	7 дней
 A disk shared with Linux may be damaged while it is on	Пока он включён, диск, общий с Linux, может быть повреждён
 A few GB	Несколько ГБ
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} здес�
 Adareva {} is running	Adareva {} запущен
 Adareva's controls on the island, or Windows' quick settings	Элементы управления Adareva на острове или быстрые параметры Windows
 Adareva's own dock	Собственный док Adareva
+Adareva's own share of this PC, as in Task Manager	Доля ресурсов этого ПК, занятая Adareva, как в диспетчере задач
 Add a reminder, e.g. Meeting 15:30	Добавьте напоминание, например: Встреча 15:30
 Add a task, e.g. Pay rent friday	Добавьте задачу, например: Оплатить аренду 18:00
 Add a time, like 6pm or tomorrow	Добавьте время, например 18:00 или tomorrow
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Пробел
 Ctrl+Space	Ctrl+Пробел
+Cut	Вырезать
 DLSS Frame Generation needs it; takes a restart	Нужно для DLSS Frame Generation; требует перезапуска
 DNS and icon caches	Кэши DNS и значков
 Daily	Ежедневно
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	Громкость каждог
 Each gives a code once that only this PC shows. All of them can only look.	Каждое один раз вводит код, который виден только на этом ПК. Все могут только смотреть.
 Earlier reports	Прежние отчёты
 Empty	Пусто
+Empty Recycle Bin	Очистить корзину
 Empty pill	Пустая капсула
 End	Завершить
 End task	Снять задачу
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	Планирование GPU с аппа�
 Has stopped sending	Перестал передавать
 Health report	Отчёт о состоянии
 Heartbeat	Пульс
+Heat warning	Предупреждение о нагреве
 Heavy rain	Ливень
 Hidden	Скрыт
 Hidden (password). Click to copy it again.	Скрыто (пароль). Щелкните, чтобы скопировать снова.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	Удерживайте и перетащи
 Hold it down and drag	Зажмите и перетащите
 Hopping dots	Прыгающие точки
 Hover	Наведение
+How everything is done, step by step	Как всё делается, шаг за шагом
 How fast the dock moves	Как быстро движется док
 How large the app icons are	Размер значков приложений
 How long the pointer rests before it opens	Сколько держать указатель до открытия
@@ -401,6 +410,7 @@ IME mode	Режим IME
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	IP и DNS, введённые вручную, тоже удаляются; потом нужен перезапуск
 Icon size	Размер значков
 Icon zoom	Увеличение значков
+Icons by the clock	Значки рядом с часами
 Icons grow under the pointer	Значки увеличиваются под указателем
 Icons on a side dock	Значки на боковой панели
 If CHKDSK finds errors, they are repaired when the PC starts next	Если CHKDSK найдёт ошибки, они исправятся при следующем запуске ПК
@@ -461,6 +471,7 @@ Jobs: {} · {}	Задачи: {} · {}
 Just before that	Непосредственно перед этим
 Keep on the shelf	Оставить на полке
 Keep password copies	Сохранять скопированные пароли
+Keep screen time	Хранить экранное время
 Keep the apps you use most here	Держите здесь приложения, которыми пользуетесь чаще всего
 Keep what you copy	Сохранять скопированное
 Kept in the Files tab	Сохранено на вкладке «Файлы»
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice не удалось прео�
 LibreOffice isn't there any more	LibreOffice больше не найден
 LibreOffice took too long	LibreOffice слишком долго не отвечал
 Light	Светлая
+Light under the pointer	Подсветка под указателем
 Limits	Пределы
 Line on Show desktop	Линия на «Показать рабочий стол»
 Line under the song	Линия под песней
@@ -519,6 +531,7 @@ Memory	Память
 Memory integrity	Целостность памяти
 Memory speed	Скорость памяти
 Memory test	Проверка памяти
+Memory: {} MB	Память: {} МБ
 Menu delay	Задержка меню
 Menus without delay	Меню без задержки
 Microphone	Микрофон
@@ -528,6 +541,7 @@ Microphone mute	Отключение микрофона
 Microphone on the dock	Микрофон в доке
 Microsoft Defender's full scan, with the USB disks that are plugged in	Полная проверка Microsoft Defender, вместе с подключёнными USB-дисками
 Microsoft Store cache	Кэш Microsoft Store
+Middle-click closes an app	Щелчок средней кнопкой закрывает приложение
 Minimal	Минимализм
 Minutes before it starts	Минут до запуска
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
@@ -535,6 +549,7 @@ Mobile hotspot	Мобильный хот-спот
 Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
 Mono	Серый
 Mono audio	Монозвук
+Month	Месяц
 Monthly maintenance	Ежемесячное обслуживание
 Monthly reminder	Ежемесячное напоминание
 More Bluetooth settings	Другие параметры Bluetooth
@@ -580,6 +595,7 @@ Night light	Ночной свет
 Night light can't be changed on this Windows build	В этой сборке Windows нельзя изменить ночной свет
 No AI apps found on this PC.	ИИ-приложения на этом ПК не найдены.
 No Wi-Fi adapter	Нет адаптера Wi-Fi
+No app has an icon there now.	Сейчас там нет значков приложений.
 No app matches	Нет подходящих приложений
 No cookies to delete	Нет файлов cookie для удаления
 No dock here	Здесь без дока
@@ -643,13 +659,16 @@ Of the time on the small island	Времени на маленьком остр�
 Of the words in the island, the dock and Settings	Текста на острове, в доке и в параметрах
 Off	Откл.
 Off, with background recording	Выкл., с записью в фоне
+Off: it opens a new window, as on Windows' taskbar	Выкл.: он открывает новое окно, как на панели задач Windows
 Off: nothing is counted. It never leaves your PC.	Если отключить вкладку, учёт экранного времени остановится. Данные останутся на ПК.
+Off: switch Play on to see it	Выключено: включите «Воспроизвести», чтобы увидеть
 Off: the Windows key still opens Start	Выкл.: клавиша Windows по-прежнему открывает «Пуск»
 Off: they wait for the charger, and the battery lasts longer	Выкл.: они ждут зарядного устройства, и батарея держится дольше
 Office couldn't be started	Не удалось запустить Office
 Office couldn't convert that file	Office не удалось преобразовать этот файл
 Office took too long	Office слишком долго не отвечал
 Old update components	Старые компоненты обновлений
+Older days go at the next start or the next day	Старое удаляется при запуске или с новым днём
 On	Вкл.
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
@@ -692,6 +711,7 @@ Opens Windows' own pages	Открывает страницы самой Windows
 Opens Windows' search	Открывает поиск Windows
 Opens or closes the island from any app	Открывает или закрывает остров из любого приложения
 Opens the Search tab from any app	Открывает вкладку «Поиск» из любого приложения
+Opens with a click; drop files on it to delete them	Открывается щелчком; перетащите на неё файлы, чтобы удалить их
 Optimisations for windowed games	Оптимизация для игр в окне
 Optimisations for windowed games on	Оптимизация для игр в окне включена
 Or copy a website's link or a program's path, then press Paste link.	Или скопируйте ссылку на сайт или путь к программе и нажмите «Вставить ссылку».
@@ -702,14 +722,19 @@ Other screen	Другой экран
 Other settings	Другие настройки
 Over USB	По USB
 Over Wi-Fi	По Wi-Fi
+Over its red limit ({} °C) for a minute	Уже минуту выше красной границы ({} °C)
 PC screen only	Только экран компьютера
 Paired	Сопряжено
 Partly cloudy	Переменная облачность
 Passwords, history and open tabs stay; a browser that is open is skipped	Пароли, история и вкладки остаются; открытый браузер пропускается
+Paste	Вставить
 Paste link	Вставить ссылку
 Paste on click	Вставлять по щелчку
 Pause notch	Приостановить вырез
 Paused	Пауза
+Paused: a program is fullscreen	На паузе: программа во весь экран
+Paused: a window is in front of it	На паузе: его закрывает окно
+Paused: the PC is on its battery	На паузе: компьютер работает от батареи
 Performance settings	Настройки производительности
 Permission wasn't given	Разрешение не получено
 Permission wasn't given; nothing was done.	Разрешение не дано; ничего не сделано.
@@ -748,6 +773,8 @@ Printers and scanners	Принтеры и сканеры
 Privacy and security	Конфиденциальность и защита
 Processor	Процессор
 Processor, at most	Процессор, не больше
+Processor: {} now, {} on average	Процессор: сейчас {}, в среднем {}
+Processor: {} on average	Процессор: в среднем {}
 Program updates	Обновление программ
 Programs and Features	Программы и компоненты
 Programs and scripts	Программы и скрипты
@@ -811,6 +838,7 @@ Right-click the island, then Settings	Щёлкните остров правой
 Rose	Роза
 Runs, but sends nothing	Работает, но ничего не передаёт
 Same as Windows	Как в Windows
+Same as before	Как раньше
 Save your open files, or call it off below.	Сохраните открытые файлы или отмените ниже.
 Save your open files, or call it off.	Сохраните открытые файлы или отмените.
 Saved as {}	Сохранено как {}
@@ -839,6 +867,7 @@ Search the web for “{}”	Искать «{}» в Интернете
 Second screen only	Только второй экран
 Secured	Защищено
 See what others reported	Посмотреть, о чём сообщали другие
+Select all	Выделить всё
 Sends its readings	Передаёт показания
 Sensor screen	Экран датчиков
 Set HWiNFO up	Настроить HWiNFO
@@ -954,6 +983,7 @@ That kind of file can't be converted	Файлы такого типа нельз
 That link gives a web page, not a calendar: copy the secret (iCal) address.	Эта ссылка ведет на веб-страницу, а не на календарь: скопируйте секретный адрес (iCal).
 That picture couldn't be written	Не удалось записать изображение
 That time is over	Это время уже прошло
+The AI apps on this PC are all in the AI tab.	Все ИИ-приложения на этом ПК уже на вкладке ИИ.
 The PC restarts in {}	ПК перезапустится через {}
 The PC shuts down in {}	ПК выключится через {}
 The PC went off, or the maintenance was ended from outside.	ПК выключился, или обслуживание завершили извне.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	Не удалось отк
 The first time, the converter is downloaded once: {} MB	В первый раз загружается конвертер: {} МБ
 The fix didn't start	Исправление не началось
 The form opens with this and the program's latest records.	Форма открывается с этим и с последними записями программы.
+The graphics card is very hot: {} °C	Видеокарта очень горячая: {} °C
 The island	Остров
 The island changes at once	Остров меняется сразу
 The island in fullscreen	Остров в полноэкранном режиме
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	Язык, �
 The large island that opens under the pointer. It opens as you move this, to show what changes.	Большой остров, который открывается под указателем. Он открывается, пока вы двигаете ползунок, чтобы было видно, что меняется.
 The last full scan was broken off	Последняя полная проверка была прервана
 The last ones show here	Здесь появятся последние снимки экрана
+The light square behind the icon you point at	Светлый квадрат за значком, на который вы указываете
 The link didn't answer: check the internet connection, or copy it again.	Ссылка не отвечает: проверьте подключение к Интернету или скопируйте ее снова.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	Обслуживание не началось (код {}). Возможно, PowerShell на этом ПК заблокирован.
 The maintenance didn't start	Обслуживание не началось
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	Панель откроется без в�
 The picture service didn't answer	Сервис изображений не ответил
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Плашка вверху экрана. Наведите на неё: музыка, календарь, заметки, поиск и другое.
 The previous Windows (Windows.old)	Прежняя Windows (Windows.old)
+The processor is very hot: {} °C	Процессор очень горячий: {} °C
 The processor stays at its quickest; uses a little more electricity	Процессор всегда отвечает быстрее всего; тратит чуть больше электричества
 The same move of the mouse always goes the same distance	Одно и то же движение мыши всегда проходит одно расстояние
 The saving one	Экономная
@@ -1046,6 +1079,7 @@ This is the newest	Это последняя версия
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 This replaces your settings, notes, tasks and reminders.	Это заменит ваши параметры, заметки, задачи и напоминания.
 Thunderstorm	Гроза
+Ticked ones stay on the dock, the others go under ^	Отмеченные остаются в доке, остальные скрыты под ^
 Time for a full maintenance	Пора провести полное обслуживание
 Time for the monthly maintenance	Пора провести ежемесячное обслуживание
 Time's up	Время вышло
@@ -1068,6 +1102,7 @@ Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
+Turn on Adareva's taskbar to choose them here.	Включите панель задач Adareva, чтобы выбрать их здесь.
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
 Turns update services back on that were turned off, and sets the clock	Включает выключенные службы обновления и сверяет часы
 Type your town to see it here	Введите свой город, чтобы видеть погоду здесь
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	Чем занят диск, «Контрол�
 What goes along	Что прилагается
 What goes back	Что вернётся
 What is in it is deleted for good	Её содержимое удаляется навсегда
+What it takes	Сколько он занимает
 What the closed island shows	Что показывает закрытый остров
 What will be done is written under each. Windows asks for an administrator's permission once.	Под каждой написано, что будет сделано. Windows один раз спросит разрешение администратора.
 What you copy, kept for later	Скопированное, сохраненное на потом
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	Когда сеть подключает�
 When nothing is playing	Когда ничего не играет
 When several apps have music, the island shows this one	Если музыку воспроизводят несколько приложений, на острове виден выбранный плеер
 When the dock hides	Когда док скрывается
+When the processor or the graphics card stays over its red limit for a minute	Когда процессор или видеокарта минуту остаются выше красной границы
 Where Adareva goes	Куда установить Adareva
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Где полоски полны и меняется свет. Серые числа найдены сами и действуют, пока поле пустое. Число блока питания не может прочесть ни одна программа: оно на его наклейке.
 Where the island is. On every screen, it opens on the one you point at.	Где находится остров. На всех экранах он открывается на том, куда вы наведёте.
@@ -1227,6 +1264,7 @@ Working on it…	Выполняется…
 Write something down…	Запишите что-нибудь…
 Write the report	Написать сообщение
 W{}	Нед. {}
+Year	Год
 Yellow light from	Жёлтый свет с
 Yes, restart now	Да, перезапустить сейчас
 Yesterday	Вчера
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	Из HWiNFO приходит значений: {}, их выбрала Adareva. Он сам запускается вместе с Windows.
 {} videos	Видео: {}
 {} — {} windows	{} — окон: {}
+{}% less	на {}% меньше
+{}% more	на {}% больше
 {}, and 1–4 h for the virus scan	{} и 1–4 ч на проверку на вирусы
 {}, feels like {}	{}, ощущается как {}
 {}: Settings › Data & about	{}: Параметры › Данные и сведения

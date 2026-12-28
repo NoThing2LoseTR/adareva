@@ -35,11 +35,11 @@ KCM.SimpleKCM {
         }
         RehberSatir {
             simge: "help-contents"
-            ad: Ui.Dil.t("Kullanım rehberi")
+            ad: Ui.Dil.t("Kullanım kılavuzu")
             aciklama: Ui.Dil.t("Her parça resimlerle ve oklarla anlatılır; PDF olarak açılır.")
             QQC2.Button {
                 text: Ui.Dil.t("Aç")
-                onClicked: h.openGuide("kullanim")
+                onClicked: h.openGuide()
             }
         }
         RehberSatir {

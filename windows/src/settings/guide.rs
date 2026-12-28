@@ -1,5 +1,5 @@
 use super::model::{self, Control, Page, Row};
-use super::widgets::{self, Pointer, WHITE, faint};
+use super::widgets::{self, Pointer, ink, faint};
 use crate::config::Rgba;
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
@@ -78,7 +78,7 @@ pub fn draw_bar(p: &mut Painter, ptr: &Pointer, r: RectF, page: usize, n: usize)
     p.text(&trf("{} of {}", &[&(page + 1), &n]), count, &st);
     let last = page + 1 >= n;
     let word = tr(if last { k!("Finish") } else { k!("Next") });
-    let wide = |p: &Painter, label: &str| (p.text_width(label, &TextStyle { size: 13.0, weight: 600, color: WHITE, ..TextStyle::default() }).ceil() + 36.0).max(BUTTON_W);
+    let wide = |p: &Painter, label: &str| (p.text_width(label, &TextStyle { size: 13.0, weight: 600, color: ink(), ..TextStyle::default() }).ceil() + 36.0).max(BUTTON_W);
     let w = wide(p, word);
     let go = RectF { x: r.x + r.w - 32.0 - w, y: cy - BUTTON_H / 2.0, w, h: BUTTON_H };
     widgets::main_button(p, ptr, go, word);

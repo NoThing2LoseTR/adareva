@@ -1,20 +1,23 @@
+use std::cell::Cell;
+
 use windows::Win32::Foundation::{LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::System::SystemServices::MK_LBUTTON;
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::System::SystemInformation::GetTickCount64;
+use windows::Win32::System::Threading::GetCurrentThreadStackLimits;
 use windows::Win32::UI::Input::KeyboardAndMouse::{TME_HOVER, TME_LEAVE};
 use windows::Win32::UI::WindowsAndMessaging::{
-    KillTimer, SHELLHOOKINFO, SetTimer, WM_CAPTURECHANGED, WM_CLOSE, WM_LBUTTONDBLCLK, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_RBUTTONUP, WM_TIMER,
+    IsWindow, KillTimer, SHELLHOOKINFO, SetTimer, WM_CAPTURECHANGED, WM_CLOSE, WM_LBUTTONDBLCLK, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_RBUTTONUP, WM_TIMER,
 };
 
 use super::bar::{BarHit, ICON, TaskCell};
-use super::flyout::{self, Flyout, FlyoutKind, MenuOf, MenuRowKind, RowHit};
+use super::flyout::{self, Flyout, FlyoutKind, JumpKind, MenuOf, MenuRowKind, RowHit};
 use super::geometry;
 use super::jumplist::{self, JumpAction};
 use super::pins::{self, PinTarget};
-use super::tasks::{self, Group, PinKeys, TaskClick, TaskWindow, click_action, matches_pin};
+use super::tasks::{self, Group, MiddleClick, PinKeys, TaskClick, TaskWindow, click_action, matches_pin};
 use super::tray::host::Icon;
-use super::{Host, LANG_MS, TIMER_FADE, TIMER_LANG, TIMER_TRAY_MENU, WM_MOUSEHOVER, WM_MOUSELEAVE, badges, icons, lang, point, relaunch, track_leave, winwatch};
+use super::{Host, LANG_MS, TIMER_FADE, TIMER_LANG, TIMER_TRAY_MENU, WM_MOUSEHOVER, WM_MOUSELEAVE, badges, bin, icons, lang, point, relaunch, track_leave, winwatch};
 use crate::config::{BarApps, BarHide, Rgba};
 use crate::events::AppEvent;
 use crate::layout::{RectF, RectI};
@@ -40,12 +43,14 @@ const GLYPH_PIN: char = '\u{E718}';
 const GLYPH_UNPIN: char = '\u{E77A}';
 const GLYPH_SETTINGS: char = '\u{E713}';
 const GLYPH_OPEN: char = '\u{E8A7}';
+const GLYPH_BIN: char = '\u{E74D}';
 const GLYPH_TASKBAR: char = '\u{E75B}';
 const GLYPH_PAUSE: char = '\u{E769}';
 const GLYPH_PLAY: char = '\u{E768}';
 const GLYPH_REFRESH: char = '\u{E72C}';
 const GLYPH_TASK_MANAGER: char = '\u{E9D9}';
 const TASK_MANAGER_EXE: &str = "taskmgr.exe";
+const MIN_BAR_MS: u64 = 1500;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum TaskLine {
@@ -228,6 +233,8 @@ pub(super) enum MenuCmd {
     SetAutohide(bool),
     Start(String),
     Language(isize),
+    OpenBin,
+    EmptyBin,
 }
 
 pub(super) struct MenuItem {
@@ -251,6 +258,11 @@ impl MenuItem {
     fn separator() -> Self {
         Self { kind: MenuRowKind::Separator, label: String::new(), glyph: None, icon: None, bold: false, cmd: None }
     }
+}
+
+fn bin_lines(full: bool) -> &'static [(&'static str, char, MenuCmd)] {
+    const LINES: [(&str, char, MenuCmd); 2] = [(k!("Open"), GLYPH_OPEN, MenuCmd::OpenBin), (k!("Empty Recycle Bin"), GLYPH_BIN, MenuCmd::EmptyBin)];
+    if full { &LINES } else { &LINES[..1] }
 }
 
 fn section_title(raw: &str) -> String {
@@ -311,10 +323,22 @@ impl OpenFlyout {
 }
 
 impl Host {
-    pub(super) fn task_cells(&mut self, i: usize) -> Vec<TaskCell> {
+    fn icon_px(&self, i: usize) -> (i32, i32) {
         let scale = self.bars[i].monitor.scale;
-        let px = icons::native_icon_px(ICON, scale);
-        let large_px = LARGE_PX.max(icons::native_icon_px(ICON * 2.0, scale));
+        (icons::native_icon_px(ICON, scale), LARGE_PX.max(icons::native_icon_px(ICON * 2.0, scale)))
+    }
+
+    pub(super) fn bin_cell(&mut self, i: usize) -> TaskCell {
+        const KEY: &str = "recycle bin";
+        let (px, large_px) = self.icon_px(i);
+        let sources = bin::icon_sources(self.bin_full);
+        let icon = self.icons.get(&self.dev, KEY, &sources, px);
+        let large = if self.cfg.zoom { self.icons.get_zoom(&self.dev, KEY, &sources, px, large_px) } else { None };
+        TaskCell { icon, large, badge: None, running: false, active: false, flashing: false }
+    }
+
+    pub(super) fn task_cells(&mut self, i: usize) -> Vec<TaskCell> {
+        let (px, large_px) = self.icon_px(i);
         let active = self.tasks.active();
         let groups = self.bar_groups(i);
         let mut out = Vec::with_capacity(groups.len());
@@ -371,8 +395,8 @@ impl Host {
         match tasks::number_action(&g, self.tasks.active()) {
             _ if new_window => self.launch_group(&g),
             TaskClick::Launch | TaskClick::Choose => self.launch_group(&g),
-            TaskClick::Activate(h) => winwatch::activate(h),
-            TaskClick::Minimize(h) => winwatch::minimize(h),
+            TaskClick::Activate(h) => self.bring(h, i),
+            TaskClick::Minimize(h) => self.tuck_away(h, i),
         }
     }
 
@@ -463,15 +487,37 @@ impl Host {
         let Some(group) = self.bar_groups(i).get(g).cloned() else { return };
         match click_action(&group, self.tasks.active(), winwatch::is_minimised) {
             TaskClick::Launch => self.launch_group(&group),
-            TaskClick::Activate(h) => winwatch::activate(h),
-            TaskClick::Minimize(h) => winwatch::minimize(h),
-            TaskClick::Choose => {
-                if let Some(a) = anchor
-                    && !(g < self.bars[i].shown_tasks() && self.show_peek(i, g))
-                {
-                    self.toggle_windows_flyout(i, &group.key, a);
+            TaskClick::Activate(h) => self.bring(h, i),
+            TaskClick::Minimize(h) => self.tuck_away(h, i),
+            TaskClick::Choose => self.choose_window(i, g, &group.key, anchor),
+        }
+    }
+
+    pub(super) fn middle_click(&mut self, i: usize, g: usize, pressed: Option<&str>) {
+        let Some(group) = self.bar_groups(i).get(g).cloned() else { return };
+        match tasks::middle_action(&group, self.tasks.active(), self.cfg.middle_close) {
+            MiddleClick::New => self.launch_group(&group),
+            _ if pressed != Some(group.key.as_str()) => {}
+            MiddleClick::Close(h) => {
+                self.tip.hide();
+                if let Err(e) = winwatch::request_close(h) {
+                    log::debug(&format!("taskbar: closing with the middle button failed: {e}"));
                 }
+                self.look_again();
             }
+            MiddleClick::Choose => {
+                let anchor = self.bars[i].part_on_screen(BarHit::Task(g));
+                self.choose_window(i, g, &group.key, anchor);
+            }
+            MiddleClick::Nothing => {}
+        }
+    }
+
+    fn choose_window(&mut self, i: usize, g: usize, key: &str, anchor: Option<RectI>) {
+        if let Some(a) = anchor
+            && !(g < self.bars[i].shown_tasks() && self.show_peek(i, g))
+        {
+            self.toggle_windows_flyout(i, key, a);
         }
     }
 
@@ -503,12 +549,20 @@ impl Host {
         let jl = jumplist::load_for_group(self.first_window(&group), self.pin_entry(&group).as_deref());
         let deadline = std::time::Instant::now() + jumplist::LOAD_BUDGET;
         let anchor = self.bars[i].part_on_screen(BarHit::Task(g));
-        let base_lines = task_lines(group.pin.is_some(), group.windows.len(), windows_offers_end_task());
+        let closable = group.windows.iter().filter(|w| !winwatch::is_administrators(**w)).count();
+        let base_lines = task_lines(group.pin.is_some(), closable, windows_offers_end_task());
         let fixed_items = 1 + base_lines.len();
-        let section_meta: Vec<(usize, bool, bool)> = jl
+        let section_meta: Vec<(usize, JumpKind, bool)> = jl
             .sections
             .iter()
-            .map(|s| (s.items.len(), s.title == "Tasks", !s.title.is_empty()))
+            .map(|s| {
+                let kind = match s.title.as_str() {
+                    jumplist::PINNED => JumpKind::Pinned,
+                    jumplist::TASKS => JumpKind::Tasks,
+                    _ => JumpKind::Other,
+                };
+                (s.items.len(), kind, !s.title.is_empty())
+            })
             .collect();
         let keep = if let Some(a) = anchor {
             let max_h = flyout::menu_max_height(a, self.bars[i].monitor.rect, self.bars[i].monitor.scale, self.bars[i].side);
@@ -588,6 +642,12 @@ impl Host {
         }
         let anchor = self.bars[i].part_on_screen(BarHit::More);
         self.toggle_menu(i, MenuOf::More, items, anchor, flyout::MENU_W);
+    }
+
+    pub(super) fn bin_menu(&mut self, i: usize) {
+        let items = bin_lines(self.bin_full).iter().map(|(label, glyph, cmd)| MenuItem::item(tr(label).into(), Some(*glyph), None, false, cmd.clone())).collect();
+        let anchor = self.bars[i].part_on_screen(BarHit::Bin);
+        self.toggle_menu(i, MenuOf::Bin, items, anchor, flyout::MENU_W);
     }
 
     pub(super) fn lang_menu(&mut self, i: usize) {
@@ -720,6 +780,8 @@ impl Host {
             }
             MenuCmd::Run(c) => self.tx.send(AppEvent::Run(c)),
             MenuCmd::Start(exe) => crate::controls::system::open(&exe),
+            MenuCmd::OpenBin => bin::open(),
+            MenuCmd::EmptyBin => bin::empty(),
             MenuCmd::SetAutohide(on) => {
                 let how = match (on, self.cfg.hide) {
                     (false, _) => "off",
@@ -999,7 +1061,8 @@ impl Host {
                 }
                 match hit {
                     Some(RowHit::Open(r)) => {
-                        winwatch::activate(f.rows[r]);
+                        let (h, bar) = (f.rows[r], f.bar);
+                        self.bring(h, bar);
                         self.close_flyout();
                     }
                     Some(RowHit::Close(r)) => winwatch::close(f.rows[r]),
@@ -1014,19 +1077,40 @@ impl Host {
     }
 
     pub(super) fn min_rect(&self, lp: isize) -> LRESULT {
-        let info = lp as *mut SHELLHOOKINFO;
-        if info.is_null() {
-            return LRESULT(0);
+        answer_min_rect(lp, |h| self.button_of(h))
+    }
+
+    fn button_of(&self, h: isize) -> Option<RectI> {
+        let docks: Vec<&str> = self.bars.iter().map(|b| b.monitor.id.as_str()).collect();
+        let i = pick_min_bar(&docks, h, self.window_monitor(h).as_deref(), self.min_bar, now_ms())?;
+        let key = self.tasks.group_of(h).map(|g| self.tasks.groups()[g].key.as_str());
+        let bar = &self.bars[i];
+        bar.part_on_screen(min_rect_hit(&self.bar_groups(i), h, key, bar.shown_tasks())?)
+    }
+
+    fn window_monitor(&self, h: isize) -> Option<String> {
+        if let Some(id) = self.screens.get(&h) {
+            return Some(id.clone());
         }
-        let hwnd = unsafe { (*info).hwnd.0 as isize };
-        let Some(bar) = self.bars.first() else { return LRESULT(0) };
-        let Some(g) = self.tasks.group_of(hwnd) else { return LRESULT(0) };
-        let part = if g < bar.shown_tasks() { BarHit::Task(g) } else { BarHit::More };
-        let Some(r) = bar.part_on_screen(part) else { return LRESULT(0) };
-        unsafe {
-            (*info).rc = RECT { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
-        }
-        LRESULT(1)
+        use windows::Win32::Foundation::HWND;
+        use windows::Win32::Graphics::Gdi::{MONITOR_DEFAULTTONULL, MonitorFromWindow};
+        let mon = unsafe { MonitorFromWindow(HWND(h as *mut _), MONITOR_DEFAULTTONULL) };
+        crate::monitors::info_for(mon).map(|m| m.id)
+    }
+
+    pub(super) fn note_button(&mut self, h: isize, bar: usize) {
+        self.min_bar = Some((h, bar, now_ms()));
+        MOVING.set(self.button_of(h).map(|r| (h, r)));
+    }
+
+    pub(super) fn bring(&mut self, h: isize, bar: usize) {
+        self.note_button(h, bar);
+        winwatch::activate(h);
+    }
+
+    fn tuck_away(&mut self, h: isize, bar: usize) {
+        self.note_button(h, bar);
+        winwatch::minimize(h);
     }
 
     pub(super) fn is_ours(&self, h: isize) -> bool {
@@ -1035,6 +1119,33 @@ impl Host {
             || self.flyout.as_ref().is_some_and(|f| f.flyout.hwnd.0 as isize == h)
             || self.fading.iter().any(|f| f.hwnd.0 as isize == h)
     }
+}
+
+fn pick_min_bar(bar_monitors: &[&str], hwnd: isize, window_monitor: Option<&str>, clicked: Option<(isize, usize, u64)>, now_ms: u64) -> Option<usize> {
+    if bar_monitors.is_empty() {
+        return None;
+    }
+    if let Some((clicked_hwnd, bar, at)) = clicked
+        && clicked_hwnd == hwnd
+        && bar < bar_monitors.len()
+        && now_ms.saturating_sub(at) <= MIN_BAR_MS
+    {
+        return Some(bar);
+    }
+    if let Some(mon) = window_monitor
+        && let Some(i) = bar_monitors.iter().position(|id| *id == mon)
+    {
+        return Some(i);
+    }
+    Some(0)
+}
+
+fn min_rect_hit(groups: &[Group], hwnd: isize, group_key: Option<&str>, shown: usize) -> Option<BarHit> {
+    let g = groups
+        .iter()
+        .position(|g| g.windows.contains(&hwnd))
+        .or_else(|| group_key.and_then(|k| groups.iter().position(|g| g.key == k)))?;
+    Some(if g < shown { BarHit::Task(g) } else { BarHit::More })
 }
 
 fn own_identity() -> &'static (String, Option<String>) {
@@ -1054,8 +1165,81 @@ fn is_own_group(pin: Option<&PinKeys>, window: Option<&TaskWindow>, own_exe: &st
     window.is_some_and(|w| matches_pin(w, &own_pin))
 }
 
+thread_local! {
+    static MOVING: Cell<Option<(isize, RectI)>> = const { Cell::new(None) };
+}
+
+pub(super) fn min_rect_while_busy(lp: isize) -> LRESULT {
+    answer_min_rect(lp, |h| MOVING.get().filter(|(moving, _)| *moving == h).map(|(_, r)| r))
+}
+
+#[inline(never)]
+fn answer_min_rect(lp: isize, button_of: impl FnOnce(isize) -> Option<RectI>) -> LRESULT {
+    let here = 0u8;
+    let (mut low, mut high) = (0usize, 0usize);
+    unsafe { GetCurrentThreadStackLimits(&mut low, &mut high) };
+    if !minrect_on_our_stack(lp as usize, &here as *const u8 as usize, high) {
+        return LRESULT(0);
+    }
+    let info = lp as *mut SHELLHOOKINFO;
+    let hwnd = unsafe { (*info).hwnd };
+    if !unsafe { IsWindow(Some(hwnd)) }.as_bool() {
+        return LRESULT(0);
+    }
+    let Some(r) = button_of(hwnd.0 as isize) else { return LRESULT(0) };
+    unsafe {
+        (*info).rc = RECT { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    }
+    LRESULT(1)
+}
+
+fn minrect_on_our_stack(p: usize, here: usize, high: usize) -> bool {
+    p % std::mem::align_of::<SHELLHOOKINFO>() == 0 && p > here && p.checked_add(std::mem::size_of::<SHELLHOOKINFO>()).is_some_and(|end| end <= high)
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn an_empty_bin_offers_nothing_to_empty() {
+        let labels = |full| super::bin_lines(full).iter().map(|(label, ..)| *label).collect::<Vec<_>>();
+        assert_eq!(labels(true), ["Open", "Empty Recycle Bin"]);
+        assert_eq!(labels(false), ["Open"]);
+    }
+
+    #[test]
+    fn a_window_the_dock_restores_has_its_place_while_the_dock_is_busy() {
+        use crate::layout::RectI;
+        use std::hint::black_box;
+        use windows::Win32::UI::WindowsAndMessaging::{GetDesktopWindow, SHELLHOOKINFO};
+        let (h, r) = (unsafe { GetDesktopWindow() }, RectI { left: 10, top: 20, right: 58, bottom: 68 });
+        let ask = || {
+            let mut info = SHELLHOOKINFO { hwnd: h, ..Default::default() };
+            let got = super::min_rect_while_busy(black_box(&mut info) as *mut _ as isize).0;
+            let rc = black_box(&info).rc;
+            (got, (rc.left, rc.top, rc.right, rc.bottom))
+        };
+        assert_eq!(ask(), (0, (0, 0, 0, 0)), "nothing moves");
+        super::MOVING.set(Some((h.0 as isize, r)));
+        assert_eq!(ask(), (1, (10, 20, 58, 68)));
+        super::MOVING.set(Some((h.0 as isize + 1, r)));
+        assert_eq!(ask(), (0, (0, 0, 0, 0)), "another window's place");
+    }
+
+    #[test]
+    fn a_minimise_rectangle_is_only_written_on_the_stack_windows_gave_it() {
+        use super::minrect_on_our_stack as ok;
+        let size = std::mem::size_of::<windows::Win32::UI::WindowsAndMessaging::SHELLHOOKINFO>();
+        let (here, high) = (0x1000_0000usize, 0x1010_0000usize);
+        assert!(ok(here + 0x400, here, high));
+        assert!(ok(high - size, here, high));
+        assert!(!ok(here - 0x400, here, high));
+        assert!(!ok(high, here, high));
+        assert!(!ok(high - size + 8, here, high));
+        assert!(!ok(here + 0x401, here, high));
+        assert!(!ok(0, here, high));
+        assert!(!ok(usize::MAX - 7, here, high));
+    }
+
     #[test]
     fn a_web_app_opens_as_itself_and_not_its_browser() {
         let chrome = r"C:\Program Files\Google\Chrome\Application\chrome.exe";
@@ -1170,5 +1354,44 @@ mod tests {
         let other_win = TaskWindow { hwnd: 2, title: "Notepad".into(), aumid: None, exe: r"C:\Windows\notepad.exe".into() };
         assert!(is_own_group(None, Some(&own_win), own_exe, None));
         assert!(!is_own_group(None, Some(&other_win), own_exe, None));
+    }
+
+    #[test]
+    fn a_minimising_window_picks_the_dock_on_its_own_screen() {
+        let bars = [r"\\.\DISPLAY1", r"\\.\DISPLAY2"];
+        assert_eq!(pick_min_bar(&bars, 10, Some(r"\\.\DISPLAY2"), None, 5000), Some(1));
+        assert_eq!(pick_min_bar(&bars, 10, Some(r"\\.\DISPLAY1"), None, 5000), Some(0));
+    }
+
+    #[test]
+    fn a_recent_dock_click_steers_the_minimise_animation_to_that_dock() {
+        let bars = [r"\\.\DISPLAY1", r"\\.\DISPLAY2"];
+        assert_eq!(pick_min_bar(&bars, 10, Some(r"\\.\DISPLAY1"), Some((10, 1, 4000)), 4500), Some(1));
+        assert_eq!(pick_min_bar(&bars, 20, Some(r"\\.\DISPLAY1"), Some((10, 1, 4000)), 4500), Some(0));
+        assert_eq!(pick_min_bar(&bars, 10, Some(r"\\.\DISPLAY1"), Some((10, 1, 4000)), 4000 + MIN_BAR_MS + 1), Some(0));
+        assert_eq!(pick_min_bar(&bars, 10, Some(r"\\.\DISPLAY2"), Some((10, 3, 4000)), 4500), Some(1));
+    }
+
+    #[test]
+    fn a_window_on_a_screen_without_a_dock_falls_back_to_the_first_dock() {
+        let primary_only = [r"\\.\DISPLAY1"];
+        assert_eq!(pick_min_bar(&primary_only, 10, Some(r"\\.\DISPLAY2"), None, 5000), Some(0));
+        assert_eq!(pick_min_bar(&primary_only, 10, None, None, 5000), Some(0));
+        assert_eq!(pick_min_bar(&[], 10, Some(r"\\.\DISPLAY1"), None, 5000), None);
+    }
+
+    #[test]
+    fn min_rect_uses_each_docks_own_button_index_and_more_when_overflowed() {
+        let grp = |key: &str, pin, windows: &[isize]| Group { key: key.into(), pin, windows: windows.to_vec(), flashing: false };
+        let all = [grp("pin_a", Some(0), &[]), grp("pin_b", Some(1), &[30]), grp("mon1_app", None, &[10]), grp("mon2_app", None, &[20])];
+        let screen_mon2 = tasks::on_screen(&all, true, |w| matches!(w, 20 | 30));
+        assert_eq!(min_rect_hit(&screen_mon2, 20, Some("mon2_app"), 5), Some(BarHit::Task(2)));
+        assert_eq!(min_rect_hit(&screen_mon2, 20, Some("mon2_app"), 2), Some(BarHit::More));
+        let open_mon2 = tasks::on_screen(&all, false, |w| matches!(w, 20 | 30));
+        assert_eq!(min_rect_hit(&open_mon2, 30, Some("pin_b"), 5), Some(BarHit::Task(0)));
+        assert_eq!(min_rect_hit(&open_mon2, 20, Some("mon2_app"), 5), Some(BarHit::Task(1)));
+        let screen_mon1 = tasks::on_screen(&all, true, |w| w == 10);
+        assert_eq!(min_rect_hit(&screen_mon1, 30, Some("pin_b"), 5), Some(BarHit::Task(1)));
+        assert_eq!(min_rect_hit(&screen_mon1, 20, Some("mon2_app"), 5), None);
     }
 }

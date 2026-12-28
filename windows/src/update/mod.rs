@@ -58,6 +58,14 @@ thread_local! {
     static STATUS: RefCell<Status> = const { RefCell::new(Status::Unknown) };
 }
 
+pub fn page_to_read() -> Option<String> {
+    page().map(|p| readable(p, crate::i18n::is_turkish()))
+}
+
+fn readable(page: &str, turkish: bool) -> String {
+    if turkish { page.to_string() } else { format!("{page}/blob/main/README.en.md") }
+}
+
 pub fn has_feed() -> bool {
     FEED.is_some() && !STORE
 }
@@ -205,8 +213,7 @@ pub fn install() -> Result<(), String> {
         return Err(tr("The update is being fetched again").into());
     };
     let program = zip::program(file, feed::MAX_SIZE as usize).ok_or_else(|| tr("There is no update").to_string())?;
-    let setup = std::env::temp_dir().join(SETUP);
-    std::fs::write(&setup, program).map_err(|e| e.to_string())?;
+    let (setup, _held) = install::stage_temp(SETUP, &program).map_err(|e| e.to_string())?;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let dir = exe.parent().ok_or("no folder")?;
     let _ = std::fs::remove_file(starts_file(&data_dir()));
@@ -320,6 +327,7 @@ fn tidy(keep: bool) {
     if !keep && dir.exists() {
         net::spawn("update-tidy", move || {
             for _ in 0..20 {
+                install::clear_staged();
                 let setup = std::env::temp_dir().join(SETUP);
                 if (!setup.exists() || std::fs::remove_file(&setup).is_ok()) && std::fs::remove_dir_all(&dir).is_ok() {
                     return;
@@ -349,7 +357,7 @@ mod tests {
         let data = std::env::temp_dir().join(format!("adareva-trial-{}", std::process::id()));
         std::fs::create_dir_all(data.join("update")).unwrap();
         assert_eq!(went(&data), None);
-        std::fs::write(trial_file(&data), "0.0.1\n9.0.0\n").unwrap();
+        std::fs::write(trial_file(&data), "0.0\n9.0.0\n").unwrap();
         assert_eq!(went(&data), Some(Finished::New));
         assert_eq!((1..=5).map(|_| count_start(&data)).collect::<Vec<_>>(), [false, false, false, true, true]);
         std::fs::remove_dir_all(&data).unwrap();
@@ -358,7 +366,7 @@ mod tests {
     #[test]
     fn the_same_version_again_means_it_didnt_work() {
         assert_eq!(how_it_went(concat!(env!("ADAREVA_VERSION"), "\r\n9.0.0\r\n")), Finished::Not("9.0.0".into()));
-        assert_eq!(how_it_went("0.0.1\n9.0.0\n"), Finished::New);
+        assert_eq!(how_it_went("0.0\n9.0.0\n"), Finished::New);
         assert_eq!(how_it_went(concat!(env!("ADAREVA_VERSION"), "\n9.0.0\nback\n")), Finished::Back("9.0.0".into()));
     }
 
@@ -374,6 +382,12 @@ mod tests {
         assert!(fetched(&offer).is_some());
         STATUS.set(Status::Ready(offer));
         install().unwrap();
+    }
+
+    #[test]
+    fn who_reads_no_turkish_gets_the_english_page() {
+        assert_eq!(readable("https://example.org/app", true), "https://example.org/app");
+        assert_eq!(readable("https://example.org/app", false), "https://example.org/app/blob/main/README.en.md");
     }
 
     #[test]

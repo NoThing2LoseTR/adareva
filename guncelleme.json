@@ -1,45 +1,73 @@
 {
   "windows": {
-    "version": "0.0",
-    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip",
-    "size": 8377334,
-    "sha256": "4b512f47f99ef9a74d71d8131f0d1e5ca89c2eb084684fb2b9edc60e6ee32d86",
+    "version": "0.0.1",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.1.zip",
+    "size": 8380273,
+    "sha256": "9085cb1347936356f6de43c0d7d086d3791e1eb2163c0a04d68e1ac6b0d2cb1a",
     "notes": {
       "tr": [
-        "İlk sürüm: Windows 11 ve CachyOS (KDE Plasma 6) için.",
-        "Ekranın üstünde ada: müzik, arama, notlar, takvim, dosyalar, hızlı denetimler, görev yöneticisi, bakım ve daha fazlası.",
-        "Altta görev çubuğu, her ekrana ayrı video duvar kâğıdı.",
-        "Telefonda ya da tablette sensör ekranı: karekodu okutunca açılır, yalnız gösterir.",
-        "Kendini günceller; yeni sürüm bilgisayarında çalışmazsa önceki kendiliğinden geri gelir."
+        "Kullanım kılavuzu tek belge oldu: ayarlarda kendi satırı var, adanın aramasında \"kılavuz\" yazınca da çıkar.",
+        "Isı uyarısı: işlemci ya da ekran kartı bir dakika kırmızı sınırda kalırsa haber verir. Ayarlardan kapatılır.",
+        "Program kendi işlemci ve bellek kullanımını ayarlarda gösterir.",
+        "Seçilen video hemen oynar; donarsa program bunu görüp kendisi yeniden başlatır (Windows).",
+        "Ekran süresi: ay (takvim gibi) ve yıl; istenirse iki yıla kadar saklanır. Olağanı yine iki hafta.",
+        "Görev çubuğu (Windows): istenirse Geri Dönüşüm Kutusu; saatin yanında kalacak simgeler ayarlardan seçilir.",
+        "Bildirimler sekmesinde rahatsız etme düğmesi; oynatıcının adına tıklayınca penceresi öne gelir.",
+        "Notlarda ve kutularda sağ tıkla kes, kopyala, yapıştır (Windows). Arama, İ ve ı harflerini ayırmaz.",
+        "Güvenlik (Windows): görev çubuğu sahte pencere iletilerini saymaz, güncelleme dosyası açılana dek değiştirilemez.",
+        "Kimse yokken gelen güncelleme, ekran koruyucu çalışırken de kurulur (Windows).",
+        "Android telefonda panelin yerine gri ya da boş bir ekran kalırsa panel kendiliğinden geri gelir.",
+        "Büyütülen pencere görev çubuğunun altında kalmaz, daha çok monitörün parlaklığı ayarlanır; otuzdan çok düzeltme (Windows)."
       ],
       "en": [
-        "The first release: for Windows 11 and CachyOS (KDE Plasma 6).",
-        "An island atop the screen: music, search, notes, calendar, files, quick controls, task manager, maintenance and more.",
-        "A dock below, and a different video wallpaper on each monitor.",
-        "A sensor screen on a phone or tablet: scan the QR code and it opens; it can only look.",
-        "Updates itself; if a new version doesn't work on your PC, the one before comes back by itself."
+        "One user guide for everything: it has its own row in the settings, and the island's search finds it by \"guide\".",
+        "Heat warning: says when the processor or the graphics card stays over its red limit for a minute. It can be switched off.",
+        "The program shows in its settings how much processor and memory it uses itself.",
+        "A chosen video plays at once; if it freezes, the program sees it and starts it again (Windows).",
+        "Screen time by month (a calendar) and by year, kept for up to two years if you like. Two weeks unless chosen.",
+        "The dock (Windows): the Recycle Bin if you want it, and you choose which icons stay by the clock.",
+        "A Do not disturb button in Notifications; a click on the player's name brings its window forward.",
+        "Cut, copy and paste with a right-click in Notes and boxes (Windows). Search treats İ and ı alike.",
+        "Security (Windows): the dock ignores forged window messages, and an update can't be changed before it runs.",
+        "An update that comes while nobody is there goes in with the screen saver on, too (Windows).",
+        "When an Android phone shows a grey or empty screen in place of the panel, the panel comes back by itself.",
+        "Maximised windows stop above the dock, more monitors' brightness can be set, and over thirty more fixes (Windows)."
       ]
     }
   },
   "cachyos": {
-    "version": "0.0",
-    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz",
-    "size": 7173568,
-    "sha256": "5c0c55d9366e21839bde42b2090af6324abb5633027996694403c209297ab8ea",
+    "version": "0.0.1",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.1.tar.gz",
+    "size": 7001196,
+    "sha256": "3c7b8aacee52790fa8d7b8cea6163026f6ff3a5f3f999e6594d9a1a2eea350f5",
     "notes": {
       "tr": [
-        "İlk sürüm: Windows 11 ve CachyOS (KDE Plasma 6) için.",
-        "Ekranın üstünde ada: müzik, arama, notlar, takvim, dosyalar, hızlı denetimler, görev yöneticisi, bakım ve daha fazlası.",
-        "Altta görev çubuğu, her ekrana ayrı video duvar kâğıdı.",
-        "Telefonda ya da tablette sensör ekranı: karekodu okutunca açılır, yalnız gösterir.",
-        "Kendini günceller; yeni sürüm bilgisayarında çalışmazsa önceki kendiliğinden geri gelir."
+        "Kullanım kılavuzu tek belge oldu: ayarlarda kendi satırı var, adanın aramasında \"kılavuz\" yazınca da çıkar.",
+        "Isı uyarısı: işlemci ya da ekran kartı bir dakika kırmızı sınırda kalırsa haber verir. Ayarlardan kapatılır.",
+        "Program kendi işlemci ve bellek kullanımını ayarlarda gösterir.",
+        "Seçilen video hemen oynar; donarsa program bunu görüp kendisi yeniden başlatır (Windows).",
+        "Ekran süresi: ay (takvim gibi) ve yıl; istenirse iki yıla kadar saklanır. Olağanı yine iki hafta.",
+        "Görev çubuğu (Windows): istenirse Geri Dönüşüm Kutusu; saatin yanında kalacak simgeler ayarlardan seçilir.",
+        "Bildirimler sekmesinde rahatsız etme düğmesi; oynatıcının adına tıklayınca penceresi öne gelir.",
+        "Notlarda ve kutularda sağ tıkla kes, kopyala, yapıştır (Windows). Arama, İ ve ı harflerini ayırmaz.",
+        "Güvenlik (Windows): görev çubuğu sahte pencere iletilerini saymaz, güncelleme dosyası açılana dek değiştirilemez.",
+        "Kimse yokken gelen güncelleme, ekran koruyucu çalışırken de kurulur (Windows).",
+        "Android telefonda panelin yerine gri ya da boş bir ekran kalırsa panel kendiliğinden geri gelir.",
+        "Büyütülen pencere görev çubuğunun altında kalmaz, daha çok monitörün parlaklığı ayarlanır; otuzdan çok düzeltme (Windows)."
       ],
       "en": [
-        "The first release: for Windows 11 and CachyOS (KDE Plasma 6).",
-        "An island atop the screen: music, search, notes, calendar, files, quick controls, task manager, maintenance and more.",
-        "A dock below, and a different video wallpaper on each monitor.",
-        "A sensor screen on a phone or tablet: scan the QR code and it opens; it can only look.",
-        "Updates itself; if a new version doesn't work on your PC, the one before comes back by itself."
+        "One user guide for everything: it has its own row in the settings, and the island's search finds it by \"guide\".",
+        "Heat warning: says when the processor or the graphics card stays over its red limit for a minute. It can be switched off.",
+        "The program shows in its settings how much processor and memory it uses itself.",
+        "A chosen video plays at once; if it freezes, the program sees it and starts it again (Windows).",
+        "Screen time by month (a calendar) and by year, kept for up to two years if you like. Two weeks unless chosen.",
+        "The dock (Windows): the Recycle Bin if you want it, and you choose which icons stay by the clock.",
+        "A Do not disturb button in Notifications; a click on the player's name brings its window forward.",
+        "Cut, copy and paste with a right-click in Notes and boxes (Windows). Search treats İ and ı alike.",
+        "Security (Windows): the dock ignores forged window messages, and an update can't be changed before it runs.",
+        "An update that comes while nobody is there goes in with the screen saver on, too (Windows).",
+        "When an Android phone shows a grey or empty screen in place of the panel, the panel comes back by itself.",
+        "Maximised windows stop above the dock, more monitors' brightness can be set, and over thirty more fixes (Windows)."
       ]
     }
   }

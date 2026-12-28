@@ -211,6 +211,10 @@ fn read_open(paused: bool, keep_private: bool, skip: &[String]) -> Option<(Captu
     got.map(|c| (c, private, app))
 }
 
+pub fn has_text() -> bool {
+    unsafe { IsClipboardFormatAvailable(CF_UNICODETEXT.0 as u32) }.is_ok()
+}
+
 pub fn read_text(hwnd: HWND) -> Option<String> {
     if !open(hwnd) {
         return None;
@@ -283,7 +287,11 @@ pub enum Payload<'a> {
     Image { png: &'a [u8], dib: &'a [u8] },
 }
 
-pub fn write(hwnd: HWND, p: Payload) -> Result<()> {
+fn private_marks() -> [(&'static str, [u8; 4]); 3] {
+    [("ExcludeClipboardContentFromMonitorProcessing", [0; 4]), ("CanIncludeInClipboardHistory", [0; 4]), ("CanUploadToCloudClipboard", [0; 4])]
+}
+
+pub fn write(hwnd: HWND, p: Payload, private: bool) -> Result<()> {
     if !open(hwnd) {
         return Err(windows::core::Error::from_thread());
     }
@@ -298,6 +306,11 @@ pub fn write(hwnd: HWND, p: Payload) -> Result<()> {
             Payload::Image { png, dib } => {
                 set(format("PNG"), png)?;
                 set(CF_DIB.0 as u32, dib)?;
+            }
+        }
+        if private {
+            for (name, data) in private_marks() {
+                set(format(name), &data)?;
             }
         }
         set(format(INTERNAL_FORMAT), &[0])
@@ -337,6 +350,14 @@ mod tests {
         for shell in ["Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"] {
             assert!(!should_paste(true, Some(shell), false), "{shell}");
         }
+    }
+
+    #[test]
+    fn a_private_copy_put_back_is_still_private_to_every_reader() {
+        let names: Vec<String> = private_marks().iter().map(|(n, _)| n.to_string()).collect();
+        assert_eq!(capture_decision(false, &names, Some(0), true), Some(true));
+        assert!(private_marks().iter().all(|(_, d)| *d == [0; 4]));
+        assert!(names.iter().any(|n| PRIVATE_FORMATS.contains(&n.as_str())));
     }
 
     #[test]

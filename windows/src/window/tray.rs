@@ -146,7 +146,7 @@ pub fn wants_dark_menu(theme: &crate::config::Theme) -> bool {
     0.2126 * r as f32 + 0.7152 * g as f32 + 0.0722 * b as f32 > 128.0
 }
 
-fn theme_menus(dark: bool) {
+pub(super) fn theme_menus(dark: bool) {
     type SetPreferredAppMode = unsafe extern "system" fn(i32) -> i32;
     type FlushMenuThemes = unsafe extern "system" fn();
     const FORCE_DARK: i32 = 2;

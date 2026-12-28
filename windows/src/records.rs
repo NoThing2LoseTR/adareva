@@ -10,7 +10,7 @@ use crate::config::data_dir;
 use crate::controls::system::system32;
 use crate::i18n::tr;
 use crate::scrub::{self, Who};
-use crate::{crash, log, sensors};
+use crate::{crash, footprint, log, sensors};
 
 pub type Records = Vec<(String, String)>;
 
@@ -98,6 +98,7 @@ pub fn all() -> Records {
         (tr("Video wallpapers"), tail(data_dir().join("wallpapers").join("video-gunluk.txt"), 60)),
         (tr("Sensor screen"), joined([tail(data_dir().join("telefon-gunluk.txt"), 40), sensors::records()])),
         (tr("Update"), tail(data_dir().join("update-failed.txt"), 5)),
+        (tr("Memory"), footprint::records()),
     ];
     let who = who();
     records.into_iter().map(|(head, text)| (head.to_string(), scrub::clean(&text, &who))).filter(|(_, t)| !t.trim().is_empty()).collect()

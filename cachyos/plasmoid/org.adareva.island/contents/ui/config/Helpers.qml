@@ -41,8 +41,8 @@ Item {
         runner.waiting[cmd] = cb ? [cb] : [];
         runner.connectSource(cmd);
     }
-    function openGuide(name) {
-        Qt.openUrlExternally("file:///usr/local/share/adareva/rehber/" + name + (Ui.Dil.en ? "-en.pdf" : "-tr.pdf"));
+    function openGuide() {
+        Qt.openUrlExternally("file:///usr/local/share/adareva/rehber/kullanim" + (Ui.Dil.en ? "-en.pdf" : "-tr.pdf"));
     }
     function sq(s) {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
@@ -146,9 +146,25 @@ Item {
         }
         return decodeURIComponent(String(s.deger).replace(/^file:\/\//, ""));
     }
-    function setVideoWallpaper(ids, path, cb) {
-        const js = "var ids = " + JSON.stringify(ids) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (ids.length && ids.indexOf(d.screen) < 0) continue; d.wallpaperPlugin = '" + videoPlugin + "'; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('Video', " + JSON.stringify(fileUrl(path)) + "); } print('tamam');";
+    function setVideoWallpaper(ids, path, cb, copy) {
+        const js = "var ids = " + JSON.stringify(ids) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (ids.length && ids.indexOf(d.screen) < 0) continue; d.wallpaperPlugin = '" + videoPlugin + "'; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('Video', " + JSON.stringify(fileUrl(path)) + ");" + (copy ? "" : " d.writeConfig('Durdu', false); d.writeConfig('Istendi', '" + Date.now() + "');") + " } print('tamam');";
         plasmaScript(js, (out, err) => cb && cb(out === "tamam", err));
+    }
+    function putCopy(s, path, copy, cb) {
+        screens(list => {
+            const now = list.find(e => e.id === s.id);
+            if (!now || now.eklenti !== videoPlugin || currentFile(now) !== path) {
+                cb(true);
+                return;
+            }
+            setVideoWallpaper([s.id], copy, ok => {
+                if (!ok) {
+                    cb(false);
+                    return;
+                }
+                setLockVideo(s, copy, () => cb(true));
+            }, true);
+        });
     }
     function setRestOnBattery(rest, cb) {
         const js = "var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.wallpaperPlugin != '" + videoPlugin + "') continue; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('PildeDur', " + (rest ? "true" : "false") + "); } print('tamam');";

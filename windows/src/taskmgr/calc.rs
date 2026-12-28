@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use crate::config::SortBy;
+use crate::i18n::fold;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ProcId {
@@ -71,7 +72,7 @@ pub fn display_fallback(image: &str) -> String {
 }
 
 pub fn match_score(name: &str, typed: &str) -> Option<u8> {
-    let (name, q) = (name.to_lowercase(), typed.trim().to_lowercase());
+    let (name, q) = (fold(name), fold(typed.trim()));
     if q.is_empty() {
         return None;
     }
@@ -221,6 +222,7 @@ mod tests {
         assert_eq!(match_score("Google Chrome", "chr"), Some(1));
         assert_eq!(match_score("notepad.exe", "pad"), Some(2));
         assert_eq!(match_score("Visual Studio Code", "vsc"), Some(3));
+        assert_eq!(match_score("Işık", "ışık"), Some(0));
         assert_eq!(match_score("Spotify", "xyz"), None);
         assert_eq!(match_score("Spotify", ""), None);
     }

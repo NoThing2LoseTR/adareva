@@ -65,7 +65,11 @@ pub enum Page {
 
 impl Page {
     pub fn install() -> Page {
-        if !winver::is_11() {
+        Self::install_on(winver::build())
+    }
+
+    pub fn install_on(build: u32) -> Page {
+        if build < winver::WINDOWS_11 {
             return Page::Trouble(tr("Adareva needs Windows 11.").into());
         }
         let found = std::thread::spawn(others::find).join().unwrap_or_default();
@@ -234,7 +238,7 @@ fn create(page: Page) -> Result<HWND> {
         let scale = scale(&work, dpi, page.height());
         let (w, h) = outer(scale, dpi, page.height());
         let _ = SetWindowPos(hwnd, None, (work.left + work.right - w) / 2, (work.top + work.bottom - h) / 2, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
-        glass(hwnd);
+        glass(hwnd, false);
         let win = Win::new(hwnd, page, scale)?;
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, Box::into_raw(Box::new(win)) as isize);
         let _ = ShowWindow(hwnd, SW_SHOWNORMAL);
@@ -374,6 +378,7 @@ impl Win {
 
     fn hit_at(&self, lparam: LPARAM) -> Option<Hit> {
         let x = (lparam.0 & 0xFFFF) as i16 as f32 / self.scale;
+        let x = if crate::i18n::rtl() { W - x } else { x };
         let y = ((lparam.0 >> 16) & 0xFFFF) as i16 as f32 / self.scale;
         self.hits.iter().rev().find(|(r, _)| r.contains(x, y)).map(|(_, h)| *h)
     }
@@ -453,8 +458,11 @@ impl Win {
 
     fn redraw(&mut self) {
         let mut hits = Vec::new();
-        let blur = crate::render::transparency_enabled();
+        let blur = crate::render::blur_behind();
         let res = draw_on(&self.surface, &self.dev.dwrite, &self.text, &theme(), self.scale, |p| {
+            if crate::i18n::rtl() {
+                p.mirror(W);
+            }
             if !blur {
                 aurora(p, W, self.height);
             }
@@ -669,5 +677,20 @@ mod tests {
     fn the_app_runs_even_without_notifications() {
         assert!(matches!(installed_page(Ok(Some(Outcome::Failed("no".into())))), Page::Done(_, t) if t.contains("no. You can do it later")));
         assert!(matches!(installed_page(Err("full".into())), Page::Trouble(t) if t == "full"));
+    }
+
+    #[test]
+    fn an_older_windows_is_told_what_it_needs() {
+        let told = tr("Adareva needs Windows 11.");
+        for build in [0, 10240, 17763, 19045, 21999] {
+            assert!(matches!(Page::install_on(build), Page::Trouble(t) if t == told), "{build}");
+        }
+    }
+
+    #[test]
+    fn windows_11_and_every_later_windows_can_install() {
+        for build in [22000, 22631, 26100] {
+            assert!(matches!(Page::install_on(build), Page::Install { notifications: true, .. }), "{build}");
+        }
     }
 }

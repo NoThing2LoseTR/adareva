@@ -6,6 +6,7 @@ use windows::Win32::Graphics::Direct3D11::{D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D
 use windows::Win32::Graphics::DirectWrite::{DWRITE_FACTORY_TYPE_SHARED, DWriteCreateFactory, IDWriteFactory};
 use windows::Win32::Graphics::Dxgi::{IDXGIDevice, IDXGIDevice3};
 use windows::Win32::System::Memory::{HeapOptimizeResources, HeapSetInformation};
+use windows::Win32::System::Threading::{GetCurrentProcess, SetProcessWorkingSetSize};
 use windows::Win32::System::SystemServices::{HEAP_OPTIMIZE_RESOURCES_CURRENT_VERSION, HEAP_OPTIMIZE_RESOURCES_INFORMATION};
 use windows::Win32::System::WinRT::Composition::ICompositorInterop;
 use windows::core::{Interface, Result};
@@ -75,6 +76,9 @@ impl RenderDevice {
             if let Err(e) = HeapSetInformation(None, HeapOptimizeResources, Some((&raw const all).cast()), size_of_val(&all)) {
                 crate::log::debug(&format!("heaps keep their spare memory: {e}"));
             }
+            if let Err(e) = SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX) {
+                crate::log::debug(&format!("unused memory stays: {e}"));
+            }
         }
     }
 
@@ -90,32 +94,8 @@ impl RenderDevice {
 #[cfg(test)]
 pub mod tests {
     pub fn memory() -> String {
-        #[repr(C)]
-        #[derive(Default)]
-        struct Counters([u32; 2], [usize; 9]);
-        #[repr(C)]
-        #[derive(Default)]
-        struct Summary(u32, usize, usize, usize, usize);
-        #[link(name = "kernel32")]
-        unsafe extern "system" {
-            fn K32GetProcessMemoryInfo(p: isize, c: *mut Counters, n: u32) -> i32;
-            fn GetProcessHeaps(n: u32, h: *mut isize) -> u32;
-            fn HeapSummary(h: isize, f: u32, s: *mut Summary) -> i32;
-        }
-        let (mut c, mut heaps) = (Counters::default(), [0isize; 64]);
-        c.0[0] = size_of::<Counters>() as u32;
-        let (mut used, mut held) = (0, 0);
-        unsafe {
-            K32GetProcessMemoryInfo(-1, &mut c, size_of::<Counters>() as u32);
-            let n = GetProcessHeaps(64, heaps.as_mut_ptr()).min(64);
-            for h in &heaps[..n as usize] {
-                let mut s = Summary(size_of::<Summary>() as u32, 0, 0, 0, 0);
-                HeapSummary(*h, 0, &mut s);
-                used += s.1;
-                held += s.2;
-            }
-        }
+        let (private, used, held) = crate::footprint::memory();
         let mb = |b: usize| b as f64 / 1048576.0;
-        format!("private {:.1} MB, heaps use {:.1} of {:.1}", mb(c.1[8]), mb(used), mb(held))
+        format!("private {:.1} MB, heaps use {:.1} of {:.1}", mb(private), mb(used), mb(held))
     }
 }

@@ -175,7 +175,15 @@ Item {
 
         Row {
             id: bars
+            property int step: 0
+            readonly property bool moving: pill.island.playing && visible && !pill.island.saving
             visible: pill.island.hasMusic
+            Timer {
+                interval: 83
+                repeat: true
+                running: bars.moving
+                onTriggered: bars.step++
+            }
             spacing: 2
             Layout.alignment: Qt.AlignVCenter
             Repeater {
@@ -187,13 +195,9 @@ Item {
                     radius: 1.5
                     color: pill.cyan
                     anchors.bottom: parent.bottom
-                    height: 6
-                    SequentialAnimation on height {
-                        running: pill.island.playing && bars.visible && !pill.island.saving
-                        loops: Animation.Infinite
-                        NumberAnimation { to: 13 - bar.index * 3; duration: 260 + bar.index * 90; easing.type: Easing.InOutSine }
-                        NumberAnimation { to: 4 + bar.index; duration: 300 + bar.index * 70; easing.type: Easing.InOutSine }
-                    }
+                    readonly property int low: 4 + index
+                    readonly property int high: 13 - index * 3
+                    height: bars.moving ? Math.round(low + (high - low) * (0.5 - 0.5 * Math.cos(bars.step * 83 / (560 + index * 160) * 2 * Math.PI))) : 6
                 }
             }
             height: 14

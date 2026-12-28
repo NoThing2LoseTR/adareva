@@ -1,6 +1,6 @@
 use std::sync::OnceLock;
 
-const WINDOWS_11: u32 = 22000;
+pub const WINDOWS_11: u32 = 22000;
 pub const OLDEST: u32 = 19041;
 
 pub fn build() -> u32 {

@@ -48,6 +48,7 @@ KCM.SimpleKCM {
             root.door = v.kapi || 0;
             wifi.checked = v.wifi;
             usb.checked = v.usb;
+            heat.checked = v.isi !== false;
             root.names = (v.adlar || []).map((x, i) => Object.assign({no: i}, x));
             root.found = v.bulunan || {};
             root.usual = v.olagan || [70, 85];
@@ -181,7 +182,7 @@ KCM.SimpleKCM {
     }
     function save() {
         const body = {
-            port: port.value, wifi: wifi.checked, usb: usb.checked, adlar: listed(),
+            port: port.value, wifi: wifi.checked, usb: usb.checked, isi: heat.checked, adlar: listed(),
             guc: Number(supply.text) || 0, islemci: Number(cpuMost.text) || 0, ekran: Number(gpuMost.text) || 0, bellek: Number(memory.text) || 0,
             isik: [Number(yellow.text) || 0, Number(red.text) || 0]
         };
@@ -306,10 +307,10 @@ KCM.SimpleKCM {
             }
         }
         QQC2.Button {
-            Kirigami.FormData.label: Ui.Dil.t("Rehber:")
+            Kirigami.FormData.label: Ui.Dil.t("Kılavuz:")
             icon.name: "help-contents"
-            text: Ui.Dil.t("Sensör paneli rehberi")
-            onClicked: h.openGuide("sensor")
+            text: Ui.Dil.t("Kullanım kılavuzu")
+            onClicked: h.openGuide()
         }
         QQC2.SpinBox {
             id: port
@@ -665,6 +666,13 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: Ui.Dil.t("Kırmızı ışık:")
             unit: "°C"
             placeholderText: root.usual[1]
+        }
+        QQC2.CheckBox {
+            id: heat
+            Kirigami.FormData.label: Ui.Dil.t("Isı uyarısı:")
+            enabled: root.loaded
+            text: Ui.Dil.t("İşlemci ya da ekran kartı bir dakika kırmızıda kalınca haber ver")
+            onToggled: root.changed = true
         }
 
         Item {

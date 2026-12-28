@@ -24,13 +24,14 @@ QQC2.ApplicationWindow {
         {ad: Dil.t("Hazır"), alt: Dil.t("Arama tuşu ve ilk denenecek birkaç şey."), simge: "dialog-ok-apply", dosya: "RehberSon"}
     ]
     readonly property var sections: [
-        {ad: Dil.t("Ada ve sekmeler"), simge: "preferences-desktop", dosya: "ConfigAda", cfg: ["hoverAcar", "acilmaGecikmesi", "ekranSuresiAcik", "adaTarih", "adaTarihBicimi", "adaSaatBoyutu", "sozler", "adadaSoz", "muzikCizgisi", "sekmeler", "ilkSekme", "adaSekli", "kartBoyutu", "sekmeSimgesi"]},
+        {ad: Dil.t("Ada ve sekmeler"), simge: "preferences-desktop", dosya: "ConfigAda", cfg: ["hoverAcar", "acilmaGecikmesi", "ekranSuresiAcik", "ekranSuresiSakla", "adaTarih", "adaTarihBicimi", "adaSaatBoyutu", "sozler", "adadaSoz", "muzikCizgisi", "sekmeler", "ilkSekme", "adaSekli", "kartBoyutu", "sekmeSimgesi"]},
         {ad: Dil.t("Uygulamalar"), simge: "applications-all", dosya: "ConfigUygulama"},
         {ad: Dil.t("Kısayollar"), simge: "configure-shortcuts", dosya: "ConfigKisayol"},
         {ad: Dil.t("Görev çubuğu"), simge: "panel-fit-width", dosya: "ConfigDock"},
         {ad: Dil.t("Duvar kağıdı"), simge: "preferences-desktop-wallpaper", dosya: "ConfigDuvar"},
         {ad: Dil.t("Telefon paneli"), simge: "smartphone", dosya: "ConfigTelefon"},
         {ad: Dil.t("Yapay zekâ"), simge: "dialog-messages", dosya: "ConfigYapayZeka", cfg: ["yzGizli"]},
+        {ad: Dil.t("Kullanım kılavuzu"), simge: "help-contents", dosya: "ConfigKilavuz"},
         {ad: Dil.t("Yedek ve durum"), simge: "dialog-information", dosya: "ConfigHakkinda"}
     ]
     property int page: -1

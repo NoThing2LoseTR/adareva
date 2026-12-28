@@ -52,6 +52,19 @@ KCM.SimpleKCM {
         });
     }
     function applyVideo(path, targets) {
+        if (!targets.length) {
+            return;
+        }
+        h.setVideoWallpaper(targets.map(s => s.id), path, ok => {
+            if (!ok) {
+                root.status = Ui.Dil.t("Plasma duvar kağıdını değiştiremedi.");
+                return;
+            }
+            root.refresh();
+            root.makeCopies(path, targets);
+        });
+    }
+    function makeCopies(path, targets) {
         let i = 0;
         const next = () => {
             if (i >= targets.length) {
@@ -61,7 +74,7 @@ KCM.SimpleKCM {
                 return;
             }
             const s = targets[i++];
-            root.status = Ui.Dil.t("Hazırlanıyor: %1 (%2)").arg(s.ana ? Ui.Dil.t("ana ekran") : Ui.Dil.t("yan ekran")).arg(s.piksel[0] + "×" + s.piksel[1]);
+            root.status = Ui.Dil.t("Oynuyor; ekrana göre hazırlanıyor: %1 (%2)").arg(s.ana ? Ui.Dil.t("ana ekran") : Ui.Dil.t("yan ekran")).arg(s.piksel[0] + "×" + s.piksel[1]);
             root.part = 0;
             h.api("POST", "/api/video", {yol: path, genislik: s.piksel[0], yukseklik: s.piksel[1]}, v => {
                 if (!v) {
@@ -75,13 +88,13 @@ KCM.SimpleKCM {
                         root.part = -1;
                         return;
                     }
-                    h.setVideoWallpaper([s.id], r.yapilan[0], ok => {
+                    h.putCopy(s, path, r.yapilan[0], ok => {
                         if (!ok) {
                             root.status = Ui.Dil.t("Plasma duvar kağıdını değiştiremedi.");
                             root.part = -1;
                             return;
                         }
-                        h.setLockVideo(s, r.yapilan[0], () => next());
+                        next();
                     });
                 });
             });
@@ -204,7 +217,7 @@ KCM.SimpleKCM {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 26
             wrapMode: Text.Wrap
             opacity: 0.7
-            text: Ui.Dil.t("Video ekranın boyutuna göre küçültülüp sessiz olarak ~/.local/share/adareva/videolar klasörüne kaydedilir; asıl dosyaya dokunulmaz. Oyun ya da film tam ekrandayken video durur. Kilit ekranında da her ekranda kendi videosu oynar.")
+            text: Ui.Dil.t("Video hemen oynar; bu arada ekranın boyutuna göre küçültülüp sessiz olarak ~/.local/share/adareva/videolar klasörüne kaydedilir, asıl dosyaya dokunulmaz. Oyun ya da film tam ekrandayken video durur; adadaki Hızlı Denetimler'den de durdurabilirsin. Kilit ekranında da her ekranda kendi videosu oynar.")
         }
     }
 }

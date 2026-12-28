@@ -242,7 +242,7 @@ fn create(dev: &RenderDevice, accent: Rgba, tx: &EventSender) -> Result<()> {
         )?;
         let scale = GetDpiForWindow(hwnd) as f32 / 96.0;
         crate::window::fit::open(hwnd, (START_W, START_H), scale);
-        glass(hwnd);
+        glass(hwnd, false);
         let win = Win::new(hwnd, dev.clone(), scale, accent, tx.clone())?;
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, Box::into_raw(Box::new(win)) as isize);
         OPEN.with(|o| o.set(hwnd.0 as isize));
@@ -397,7 +397,8 @@ impl Win {
     fn dip(&self, lparam: LPARAM) -> (f32, f32) {
         let x = (lparam.0 & 0xFFFF) as i16 as f32;
         let y = ((lparam.0 >> 16) & 0xFFFF) as i16 as f32;
-        (x / self.scale, y / self.scale)
+        let x = x / self.scale;
+        (if crate::i18n::rtl() { self.view.size.0 - x } else { x }, y / self.scale)
     }
 
     fn under(&self, at: Option<(f32, f32)>) -> Option<usize> {
@@ -447,11 +448,16 @@ impl Win {
     fn redraw(&mut self) {
         let theme = theme(self.accent);
         let mut hits = Vec::new();
-        let blur = crate::render::transparency_enabled();
+        let blur = crate::render::blur_behind();
         for _ in 0..2 {
             hits.clear();
             let view = &self.view;
-            let done = draw_on(&self.surface, &self.dev.dwrite, &self.text, &theme, self.scale, |p| view.draw(p, !blur, &mut hits));
+            let done = draw_on(&self.surface, &self.dev.dwrite, &self.text, &theme, self.scale, |p| {
+                if crate::i18n::rtl() {
+                    p.mirror(view.size.0);
+                }
+                view.draw(p, !blur, &mut hits);
+            });
             if let Err(e) = done {
                 log::debug(&format!("upkeep draw failed: {e}"));
             }
@@ -499,7 +505,7 @@ impl Win {
             Hit::Copy => {
                 let text = v.run.report().and_then(|p| std::fs::read(p).ok()).map(|b| without_log(&String::from_utf8_lossy(&b)).to_string());
                 if let Some(t) = text {
-                    match crate::clipboard::watch::write(self.hwnd, crate::clipboard::watch::Payload::Text(&t)) {
+                    match crate::clipboard::watch::write(self.hwnd, crate::clipboard::watch::Payload::Text(&t), false) {
                         Ok(_) => v.copied = chrono::Local::now().timestamp() + 3,
                         Err(e) => log::debug(&format!("upkeep copy: {e}")),
                     }

@@ -9,6 +9,7 @@ pub struct Config {
     pub usb: bool,
     pub fans: Vec<usize>,
     pub updates: bool,
+    pub heat: bool,
     pub language: dil::Choice,
     pub own: Own,
 }
@@ -25,7 +26,7 @@ pub struct Own {
 
 impl Default for Config {
     fn default() -> Self {
-        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, language: dil::Choice::Auto, own: Own::default() }
+        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, heat: true, language: dil::Choice::Auto, own: Own::default() }
     }
 }
 
@@ -40,6 +41,8 @@ wifi = evet
 usb = evet
 # Günde bir yeni sürüm aransın mı (yayınları olan kopyalarda): evet / hayır
 guncelleme = evet
+# İşlemci ya da ekran kartı kırmızı sınırda kalınca haber verilsin mi: evet / hayır
+isi_uyarisi = evet
 
 # Bundan sonrası isteğe bağlı; başındaki # kaldırılınca geçerli olur.
 # Gösterilecek fanlar, anakart yongasının girişleriyle (fanN): ilki pompa, ikincisi işlemcinin fanı,
@@ -67,6 +70,8 @@ wifi = yes
 usb = yes
 # Whether to look for a new version once a day (copies that have releases): yes / no
 updates = yes
+# Whether to say when the processor or the graphics card stays over its red limit: yes / no
+heat_warning = yes
 
 # The rest is optional; it counts once the # in front is taken away.
 # The fans to show, by the board chip's inputs (fanN): first the pump, second the processor's,
@@ -83,8 +88,8 @@ updates = yes
 # ram = 6000 MT/s
 ";
 
-const KEYS: [(&str, &str); 9] =
-    [("guncelleme", "updates"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
+const KEYS: [(&str, &str); 10] =
+    [("guncelleme", "updates"), ("isi_uyarisi", "heat_warning"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
 
 fn in_english(text: &str) -> bool {
     text.contains("\n# After a change:")
@@ -125,6 +130,7 @@ pub fn parse(text: &str) -> Config {
             "usb" => c.usb = yes(value).unwrap_or(c.usb),
             "fanlar" | "fans" => c.fans = numbers(value).into_iter().filter(|n| (1..=16).contains(n)).collect(),
             "guncelleme" | "updates" => c.updates = yes(value).unwrap_or(c.updates),
+            "isi_uyarisi" | "heat_warning" => c.heat = yes(value).unwrap_or(c.heat),
             "dil" | "language" => c.language = dil::Choice::from_name(value).unwrap_or(c.language),
             "ad" | "name" => {
                 if let Some((of, name)) = value.split_once(" : ").or_else(|| value.split_once(':'))
@@ -162,6 +168,7 @@ pub fn render(text: &str, c: &Config) -> String {
     let light = c.own.light.map(|[a, b]| format!("{a}, {b}"));
     let more = [
         ("guncelleme", yes_no(c.updates).to_string(), c.updates != usual.updates),
+        ("isi_uyarisi", yes_no(c.heat).to_string(), c.heat != usual.heat),
         ("dil", c.language.name().to_string(), c.language != usual.language),
         ("guc", watts(c.own.psu), c.own.psu > 0),
         ("islemci", watts(c.own.cpu_max), c.own.cpu_max > 0),

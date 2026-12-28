@@ -8,7 +8,10 @@ const fn page(name: &'static str, also: &'static str, address: &'static str) -> 
     Page { name, also, address }
 }
 
+pub const GUIDE: &str = "adareva:guide";
+
 pub const PAGES: &[Page] = &[
+    page(k!("User guide"), "adareva,guide,help,manual,how to", GUIDE),
     page(k!("Settings"), "windows settings,control panel", "ms-settings:"),
     page(k!("Display"), "screen,resolution,scale,monitor", "ms-settings:display"),
     page(k!("Night light"), "blue light,warm", "ms-settings:nightlight"),

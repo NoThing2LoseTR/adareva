@@ -3,9 +3,9 @@
 <p align="center"><a href="README.en.md"><img src="resimler/dil-en.svg" alt="Read in English" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.1.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.1.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-Kullanim-Kilavuzu.pdf"><img src="resimler/kilavuz-tr.svg" alt="Kullanım kılavuzu (PDF)" height="58"></a></p>
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
 | **Görev çubuğu** | Pencerelerin için ayrı bir ada ya da alıştığın görev çubuğu: seçim senin. |
 | **Telefonda sensör ekranı** | Aşağıda. |
 
-**[Kullanım kılavuzu (PDF)](kilavuz/Adareva-Kullanim-Kilavuzu.pdf):** kurmaktan sensör paneline kadar her şey tek belgede, 47 resimli sayfa. Nereye basacağını oklarla gösterir.
+**[Kullanım kılavuzu (PDF)](kilavuz/Adareva-Kullanim-Kilavuzu.pdf):** kurmaktan sensör paneline kadar her şey tek belgede, 48 resimli sayfa. Nereye basacağını oklarla gösterir.
 
 CachyOS'ta KDE Plasma 6'nın içinde çalışır: ada, görev çubuğu ve video duvar kâğıdı kendi masaüstünde durur; Adareva'yı kaldırınca eski panellerin geri gelir.
 
@@ -71,13 +71,13 @@ Windows'ta yük, saat, güç, ekran kartı, bellek ve NVMe disklerin sıcaklığ
 
 **Windows 11** (Windows 10'un 2004 ve sonrasında da çalışır; camı daha sade olur, başka uygulamaların bildirimleri görünmez)
 
-1. [Zip dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.zip), aç ve içindeki `Adareva-Setup`'ı çalıştır.
+1. [Zip dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.1.zip), aç ve içindeki `Adareva-Setup`'ı çalıştır.
 2. Windows **"Windows kişisel bilgisayarınızı korudu"** diyebilir: program henüz ücretli bir sertifikayla imzalı değil. **Ek bilgi → Yine de çalıştır** ile açılır.
 3. Bir kez yönetici izni ister; yalnız başka uygulamaların bildirimlerini adada gösterebilmek içindir. Hayır dersen de gerisi çalışır.
 
 **CachyOS** (KDE Plasma 6 kullanan Arch'ta da çalışması beklenir)
 
-1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.tar.gz) ve bir klasöre çıkar.
+1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.1.tar.gz) ve bir klasöre çıkar.
 2. O klasörde boş bir yere sağ tıkla, **Burada Uçbirim Aç** de ve `bash kur.sh` yaz. Ne yapacağını söyler, yalnız şifreni sorar. Bugünkü panellerin saklanır; kaldırırsan geri gelir (`bash /usr/local/share/adareva/kaldir.sh`).
 
 İlk açılışta **dört kısa adım** gelir: dil, hangi parçaları istediğin, görünüşü ve tuşlar. Ayarlardan istediğin zaman yeniden açılır.

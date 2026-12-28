@@ -9,6 +9,7 @@ import org.kde.taskmanager as TaskManager
 import "ayarlar.js" as Ayarlar
 import "sira.js" as Sira
 import "sozler.js" as Sozler
+import "sure.js" as Sure
 
 PlasmoidItem {
     id: root
@@ -888,8 +889,22 @@ PlasmoidItem {
     function fileUrl(path) {
         return "file://" + String(path).replace(/%/g, "%25").replace(/#/g, "%23").replace(/\?/g, "%3F");
     }
-    function setVideoWallpaper(ids, path, cb) {
-        const js = "var ids = " + JSON.stringify(ids) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (ids.length && ids.indexOf(d.screen) < 0) continue; d.wallpaperPlugin = '" + videoPlugin + "'; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('Video', " + JSON.stringify(fileUrl(path)) + "); } print('tamam');";
+    function setVideoWallpaper(ids, path, cb, copy) {
+        const js = "var ids = " + JSON.stringify(ids) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (ids.length && ids.indexOf(d.screen) < 0) continue; d.wallpaperPlugin = '" + videoPlugin + "'; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('Video', " + JSON.stringify(fileUrl(path)) + ");" + (copy ? "" : " d.writeConfig('Durdu', false); d.writeConfig('Istendi', '" + Date.now() + "');") + " } print('tamam');";
+        plasmaScript(js, (out, err) => cb && cb(out === "tamam", err));
+    }
+    property double batterySince: 0
+    onOnBatteryChanged: batterySince = onBattery ? Date.now() : 0
+    function videoState(cb) {
+        const js = "var hepsi = 0, duran = 0, pilde = 0, son = 0; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.screen < 0 || d.wallpaperPlugin != '" + videoPlugin + "') continue; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; hepsi++; if (String(d.readConfig('Durdu', false)) == 'true') duran++; if (String(d.readConfig('PildeDur', true)) != 'false') pilde++; son = Math.max(son, Number(d.readConfig('Istendi', '')) || 0); } print(hepsi + ' ' + duran + ' ' + pilde + ' ' + son);";
+        plasmaScript(js, out => {
+            const n = String(out || "").trim().split(" ").map(Number);
+            const any = n[0] > 0;
+            cb(any, any && n[1] === n[0], any && root.onBattery && n[2] === n[0] && n[3] < root.batterySince - 60000);
+        });
+    }
+    function stopVideos(stop, cb) {
+        const js = "var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.wallpaperPlugin != '" + videoPlugin + "') continue; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; d.writeConfig('Durdu', " + (stop ? "true" : "false") + ");" + (stop ? "" : " d.writeConfig('Istendi', '" + Date.now() + "');") + " } print('tamam');";
         plasmaScript(js, (out, err) => cb && cb(out === "tamam", err));
     }
     function setPictureWallpaper(ids, path, cb) {
@@ -1022,12 +1037,61 @@ PlasmoidItem {
         if (!screenTimeDirty) {
             return;
         }
-        const keys = Object.keys(screenTime).sort();
-        for (const k of keys.slice(0, Math.max(0, keys.length - 14))) {
-            delete screenTime[k];
-        }
+        ageScreenTime();
         keep("ekran-suresi", screenTime);
         screenTimeDirty = false;
+    }
+    readonly property int recentDays: 14
+    property var oldScreenTime: ({})
+    property bool oldScreenTimeLoaded: false
+    property bool agingScreenTime: false
+    property string agedOn: ""
+    function loadOldScreenTime() {
+        loadKept("ekran-suresi-eski", (v, ok) => {
+            if (ok) {
+                oldScreenTime = v || {};
+                oldScreenTimeLoaded = true;
+            }
+        });
+    }
+    function ageScreenTime() {
+        const old = Sure.ayir(screenTime, recentDays).eski;
+        const out = Object.keys(old);
+        const today = new Date();
+        if (agingScreenTime || (out.length === 0 && agedOn === dayKey(today))) {
+            return;
+        }
+        agingScreenTime = true;
+        const done = kept => {
+            agingScreenTime = false;
+            agedOn = dayKey(today);
+            for (const k of out) {
+                delete screenTime[k];
+            }
+            screenTimeDirty = screenTimeDirty || out.length > 0;
+            if (oldScreenTimeLoaded) {
+                oldScreenTime = kept;
+            }
+        };
+        loadKept("ekran-suresi-eski", (v, ok) => {
+            if (!ok) {
+                agingScreenTime = false;
+                return;
+            }
+            const days = Plasmoid.configuration.ekranSuresiSakla || recentDays;
+            const kept = days > recentDays ? Sure.buda(Object.assign({}, v || {}, old), days, today) : {};
+            if (JSON.stringify(kept) === JSON.stringify(v || {})) {
+                done(kept);
+                return;
+            }
+            api("POST", "/api/veri", {ad: "ekran-suresi-eski", veri: kept}, (r, status) => {
+                if (status === 200) {
+                    done(kept);
+                } else {
+                    agingScreenTime = false;
+                }
+            });
+        });
     }
     Timer {
         interval: 5000

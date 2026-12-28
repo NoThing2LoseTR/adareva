@@ -57,7 +57,8 @@ Ana ekran, KDE'de **birincil** olarak seçili ekrandır (Sistem Ayarları → Ek
 - **Yapay zekâ:** Ara sekmesinin üstünde hangi yardımcıların görüneceği; kendi siteleriniz.
 - **Uygulamalar:** Uygulamalar sekmesindeki uygulamalar (bilgisayardaki uygulamalardan aranıp seçilir ya da bir dosya gösterilir) ve sıraları.
 - **Kısayollar:** her sekmeye bir tuş birleşimi (ör. Meta+F → Ara). KDE'nin kısayollarına kaydedilir; tuşlar başka bir kısayoldaysa söylenir.
-- **Yedek ve durum:** resimli rehberler (kullanım ve sensör paneli; PDF olarak açılır); ayarlarınızı, notlarınızı, yapılacaklarınızı, rafınızı ve ekran sürenizi tek dosyaya yedekler ve geri yükler (geri yüklemeden önceki hâl de saklanır); güncelleme; sorun bildirme; Adareva'nın sürümü ve servisinin durumu.
+- **Kullanım kılavuzu:** her şeyi resimlerle anlatan tek belge (PDF); adanın aramasında "kılavuz", "rehber" ya da "yardım" yazınca da çıkar.
+- **Yedek ve durum:** ayarlarınızı, notlarınızı, yapılacaklarınızı, rafınızı ve ekran sürenizi tek dosyaya yedekler ve geri yükler (geri yüklemeden önceki hâl de saklanır); güncelleme; sorun bildirme; Adareva'nın sürümü ve servisinin durumu.
 
 Şarkı sözleri lrclib.net'ten gelir: açarsanız çalan şarkının adı, sanatçısı ve süresi oraya sorulur. Kapalıyken hiçbir şey sorulmaz (varsayılan kapalı).
 

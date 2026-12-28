@@ -3,7 +3,11 @@
 0 min	0 dk
 1 event	1 etkinlik
 1 item, {}	1 öğe, {}
+1 year	1 yıl
 1–4 h, depending on how full the disks are	disklerin doluluğuna göre 1–4 saat
+2 weeks	2 hafta
+2 years	2 yıl
+3 months	3 ay
 7 days	7 gün
 A disk shared with Linux may be damaged while it is on	Linux ile ortak kullanılan bir disk varsa bozulmaması için kapalı olmalı
 A few GB	Birkaç GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} bu bilgis
 Adareva {} is running	Adareva {} çalışıyor
 Adareva's controls on the island, or Windows' quick settings	Adadaki Adareva denetimleri veya Windows hızlı ayarları
 Adareva's own dock	Adareva'nın kendi dock'u
+Adareva's own share of this PC, as in Task Manager	Adareva'nın bu bilgisayardan aldığı pay, Görev Yöneticisi'ndeki gibi
 Add a reminder, e.g. Meeting 15:30	Anımsatıcı ekleyin, ör. Toplantı 15:30
 Add a task, e.g. Pay rent friday	Görev ekleyin, ör. Kirayı öde 18:00
 Add a time, like 6pm or tomorrow	Saat ekleyin, ör. 18:00 veya “tomorrow”
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
+Cut	Kes
 DLSS Frame Generation needs it; takes a restart	DLSS Kare Üretimi için gerekli; yeniden başlatma ister
 DNS and icon caches	DNS ve simge önbelleği
 Daily	Günlük
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	Her uygulamanın sesi artık Ad
 Each gives a code once that only this PC shows. All of them can only look.	Her biri, yalnız bu bilgisayarın gösterdiği kodu bir kez girer. Hepsi yalnız bakabilir.
 Earlier reports	Eski raporlar
 Empty	Boş
+Empty Recycle Bin	Geri Dönüşüm Kutusu'nu boşalt
 Empty pill	Boş kapsül
 End	Sonlandır
 End task	Görevi sonlandır
@@ -349,7 +356,7 @@ Graphics card, at most	Ekran kartı, en çok
 Graphics settings	Grafik ayarları
 Graphite	Grafit
 Group Policy	Grup İlkesi
-Guide	Rehber
+Guide	Kılavuz
 HWiNFO couldn't be closed. Close it yourself (right-click its icon by the clock, Exit) and press again.	HWiNFO kapatılamadı. Saatin yanındaki simgesine sağ tıklayıp Exit ile kendin kapat, sonra yeniden bas.
 HWiNFO has sent nothing new for a while. The button starts it again.	HWiNFO bir süredir yeni değer göndermiyor. Düğme onu yeniden başlatır.
 HWiNFO is as it was before Adareva set it up.	HWiNFO, Adareva ayarlamadan önceki hâline döndü.
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	Donanım hızlandırmalı GPU zamanlamas�
 Has stopped sending	Göndermeyi bıraktı
 Health report	Sağlık raporu
 Heartbeat	Nabız
+Heat warning	Isı uyarısı
 Heavy rain	Şiddetli yağmur
 Hidden	Gizli
 Hidden (password). Click to copy it again.	Gizli (parola). Yeniden kopyalamak için tıklayın.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	Tutup istediğiniz yere sürükleyin
 Hold it down and drag	Basılı tutup sürükleyin
 Hopping dots	Zıplayan noktalar
 Hover	Üzerine gelme
+How everything is done, step by step	Her şey nasıl yapılır, adım adım
 How fast the dock moves	Dock'un ne kadar hızlı hareket ettiği
 How large the app icons are	Uygulama simgelerinin boyutu
 How long the pointer rests before it opens	Açılmadan önce işaretçinin ne kadar bekleyeceği
@@ -401,6 +410,7 @@ IME mode	IME modu
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	Elle girilmiş IP ve DNS de silinir; sonra yeniden başlatman gerekir
 Icon size	Simge boyutu
 Icon zoom	Simge yakınlaştırma
+Icons by the clock	Saatin yanındaki simgeler
 Icons grow under the pointer	Simgeler işaretçinin altında büyür
 Icons on a side dock	Dikey dock'ta simgeler
 If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK hata bulursa bir sonraki açılışta düzeltilir
@@ -437,7 +447,7 @@ Island in the music's colour	Müziğin renginde ada
 It couldn't be put in that folder: {}	O klasöre konamadı: {}
 It couldn't be saved	Kaydedilemedi
 It couldn't be started: {}	Başlatılamadı: {}
-It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	Olmadı. HWiNFO'nun eski ayarı geri kondu; elle nasıl yapıldığı rehberde.
+It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	Olmadı. HWiNFO'nun eski ayarı geri kondu; elle nasıl yapıldığı kılavuzda.
 It is completed by a restart.	Yeniden başlatınca tamamlanır.
 It is downloaded once ({} MB); after that it is there.	Bir kez indirilir ({} MB), sonra hep hazır olur.
 It is in Search already.	Zaten Ara sekmesinde.
@@ -461,6 +471,7 @@ Jobs: {} · {}	{} iş seçili, {}
 Just before that	Hemen öncesi
 Keep on the shelf	Rafta tut
 Keep password copies	Parola kopyalarını sakla
+Keep screen time	Ekran süresini sakla
 Keep the apps you use most here	En çok kullandığınız uygulamaları burada tutun
 Keep what you copy	Kopyaladıklarınızı saklayın
 Kept in the Files tab	Dosyalar sekmesinde saklandı
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice bu dosyayı dönüştüremedi
 LibreOffice isn't there any more	LibreOffice artık yüklü değil
 LibreOffice took too long	LibreOffice çok uzun sürdü
 Light	Açık
+Light under the pointer	İşaretçinin altındaki ışık
 Limits	Sınırlar
 Line on Show desktop	“Masaüstünü göster” çizgisi
 Line under the song	Şarkının altındaki çizgi
@@ -519,6 +531,7 @@ Memory	Bellek
 Memory integrity	Bellek bütünlüğü
 Memory speed	Bellek hızı
 Memory test	Bellek testi
+Memory: {} MB	Bellek: {} MB
 Menu delay	Menü gecikmesi
 Menus without delay	Menüler gecikmesiz
 Microphone	Mikrofon
@@ -528,6 +541,7 @@ Microphone mute	Mikrofonu sessize al
 Microphone on the dock	Dock'ta mikrofon
 Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender tam taraması, takılı USB diskler de
 Microsoft Store cache	Microsoft Store önbelleği
+Middle-click closes an app	Orta tıklama uygulamayı kapatır
 Minimal	Minimal
 Minutes before it starts	Başlamadan önceki bekleme (dakika)
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster
@@ -535,6 +549,7 @@ Mobile hotspot	Mobil etkin nokta
 Mobile hotspot isn't available on this connection	Bu bağlantıda mobil etkin nokta kullanılamıyor
 Mono	Tek renk
 Mono audio	Mono ses
+Month	Ay
 Monthly maintenance	Aylık bakım
 Monthly reminder	Aylık hatırlatma
 More Bluetooth settings	Diğer Bluetooth ayarları
@@ -580,6 +595,7 @@ Night light	Gece ışığı
 Night light can't be changed on this Windows build	Bu Windows derlemesinde gece ışığı değiştirilemez
 No AI apps found on this PC.	Bu bilgisayarda yapay zekâ uygulaması bulunamadı.
 No Wi-Fi adapter	Wi-Fi bağdaştırıcısı yok
+No app has an icon there now.	Şu anda orada simgesi olan bir uygulama yok.
 No app matches	Eşleşen uygulama yok
 No cookies to delete	Silinecek çerez yok
 No dock here	Burada dock olmasın
@@ -597,7 +613,7 @@ No problems	Sorunsuz
 No screenshot	Ekran görüntüsü alınamadı
 No setting is saved that the maintenance changed	Bakımın değiştirdiği kayıtlı bir ayar yok
 No sound device	Ses cihazı yok
-No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	Değer gelmedi. HWiNFO'nun eski ayarı geri kondu; elle nasıl yapıldığı rehberde.
+No values came. HWiNFO is set as it was before; the guide shows how to do it by hand.	Değer gelmedi. HWiNFO'nun eski ayarı geri kondu; elle nasıl yapıldığı kılavuzda.
 No wireless displays found	Kablosuz ekran bulunamadı
 None yet. Open the Wi-Fi address on a phone or tablet.	Henüz yok. Wi-Fi adresini bir telefonda ya da tablette açın.
 None. Use the bell-off button on a notification to mute its app.	Yok. Bir uygulamayı sessize almak için bildirimindeki üstü çizili zil düğmesini kullanın.
@@ -643,13 +659,16 @@ Of the time on the small island	Küçük adadaki saatin büyüklüğü
 Of the words in the island, the dock and Settings	Ada, dock ve Ayarlar'daki metinlerin dili
 Off	Kapalı
 Off, with background recording	Kapalı, arka planda kayıt açık
+Off: it opens a new window, as on Windows' taskbar	Kapalı: Windows görev çubuğundaki gibi yeni bir pencere açar
 Off: nothing is counted. It never leaves your PC.	Kapalıyken süre kaydedilmez. Veriler yalnızca bilgisayarınızda kalır.
+Off: switch Play on to see it	Kapalı: görmek için Oynat'ı aç
 Off: the Windows key still opens Start	Kapalı: Windows tuşu Başlat'ı yine açar
 Off: they wait for the charger, and the battery lasts longer	Kapalıyken videolar şarj aleti takılana kadar durur, pil daha uzun gider
 Office couldn't be started	Office başlatılamadı
 Office couldn't convert that file	Office bu dosyayı dönüştüremedi
 Office took too long	Office çok uzun sürdü
 Old update components	Eski güncelleme bileşenleri
+Older days go at the next start or the next day	Daha eski günler sonraki açılışta veya ertesi gün silinir
 On	Açık
 On the closed island, between the cover and the bars	Küçük adada, kapak ile çubukların arasında
 On the island, 10 minutes before each one starts	Adada, her biri başlamadan 10 dakika önce
@@ -692,6 +711,7 @@ Opens Windows' own pages	Windows'un kendi pencerelerini açar
 Opens Windows' search	Windows aramasını açar
 Opens or closes the island from any app	Herhangi bir uygulamadan adayı açar veya kapatır
 Opens the Search tab from any app	Arama sekmesini her uygulamadan açar
+Opens with a click; drop files on it to delete them	Tıklayınca açılır; silmek için dosyaları üzerine bırakın
 Optimisations for windowed games	Pencereli oyun optimizasyonu
 Optimisations for windowed games on	Pencereli oyun optimizasyonu açık
 Or copy a website's link or a program's path, then press Paste link.	Bir site bağlantısı veya program yolu da kopyalayabilirsiniz. Ardından “Bağlantıyı yapıştır” düğmesine basın.
@@ -702,14 +722,19 @@ Other screen	Diğer ekran
 Other settings	Başka ayarlar
 Over USB	USB ile
 Over Wi-Fi	Wi-Fi ile
+Over its red limit ({} °C) for a minute	Bir dakikadır kırmızı sınırın ({} °C) üstünde
 PC screen only	Yalnızca bilgisayar ekranı
 Paired	Eşleştirildi
 Partly cloudy	Parçalı bulutlu
 Passwords, history and open tabs stay; a browser that is open is skipped	Şifreler, geçmiş ve açık sekmeler kalır; açık olan tarayıcı atlanır
+Paste	Yapıştır
 Paste link	Bağlantıyı yapıştır
 Paste on click	Tıklayınca yapıştır
 Pause notch	Çentiği duraklat
 Paused	Duraklatıldı
+Paused: a program is fullscreen	Durdu: tam ekran bir program açık
+Paused: a window is in front of it	Durdu: önünde bir pencere var
+Paused: the PC is on its battery	Durdu: bilgisayar pille çalışıyor
 Performance settings	Performans ayarları
 Permission wasn't given	İzin verilmedi
 Permission wasn't given; nothing was done.	Yönetici izni verilmedi, hiçbir şey yapılmadı.
@@ -748,6 +773,8 @@ Printers and scanners	Yazıcılar ve tarayıcılar
 Privacy and security	Gizlilik ve güvenlik
 Processor	İşlemci
 Processor, at most	İşlemci, en çok
+Processor: {} now, {} on average	İşlemci: şu an {}, ortalama {}
+Processor: {} on average	İşlemci: ortalama {}
 Program updates	Program güncelleme
 Programs and Features	Programlar ve Özellikler
 Programs and scripts	Programlar ve betikler (VBS, BAT…)
@@ -811,6 +838,7 @@ Right-click the island, then Settings	Adaya sağ tıklayın, sonra Ayarlar
 Rose	Gül
 Runs, but sends nothing	Açık ama değer göndermiyor
 Same as Windows	Windows ile aynı
+Same as before	Öncekiyle aynı
 Save your open files, or call it off below.	Açık dosyalarını kaydet, ya da aşağıdan vazgeç.
 Save your open files, or call it off.	Açık dosyalarını kaydet, ya da vazgeç.
 Saved as {}	{} olarak kaydedildi
@@ -834,11 +862,12 @@ Search	Ara
 Search & AI	Ara ve yapay zekâ
 Search has room for no more: hide one to add another.	Ara sekmesinde yer kalmadı. Yeni asistan eklemek için mevcut asistanlardan birini gizleyin.
 Search key	Arama tuşu
-Search on the dock	Görev çubuğunda arama
+Search on the dock	Dock'ta arama
 Search the web for “{}”	Web'de ara: “{}”
 Second screen only	Yalnızca ikinci ekran
 Secured	Güvenli
 See what others reported	Başkaları ne bildirmiş
+Select all	Tümünü seç
 Sends its readings	Değerleri gönderiyor
 Sensor screen	Sensör ekranı
 Set HWiNFO up	HWiNFO'yu ayarla
@@ -887,7 +916,7 @@ Something else	Başka bir biçim seç
 Something unexpected went wrong	Beklenmeyen bir hata oldu
 Sound	Ses
 Sound devices	Ses aygıtları
-Sound on the dock	Görev çubuğunda ses
+Sound on the dock	Dock'ta ses
 Sound output	Ses çıkışı
 Sound wave	Ses dalgası
 Space	Uzay
@@ -954,6 +983,7 @@ That kind of file can't be converted	Bu tür dosyalar dönüştürülemez
 That link gives a web page, not a calendar: copy the secret (iCal) address.	Bu bağlantı bir web sayfası açıyor. Takvimin gizli iCal adresini kopyalayın.
 That picture couldn't be written	Bu resim yazılamadı
 That time is over	Bu saat geçti
+The AI apps on this PC are all in the AI tab.	Bu bilgisayardaki yapay zekâ uygulamalarının hepsi zaten yapay zekâ sekmesinde.
 The PC restarts in {}	Bilgisayar {} sonra yeniden başlayacak
 The PC shuts down in {}	Bilgisayar {} sonra kapanacak
 The PC went off, or the maintenance was ended from outside.	Bilgisayar kapanmış ya da bakım dışarıdan sonlandırılmış.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	Dosya açılamadı. Taşı
 The first time, the converter is downloaded once: {} MB	İlk seferde dönüştürücü bir kez indirilir: {} MB
 The fix didn't start	Düzeltme başlamadı
 The form opens with this and the program's latest records.	Form bunlarla ve programın son kayıtlarıyla açılır.
+The graphics card is very hot: {} °C	Ekran kartı çok ısındı: {} °C
 The island	Ada
 The island changes at once	Ada hemen değişir
 The island in fullscreen	Tam ekranda ada
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	Dil, parça
 The large island that opens under the pointer. It opens as you move this, to show what changes.	Fareyle üstüne gelince açılan büyük ada. Kaydırdıkça ada açılır, sonucu hemen görürsünüz.
 The last full scan was broken off	Son tam tarama yarıda kalmış
 The last ones show here	Son ekran görüntüleri burada görünür
+The light square behind the icon you point at	İşaret ettiğiniz simgenin arkasındaki açık renkli kare
 The link didn't answer: check the internet connection, or copy it again.	Bağlantı yanıt vermedi: internet bağlantısını denetleyin veya yeniden kopyalayın.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	Bakım başlayamadı (kod {}). PowerShell bu bilgisayarda engellenmiş olabilir.
 The maintenance didn't start	Bakım başlamadı
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	Panel kod yazmadan açılır.
 The picture service didn't answer	Resim hizmeti yanıt vermedi
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Ekranın üstündeki hap. Üstüne gelince müzik, takvim, notlar, arama ve daha fazlası açılır.
 The previous Windows (Windows.old)	Eski Windows kurulumu (Windows.old)
+The processor is very hot: {} °C	İşlemci çok ısındı: {} °C
 The processor stays at its quickest; uses a little more electricity	İşlemci en hızlı tepkide kalır, biraz daha fazla elektrik harcar
 The same move of the mouse always goes the same distance	Nişan alırken fare hep aynı mesafeyi gider
 The saving one	Tasarruflu
@@ -1046,6 +1079,7 @@ This is the newest	En yeni sürümü kullanıyorsunuz
 This needs Microsoft Office or LibreOffice	Bunun için Microsoft Office veya LibreOffice gerekir
 This replaces your settings, notes, tasks and reminders.	Ayarlarınızın, notlarınızın, görevlerinizin ve anımsatıcılarınızın yerine geçer.
 Thunderstorm	Gök gürültülü fırtına
+Ticked ones stay on the dock, the others go under ^	İşaretli olanlar dock'ta kalır, diğerleri ^ altına gider
 Time for a full maintenance	Tam bakım zamanı geldi
 Time for the monthly maintenance	Aylık bakım zamanı
 Time's up	Süre doldu
@@ -1068,6 +1102,7 @@ Try again	Yeniden dene
 Try another word, or another tab	Başka bir sözcük veya başka bir sekme deneyin
 Turn auto-hide off	Otomatik gizlemeyi kapat
 Turn auto-hide on	Otomatik gizlemeyi aç
+Turn on Adareva's taskbar to choose them here.	Buradan seçmek için Adareva dock'unu açın.
 Turn on location for desktop apps to see networks	Ağları görmek için masaüstü uygulamalarında konumu açın
 Turns update services back on that were turned off, and sets the clock	Kapatılmış güncelleme hizmetlerini açar, saati eşitler
 Type your town to see it here	Hava durumunu görmek için şehrinizi yazın
@@ -1092,7 +1127,7 @@ Updates	Güncellemeler
 Updates and security	Güncelleme ve güvenlik
 Updates: {}	{} güncelleme
 Use Adareva's taskbar	Adareva görev çubuğunu kullan
-User guide	Kullanım rehberi
+User guide	Kullanım kılavuzu
 VPN	VPN
 Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	Bakımın değiştirdiği {} değer ilk hâline döner; temizlenen dosyalar geri gelmez
 Version	Sürüm
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	Diski ne dolduruyor, Depolama Algılayıcıs�
 What goes along	Bildirime eklenenler
 What goes back	Geri dönecekler
 What is in it is deleted for good	İçindekiler kalıcı olarak silinir
+What it takes	Ne kadar yer tutuyor
 What the closed island shows	Küçük adanın gösterdiği
 What will be done is written under each. Windows asks for an administrator's permission once.	Ne yapılacağı her birinin altında yazıyor. Windows bir kez yönetici izni sorar.
 What you copy, kept for later	Kopyaladıklarınız, sonrası için saklanır
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	Bir ağa bağlanıldığında veya bağla
 When nothing is playing	Hiçbir şey çalmıyorken
 When several apps have music, the island shows this one	Birden çok uygulamada müzik varken ada bunu gösterir
 When the dock hides	Dock ne zaman gizlensin
+When the processor or the graphics card stays over its red limit for a minute	İşlemci ya da ekran kartı bir dakika boyunca kırmızı sınırının üstünde kalınca
 Where Adareva goes	Adareva yükleme konumu
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Çubukların dolduğu ve ışığın değiştiği yerler. Gri sayılar kendiliğinden bulundu, kutu boşken onlar geçer. Güç kaynağınınkini hiçbir program okuyamaz, etiketinde yazar.
 Where the island is. On every screen, it opens on the one you point at.	Adanın duracağı ekran. Tüm ekranlarda, fareyi hangisine götürürseniz orada açılır.
@@ -1227,6 +1264,7 @@ Working on it…	Üzerinde çalışılıyor…
 Write something down…	Bir şeyler yazın…
 Write the report	Bildirimi yaz
 W{}	H{}
+Year	Yıl
 Yellow light from	Sarı ışık
 Yes, restart now	Evet, şimdi yeniden başlat
 Yesterday	Dün
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO'dan {} değer geliyor, hepsini Adareva seçti. HWiNFO Windows'la birlikte kendisi açılır.
 {} videos	{} video
 {} — {} windows	{} — {} pencere
+{}% less	%{} daha az
+{}% more	%{} daha fazla
 {}, and 1–4 h for the virus scan	{}, virüs taraması 1–4 saat daha
 {}, feels like {}	{}, hissedilen {}
 {}: Settings › Data & about	{}: Ayarlar › Veriler ve hakkında

@@ -5,7 +5,7 @@ use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
 
 use super::widgets::{self, INSET, Pointer, faint};
 use crate::ai::{self, LINKS};
-use crate::config::{AiApp, Config};
+use crate::config::{AiApp, AiCfg, Config};
 use crate::i18n::tr;
 use crate::layout::RectF;
 use crate::log;
@@ -20,29 +20,29 @@ pub enum AppsHit {
     Player(String),
 }
 
-const TOP: f32 = 60.0;
+pub(super) const TOP: f32 = 60.0;
 const CHIP_W: f32 = 150.0;
 const CHIP_H: f32 = 42.0;
 const GAP: f32 = 10.0;
-const LINE_H: f32 = 20.0;
+pub(super) const LINE_H: f32 = 20.0;
 const BUTTON_H: f32 = 30.0;
-const BOTTOM: f32 = 20.0;
+pub(super) const BOTTOM: f32 = 20.0;
 
 fn in_row(w: f32) -> usize {
     ((w - 2.0 * INSET + GAP) / (CHIP_W + GAP)).max(1.0) as usize
 }
 
-fn chip_at(r: RectF, top: f32, i: usize) -> RectF {
+pub(super) fn chip_at(r: RectF, top: f32, i: usize) -> RectF {
     let n = in_row(r.w);
     let w = (r.w - 2.0 * INSET - (n - 1) as f32 * GAP) / n as f32;
     RectF { x: r.x + INSET + (i % n) as f32 * (w + GAP), y: top + (i / n) as f32 * (CHIP_H + GAP), w, h: CHIP_H }
 }
 
-fn grid_h(count: usize, w: f32) -> f32 {
+pub(super) fn grid_h(count: usize, w: f32) -> f32 {
     if count == 0 { 0.0 } else { count.div_ceil(in_row(w)) as f32 * (CHIP_H + GAP) - GAP }
 }
 
-fn note(p: &mut Painter, r: RectF, y: f32, words: &str) {
+pub(super) fn note(p: &mut Painter, r: RectF, y: f32, words: &str) {
     let st = TextStyle { size: 12.0, color: faint(0x80), ..TextStyle::default() };
     p.text(words, RectF { x: r.x + INSET, y, w: r.w - 2.0 * INSET, h: LINE_H }, &st);
 }
@@ -121,10 +121,7 @@ pub fn pretend(list: &[(&str, &str)]) {
     *APPS.lock().unwrap() = Some(list.iter().map(|(n, id)| (n.to_string(), id.to_string())).collect());
 }
 
-fn found(cfg: &Config) -> Option<Vec<AiApp>> {
-    APPS.lock().ok()?.as_ref().map(|list| ai::found(list, &cfg.ai))
-}
-
+#[derive(Debug, PartialEq)]
 enum Found {
     Apps(Vec<AiApp>),
     Words(&'static str),
@@ -134,10 +131,21 @@ fn found_part(cfg: &Config) -> Found {
     if !ai::has_room(&cfg.ai) {
         return Found::Words(k!("Search has room for no more: hide one to add another."));
     }
-    match found(cfg) {
-        None => Found::Words(k!("Looking for apps on this PC\u{2026}")),
-        Some(list) if list.is_empty() => Found::Words(k!("No AI apps found on this PC.")),
-        Some(list) => Found::Apps(list),
+    match APPS.lock().ok().as_deref() {
+        Some(Some(apps)) => found_among(apps, &cfg.ai),
+        _ => Found::Words(k!("Looking for apps on this PC\u{2026}")),
+    }
+}
+
+fn found_among(apps: &[(String, String)], cfg: &AiCfg) -> Found {
+    let new = ai::found(apps, cfg);
+    if !new.is_empty() {
+        return Found::Apps(new);
+    }
+    if ai::found(apps, &AiCfg::default()).is_empty() {
+        Found::Words(k!("No AI apps found on this PC."))
+    } else {
+        Found::Words(k!("The AI apps on this PC are all in the AI tab."))
     }
 }
 
@@ -246,6 +254,17 @@ mod tests {
         cfg.ai.apps = (0..7).map(|i| AiApp { name: format!("S{i}"), target: format!("https://s{i}.example.com/"), ..Default::default() }).collect();
         assert_eq!(apps_after_adding(&cfg, AiApp { name: "X".into(), target: "https://x.example.com/".into(), ..Default::default() }), None, "full");
         assert_eq!(apps_after_adding(&Config::default(), AiApp { name: "X".into(), target: "cmd /c x".into(), ..Default::default() }), None, "not openable");
+    }
+
+    #[test]
+    fn no_ai_apps_and_all_of_them_added_are_told_apart() {
+        let pc = |names: &[&str]| -> Vec<(String, String)> { names.iter().map(|n| (n.to_string(), format!("{n}.app!App"))).collect() };
+        let mut cfg = AiCfg::default();
+        assert_eq!(found_among(&pc(&["Notepad"]), &cfg), Found::Words("No AI apps found on this PC."));
+        let Found::Apps(new) = found_among(&pc(&["Notepad", "Claude"]), &cfg) else { panic!("Claude is found") };
+        cfg.apps = new;
+        assert_eq!(found_among(&pc(&["Notepad", "Claude"]), &cfg), Found::Words("The AI apps on this PC are all in the AI tab."));
+        assert!(matches!(found_among(&pc(&["Claude", "Jan"]), &cfg), Found::Apps(l) if l.len() == 1), "one is new");
     }
 
     #[test]

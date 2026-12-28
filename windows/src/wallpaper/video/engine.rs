@@ -5,7 +5,7 @@ use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 use std::time::{Duration, Instant};
 
 use windows::Foundation::Numerics::Vector2;
-use windows::Foundation::{Size, TypedEventHandler};
+use windows::Foundation::{Size, TimeSpan, TypedEventHandler};
 use windows::Media::Core::MediaSource;
 use windows::Media::Playback::{MediaPlayer, MediaPlayerFailedEventArgs, MediaPlayerSurface};
 use windows::Storage::StorageFile;
@@ -28,7 +28,9 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{AgileReference, HSTRING, Interface, PCWSTR, Ref, Result, w};
 
 use super::desktop::{self, Layer, Place, ShellWatch};
-use super::{Film, News, Screen, State, note};
+use super::eyes::{self, Proof, Seen};
+use super::optimize::cover_size;
+use super::{Film, News, Screen, State, Why, note};
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::{either, tr};
 use crate::layout::RectI;
@@ -53,15 +55,19 @@ const TIMER_REBUILD: usize = 2;
 const TIMER_SHOW: usize = 3;
 const TIMER_WATCH: usize = 4;
 const TIMER_SHELL: usize = 5;
+const TIMER_SURE: usize = 6;
 
 const LOOK_MS: u32 = 150;
 const SHOW_MS: u32 = 250;
+const SHOW_OVER_MS: u32 = 600;
 const REBUILD_DISPLAYS_MS: u32 = 1500;
 const REBUILD_EXPLORER_MS: u32 = 2500;
 const REBUILD_LOST_MS: u32 = 1000;
 const RETRY_MS: u32 = 3000;
 const TRIES: u32 = 10;
 const RETRY_SLOW_MS: u32 = 30_000;
+const OPEN_NOW: Duration = Duration::from_millis(800);
+const SURE_MS: u32 = 4000;
 const WATCH_MS: u32 = 2000;
 const SHELL_MS: u32 = 20;
 const MENDS: usize = 30;
@@ -80,7 +86,7 @@ const CLASS: PCWSTR = w!("AdarevaVideoEngine");
 
 #[derive(Debug)]
 pub enum Command {
-    Show { films: Vec<Film>, into_worker: bool },
+    Show { films: Vec<Film>, into_worker: bool, anew: bool, asked: bool },
     Look,
     Quit,
 }
@@ -144,6 +150,7 @@ fn post(hwnd: isize, msg: u32, wp: usize) {
 
 struct Shown {
     id: u64,
+    film: Film,
     screen: String,
     rect: RectI,
     hwnd: HWND,
@@ -157,16 +164,28 @@ struct Shown {
     failed: bool,
     at: i64,
     still: u32,
+    proof: Proof,
 }
 
 impl Shown {
-    fn state(&self) -> State {
+    fn state(&self, why: Why) -> State {
         match (self.failed, self.opened, self.playing) {
             (true, _, _) => State::Failed,
             (_, false, _) => State::Starting,
             (_, _, true) => State::Playing,
-            _ => State::Paused,
+            _ => State::Paused(why),
         }
+    }
+
+    fn at(&self) -> Option<TimeSpan> {
+        self.player.PlaybackSession().and_then(|p| p.Position()).ok()
+    }
+
+    fn end(self) {
+        let _ = self.player.Pause();
+        let _ = self.surface.Close();
+        let _ = self.player.Close();
+        desktop::destroy(self.hwnd);
     }
 }
 
@@ -200,9 +219,11 @@ struct Engine {
     wrong: u32,
     making: Option<Instant>,
     quiet: bool,
+    why: Why,
     saver: bool,
     full: bool,
     rests: bool,
+    asked: bool,
     looks: u32,
     falls: usize,
     fell: Option<Instant>,
@@ -251,9 +272,11 @@ fn run(rx: &Receiver<Command>, hwnd_out: &AtomicIsize, events: &EventSender) -> 
         wrong: 0,
         making: None,
         quiet: false,
+        why: Why::default(),
         saver: false,
         full: false,
         rests: false,
+        asked: false,
         looks: 0,
         falls: 0,
         fell: None,
@@ -296,22 +319,29 @@ fn run(rx: &Receiver<Command>, hwnd_out: &AtomicIsize, events: &EventSender) -> 
 
 impl Engine {
     fn commands(&mut self, rx: &Receiver<Command>) -> bool {
-        let (mut show, mut look) = (None, false);
+        let (mut show, mut all, mut look) = (None, false, false);
         loop {
             match rx.try_recv() {
-                Ok(Command::Show { films, into_worker }) => show = Some((films, into_worker)),
+                Ok(Command::Show { films, into_worker, anew, asked }) => {
+                    show = Some((films, into_worker));
+                    all |= anew;
+                    self.asked |= asked;
+                }
                 Ok(Command::Look) => look = true,
                 Ok(Command::Quit) | Err(TryRecvError::Disconnected) => return true,
                 Err(TryRecvError::Empty) => break,
             }
         }
         if let Some((films, into_worker)) = show {
+            let same_place = into_worker == self.into_worker;
             self.films = films;
             self.into_worker = into_worker;
             self.tries = 0;
             self.falls = 0;
             self.wrong = 0;
-            self.rebuild();
+            if !(same_place && self.change(all)) {
+                self.rebuild();
+            }
             self.timer(TIMER_WATCH, WATCH_MS);
         } else if look {
             self.timer(TIMER_LOOK, LOOK_MS);
@@ -370,7 +400,10 @@ impl Engine {
                     note(either("Windows Gezgini yeniden başladı", "Windows Explorer restarted"));
                     self.timer(TIMER_REBUILD, REBUILD_EXPLORER_MS);
                 }
-                LATER_PICTURE => self.keep_order(),
+                LATER_PICTURE => {
+                    self.keep_order();
+                    self.prove_again();
+                }
                 LATER_POWER => self.look_now(),
                 _ => {}
             },
@@ -385,6 +418,11 @@ impl Engine {
                     TIMER_SHOW => self.show_opened(),
                     TIMER_WATCH => self.watch(),
                     TIMER_SHELL => self.mend(),
+                    TIMER_SURE => {
+                        if !self.shown.is_empty() && !self.change(true) {
+                            self.rebuild();
+                        }
+                    }
                     _ => {}
                 }
             }
@@ -401,15 +439,74 @@ impl Engine {
 
     fn clear(&mut self) {
         self.shell = None;
-        for s in self.shown.drain(..) {
-            let _ = s.player.Pause();
-            let _ = s.surface.Close();
-            let _ = s.player.Close();
-            desktop::destroy(s.hwnd);
-        }
+        self.shown.drain(..).for_each(Shown::end);
         self.broken.clear();
         if let Some(l) = self.layer.take() {
             desktop::refresh(l);
+        }
+    }
+
+    fn wanted(&self) -> Vec<Film> {
+        self.films.iter().filter(|f| self.screens.iter().any(|s| s.id == f.screen)).cloned().collect()
+    }
+
+    fn change(&mut self, all: bool) -> bool {
+        let Some(layer) = self.layer else { return false };
+        let well = self.broken.is_empty() && self.making.is_none() && !self.shown.iter().any(|s| s.failed);
+        if self.shown.is_empty() || !well || super::screens() != self.screens {
+            return false;
+        }
+        let ours: Vec<(HWND, RectI)> = self.shown.iter().map(|s| (s.hwnd, s.rect)).collect();
+        let Place::Right(layer) = desktop::look(layer, &ours) else { return false };
+        if all && desktop::find(self.into_worker) != Some(layer) {
+            return false;
+        }
+        self.layer = Some(layer);
+        let wanted = self.wanted();
+        let up: Vec<(Film, bool)> = self.shown.iter().map(|s| (s.film.clone(), s.seen)).collect();
+        let mut opened = Vec::new();
+        for f in coming(&up, &wanted, all) {
+            let Some(file) = open_within(&f.file, OPEN_NOW) else { return false };
+            opened.push((f, file));
+        }
+        let mut gone = false;
+        for (mut s, stays) in std::mem::take(&mut self.shown).into_iter().zip(staying(&up, &wanted, all)) {
+            if !stays {
+                s.end();
+                gone = true;
+                continue;
+            }
+            if let Some(f) = wanted.iter().find(|f| f.same(&s.film)) {
+                s.film = f.clone();
+            }
+            self.shown.push(s);
+        }
+        if gone {
+            desktop::refresh(layer);
+        }
+        for (film, file) in opened {
+            let Some(screen) = self.screens.iter().find(|s| s.id == film.screen).cloned() else { continue };
+            match self.show(&film, Some(file), &screen, layer) {
+                Ok(s) => self.shown.push(s),
+                Err(e) => {
+                    log::debug(&format!("video: a film couldn't take over: {e}"));
+                    return false;
+                }
+            }
+        }
+        self.look_now();
+        true
+    }
+
+    fn end_followed(&mut self) {
+        let mut i = 0;
+        while i < self.shown.len() {
+            let s = &self.shown[i];
+            if self.shown[i + 1..].iter().any(|n| n.screen == s.screen && n.seen && !n.failed) {
+                self.shown.remove(i).end();
+            } else {
+                i += 1;
+            }
         }
     }
 
@@ -419,11 +516,12 @@ impl Engine {
         self.making = None;
         self.built = Instant::now();
         self.screens = super::screens();
-        let wanted: Vec<Film> = self.films.iter().filter(|f| self.screens.iter().any(|s| s.id == f.screen)).cloned().collect();
+        let wanted = self.wanted();
         if wanted.is_empty() {
             self.report();
             return;
         }
+        let new = !desktop::is_there();
         let Some(layer) = desktop::find(self.into_worker) else {
             self.tries += 1;
             if self.tries == TRIES {
@@ -460,6 +558,10 @@ impl Engine {
         }
         self.shell = desktop::watch_shell(layer);
         self.look_now();
+        if new {
+            note(either("Windows videoların katmanını yeni açtı", "Windows has only just made the layer for the videos"));
+            self.timer(TIMER_SURE, SURE_MS);
+        }
     }
 
     fn back(&mut self) {
@@ -470,6 +572,7 @@ impl Engine {
         if self.shown.iter().any(|s| s.failed) || !self.broken.is_empty() {
             self.timer(TIMER_REBUILD, REBUILD_DISPLAYS_MS);
         }
+        self.prove_again();
         self.timer(TIMER_WATCH, 300);
     }
 
@@ -499,6 +602,7 @@ impl Engine {
         }
         self.mend();
         self.look_for_still_ones();
+        self.prove();
         if self.fell.is_some_and(|t| t.elapsed() > WELL) {
             self.falls = 0;
             self.fell = None;
@@ -532,13 +636,18 @@ impl Engine {
                 note(either("Windows'un resmi videonun önüne geçmiş, video öne alındı", "Windows' picture was in front of the video, which was put before it"));
                 self.layer = Some(now);
                 self.keep_order();
+                self.prove_again();
                 self.lately();
                 self.mends.push(Instant::now());
             }
             Place::Gone => {
                 let since = self.built.elapsed();
                 if let Some(wrong) = believed(self.wrong, since) {
-                    note(either("masaüstünün katmanı değişmiş, videolar yeniden kuruluyor", "the desktop's layer is another one, the videos are set up anew"));
+                    note(if layer.is_hidden() {
+                        either("Windows videoların katmanını gizlemiş, videolar yeniden kuruluyor", "Windows has hidden the layer for the videos, they are set up anew")
+                    } else {
+                        either("masaüstünün katmanı değişmiş, videolar yeniden kuruluyor", "the desktop's layer is another one, the videos are set up anew")
+                    });
                     self.wrong = wrong;
                     self.layer = None;
                     self.timer(TIMER_REBUILD, SHOW_MS);
@@ -573,6 +682,31 @@ impl Engine {
         if fell {
             note(either("video durmuş, yeniden başlatılıyor", "a video stood still, started again"));
             self.again(true);
+        }
+    }
+
+    fn prove(&mut self) {
+        for i in 0..self.shown.len() {
+            let s = &self.shown[i];
+            let hidden = self.shown[i + 1..].iter().any(|n| n.screen == s.screen && n.seen);
+            if !s.playing || !s.seen || s.failed || hidden || !s.proof.is_wanted() {
+                continue;
+            }
+            let Some(now) = eyes::look(s.rect) else { continue };
+            let s = &mut self.shown[i];
+            let moves = match s.proof.add(now) {
+                Seen::Nothing => continue,
+                Seen::Moves => true,
+                Seen::Stuck => false,
+            };
+            note(if moves { either("video ekranda oynuyor", "the video moves on the screen") } else { either("video ekranda donuk duruyor", "the video stands still on the screen") });
+            self.events.send(AppEvent::Video(News::OnScreen { screen: s.screen.clone(), moves }));
+        }
+    }
+
+    fn prove_again(&mut self) {
+        for s in &mut self.shown {
+            s.proof = Proof::new(!s.film.calm);
         }
     }
 
@@ -632,6 +766,7 @@ impl Engine {
         player.SetSource(&MediaSource::CreateFromStorageFile(file)?)?;
         Ok(Shown {
             id,
+            film: film.clone(),
             screen: screen.id.clone(),
             rect: screen.rect,
             hwnd,
@@ -645,17 +780,26 @@ impl Engine {
             failed: false,
             at: -1,
             still: 0,
+            proof: Proof::new(!film.calm),
         })
     }
 
     fn opened(&mut self, id: u64) {
-        if let Some(s) = self.shown.iter_mut().find(|s| s.id == id) {
+        if let Some(i) = self.shown.iter().position(|s| s.id == id) {
+            let (before, s) = self.shown.split_at_mut(i);
+            let s = &mut s[0];
             s.opened = true;
-            let file = self.films.iter().find(|f| f.screen == s.screen).map(|f| f.file.clone());
-            if let Some(file) = file.filter(|f| !self.played.contains(f)) {
-                self.played.push(file);
+            let was = before.iter().rev().find(|b| b.screen == s.screen && b.film.source == s.film.source && b.seen && !b.failed);
+            let over = was.is_some();
+            if let Some(at) = was.and_then(Shown::at)
+                && let Err(e) = s.player.PlaybackSession().and_then(|p| p.SetPosition(at))
+            {
+                log::debug(&format!("video: a film begins from the start: {e}"));
             }
-            self.timer(TIMER_SHOW, SHOW_MS);
+            if !self.played.contains(&s.film.file) {
+                self.played.push(s.film.file.clone());
+            }
+            self.timer(TIMER_SHOW, if over { SHOW_OVER_MS } else { SHOW_MS });
         }
         self.report();
     }
@@ -669,7 +813,9 @@ impl Engine {
                 s.failed = true;
                 s.playing = false;
                 desktop::hide(s.hwnd);
-                fell = Some(fell.unwrap_or(false) || s.opened);
+                if !s.film.raw {
+                    fell = Some(fell.unwrap_or(false) || s.opened);
+                }
             }
         }
         if let Some(played) = fell {
@@ -679,11 +825,20 @@ impl Engine {
     }
 
     fn show_opened(&mut self) {
+        let mut came = 0;
         for s in self.shown.iter_mut().filter(|s| s.opened && !s.seen && !s.failed) {
             desktop::show(s.hwnd);
             s.seen = true;
+            came += 1;
         }
         self.keep_order();
+        if came == 0 {
+            self.end_followed();
+        } else {
+            self.timer(TIMER_SHOW, SHOW_MS);
+            note(&format!("{}: {came}", either("ekrana gelen video", "videos on the screen now")));
+        }
+        self.report();
     }
 
     fn keep_order(&self) {
@@ -699,7 +854,7 @@ impl Engine {
             note(if saver { either("ekran koruyucu başladı", "the screen saver came on") } else { either("ekran koruyucu bitti", "the screen saver ended") });
             self.saver = saver;
         }
-        let rests = !self.films.is_empty() && crate::power::videos_rest();
+        let rests = !self.films.is_empty() && resting(crate::power::videos_rest(), &mut self.asked);
         if rests != self.rests {
             note(if rests { either("bilgisayar pille çalışıyor, videolar durdu", "the PC is on its battery, the videos rest") } else { either("videolar sürüyor", "the videos go on") });
             self.rests = rests;
@@ -718,6 +873,12 @@ impl Engine {
             self.timer(TIMER_WATCH, 300);
         }
         self.quiet = quiet;
+        self.why = match () {
+            _ if rests => Why::Battery,
+            _ if self.full => Why::Fullscreen,
+            _ if quiet => Why::Away,
+            _ => Why::Covered,
+        };
         let covered: Vec<bool> = self.shown.iter().map(|s| super::covered(s.rect)).collect();
         for (s, play) in self.shown.iter_mut().zip(super::plan(&covered, quiet)) {
             let play = play && !s.failed;
@@ -734,7 +895,15 @@ impl Engine {
     }
 
     fn report(&mut self) {
-        let mut now: Vec<(String, State)> = self.shown.iter().map(|s| (s.screen.clone(), s.state())).collect();
+        let mut now: Vec<(String, State)> = Vec::new();
+        for s in &self.shown {
+            let state = s.state(self.why);
+            match now.iter_mut().find(|(screen, _)| *screen == s.screen) {
+                Some(_) if state == State::Starting => {}
+                Some((_, was)) => *was = state,
+                None => now.push((s.screen.clone(), state)),
+            }
+        }
         now.extend(self.broken.iter().map(|s| (s.clone(), State::Failed)));
         if self.told.as_ref() != Some(&now) {
             self.told = Some(now.clone());
@@ -743,11 +912,30 @@ impl Engine {
     }
 }
 
+fn resting(battery: bool, asked: &mut bool) -> bool {
+    *asked &= battery;
+    battery && !*asked
+}
+
+fn coming(up: &[(Film, bool)], wanted: &[Film], all: bool) -> Vec<Film> {
+    wanted.iter().filter(|f| all || !up.iter().any(|(u, _)| u.same(f))).cloned().collect()
+}
+
+fn staying(up: &[(Film, bool)], wanted: &[Film], all: bool) -> Vec<bool> {
+    let right = |f: &Film| wanted.iter().any(|w| w.same(f));
+    let there = |screen: &str| up.iter().any(|(f, seen)| *seen && f.screen == screen && right(f));
+    let stays = |(f, seen): &(Film, bool)| {
+        let screen = wanted.iter().any(|w| w.screen == f.screen);
+        screen && if right(f) { *seen || !all } else { *seen && (all || !there(&f.screen)) }
+    };
+    up.iter().map(stays).collect()
+}
+
 fn believed(wrong: u32, since: Duration) -> Option<u32> {
     if wrong < WRONG {
         return Some(if since < SOON { wrong + 1 } else { 0 });
     }
-    let wait = Duration::from_secs((60 << (wrong - WRONG).min(6)).min(3600));
+    let wait = Duration::from_secs((10 << (wrong - WRONG).min(9)).min(3600));
     (since >= wait).then_some(wrong + 1)
 }
 
@@ -757,10 +945,18 @@ fn again_after(falls: usize, played: bool) -> Option<u32> {
 }
 
 fn surface_size(film: &Film, screen: &Screen) -> (u32, u32) {
-    if film.w > 0 && film.h > 0 { (film.w, film.h) } else { screen.size() }
+    match (film.w, film.h) {
+        (0, _) | (_, 0) => screen.size(),
+        own if film.raw => cover_size(own, screen.size()),
+        own => own,
+    }
 }
 
 pub(super) fn open_file(path: &str) -> Option<StorageFile> {
+    open_within(path, Duration::from_secs(10))
+}
+
+fn open_within(path: &str, wait: Duration) -> Option<StorageFile> {
     let (tx, rx) = channel();
     let path = path.to_string();
     let spawned = std::thread::Builder::new().name("video-open".into()).spawn(move || {
@@ -773,7 +969,7 @@ pub(super) fn open_file(path: &str) -> Option<StorageFile> {
     if spawned.is_err() {
         return None;
     }
-    match rx.recv_timeout(Duration::from_secs(10)).map(|r| r.and_then(|a| a.resolve())) {
+    match rx.recv_timeout(wait).map(|r| r.and_then(|a| a.resolve())) {
         Ok(Ok(f)) => Some(f),
         Ok(Err(e)) => {
             log::debug(&format!("video: the film's file: {e}"));
@@ -862,16 +1058,61 @@ mod tests {
     }
 
     #[test]
+    fn a_film_that_was_asked_for_plays_on_the_battery_until_the_next_time() {
+        let mut asked = false;
+        assert!(resting(true, &mut asked), "Windows was started on the battery");
+        asked = true;
+        assert!(!resting(true, &mut asked) && !resting(true, &mut asked), "picked, or switched on");
+        assert!(!resting(false, &mut asked), "at the charger");
+        assert!(resting(true, &mut asked), "and without it again");
+        asked = true;
+        assert!(!resting(false, &mut asked) && resting(true, &mut asked));
+    }
+
+    #[test]
+    fn a_film_as_it_was_picked_is_drawn_no_bigger_than_its_copy() {
+        let screen = Screen { id: "a".into(), rect: RectI { left: 0, top: 0, right: 1920, bottom: 1080 }, primary: true };
+        let film = |w, h, raw| Film { w, h, raw, ..Film::default() };
+        assert_eq!(surface_size(&film(7680, 4320, true), &screen), (1920, 1080));
+        assert_eq!(surface_size(&film(1080, 1920, true), &screen), (1080, 1920), "never bigger than it is");
+        assert_eq!(surface_size(&film(2560, 1440, false), &screen), (2560, 1440));
+        assert_eq!(surface_size(&film(0, 0, true), &screen), (1920, 1080));
+    }
+
+    #[test]
+    fn a_film_makes_way_only_once_the_one_that_comes_for_it_is_seen() {
+        let film = |screen: &str, file: &str| Film { screen: screen.into(), file: file.into(), ..Film::default() };
+        let (a, b) = (film("main", r"C:\a.mp4"), film("side", r"C:\b.mp4"));
+        let raw = Film { raw: true, ..film("main", r"D:\new.mov") };
+        let copy = film("main", r"C:\new-1920x1080.mp4");
+        let up = [(a.clone(), true), (b.clone(), true)];
+        let wanted = [b.clone(), raw.clone()];
+        assert_eq!(coming(&up, &wanted, false), [raw.clone()]);
+        assert_eq!(staying(&up, &wanted, false), [true, true], "the old one until the new one is seen");
+        let up = [(a.clone(), true), (b.clone(), true), (raw.clone(), false)];
+        let wanted = [b.clone(), copy.clone()];
+        assert_eq!(coming(&up, &wanted, false), [copy.clone()]);
+        assert_eq!(staying(&up, &wanted, false), [true, true, false]);
+        assert_eq!((coming(&up, &[a.clone(), b.clone()], false).len(), staying(&up, &[a.clone(), b.clone()], false)), (0, vec![true, true, false]));
+        assert_eq!(staying(&[(a.clone(), true), (b.clone(), true)], &[a.clone()], false), [true, false]);
+        let up = [(a.clone(), true), (b.clone(), false)];
+        assert_eq!(coming(&up, &[a.clone(), b.clone()], true), [a.clone(), b.clone()]);
+        assert_eq!(staying(&up, &[a.clone(), b.clone()], true), [true, false], "one not seen yet comes anew");
+        assert!(coming(&up, &[a.clone(), b.clone()], false).is_empty());
+        assert_eq!(staying(&up, &[a, b], false), [true, true]);
+    }
+
+    #[test]
     fn films_said_to_be_gone_again_and_again_are_set_up_ever_less_often() {
         let s = Duration::from_secs;
         assert_eq!(believed(0, s(500)), Some(0));
         assert_eq!(believed(2, s(500)), Some(0));
         assert_eq!(believed(0, s(1)), Some(1));
         assert_eq!(believed(2, s(1)), Some(3));
-        assert_eq!(believed(3, s(30)), None);
-        assert_eq!(believed(3, s(61)), Some(4));
-        assert_eq!(believed(4, s(61)), None);
-        assert_eq!(believed(4, s(121)), Some(5));
+        assert_eq!(believed(3, s(9)), None);
+        assert_eq!(believed(3, s(11)), Some(4));
+        assert_eq!(believed(4, s(11)), None);
+        assert_eq!(believed(4, s(21)), Some(5));
         assert_eq!(believed(40, s(3599)), None);
         assert_eq!(believed(40, s(3600)), Some(41));
     }

@@ -26,6 +26,28 @@ KCM.SimpleKCM {
         h.api("GET", "/api/oturum", null, v => root.server = v ? Ui.Dil.t("Çalışıyor (adareva-sensors %1)").arg(v.surum) : Ui.Dil.t("Çalışmıyor: systemctl --user status adareva-sensors"));
     }
 
+    property var usage: ({})
+    function takes(name, u) {
+        if (!u) {
+            return "";
+        }
+        const part = v => Ui.Dil.yuzde(Number(v).toLocaleString(Ui.Dil.yerel, "f", 1));
+        const all = part(u.ortalama);
+        const work = u.simdi === null || u.simdi === undefined ? Ui.Dil.t("işlemci ortalama %1").arg(all) : Ui.Dil.t("işlemci şu an %1, ortalama %2").replace(/%[12]/g, m => m === "%1" ? part(u.simdi) : all);
+        return name + ": " + u.bellek + " MB, " + work;
+    }
+    Timer {
+        interval: 3000
+        repeat: true
+        running: root.visible
+        triggeredOnStart: true
+        onTriggered: h.api("GET", "/api/kullanim", null, v => {
+            if (root && v) {
+                root.usage = v;
+            }
+        })
+    }
+
     property var update: ({"var": false})
     function lookAtUpdate() {
         h.api("GET", "/api/guncelleme", null, v => {
@@ -176,19 +198,6 @@ KCM.SimpleKCM {
 
     Kirigami.FormLayout {
         RowLayout {
-            Kirigami.FormData.label: Ui.Dil.t("Rehber:")
-            QQC2.Button {
-                icon.name: "help-contents"
-                text: Ui.Dil.t("Kullanım rehberi")
-                onClicked: h.openGuide("kullanim")
-            }
-            QQC2.Button {
-                icon.name: "help-contents"
-                text: Ui.Dil.t("Sensör paneli rehberi")
-                onClicked: h.openGuide("sensor")
-            }
-        }
-        RowLayout {
             Kirigami.FormData.label: Ui.Dil.t("Yedek:")
             QQC2.Button {
                 icon.name: "document-save"
@@ -280,7 +289,7 @@ KCM.SimpleKCM {
             QQC2.Button {
                 icon.name: "internet-web-browser"
                 text: Ui.Dil.t("Proje sayfası")
-                onClicked: Qt.openUrlExternally(root.update.sayfa)
+                onClicked: Qt.openUrlExternally(root.update.oku || root.update.sayfa)
             }
         }
         QQC2.CheckBox {
@@ -358,6 +367,26 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: Ui.Dil.t("Adareva servisi:")
             text: root.server
         }
+        QQC2.Label {
+            objectName: "kullanim"
+            textFormat: Text.PlainText
+            Kirigami.FormData.label: Ui.Dil.t("Kullandığı:")
+            visible: text !== ""
+            text: root.takes(Ui.Dil.t("Servis"), root.usage.servis)
+        }
+        QQC2.Label {
+            textFormat: Text.PlainText
+            visible: text !== ""
+            text: root.takes(Ui.Dil.t("Plasma'nın tamamı"), root.usage.plasma)
+        }
+        QQC2.Label {
+            textFormat: Text.PlainText
+            visible: !!root.usage.plasma
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 24
+            wrapMode: Text.Wrap
+            opacity: 0.7
+            text: Ui.Dil.t("Ada ve videolar Plasma'nın içinde çalışır; payları ayrıca ölçülemez.")
+        }
         RowLayout {
             Kirigami.FormData.label: Ui.Dil.t("Telefon paneli:")
             QQC2.Button {
@@ -370,13 +399,6 @@ KCM.SimpleKCM {
                 text: Ui.Dil.t("Kurulum durumu")
                 onClicked: Qt.openUrlExternally(h.service.sayfa + "/kurulum")
             }
-        }
-        QQC2.Button {
-            visible: typeof adarevaAyar !== "undefined"
-            Kirigami.FormData.label: Ui.Dil.t("İlk adımlar:")
-            icon.name: "help-hint"
-            text: Ui.Dil.t("Yeniden göster")
-            onClicked: adarevaAyar.startGuide()
         }
         QQC2.Label {
             textFormat: Text.PlainText

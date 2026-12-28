@@ -63,14 +63,14 @@ impl Hiding {
         }
         match self.cover {
             Cover::Clear => Place::Out,
-            Cover::Window if self.called => Place::Out,
+            Cover::Window | Cover::Fullscreen if self.called => Place::Out,
             Cover::Window => Place::Tucked,
             Cover::Fullscreen => Place::Gone,
         }
     }
 
     pub fn watching(&self) -> bool {
-        self.cover == Cover::Window && self.called && !self.panel
+        self.cover != Cover::Clear && self.called && !self.panel
     }
 
     pub fn set_cover(self, cover: Cover, busy: bool) -> Hiding {
@@ -84,12 +84,12 @@ impl Hiding {
         if open == self.panel {
             return self;
         }
-        let called = if open { self.called } else { self.cover == Cover::Window && busy };
+        let called = if open { self.called } else { self.cover != Cover::Clear && busy };
         Hiding { panel: open, called, away: 0, hold: 0, ..self }
     }
 
     pub fn call(self) -> Hiding {
-        Hiding { called: self.cover == Cover::Window, away: 0, ..self }
+        Hiding { called: self.cover == Cover::Window || self.called, away: 0, ..self }
     }
 
     pub fn flash(self) -> Hiding {
@@ -304,6 +304,18 @@ mod tests {
         let h = Hiding::default().set_cover(Cover::Window, false).set_panel(true, false);
         let closed = h.set_panel(false, true);
         assert_eq!((closed.place(), closed.watching()), (Place::Out, true));
+    }
+
+    #[test]
+    fn closing_start_with_the_dock_in_use_keeps_it_out_over_a_game_until_it_is_left() {
+        let start = Hiding::default().set_cover(Cover::Fullscreen, false).set_panel(true, false);
+        let menu = start.set_panel(false, true);
+        assert_eq!((menu.place(), menu.watching()), (Place::Out, true));
+        assert_eq!(menu.set_cover(Cover::Fullscreen, true).look(true).place(), Place::Out);
+        assert_eq!(menu.flash().place(), Place::Out);
+        let left = (0..AWAY_LOOKS).fold(menu, |h, _| h.look(false));
+        assert_eq!((left.place(), left.watching()), (Place::Gone, false));
+        assert_eq!(left.call().place(), Place::Gone);
     }
 
     #[test]

@@ -42,6 +42,7 @@ use crate::taskbar::clock;
 use crate::ui::painter::TextCache;
 
 pub const SCR_NAME: &str = "Adareva.scr";
+const SCR_OLD: &str = "Adareva.scr.old";
 const CLASS: PCWSTR = w!("AdarevaSaver");
 const DESKTOP_KEY: PCWSTR = w!(r"Control Panel\Desktop");
 const FAR_PX: i32 = 10;
@@ -474,6 +475,7 @@ pub fn forget(dir: &Path) {
 
 fn take_over(cfg: &SaverCfg, dir: &Path) -> std::result::Result<(), String> {
     let scr = dir.join(SCR_NAME);
+    let _ = std::fs::remove_file(dir.join(SCR_OLD));
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     if !same_file(&exe, &scr) {
         copy_over(&exe, &scr)?;
@@ -498,6 +500,7 @@ fn take_over(cfg: &SaverCfg, dir: &Path) -> std::result::Result<(), String> {
 
 fn give_back(dir: &Path) -> std::result::Result<(), String> {
     let scr = dir.join(SCR_NAME);
+    let _ = std::fs::remove_file(dir.join(SCR_OLD));
     if !is_ours(&reg_get("SCRNSAVE.EXE")) {
         let _ = std::fs::remove_file(&scr);
         let _ = std::fs::remove_file(dir.join(before::SCREEN_SAVER));
@@ -532,7 +535,15 @@ fn same_file(exe: &Path, copy: &Path) -> bool {
 fn copy_over(exe: &Path, scr: &Path) -> std::result::Result<(), String> {
     let part = scr.with_extension("scr.part");
     std::fs::copy(exe, &part).map_err(|e| format!("copy: {e}"))?;
+    if std::fs::rename(&part, scr).is_ok() {
+        return Ok(());
+    }
+    let old = scr.with_file_name(SCR_OLD);
+    let moved = std::fs::rename(scr, &old);
     std::fs::rename(&part, scr).map_err(|e| {
+        if moved.is_ok() {
+            let _ = std::fs::rename(&old, scr);
+        }
         let _ = std::fs::remove_file(&part);
         format!("in place: {e}")
     })
@@ -577,6 +588,34 @@ mod tests {
         let plain = r"C:\Users\me\AppData\Local\Programs\Adareva\Adareva.scr";
         assert_eq!(told_path(plain, Some(r"C:\Users\me\AppData\Local\PROGRA~1\Adareva\Adareva.scr")), plain);
         assert_eq!(told_path(long, None), long);
+    }
+
+    #[test]
+    fn a_copy_that_runs_makes_way_for_the_new_one() {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = windows::Win32::System::Threading::CREATE_NO_WINDOW.0;
+        let dir = std::env::temp_dir().join(format!("np-saver-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (exe, scr) = (dir.join("new.exe"), dir.join(SCR_NAME));
+        std::fs::write(&exe, b"new").unwrap();
+        std::fs::copy(r"C:\Windows\System32\PING.EXE", &scr).unwrap();
+        let mut on = std::process::Command::new(&scr).args(["-n", "30", "127.0.0.1"]).stdout(std::process::Stdio::null()).creation_flags(CREATE_NO_WINDOW).spawn().unwrap();
+        let busy = std::fs::OpenOptions::new().write(true).open(&scr).is_err();
+        let done = copy_over(&exe, &scr);
+        let still = on.try_wait().unwrap().is_none();
+        let _ = on.kill();
+        let _ = on.wait();
+        done.unwrap();
+        assert!(busy && still, "it ran all the while");
+        assert_eq!(std::fs::read(&scr).unwrap(), b"new");
+        assert!(!scr.with_extension("scr.part").exists());
+        std::fs::write(&exe, b"newer").unwrap();
+        copy_over(&exe, &scr).unwrap();
+        assert_eq!(std::fs::read(&scr).unwrap(), b"newer");
+        std::fs::remove_file(&scr).unwrap();
+        copy_over(&exe, &scr).unwrap();
+        assert!(scr.is_file());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

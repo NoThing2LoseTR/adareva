@@ -273,6 +273,11 @@ fn the_setup_page_says_what_was_found_and_what_to_tick() {
     assert!(page.contains("GPU 16-pin HVPWR Voltage") || page.contains("This PC doesn’t measure it"), "the name to look for");
     assert!(page.contains("Settings › Sensor screen › Set HWiNFO up"), "one button does it all");
     assert!(page.contains("GPU [#0]: Intel UHD Graphics 770:  › GPU Temperature"), "sent, but not used");
+    let spare = &page[page.find("Readings the panel doesn’t use").unwrap()..];
+    assert!(!spare.contains("S.M.A.R.T.") && page.contains("Samsung SSD 990 PRO 2TB › Drive Temperature"), "the disks are in use");
+    let unknown = e("S.M.A.R.T.: Samsung SSD 990 PRO 2TB (S6Z2)", "Drive Something", "3", "3");
+    let page = page_of(&[sample(), vec![unknown]].concat(), &this(), "ok");
+    assert!(page.contains("Samsung SSD 990 PRO 2TB › Drive Something") && !page.contains("S6Z2") && !page.contains("WD-WCC6Y"), "no disk's own number");
     let turkish = page_of(&sample(), &Pc { tr: true, ..this() }, "ok");
     assert!(turkish.contains("<html lang=\"tr\">") && turkish.contains("İşlemci sıcaklığı") && turkish.contains(">İşaretle</td>"));
     assert!(!turkish.contains("Tick it") && !page.contains("İşaretle"));

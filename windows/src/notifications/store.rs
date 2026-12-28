@@ -1,4 +1,6 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+
+pub const DISMISS_TOMBSTONE_MS: u64 = 5_000;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct NotifItem {
@@ -52,6 +54,46 @@ impl NotifStore {
 
     pub fn sync(&mut self, current_ids: &HashSet<u32>) {
         self.items.retain(|i| current_ids.contains(&i.id));
+    }
+}
+
+#[derive(Default, Debug)]
+pub struct DismissTracker {
+    pending: HashMap<u32, u64>,
+    suppressed_popups: HashSet<u32>,
+}
+
+impl DismissTracker {
+    pub fn mark(&mut self, id: u32, now_ms: u64) {
+        self.pending.insert(id, now_ms);
+        self.suppressed_popups.insert(id);
+    }
+
+    pub fn mark_all(&mut self, ids: impl IntoIterator<Item = u32>, now_ms: u64) {
+        for id in ids {
+            self.mark(id, now_ms);
+        }
+    }
+
+    pub fn prune(&mut self, now_ms: u64) -> bool {
+        let before = self.pending.len();
+        self.pending.retain(|_, at| now_ms.saturating_sub(*at) < DISMISS_TOMBSTONE_MS);
+        self.pending.len() != before
+    }
+
+    pub fn has_pending(&self, now_ms: u64) -> bool {
+        self.pending.values().any(|at| now_ms.saturating_sub(*at) < DISMISS_TOMBSTONE_MS)
+    }
+
+    pub fn filter(&mut self, items: &[NotifItem], now_ms: u64) -> Vec<NotifItem> {
+        self.prune(now_ms);
+        let present: HashSet<u32> = items.iter().map(|i| i.id).collect();
+        self.suppressed_popups.retain(|id| self.pending.contains_key(id) || present.contains(id));
+        items.iter().filter(|i| !self.pending.contains_key(&i.id)).cloned().collect()
+    }
+
+    pub fn was_dismissed(&self, id: u32) -> bool {
+        self.suppressed_popups.contains(&id)
     }
 }
 
@@ -126,5 +168,30 @@ mod tests {
         let muted = ["WhatsApp".to_string()];
         assert!(is_muted("whatsapp", &muted));
         assert!(!is_muted("WhatsApp Beta", &muted));
+    }
+
+    #[test]
+    fn dismiss_tracker_suppresses_stale_ids_but_allows_brand_new_ones() {
+        let mut t = DismissTracker::default();
+        t.mark_all([1, 2], 1_000);
+        let stale = [n(1, "Mail", 10), n(2, "Chat", 20), n(3, "Mail", 30)];
+        let kept = t.filter(&stale, 1_500);
+        assert_eq!(kept.iter().map(|i| i.id).collect::<Vec<_>>(), [3]);
+        assert!(t.was_dismissed(1));
+        assert!(t.was_dismissed(2));
+        assert!(!t.was_dismissed(3));
+    }
+
+    #[test]
+    fn dismiss_tracker_expires_tombstones_and_keeps_popup_suppression_for_stubborn_items() {
+        let mut t = DismissTracker::default();
+        t.mark_all([1, 2], 1_000);
+        let after = [n(2, "Chat", 20)];
+        let kept = t.filter(&after, 1_000 + DISMISS_TOMBSTONE_MS);
+        assert_eq!(kept.iter().map(|i| i.id).collect::<Vec<_>>(), [2]);
+        assert!(!t.was_dismissed(1), "gone from Windows so cleaned up");
+        assert!(t.was_dismissed(2), "still present so must not re-popup");
+        assert!(t.filter(&[], 1_000 + DISMISS_TOMBSTONE_MS + 100).is_empty());
+        assert!(!t.was_dismissed(2));
     }
 }

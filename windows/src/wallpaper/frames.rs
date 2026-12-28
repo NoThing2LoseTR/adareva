@@ -4,13 +4,15 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use super::desk::{self, Slot};
-use super::video::{Film, lock};
+use super::video::{Film, lock, note};
 use super::{JOB, Kept, NOT_KEPT, NOT_SET, SETTLE, desk_now, dir, in_ours, keep_yours, ours, own_slots, read_kept, same_path, settled, show_again, write_kept};
+use crate::i18n::either;
 use crate::log;
 use crate::render::image::save_cut;
 
 pub(super) const FRAME: &str = "frame-";
 const SOON: Duration = Duration::from_millis(1500);
+const OVER: Duration = Duration::from_millis(2500);
 const TIMES: usize = 3;
 const HOUR: Duration = Duration::from_secs(3600);
 
@@ -26,23 +28,33 @@ pub struct Ask {
     pub want: Vec<Want>,
     pub films: Vec<Film>,
     pub changed: bool,
+    pub wait: Duration,
 }
 
 static LATEST: AtomicU64 = AtomicU64::new(0);
 static AGAIN: Mutex<Vec<Instant>> = Mutex::new(Vec::new());
 
-pub fn sync(ask: Ask) {
+pub fn sync(ask: Ask, up: impl FnOnce() + Send + 'static) {
     let me = LATEST.fetch_add(1, Ordering::Relaxed) + 1;
     if ask.want.is_empty() && !any(&dir()) {
         return;
     }
     crate::net::spawn("frames", move || {
-        std::thread::sleep(SOON);
-        let _one = JOB.lock().unwrap_or_else(|e| e.into_inner());
-        if LATEST.load(Ordering::Relaxed) == me
-            && let Err(e) = put(&dir(), &ask)
-        {
-            log::debug(&format!("frames: {e}"));
+        std::thread::sleep(ask.wait.max(SOON));
+        let one = JOB.lock().unwrap_or_else(|e| e.into_inner());
+        if LATEST.load(Ordering::Relaxed) != me {
+            return;
+        }
+        let put = put(&dir(), &ask);
+        drop(one);
+        match put {
+            Ok(true) if !ask.want.is_empty() => {
+                note(either("izin ekranında görünecek kareler masaüstüne kondu", "frames of the videos were put under them, for the question for permission"));
+                std::thread::sleep(OVER);
+                up();
+            }
+            Ok(_) => {}
+            Err(e) => log::debug(&format!("frames: {e}")),
         }
     });
 }
@@ -112,7 +124,7 @@ fn may_again(times: &mut Vec<Instant>, now: Instant) -> bool {
     ok
 }
 
-fn put(folder: &Path, ask: &Ask) -> Result<(), String> {
+fn put(folder: &Path, ask: &Ask) -> Result<bool, String> {
     let now = desk::now().map_err(|e| format!("Windows doesn't say what it shows: {:#010x}", e.code().0))?;
     if now.is_empty() {
         return Err("no screen".into());
@@ -129,9 +141,9 @@ fn put(folder: &Path, ask: &Ask) -> Result<(), String> {
     let goal = target(&now, &files, &kept, folder);
     let films = goal.iter().any(|s| is_frame(&s.path, folder));
     let runs = films && desk::slide_show().is_some();
-    if same(&now, &goal) && !runs && (ask.changed || !films || for_all_is_right(&goal)) {
+    if same(&now, &goal) && !runs && (ask.changed || !films || for_all_is_right(&goal, &kept)) {
         clean(folder, &now, &ask.films);
-        return Ok(());
+        return Ok(false);
     }
     if goal.iter().any(|s| s.path.is_empty()) && kept.yours.is_empty() {
         return Err("no picture of the user's own is kept".into());
@@ -156,13 +168,20 @@ fn put(folder: &Path, ask: &Ask) -> Result<(), String> {
         return Err(NOT_SET.into());
     }
     desk::set_way(way);
+    let all = desk::for_all(&goal, desk::main_screen().as_deref()).map(|s| s.path.clone()).filter(|_| films).unwrap_or_default();
+    if next.all != all {
+        next.all = all;
+        if let Err(e) = write_kept(folder, &next) {
+            log::debug(&format!("kept.json: {e}"));
+        }
+    }
     if !films {
         show_again(&next);
     }
     let screens = goal.iter().filter(|s| is_frame(&s.path, folder)).count();
     log::debug(&format!("frames: on {screens} of {} screens; for all of them: {}", goal.len(), told(&desk::common(), folder)));
     clean(folder, &goal, &ask.films);
-    Ok(())
+    Ok(true)
 }
 
 fn told(path: &str, folder: &Path) -> String {
@@ -170,13 +189,23 @@ fn told(path: &str, folder: &Path) -> String {
     match path {
         "" => "none".into(),
         _ if is_frame(path, folder) => "a frame".into(),
-        _ if name.eq_ignore_ascii_case("TranscodedWallpaper") => "Windows' own copy".into(),
+        _ if is_windows_copy(name) => "Windows' own copy".into(),
         _ => path.into(),
     }
 }
 
-fn for_all_is_right(goal: &[Slot]) -> bool {
-    desk::for_all(goal, desk::main_screen().as_deref()).is_some_and(|s| same_path(Path::new(&s.path), Path::new(&desk::common())))
+fn is_windows_copy(name: &str) -> bool {
+    name.eq_ignore_ascii_case("TranscodedWallpaper")
+}
+
+fn for_all_is_right(goal: &[Slot], kept: &Kept) -> bool {
+    desk::for_all(goal, desk::main_screen().as_deref()).is_some_and(|s| is_for_all(&s.path, &desk::common(), &kept.all))
+}
+
+fn is_for_all(path: &str, common: &str, set: &str) -> bool {
+    let same = |a: &str, b: &str| same_path(Path::new(a), Path::new(b));
+    let copy = common.rsplit(['\\', '/']).next().is_some_and(is_windows_copy);
+    same(path, common) || (copy && same(path, set))
 }
 
 fn make(w: &Want, file: &Path) -> Result<(), String> {
@@ -206,6 +235,17 @@ mod tests {
         assert_eq!((t(""), t(r"E:\App\data\wallpapers\frame-1_8x8.jpg")), ("none".into(), "a frame".into()));
         assert_eq!(t(r"C:\Users\Ada\AppData\Roaming\Microsoft\Windows\Themes\TranscodedWallpaper"), "Windows' own copy");
         assert_eq!(t(r"C:\Windows\Web\Wallpaper\Windows\img0.jpg"), r"C:\Windows\Web\Wallpaper\Windows\img0.jpg");
+    }
+
+    #[test]
+    fn a_frame_isnt_put_up_again_because_windows_tells_of_its_own_copy() {
+        const A: &str = r"E:\App\data\wallpapers\frame-1_3840x2160.jpg";
+        const COPY: &str = r"C:\Users\Ada\AppData\Roaming\Microsoft\Windows\Themes\TranscodedWallpaper";
+        assert!(is_for_all(A, A, "") && is_for_all(A, &A.to_uppercase(), ""));
+        assert!(is_for_all(A, COPY, A), "that is a copy of it");
+        assert!(!is_for_all(A, COPY, ""), "of something else, for all that is known");
+        assert!(!is_for_all(A, COPY, r"E:\App\data\wallpapers\frame-2_3840x2160.jpg"));
+        assert!(!is_for_all(A, r"C:\Windows\Web\Wallpaper\Windows\img0.jpg", A));
     }
 
     #[test]

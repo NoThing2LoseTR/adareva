@@ -270,8 +270,13 @@ fn serve(mut stream: TcpStream, peer: IpAddr) -> io::Result<()> {
             let bye = super::usb::resting();
             if !is_here(peer) {
                 page_asks(peer, bye);
-            } else if first.contains("?dokun=1 ") {
-                super::usb::tap_wanted();
+            } else {
+                if head.from_a_phone() {
+                    super::usb::page_on_cable(!first.contains("?gizli=1 "));
+                }
+                if first.contains("?dokun=1 ") {
+                    super::usb::tap_wanted();
+                }
             }
             answer(&mut stream, "200 OK", "application/json; charset=utf-8", if bye { "X-Adareva-Bye: 1\r\n" } else { "" }, super::snapshot_json().as_bytes())
         }

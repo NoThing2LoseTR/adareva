@@ -11,6 +11,10 @@ const USER_AGENT: &str = "Adareva";
 const MAX_BYTES: u32 = 40 * 1024 * 1024;
 const MAX_TEXT: u32 = 8 * 1024 * 1024;
 
+fn parse_json(body: &[u8]) -> Option<serde_json::Value> {
+    serde_json::from_slice(body.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(body)).ok()
+}
+
 pub struct Net(HttpClient);
 
 impl Net {
@@ -28,7 +32,7 @@ impl Net {
     }
 
     pub fn json(&self, url: &str) -> Result<Option<serde_json::Value>> {
-        Ok(self.bytes_up_to(url, MAX_TEXT)?.and_then(|b| serde_json::from_slice(b.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(&b)).ok()))
+        Ok(self.bytes_up_to(url, MAX_TEXT)?.and_then(|b| parse_json(&b)))
     }
 
     pub fn bytes(&self, url: &str) -> Result<Option<Vec<u8>>> {
@@ -123,6 +127,13 @@ pub fn url_encode(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn json_is_read_with_or_without_a_byte_order_mark() {
+        assert_eq!(parse_json(b"{\"a\":1}"), Some(serde_json::json!({"a": 1})));
+        assert_eq!(parse_json(b"\xEF\xBB\xBF[1,2]"), Some(serde_json::json!([1, 2])));
+        assert_eq!(parse_json(b"not json"), None);
+    }
 
     #[test]
     fn an_answer_too_long_is_given_up_without_reading_the_rest() {

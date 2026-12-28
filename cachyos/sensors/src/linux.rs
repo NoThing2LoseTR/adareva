@@ -222,6 +222,18 @@ pub struct Now {
     pub parts: Value,
 }
 
+fn cpu_chip(chips: &[Chip]) -> Option<&Chip> {
+    ["coretemp", "zenpower", "k10temp", "cpu_thermal"].iter().find_map(|n| chips.iter().find(|c| c.name == *n))
+}
+
+fn whole_cpu(temps: &[(usize, String, f64)]) -> Option<&(usize, String, f64)> {
+    ["Package", "Tdie", "Tctl"].iter().find_map(|n| temps.iter().find(|(_, l, _)| l.starts_with(n))).or_else(|| temps.first())
+}
+
+pub fn cpu_heat(roots: &Roots) -> Option<f64> {
+    whole_cpu(&temps(cpu_chip(&chips(&roots.sys))?)).map(|t| t.2)
+}
+
 const FANS: usize = 6;
 const DISKS: usize = 4;
 
@@ -272,9 +284,9 @@ impl Linux {
 
     fn cpu(&mut self, chips: &[Chip], board: Option<&Chip>, now: Instant, root: &mut Map<String, Value>, found: &mut Vec<Found>) {
         const HINT: &str = tn!("İşlemcinin sıcaklık sürücüsü (coretemp ya da k10temp) yüklü değil.");
-        let core = ["coretemp", "zenpower", "k10temp", "cpu_thermal"].iter().find_map(|n| chips.iter().find(|c| c.name == *n));
+        let core = cpu_chip(chips);
         let temps = core.map(temps).unwrap_or_default();
-        let package = ["Package", "Tdie", "Tctl"].iter().find_map(|n| temps.iter().find(|(_, l, _)| l.starts_with(n))).or_else(|| temps.first());
+        let package = whole_cpu(&temps);
         put(root, found, "cpu.temp", t!("İşlemci sıcaklığı"), package.map(|t| round1(t.2)), core.zip(package).map(|(c, p)| format!("{} › {}", c.name, p.1)), HINT);
         let hottest = most(temps.iter().filter(|(_, l, _)| l.starts_with("Core") || l.starts_with("Tccd")).map(|t| t.2));
         put(root, found, "cpu.hot", t!("En sıcak çekirdek"), hottest.map(round1), core.map(|c| c.name.clone()), HINT);

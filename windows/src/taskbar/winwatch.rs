@@ -9,7 +9,7 @@ use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWi
 use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, SHGetPropertyStoreForWindow};
 use windows::Win32::UI::WindowsAndMessaging::{
     ChangeWindowMessageFilterEx, DeregisterShellHookWindow, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_UNCLOAKED, EnumWindows, FindWindowExW, GA_ROOT,
-    GW_OWNER, GWL_EXSTYLE, GetAncestor, GetClassNameW, GetForegroundWindow, GetPropW, GetWindow, GetWindowLongPtrW,
+    GW_OWNER, GWL_EXSTYLE, GWL_STYLE, WS_CAPTION, GetAncestor, GetClassNameW, GetForegroundWindow, GetPropW, GetWindow, GetWindowLongPtrW,
     GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsWindow, IsWindowVisible, MSGFLT_ALLOW, OBJID_WINDOW, PostMessageW,
     IsIconic, IsZoomed, RegisterShellHookWindow, RegisterWindowMessageW, SC_RESTORE, SC_TASKLIST, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE, SetForegroundWindow, ShowWindow,
     GetWindowRect, SWP_NOACTIVATE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos, SwitchToThisWindow, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_CLOSE, WM_SYSCOMMAND, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
@@ -232,8 +232,32 @@ fn user_is_pressing() -> bool {
     [VK_LBUTTON, VK_MENU, VK_TAB].into_iter().any(|k| unsafe { GetAsyncKeyState(i32::from(k.0)) } < 0)
 }
 
+fn covers(size: (i32, i32), screen: (i32, i32), maximised: bool) -> bool {
+    !maximised && size.0 >= screen.0 && size.1 >= screen.1
+}
+
+fn comes_back_fullscreen(hwnd: HWND) -> bool {
+    use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromRect};
+    use windows::Win32::UI::WindowsAndMessaging::{GetWindowPlacement, WINDOWPLACEMENT, WPF_RESTORETOMAXIMIZED};
+    let mut p = WINDOWPLACEMENT { length: size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
+    let mut m = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..Default::default() };
+    let known = unsafe {
+        IsIconic(hwnd).as_bool()
+            && GetWindowPlacement(hwnd, &mut p).is_ok()
+            && GetMonitorInfoW(MonitorFromRect(&p.rcNormalPosition, MONITOR_DEFAULTTONEAREST), &mut m).as_bool()
+    };
+    let size = |r: RECT| (r.right - r.left, r.bottom - r.top);
+    known && covers(size(p.rcNormalPosition), size(m.rcMonitor), p.flags.contains(WPF_RESTORETOMAXIMIZED))
+}
+
 fn bring_forward(h: isize) {
     let hwnd = HWND(h as *mut _);
+    if comes_back_fullscreen(hwnd) && shell_panel_in_front().is_none() {
+        unsafe { SwitchToThisWindow(hwnd, true) };
+        if wait_until(|| unsafe { GetForegroundWindow() } == hwnd) {
+            return;
+        }
+    }
     unsafe {
         if IsIconic(hwnd).as_bool() {
             let _ = ShowWindow(hwnd, SW_RESTORE);
@@ -251,19 +275,25 @@ fn bring_forward(h: isize) {
             }
             return;
         }
-        let Some(panel) = shell_panel_in_front() else {
-            SwitchToThisWindow(hwnd, true);
-            return;
-        };
-        let front = GetForegroundWindow();
-        crate::controls::system::send_keys(&[VK_ESCAPE.0]);
-        let closed = wait_until(|| GetForegroundWindow() != front);
-        let done = SetForegroundWindow(hwnd).as_bool();
-        crate::log::debug(&format!("taskbar: activate past {panel:?}; closed {closed}; done {done}"));
-        if !done {
+        if !front_past_panel(hwnd) {
             SwitchToThisWindow(hwnd, true);
         }
     }
+}
+
+fn front_past_panel(hwnd: HWND) -> bool {
+    let Some(panel) = shell_panel_in_front() else { return false };
+    let front = unsafe { GetForegroundWindow() };
+    crate::controls::system::send_keys(&[VK_ESCAPE.0]);
+    let closed = wait_until(|| unsafe { GetForegroundWindow() } != front);
+    let done = unsafe { SetForegroundWindow(hwnd) }.as_bool();
+    crate::log::debug(&format!("taskbar: activate past {panel:?}; closed {closed}; done {done}"));
+    done
+}
+
+pub fn focus_flyout(hwnd: HWND) {
+    let _ = unsafe { SetForegroundWindow(hwnd) };
+    front_past_panel(hwnd);
 }
 
 pub fn activate_from(from: HWND, h: isize) {
@@ -330,13 +360,34 @@ pub fn close_start() {
 }
 
 pub fn open_start() {
-    if let Some(tray) = super::explorer::explorer_main_tray() {
-        unsafe {
+    match super::explorer::explorer_main_tray().filter(|_| keeps_the_key(unsafe { GetForegroundWindow() })) {
+        Some(tray) => unsafe {
             let _ = PostMessageW(Some(tray), WM_SYSCOMMAND, WPARAM(SC_TASKLIST as usize), LPARAM(0));
-        }
-    } else {
-        crate::controls::system::send_keys(&[VK_LWIN.0]);
+        },
+        None => crate::controls::system::send_keys(&[VK_LWIN.0]),
     }
+}
+
+fn keeps_the_key(front: HWND) -> bool {
+    if front.is_invalid() {
+        return false;
+    }
+    let titled = unsafe { GetWindowLongPtrW(front, GWL_STYLE) } as u32 & WS_CAPTION.0 == WS_CAPTION.0;
+    let ordinary = unsafe { IsZoomed(front) }.as_bool() && titled;
+    let fullscreen = !ordinary && crate::monitors::fills_its_screen(front);
+    fullscreen || is_administrators(front.0 as isize)
+}
+
+pub fn program_of(h: isize) -> Option<String> {
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(HWND(h as *mut _), Some(&mut pid)) };
+    exe_path(pid)
+}
+
+pub fn is_administrators(h: isize) -> bool {
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(HWND(h as *mut _), Some(&mut pid)) };
+    pid != 0 && crate::taskmgr::sys::needs_admin(pid)
 }
 
 pub fn move_search(spot: impl FnOnce(RectI) -> Option<(i32, i32)>) {
@@ -446,6 +497,14 @@ pub fn stop(hwnd: HWND) {
 mod tests {
     use super::*;
     use crate::taskbar::tasks::TaskList;
+
+    #[test]
+    fn only_a_window_that_covers_the_whole_screen_comes_back_as_a_game() {
+        assert!(covers((2560, 1440), (2560, 1440), false));
+        assert!(covers((2562, 1442), (2560, 1440), false), "with a frame outside the screen");
+        assert!(!covers((2560, 1392), (2560, 1440), false), "a taskbar's room is left");
+        assert!(!covers((2560, 1440), (2560, 1440), true), "a maximised window is no game");
+    }
 
     #[test]
     fn a_fullscreen_app_given_the_front_back_makes_way_once() {

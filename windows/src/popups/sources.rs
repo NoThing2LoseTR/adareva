@@ -260,6 +260,10 @@ pub fn brightness_from_broadcast(wparam: WPARAM, lparam: LPARAM) -> Option<u8> {
 
 const BATTERY_KEY: &str = "{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2";
 
+fn paired_only(selector: &HSTRING) -> HSTRING {
+    HSTRING::from(format!("{} AND System.Devices.Aep.IsPaired:=System.StructuredQueryType.Boolean#True", selector.to_string_lossy()))
+}
+
 pub struct BluetoothWatch {
     watchers: Vec<DeviceWatcher>,
 }
@@ -273,7 +277,7 @@ impl BluetoothWatch {
         let mut watchers = Vec::new();
         for sel in selectors {
             let props: windows::Foundation::Collections::IIterable<HSTRING> = vec![HSTRING::from(BATTERY_KEY)].into();
-            let w = DeviceInformation::CreateWatcherAqsFilterAndAdditionalProperties(&sel, &props)?;
+            let w = DeviceInformation::CreateWatcherAqsFilterAndAdditionalProperties(&paired_only(&sel), &props)?;
             let ready = Arc::new(AtomicBool::new(false));
             let names: Arc<Mutex<HashMap<String, String>>> = Arc::default();
             let r = ready.clone();
@@ -379,6 +383,39 @@ impl WifiWatch {
 impl Drop for WifiWatch {
     fn drop(&mut self) {
         let _ = NetworkInformation::RemoveNetworkStatusChanged(self.token);
+    }
+}
+
+#[cfg(test)]
+mod bluetooth_tests {
+    use super::*;
+
+    #[test]
+    fn only_paired_devices_are_watched() {
+        let paired = "System.Devices.Aep.IsPaired:=System.StructuredQueryType.Boolean#True";
+        assert_eq!(paired_only(&HSTRING::from("A:=1 AND (B:=2 OR C:=3)")).to_string_lossy(), format!("A:=1 AND (B:=2 OR C:=3) AND {paired}"));
+    }
+
+    #[test]
+    #[ignore]
+    fn live_paired_bluetooth() {
+        unsafe {
+            let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
+        }
+        for sel in [
+            BluetoothDevice::GetDeviceSelectorFromConnectionStatus(BluetoothConnectionStatus::Connected).unwrap(),
+            BluetoothLEDevice::GetDeviceSelectorFromConnectionStatus(BluetoothConnectionStatus::Connected).unwrap(),
+        ] {
+            let count = |s: &HSTRING| DeviceInformation::FindAllAsyncAqsFilter(s).unwrap().join().unwrap().Size().unwrap();
+            println!("connected {} paired {}", count(&sel), count(&paired_only(&sel)));
+        }
+        for (away, paired) in [
+            (BluetoothDevice::GetDeviceSelectorFromConnectionStatus(BluetoothConnectionStatus::Disconnected), BluetoothDevice::GetDeviceSelectorFromPairingState(true)),
+            (BluetoothLEDevice::GetDeviceSelectorFromConnectionStatus(BluetoothConnectionStatus::Disconnected), BluetoothLEDevice::GetDeviceSelectorFromPairingState(true)),
+        ] {
+            let count = |s: &HSTRING| DeviceInformation::FindAllAsyncAqsFilter(s).unwrap().join().unwrap().Size().unwrap();
+            println!("away and paired {} of {} paired", count(&paired_only(&away.unwrap())), count(&paired.unwrap()));
+        }
     }
 }
 

@@ -16,6 +16,9 @@ mod duvar;
 mod filee;
 mod gpu;
 mod guests;
+mod heat;
+mod isi;
+mod pay;
 mod guncelle;
 mod jobs;
 mod kayit;
@@ -197,6 +200,7 @@ fn serve() {
     bakim::kos::resume();
     bakim::gecmis::watch_month();
     guncelle::start();
+    isi::start(&cfg);
     let usb = (cfg.usb && at > 0).then(|| usb::start(at));
     if cfg.usb || cfg.wifi {
         sleep::start();
@@ -237,6 +241,16 @@ fn open_window(what: &str, name: &str) {
     eprintln!("{}: {problem}", t!("{} açılamadı", name));
     notify("configure", &t!("{} açılamadı", name), problem);
     std::process::exit(1);
+}
+
+fn open_guide() {
+    let file = format!("/usr/local/share/adareva/rehber/kullanim-{}.pdf", if dil::turkish() { "tr" } else { "en" });
+    let opened = std::path::Path::new(&file).is_file() && ["xdg-open", "kde-open"].iter().any(|with| std::process::Command::new(with).arg(&file).status().is_ok_and(|s| s.success()));
+    if !opened {
+        eprintln!("{file}");
+        notify("help-contents", &t!("{} açılamadı", t!("Kullanım kılavuzu")), &file);
+        std::process::exit(1);
+    }
 }
 
 pub fn notify(icon: &str, summary: &str, body: &str) {
@@ -326,6 +340,7 @@ fn main() {
         Some("--durum") => state_for_installer(),
         Some("--ayarlar") => open_window("ayarlar", t!("Adareva Ayarları")),
         Some("--bakim") => open_window("bakim-penceresi", t!("Adareva Bakım")),
+        Some("--kilavuz") => open_guide(),
         Some("--rehber") => open_window("rehber", t!("İlk adımlar")),
         Some(bakim::isci::WORKER) => std::process::exit(bakim::isci::main(&args[2..])),
         Some(bakim::kisi::PERSONAL) => std::process::exit(bakim::kisi::main(&args[2..])),

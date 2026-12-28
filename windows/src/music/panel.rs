@@ -193,12 +193,22 @@ fn draw_titles(p: &mut Painter, r: RectF, s: &MediaSnapshot, accent: Rgba, playi
     let artist = TextStyle { size: 13.5, weight: 600, color: accent, ..TextStyle::default() };
     let app = app_name(&s.app_id);
     let (second, app_chip) = if s.artist.is_empty() { (app.as_str(), None) } else { (s.artist.as_str(), Some(app.as_str())) };
-    p.text(second, RectF { y: mid - 5.0, h: 20.0, ..r }, &artist);
+    let line = RectF { y: mid - 5.0, h: 20.0, ..r };
+    p.text(second, line, &artist);
+    let opens = crate::taskbar::pins::valid_app_id(&s.app_id);
+    if opens && app_chip.is_none() && !second.is_empty() {
+        let w = p.text_width(second, &artist).ceil().min(line.w);
+        open_on_click(p, RectF { x: line.x - 5.0, w: w + 10.0, ..line }, hits);
+    }
     let Rgba(red, green, blue, _) = theme.text;
     let faint = Rgba(red, green, blue, 0x16);
     let mut x = r.x;
     if let Some(app) = app_chip.filter(|a| !a.is_empty()) {
-        x += chip(p, x, mid + 19.0, app, theme.subtext, faint) + 6.0;
+        let w = chip(p, x, mid + 19.0, app, theme.subtext, faint);
+        if opens {
+            open_on_click(p, RectF { x, y: mid + 19.0, w, h: CHIP_H }, hits);
+        }
+        x += w + 6.0;
     }
     if !playing {
         let Rgba(ar, ag, ab, _) = accent;
@@ -207,6 +217,12 @@ fn draw_titles(p: &mut Painter, r: RectF, s: &MediaSnapshot, accent: Rgba, playi
     if s.players > 1 {
         draw_players(p, x, mid + 19.0, s, accent, faint, hits);
     }
+}
+
+fn open_on_click(p: &mut Painter, r: RectF, hits: &mut Vec<HitRegion>) {
+    p.light_as(r, r.h / 2.0);
+    let rect = RectF { x: r.x - 3.0, y: r.y - 2.0, w: r.w + 6.0, h: r.h + 6.0 };
+    hits.push(HitRegion { rect, action: Action::OpenPlayer, drag: false });
 }
 
 const PLAYER_DOTS: usize = 6;
@@ -259,7 +275,8 @@ fn draw_controls(
     if playing {
         pause_glyph(p, play, cy, 18.0, ink);
     } else {
-        play_glyph(p, play + 2.0, cy, 18.0, ink);
+        let cell = RectF { x: play - PLAY_R, y: cy - PLAY_R, w: 2.0 * PLAY_R, h: 2.0 * PLAY_R };
+        p.upright(cell, |p, c| play_glyph(p, c.x + PLAY_R + 2.0, cy, 18.0, ink));
     }
     skip_glyph(p, next, cy, 18.0, 1.0, c);
     for (x, a) in [(prev, MusicAction::Prev), (play, MusicAction::PlayPause), (next, MusicAction::Next)] {
@@ -331,19 +348,36 @@ pub fn app_name(app_id: &str) -> String {
     }
 }
 
-fn player_row<'a>(apps: &'a [AppVolume], app_id: &str, playing: bool) -> Option<&'a AppVolume> {
-    let heard = || apps.iter().filter(|a| a.active || !playing);
-    if let Some(row) = who::program(app_id).and_then(|exe| heard().find(|a| a.key.eq_ignore_ascii_case(&exe))) {
-        return Some(row);
-    }
+fn player_row<'a>(apps: &'a [AppVolume], app_id: &str, playing: bool, last: Option<&str>, started: &dyn Fn(&AppVolume, &AppVolume) -> bool) -> Option<&'a AppVolume> {
+    let found = who::program(app_id);
     let id = app_id.to_ascii_lowercase();
     let id = if id == "308046b0af4a39cb" { "firefox".to_string() } else { id };
     let tokens: Vec<&str> = id.split(|c: char| !c.is_ascii_alphanumeric()).filter(|t| !t.is_empty()).collect();
-    heard().find(|a| {
+    let named = |a: &&AppVolume| {
         let exe = a.key.rsplit(['\\', '/']).next().unwrap_or(&a.key).to_ascii_lowercase();
         let stem = exe.strip_suffix(".exe").unwrap_or(&exe);
         !stem.is_empty() && tokens.iter().any(|t| *t == stem || (stem.len() >= 4 && t.starts_with(stem)))
-    })
+    };
+    let named = |a: &&AppVolume| match &found {
+        Some(exe) if apps.iter().any(|a| a.key.eq_ignore_ascii_case(exe)) => a.key.eq_ignore_ascii_case(exe),
+        _ => named(a),
+    };
+    let own = apps.iter().filter(|a| a.active || !playing).find(named);
+    if !playing || own.is_some_and(|a| a.peak > 0.0) {
+        return own;
+    }
+    let player = apps.iter().find(named)?;
+    let sounds = |a: &AppVolume| a.active && (a.peak > 0.0 || last == Some(a.key.as_str()));
+    apps.iter().find(|a| a.key != player.key && sounds(a) && started(player, a)).or(own)
+}
+
+fn started_by(all: &[(u32, u32, String)], player: &AppVolume, helper: &AppVolume) -> bool {
+    helper.pids.iter().any(|pid| descends(*pid, &player.pids, &|p| all.iter().find(|(id, ..)| *id == p).map(|(_, parent, _)| *parent)))
+}
+
+fn descends(pid: u32, from: &[u32], parent: &dyn Fn(u32) -> Option<u32>) -> bool {
+    const STEPS: usize = 4;
+    std::iter::successors(parent(pid), |p| parent(*p)).take(STEPS).any(|p| from.contains(&p))
 }
 
 fn now_ms() -> u64 {
@@ -411,11 +445,15 @@ impl MusicPanel {
 
     fn refresh_volume(&mut self) {
         self.audio = Audio::new().ok();
-        self.volume_key = None;
+        let last = self.volume_key.take();
         self.output = None;
         self.volume = self.audio.as_ref().and_then(Audio::volume);
         let row = match (&self.audio, &self.snap) {
-            (Some(audio), Some(snap)) => player_row(&audio.apps(), &snap.app_id, snap.playing).cloned(),
+            (Some(audio), Some(snap)) => {
+                let all = std::cell::OnceCell::new();
+                let started = |p: &AppVolume, h: &AppVolume| started_by(all.get_or_init(crate::tools::office::processes), p, h);
+                player_row(&audio.apps(), &snap.app_id, snap.playing, last.as_deref(), &started).cloned()
+            }
             _ => None,
         };
         if let Some(row) = row {
@@ -680,6 +718,13 @@ impl Panel for MusicPanel {
                 }
                 false
             }
+            Action::OpenPlayer => {
+                if let Some(s) = &self.snap {
+                    crate::search::running::go_to(&s.app_id, &app_name(&s.app_id));
+                    ctx.tx.send(AppEvent::CloseIsland);
+                }
+                false
+            }
             Action::Music(m) => {
                 self.drag = None;
                 self.svc.act(*m);
@@ -931,9 +976,9 @@ mod tests {
 
     #[test]
     fn the_player_row_is_found_by_program_name() {
-        let app = |key: &str| AppVolume { key: key.into(), name: String::new(), level: 0.5, muted: false, active: true, output: None };
+        let app = |key: &str| AppVolume { key: key.into(), name: String::new(), level: 0.5, active: true, ..Default::default() };
         let apps = vec![app(r"c:\apps\Spotify.exe"), app(r"c:\apps\chrome.exe"), app(r"c:\apps\msedge.exe"), app(r"c:\apps\firefox.exe")];
-        let key = |id| player_row(&apps, id, true).map(|r| r.key.as_str());
+        let key = |id| player_row(&apps, id, true, None, &|_, _| false).map(|r| r.key.as_str());
         assert_eq!(key("Spotify.exe"), Some(r"c:\apps\Spotify.exe"));
         assert_eq!(key("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"), Some(r"c:\apps\Spotify.exe"));
         assert_eq!(key("Chrome"), Some(r"c:\apps\chrome.exe"));
@@ -945,10 +990,35 @@ mod tests {
 
     #[test]
     fn a_playing_player_that_is_silent_itself_leaves_the_slider_on_the_main_volume() {
-        let app = |active| AppVolume { key: r"c:\apps\Spotifast.exe".into(), name: String::new(), level: 0.5, muted: false, active, output: None };
+        let app = |active| AppVolume { key: r"c:\apps\Spotifast.exe".into(), name: String::new(), level: 0.5, active, ..Default::default() };
+        let player_row = |apps: &[AppVolume], id: &str, playing| player_row(apps, id, playing, None, &|_, _| false).cloned();
         assert!(player_row(&[app(false)], "Spotifast.exe", true).is_none());
         assert!(player_row(&[app(true)], "Spotifast.exe", true).is_some());
         assert!(player_row(&[app(false)], "Spotifast.exe", false).is_some());
+    }
+
+    #[test]
+    fn a_silent_players_slider_moves_the_program_it_started_for_the_sound() {
+        let app = |key: &str, peak: f32, pid: u32| AppVolume { key: key.into(), level: 0.5, active: true, peak, pids: vec![pid], ..Default::default() };
+        let apps = [app(r"c:\a\chrome.exe", 0.4, 30), app(r"c:\s\soloist.exe", 0.3, 20), app(r"c:\s\spotifast.exe", 0.0, 10)];
+        let started = |p: &AppVolume, h: &AppVolume| descends(h.pids[0], &p.pids, &|pid| (pid == 20).then_some(10));
+        let after = |apps: &[AppVolume], last: Option<&str>| player_row(apps, "Spotifast.exe", true, last, &started).map(|a| a.key.clone());
+        let row = |apps: &[AppVolume]| after(apps, None);
+        assert_eq!(row(&apps).as_deref(), Some(r"c:\s\soloist.exe"), "never another app's sound");
+        let quiet = [app(r"c:\s\soloist.exe", 0.0, 20), app(r"c:\s\spotifast.exe", 0.0, 10)];
+        assert_eq!(after(&quiet, Some(r"c:\s\soloist.exe")).as_deref(), Some(r"c:\s\soloist.exe"));
+        assert_eq!(row(&quiet).as_deref(), Some(r"c:\s\spotifast.exe"));
+        let loud = [app(r"c:\s\soloist.exe", 0.3, 20), app(r"c:\s\spotifast.exe", 0.2, 10)];
+        assert_eq!(row(&loud).as_deref(), Some(r"c:\s\spotifast.exe"));
+        assert_eq!(row(&[app(r"c:\s\spotifast.exe", 0.0, 10)]).as_deref(), Some(r"c:\s\spotifast.exe"));
+    }
+
+    #[test]
+    fn a_program_started_through_another_still_belongs_to_its_player() {
+        let parent = |p: u32| match p { 5 => Some(4), 4 => Some(3), 3 => Some(1), 9 => Some(9), _ => None };
+        assert!(descends(5, &[3], &parent) && descends(5, &[4], &parent));
+        assert!(!descends(5, &[5], &parent) && !descends(5, &[7], &parent));
+        assert!(!descends(9, &[1], &parent), "a loop ends");
     }
 
     fn playing() -> MusicPanel {
@@ -1012,6 +1082,31 @@ mod tests {
             n
         };
         assert_eq!([switches(1), switches(2), switches(9)], [0, 1, 1]);
+    }
+
+    #[test]
+    fn a_click_on_the_players_name_goes_to_it() {
+        let click_areas = |app: &str, artist: &str, players: usize| {
+            let mut m = playing();
+            if let Some(s) = m.snap.as_mut() {
+                (s.app_id, s.artist, s.players) = (app.into(), artist.into(), players);
+            }
+            let mut found = Vec::new();
+            shot::tab(PanelId::Music, |p, area, hits| {
+                m.draw(p, area, hits);
+                found = hits.clone();
+            });
+            let of = |a: Action| found.iter().filter(|h| h.action == a).map(|h| h.rect).collect::<Vec<_>>();
+            (of(Action::OpenPlayer), of(Action::Music(MusicAction::Switch)))
+        };
+        let (name, dots) = click_areas("Spotify.exe", "The Paper Lanterns", 3);
+        assert_eq!((name.len(), dots.len()), (1, 1));
+        assert!(name[0].x + name[0].w <= dots[0].x + 0.01, "the name and the dots don't share a place");
+        let (line, _) = click_areas("Chrome", "", 1);
+        assert_eq!(line.len(), 1);
+        assert!(line[0].y < name[0].y);
+        assert_eq!(click_areas("", "The Paper Lanterns", 1).0.len(), 0);
+        assert_eq!(click_areas("a\"b", "The Paper Lanterns", 1).0.len(), 0);
     }
 
     #[test]

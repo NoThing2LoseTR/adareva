@@ -494,7 +494,7 @@ impl Panel for AppsPanel {
                 }
             }
             c => {
-                self.field.type_char(c);
+                self.field.on_char(c, ctx.hwnd);
                 self.scroll = 0.0;
             }
         }

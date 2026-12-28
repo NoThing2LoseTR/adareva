@@ -21,6 +21,7 @@ mod notes;
 mod notifications;
 mod config;
 mod events;
+mod footprint;
 mod guides;
 mod helpers;
 mod kept;
@@ -114,6 +115,7 @@ fn run() -> Result<()> {
     if let Some(home) = std::env::var_os("USERPROFILE") {
         let _ = std::env::set_current_dir(home);
     }
+    launch::let_screens_settle(args);
     unsafe {
         let mutex = CreateMutexW(None, true, w!("Local\\Adareva.SingleInstance"))?;
         if GetLastError() == ERROR_ALREADY_EXISTS {

@@ -13,9 +13,9 @@ use windows::Media::Transcoding::{MediaTranscoder, TranscodeFailureReason};
 use windows::Storage::StorageFile;
 use windows::core::HSTRING;
 
-use super::News;
+use super::{News, note};
 use crate::events::{AppEvent, EventSender};
-use crate::i18n::tr;
+use crate::i18n::{either, tr};
 use crate::log;
 use crate::net;
 
@@ -136,11 +136,13 @@ pub fn spawn(tx: EventSender, j: Job, stop: Arc<AtomicBool>) {
                 tx.send(AppEvent::Video(News::Progress { screen: j.screen.clone(), job: j.job, done }));
             }
         };
-        let result = make(Path::new(&j.source), j.size, &stop, &progress);
-        if let Err(e) = &result
-            && !e.is_empty()
-        {
-            log::debug(&format!("video: not made: {e}"));
+        let since = Instant::now();
+        let known = |w: u32, h: u32| tx.send(AppEvent::Video(News::Known { screen: j.screen.clone(), job: j.job, source: j.source.clone(), size: (w, h) }));
+        let result = make(Path::new(&j.source), j.size, &stop, &progress, &known);
+        match &result {
+            Ok(m) => note(&format!("{} {} × {}, {} → {} MB, {} s", either("video ekrana göre hazır:", "the video fits its screen:"), m.w, m.h, m.before >> 20, m.after >> 20, since.elapsed().as_secs())),
+            Err(e) if !e.is_empty() => note(&format!("{} {e}", either("video ekrana göre hazırlanamadı:", "the video couldn't be made to fit its screen:"))),
+            Err(_) => {}
         }
         tx.send(AppEvent::Video(News::Prepared { screen: j.screen, job: j.job, source: j.source, result }));
     });
@@ -155,12 +157,13 @@ pub fn thumb(tx: EventSender, screen: String, file: String) {
 
 type Outcome = Result<Made, String>;
 
-fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f32) + Sync)) -> Outcome {
+fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f32) + Sync), known: &dyn Fn(u32, u32)) -> Outcome {
     let before = std::fs::metadata(source).map(|m| m.len()).map_err(|_| tr("The video can't be read").to_string())?;
     let stamp = std::fs::metadata(source).and_then(|m| m.modified()).ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |d| d.as_secs());
     match facts_windows(source) {
         Some(f) => {
             let g = goal(&f, size);
+            note(&format!("{} {} × {}, {}, {:.0} fps, {:.1} Mbit/s", either("video seçildi:", "a video was picked:"), f.w, f.h, f.codec, fps_of(f.fps), f64::from(f.rate) / 1e6));
             if fine_as_is(&f, &g) {
                 return Ok(Made { file: source.to_string_lossy().into_owned(), w: f.w, h: f.h, before, after: before });
             }
@@ -168,6 +171,7 @@ fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f
             if let Some(made) = kept(&out, before) {
                 return Ok(made);
             }
+            known(f.w, f.h);
             match with_windows(source, &out, &g, stop, progress) {
                 Ok(()) => finish(&out, &g, before),
                 Err(e) if e.is_empty() => Err(e),
@@ -183,6 +187,7 @@ fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f
             }
         }
         None => {
+            note(either("video seçildi: Windows bu biçimi okuyamıyor", "a video was picked: Windows can't read its format"));
             let Some(ff) = ffmpeg() else {
                 return Err(tr(GET_FFMPEG).into());
             };

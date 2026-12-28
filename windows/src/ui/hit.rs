@@ -25,6 +25,7 @@ pub enum Action {
     App(crate::apps::panel::AppAction),
     Upkeep(crate::upkeep::panel::UpkeepAction),
     Listen(usize),
+    OpenPlayer,
     VolumeBar,
     SetVolume(f32),
     ToggleMute,
@@ -69,6 +70,24 @@ pub fn clip_hits(hits: &mut Vec<HitRegion>, from: usize, view: RectF) {
             h
         })
     }));
+}
+
+pub fn is_typing_box(a: &Action) -> bool {
+    use crate::calendar::panel::CalAction;
+    use crate::clipboard::panel::ClipAction;
+    use crate::search::panel::SearchAction;
+    use crate::taskmgr::panel::TaskAction;
+    use crate::todo::panel::TodoAction;
+    use crate::widgets::panel::WidgetAction;
+    matches!(
+        a,
+        Action::Todo(TodoAction::Write)
+            | Action::Cal(CalAction::Write)
+            | Action::Clip(ClipAction::FocusSearch)
+            | Action::Task(TaskAction::Find)
+            | Action::Widget(WidgetAction::EditPlace)
+            | Action::Search(SearchAction::Focus)
+    )
 }
 
 pub fn hit_test(regions: &[HitRegion], x: f32, y: f32) -> Option<&HitRegion> {

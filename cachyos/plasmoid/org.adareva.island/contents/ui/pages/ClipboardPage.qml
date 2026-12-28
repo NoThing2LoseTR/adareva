@@ -5,6 +5,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import ".." as Ui
+import "../arama.js" as Arama
 
 Item {
     id: page
@@ -17,8 +18,8 @@ Item {
     property string copied: ""
 
     readonly property var shownItems: {
-        const q = search.text.trim().toLocaleLowerCase("tr");
-        return q ? items.filter(i => i.toLocaleLowerCase("tr").includes(q)) : items;
+        const q = Arama.katla(search.text.trim());
+        return q ? items.filter(i => Arama.katla(i).includes(q)) : items;
     }
 
     function refresh() {

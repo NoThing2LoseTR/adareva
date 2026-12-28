@@ -177,6 +177,21 @@ Item {
                         visible: text !== ""
                         text: page.player ? (page.player.identity ?? "") : ""
                         Layout.maximumWidth: Kirigami.Units.gridUnit * 9
+                        readonly property bool raises: !!(page.player && page.player.canRaise)
+                        TapHandler {
+                            enabled: parent.raises
+                            onTapped: {
+                                page.player.Raise();
+                                page.island.expanded = false;
+                            }
+                        }
+                        HoverHandler {
+                            id: overPlayer
+                            enabled: parent.raises
+                            cursorShape: Qt.PointingHandCursor
+                        }
+                        QQC2.ToolTip.text: Ui.Dil.t("Penceresini aç")
+                        QQC2.ToolTip.visible: overPlayer.hovered
                     }
                     Chip {
                         visible: !page.island.playing

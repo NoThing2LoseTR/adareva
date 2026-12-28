@@ -686,7 +686,7 @@ pub fn setup_page(entries: &[Entry], pc: &Pc, rows: &[Row], state: &str, gap: Op
     let used: HashSet<&str> = rows.iter().filter(|r| r.from.iter().all(|(k, _)| k != WINDOWS)).flat_map(|r| r.from.iter().map(|(k, _)| k.as_str())).chain(["PresentMon"]).collect();
     let mut spare = String::new();
     for e in entries {
-        let k = key(e);
+        let k = without_its_number(&key(e));
         if !used.contains(k.as_str()) && !e.sensor.starts_with("PresentMon") {
             spare.push_str(&format!("<li>{} <span>{}</span></li>\n", esc(&k), esc(&e.value)));
         }

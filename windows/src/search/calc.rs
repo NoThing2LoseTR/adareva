@@ -8,6 +8,11 @@ pub fn eval(text: &str) -> Option<f64> {
     (s.at == s.chars.len() && s.worked && v.is_finite()).then_some(v)
 }
 
+pub fn answer(text: &str) -> Option<String> {
+    let shown = shown(eval(text)?);
+    Some(if text.contains(',') { shown.replace('.', ",") } else { shown })
+}
+
 fn is_date(text: &str) -> bool {
     let text = text.trim();
     ['-', '/', '.'].iter().any(|sep| {
@@ -29,13 +34,20 @@ fn is_date(text: &str) -> bool {
     })
 }
 
-pub fn shown(v: f64) -> String {
+fn shown(v: f64) -> String {
     if v != 0.0 && v.abs() < 1e-10 {
         return format!("{v:e}");
     }
     let text = format!("{v:.10}");
     let text = text.trim_end_matches('0').trim_end_matches('.');
     if text == "-0" { "0".into() } else { text.into() }
+}
+
+fn with_dot(digits: &str) -> Option<String> {
+    let Some((whole, part)) = digits.split_once(',') else { return Some(digits.into()) };
+    let thousands = part.len() == 3 && matches!(whole.len(), 1..=3) && !whole.starts_with('0');
+    let decimal = !part.is_empty() && part.chars().all(|c| c.is_ascii_digit()) && !whole.contains('.');
+    (decimal && !thousands).then(|| format!("{whole}.{part}"))
 }
 
 struct Sum {
@@ -144,9 +156,11 @@ impl Sum {
         }
         self.skip_spaces();
         let start = self.at;
-        while self.peek().is_some_and(|c| c.is_ascii_digit() || c == '.') {
+        while self.peek().is_some_and(|c| c.is_ascii_digit() || matches!(c, '.' | ',')) {
             self.at += 1;
         }
+        let digits = with_dot(&self.chars[start..self.at].iter().collect::<String>())?;
+        let power = self.at;
         if matches!(self.peek(), Some('e' | 'E')) {
             self.at += 1;
             if matches!(self.peek(), Some('+' | '-')) {
@@ -156,7 +170,7 @@ impl Sum {
                 self.at += 1;
             }
         }
-        finite(self.chars[start..self.at].iter().collect::<String>().parse().ok()?)
+        finite((digits + &self.chars[power..self.at].iter().collect::<String>()).parse().ok()?)
     }
 }
 
@@ -181,6 +195,27 @@ mod tests {
         assert_eq!(eval("1.5*2"), Some(3.0));
         assert_eq!(eval("15%"), Some(0.15));
         assert_eq!(eval("200*15%"), Some(30.0));
+    }
+
+    #[test]
+    fn a_decimal_comma_works_and_the_answer_has_one_too() {
+        for (sum, is) in [("1,5*2", "3"), ("2,5+0,25", "2,75"), ("10/4,0", "2,5"), ("0,125*2", "0,25"), ("1234,567+1", "1235,567"), ("1,5e3+0,5", "1500,5")] {
+            assert_eq!(answer(sum).as_deref(), Some(is), "{sum}");
+        }
+        assert_eq!(answer("1.5*3").as_deref(), Some("4.5"));
+    }
+
+    #[test]
+    fn an_answer_that_looks_like_thousands_keeps_its_comma_and_makes_no_wrong_sum() {
+        assert_eq!(answer("0,617*2").as_deref(), Some("1,234"));
+        assert_eq!(answer("1,234*2"), None);
+    }
+
+    #[test]
+    fn a_comma_that_could_mean_something_else_makes_no_sum() {
+        for text in ["1,000+1", "12,345*2", "1.234,5+1", "1,234.5+1", "1,2,3+1", "1,+2", "1, 5+2", "1,5", "3,5 inch"] {
+            assert_eq!(eval(text), None, "{text:?}");
+        }
     }
 
     #[test]

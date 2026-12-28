@@ -9,7 +9,7 @@ use super::recent::Recent;
 use super::shell::{Shell, show_in_folder};
 use super::running::{Open, Opening, app_keys, launch_in_background, opening, windows_of};
 use super::{AppItem, Found, News, Target, pages, rank, with_windows};
-use crate::clipboard::watch::{Payload, read_text, write};
+use crate::clipboard::watch::{Payload, write};
 use crate::config::{Rgba, data_dir};
 use crate::controls::system;
 use crate::events::AppEvent;
@@ -40,7 +40,6 @@ const MOST_ICONS: usize = 300;
 const DETAIL_W: f32 = 190.0;
 const SHOW_W: f32 = 26.0;
 const MOST_TYPED: usize = 1024;
-const CTRL_V: char = '\u{16}';
 const WEB: &str = "https://www.google.com/search?q=";
 
 const GLYPH_APP: char = '\u{ECAA}';
@@ -182,6 +181,7 @@ fn open(t: &Target, name: &str, new: bool, many: &[String]) -> bool {
             winwatch::activate(*h);
         }
         Target::File(path) => return pins::launch(path),
+        Target::Page(pages::GUIDE) => crate::guides::open(),
         Target::Page(address) => system::open(&pages::tool_path(address).unwrap_or_else(|| address.to_string())),
         Target::Web(words) => system::open(&format!("{WEB}{}", url_encode(words))),
         Target::Answer(_) => return false,
@@ -190,7 +190,7 @@ fn open(t: &Target, name: &str, new: bool, many: &[String]) -> bool {
 }
 
 fn copy_answer(answer: &str, hwnd: windows::Win32::Foundation::HWND) -> bool {
-    match write(hwnd, Payload::Text(answer)) {
+    match write(hwnd, Payload::Text(answer), false) {
         Ok(()) => true,
         Err(e) => {
             log::debug(&format!("copying the answer failed: {e}"));
@@ -478,20 +478,18 @@ impl Panel for SearchPanel {
         true
     }
 
+    fn field(&mut self) -> Option<&mut Field> {
+        Some(&mut self.field)
+    }
+
     fn on_char(&mut self, c: char, ctx: &mut Ctx) -> bool {
         match c {
             '\r' => self.enter(false, ctx),
             '\n' => self.enter(true, ctx),
-            CTRL_V => {
-                if !read_text(ctx.hwnd).is_some_and(|t| self.field.paste(&t)) {
-                    return false;
-                }
-                self.look();
-            }
             '\u{1b}' if self.field.text.is_empty() => ctx.tx.send(AppEvent::CloseIsland),
             _ => {
                 let (before, chosen) = (self.field.text.clone(), self.field.all_selected());
-                self.field.type_char(c);
+                self.field.on_char(c, ctx.hwnd);
                 if self.field.text == before {
                     return self.field.all_selected() != chosen;
                 }
@@ -502,6 +500,11 @@ impl Panel for SearchPanel {
     }
 
     fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
+        let key = match key {
+            VK_LEFT if crate::i18n::rtl() => VK_RIGHT,
+            VK_RIGHT if crate::i18n::rtl() => VK_LEFT,
+            other => other,
+        };
         let to = if self.shows_recent() { moved_across(self.selected, key, self.rows, self.found.len()) } else { moved(self.selected, key, self.rows, self.found.len()) };
         let Some(to) = to else { return false };
         self.selected = to;

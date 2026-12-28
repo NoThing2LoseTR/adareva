@@ -81,6 +81,7 @@ pub struct Painter<'a> {
     cache: &'a TextCache,
     brush: ID2D1SolidColorBrush,
     shapes: Option<Vec<Shape>>,
+    mirror: Option<f32>,
 }
 
 fn place(ctx: &ID2D1DeviceContext, scale: f32, offset: POINT) {
@@ -116,7 +117,7 @@ fn draw_once<F: FnOnce(&mut Painter)>(
         place(&ctx, scale, offset);
         ctx.Clear(Some(&D2D1_COLOR_F::default()));
         let brush = ctx.CreateSolidColorBrush(&d2d_color(theme.text), None)?;
-        let mut p = Painter { ctx, theme, dwrite, cache, brush, shapes: None };
+        let mut p = Painter { ctx, theme, dwrite, cache, brush, shapes: None, mirror: None };
         f(&mut p);
         interop.EndDraw()
     }
@@ -149,6 +150,32 @@ fn old_glyph(glyph: char) -> char {
 }
 
 impl Painter<'_> {
+    pub fn mirror(&mut self, width: f32) {
+        self.flip(width);
+        self.mirror = Some(width);
+    }
+
+    pub fn mirrored(&self) -> Option<f32> {
+        self.mirror
+    }
+
+    fn flip(&self, width: f32) {
+        unsafe {
+            let mut now = Matrix3x2::default();
+            self.ctx.GetTransform(&mut now);
+            self.ctx.SetTransform(&(Matrix3x2 { m11: -1.0, m12: 0.0, m21: 0.0, m22: 1.0, m31: width, m32: 0.0 } * now));
+        }
+    }
+
+    pub fn upright(&mut self, r: RectF, f: impl FnOnce(&mut Self, RectF)) {
+        let Some(width) = self.mirror else { return f(self, r) };
+        self.flip(width);
+        self.mirror = None;
+        f(self, mirror_x(r, width));
+        self.mirror = Some(width);
+        self.flip(width);
+    }
+
     pub fn keep_shapes(&mut self) {
         self.shapes = Some(Vec::new());
     }
@@ -292,7 +319,8 @@ impl Painter<'_> {
     }
 
     pub fn lines(&self, s: &str, w: f32, st: &TextStyle) -> Option<IDWriteTextLayout> {
-        let f = self.format(st.size, st.weight, Family::Text, Align::Left, false, right_to_left(s))?;
+        let align = if self.mirror.is_some() { Align::Right } else { Align::Left };
+        let f = self.format(st.size, st.weight, Family::Text, align, false, right_to_left(s))?;
         let wide: Vec<u16> = s.encode_utf16().collect();
         unsafe {
             let layout = self.dwrite.CreateTextLayout(&wide, &f, w, 0.0).ok()?;
@@ -303,11 +331,13 @@ impl Painter<'_> {
 
     pub fn draw_lines(&mut self, lines: &IDWriteTextLayout, x: f32, y: f32, c: Rgba) {
         self.set(c);
-        unsafe { self.ctx.DrawTextLayout(Vector2 { x, y }, lines, &self.brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT) }
+        let w = unsafe { lines.GetMaxWidth() };
+        self.upright(RectF { x, y, w, h: 0.0 }, |p, r| unsafe { p.ctx.DrawTextLayout(Vector2 { x: r.x, y: r.y }, lines, &p.brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT) });
     }
 
     pub fn icon(&mut self, glyph: char, r: RectF, size: f32, c: Rgba) {
         let mut buf = [0u8; 4];
+        let glyph = if self.mirror.is_some() { turned_glyph(glyph) } else { glyph };
         let glyph = if self.has(&ICON_FONT) { glyph } else { old_glyph(glyph) };
         self.draw_string(glyph.encode_utf8(&mut buf), r, size, 400, Family::Icon, Align::Center, true, c);
     }
@@ -315,49 +345,54 @@ impl Painter<'_> {
     #[allow(clippy::too_many_arguments)]
     fn draw_string(&mut self, s: &str, r: RectF, size: f32, weight: u16, fam: Family, align: Align, single: bool, c: Rgba) {
         let rtl = fam == Family::Text && right_to_left(s);
+        let align = match align {
+            Align::Left if self.mirror.is_some() => Align::Right,
+            Align::Right if self.mirror.is_some() => Align::Left,
+            other => other,
+        };
         let Some(f) = self.format(size, weight, fam, align, single, rtl) else { return };
         self.set(c);
         let wide = HSTRING::from(s);
-        unsafe {
-            self.ctx.DrawText(&wide, &f, &d2d_rect(r), &self.brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL);
-        }
+        self.upright(r, |p, r| unsafe {
+            p.ctx.DrawText(&wide, &f, &d2d_rect(r), &p.brush, D2D1_DRAW_TEXT_OPTIONS_CLIP, DWRITE_MEASURING_MODE_NATURAL);
+        });
     }
 
     pub fn pixel(&self) -> f32 {
         let mut t = Matrix3x2::default();
         unsafe { self.ctx.GetTransform(&mut t) };
-        if t.m11 > 0.0 { 1.0 / t.m11 } else { 1.0 }
+        if t.m11 != 0.0 { 1.0 / t.m11.abs() } else { 1.0 }
     }
 
     pub fn crisp_image(&mut self, bmp: &ID2D1Bitmap1, r: RectF) {
-        unsafe {
+        self.upright(r, |p, r| unsafe {
             let mut t = Matrix3x2::default();
-            self.ctx.GetTransform(&mut t);
+            p.ctx.GetTransform(&mut t);
             let px = bmp.GetPixelSize();
             let r = r.centred_pixels(px.width, px.height, t.m11);
-            let _ = self.ctx.DrawBitmap(bmp, Some(&d2d_rect(r)), 1.0, D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC, None, None);
-        }
+            let _ = p.ctx.DrawBitmap(bmp, Some(&d2d_rect(r)), 1.0, D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC, None, None);
+        });
     }
 
     pub fn scaled_image(&mut self, bmp: &ID2D1Bitmap1, r: RectF) {
-        unsafe {
-            let _ = self.ctx.DrawBitmap(bmp, Some(&d2d_rect(r)), 1.0, D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC, None, None);
-        }
+        self.upright(r, |p, r| unsafe {
+            let _ = p.ctx.DrawBitmap(bmp, Some(&d2d_rect(r)), 1.0, D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC, None, None);
+        });
     }
 
     pub fn image(&mut self, bmp: &ID2D1Bitmap1, r: RectF, radius: f32) {
-        unsafe {
+        self.upright(r, |p, r| unsafe {
             let size = bmp.GetSize();
             if size.width <= 0.0 || size.height <= 0.0 {
                 return;
             }
-            let Ok(brush) = self.ctx.CreateBitmapBrush(bmp, None, None) else { return };
+            let Ok(brush) = p.ctx.CreateBitmapBrush(bmp, None, None) else { return };
             let s = (r.w / size.width).max(r.h / size.height);
             let (dx, dy) = ((r.w - size.width * s) / 2.0, (r.h - size.height * s) / 2.0);
             brush.SetTransform(&(Matrix3x2 { m11: s, m12: 0.0, m21: 0.0, m22: s, m31: r.x + dx, m32: r.y + dy }));
             let rr = D2D1_ROUNDED_RECT { rect: d2d_rect(r), radiusX: radius, radiusY: radius };
-            self.ctx.FillRoundedRectangle(&rr, &brush);
-        }
+            p.ctx.FillRoundedRectangle(&rr, &brush);
+        });
     }
 
     fn geometry(&self, pts: &[Vector2], fill: bool) -> Option<ID2D1PathGeometry> {
@@ -502,14 +537,14 @@ impl Painter<'_> {
 
     pub fn svg(&mut self, doc: &ID2D1SvgDocument, r: RectF) {
         let Ok(ctx) = self.ctx.cast::<ID2D1DeviceContext5>() else { return };
-        unsafe {
+        self.upright(r, |_, r| unsafe {
             let mut was = Matrix3x2::default();
             ctx.GetTransform(&mut was);
             let k = r.w.min(r.h) / SVG_SIDE;
             ctx.SetTransform(&(Matrix3x2 { m11: k, m12: 0.0, m21: 0.0, m22: k, m31: r.x, m32: r.y } * was));
             ctx.DrawSvgDocument(doc);
             ctx.SetTransform(&was);
-        }
+        });
     }
 
     pub fn progress(&mut self, r: RectF, value: f32, c: Rgba) {
@@ -532,7 +567,21 @@ impl Painter<'_> {
     }
 }
 
-fn right_to_left(s: &str) -> bool {
+pub fn mirror_x(r: RectF, width: f32) -> RectF {
+    RectF { x: width - r.x - r.w, ..r }
+}
+
+fn turned_glyph(glyph: char) -> char {
+    match glyph {
+        '\u{E76B}' => '\u{E76C}',
+        '\u{E76C}' => '\u{E76B}',
+        '\u{E72A}' => '\u{E72B}',
+        '\u{E72B}' => '\u{E72A}',
+        other => other,
+    }
+}
+
+pub(crate) fn right_to_left(s: &str) -> bool {
     reads_rtl(s, crate::i18n::current() == Lang::He)
 }
 
@@ -586,7 +635,7 @@ pub mod shot {
             let dwrite: IDWriteFactory = DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED).unwrap();
             let (theme, cache) = (theme(), TextCache::default());
             let brush = ctx.CreateSolidColorBrush(&d2d_color(theme.text), None).unwrap();
-            f(&mut Painter { ctx: ctx.clone(), theme: &theme, dwrite: &dwrite, cache: &cache, brush, shapes: None });
+            f(&mut Painter { ctx: ctx.clone(), theme: &theme, dwrite: &dwrite, cache: &cache, brush, shapes: None, mirror: None });
             ctx.EndDraw(None, None).unwrap();
             read.CopyFromBitmap(None, &target, None).unwrap();
             let map = read.Map(D2D1_MAP_OPTIONS_READ).unwrap();
@@ -720,6 +769,14 @@ mod tests {
     }
 
     #[test]
+    fn a_font_family_counts_as_installed_only_when_the_pc_has_it() {
+        use windows::Win32::Graphics::DirectWrite::{DWRITE_FACTORY_TYPE_SHARED, DWriteCreateFactory};
+        let dwrite: IDWriteFactory = unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED) }.unwrap();
+        assert!(has_font(&dwrite, w!("Segoe UI")), "every Windows has Segoe UI");
+        assert!(!has_font(&dwrite, w!("Adareva's own font")));
+    }
+
+    #[test]
     fn text_looks_the_same_wherever_windows_puts_the_surface() {
         let dev = shot::device();
         let mut moved = Vec::new();
@@ -747,6 +804,25 @@ mod tests {
             assert!(all.len() <= 3, "{scale}");
         }
         assert!(moved.is_empty(), "{} of 350 differ: {:?}", moved.len(), &moved[..moved.len().min(12)]);
+    }
+
+    #[test]
+    fn mirrored_drawing_puts_shapes_on_the_other_side_and_text_stays_readable() {
+        let dev = shot::device();
+        let line = RectF { x: 16.0, y: 4.0, w: 300.0, h: 18.0 };
+        let words = TextStyle { align: Align::Right, ..TextStyle::default() };
+        let mirrored = drawn(&dev, 1.0, (0, 0), &|p: &mut Painter| {
+            p.mirror(W as f32);
+            p.text("abc 123", line, &TextStyle::default());
+        });
+        let plain = drawn(&dev, 1.0, (0, 0), &|p: &mut Painter| p.text("abc 123", mirror_x(line, W as f32), &words));
+        assert_eq!(mirrored, plain);
+        let dot = drawn(&dev, 1.0, (0, 0), &|p: &mut Painter| {
+            p.mirror(W as f32);
+            p.round_rect(RectF { x: 0.0, y: 0.0, w: 10.0, h: 10.0 }, 0.0, Rgba(0xFF, 0xFF, 0xFF, 0xFF));
+        });
+        let at = |x: usize| dot[(5 * W as usize + x) * 4 + 3];
+        assert_eq!((at(5), at(W as usize - 5)), (0, 0xFF));
     }
 
     #[test]

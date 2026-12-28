@@ -207,6 +207,12 @@ pub trait Panel {
         false
     }
     fn on_press_move(&mut self, _x: f32, _y: f32) {}
+    fn on_right_click(&mut self, _x: f32, _y: f32, _ctx: &mut Ctx) -> Option<crate::ui::textbox::Clicked> {
+        None
+    }
+    fn field(&mut self) -> Option<&mut crate::ui::field::Field> {
+        None
+    }
     fn on_press_end(&mut self, _let_go: bool, _ctx: &mut Ctx) -> bool {
         false
     }

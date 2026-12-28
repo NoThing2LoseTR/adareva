@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva User Guide
+Name[tr]=Adareva Kullanım Kılavuzu
+GenericName=How to use the island, step by step
+GenericName[tr]=Adanın kullanımı, adım adım
+Comment=Every part with pictures and arrows; it opens as a PDF
+Comment[tr]=Her parça resimlerle ve oklarla; PDF olarak açılır
+Exec=/usr/local/bin/adareva-sensors --kilavuz
+Icon=help-contents
+Terminal=false
+Categories=Utility;
+Keywords=adareva;guide;help;manual;how to;
+Keywords[tr]=adareva;kılavuz;rehber;yardım;kullanım;nasıl;

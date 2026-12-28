@@ -1,5 +1,5 @@
 use windows::Win32::Devices::FunctionDiscovery::PKEY_Device_FriendlyName;
-use windows::Win32::Media::Audio::Endpoints::IAudioEndpointVolume;
+use windows::Win32::Media::Audio::Endpoints::{IAudioEndpointVolume, IAudioMeterInformation};
 use windows::Win32::Foundation::S_OK;
 use windows::Win32::Media::Audio::{
     AudioSessionStateActive, AudioSessionStateExpired, DEVICE_STATE_ACTIVE, EDataFlow, IAudioSessionControl2, IAudioSessionManager2, IMMDevice,
@@ -28,6 +28,8 @@ pub struct AppVolume {
     pub muted: bool,
     pub active: bool,
     pub output: Option<String>,
+    pub peak: f32,
+    pub pids: Vec<u32>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -37,6 +39,7 @@ struct Session {
     level: f32,
     muted: bool,
     active: bool,
+    peak: f32,
     pid: u32,
     here: bool,
     output: Option<String>,
@@ -49,11 +52,13 @@ fn app_rows(sessions: Vec<Session>) -> Vec<AppVolume> {
             Some(r) => {
                 r.active |= s.active;
                 r.output = r.output.take().or(s.output);
+                r.peak = r.peak.max(s.peak);
+                r.pids.push(s.pid);
                 if s.level > r.level {
                     (r.level, r.muted) = (s.level, s.muted);
                 }
             }
-            None => rows.push(AppVolume { key: s.key, name: s.name, level: s.level, muted: s.muted, active: s.active, output: s.output }),
+            None => rows.push(AppVolume { key: s.key, name: s.name, level: s.level, muted: s.muted, active: s.active, output: s.output, peak: s.peak, pids: vec![s.pid] }),
         }
     }
     rows.sort_by_key(|r| (r.key != SYSTEM_SOUNDS, r.name.to_lowercase()));
@@ -217,7 +222,8 @@ fn session(c: IAudioSessionControl2, here: bool) -> Option<(Session, ISimpleAudi
         let vol: ISimpleAudioVolume = c.cast().ok()?;
         let level = vol.GetMasterVolume().ok()?;
         let muted = vol.GetMute().ok()?.as_bool();
-        Some((Session { key, name, level, muted, active: state == AudioSessionStateActive, pid, here, output: None }, vol))
+        let peak = c.cast::<IAudioMeterInformation>().and_then(|m| m.GetPeakValue()).unwrap_or(0.0);
+        Some((Session { key, name, level, muted, active: state == AudioSessionStateActive, peak, pid, here, output: None }, vol))
     }
 }
 

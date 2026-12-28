@@ -129,15 +129,63 @@ pub fn launch_in_background(work: impl FnOnce() + Send + 'static) -> bool {
     }
 }
 
+const TRAY_WAIT: std::time::Duration = std::time::Duration::from_millis(2000);
+const TRAY_STEP: std::time::Duration = std::time::Duration::from_millis(100);
+
+fn tray_program<'a>(id: &str, keys: &'a PinKeys) -> Option<&'a str> {
+    let exe = keys.exe.as_deref().filter(|_| !id.contains('!'))?;
+    exe_file_name(exe).filter(|n| !is_generic_host_exe(n)).map(|_| exe)
+}
+
+fn named_by_file(id: &str, all: &[(u32, u32, String)], path: impl Fn(u32) -> Option<String>) -> Option<String> {
+    if !id.to_ascii_lowercase().ends_with(".exe") || id.contains('\\') || is_generic_host_exe(id) {
+        return None;
+    }
+    all.iter().filter(|(.., name)| name.eq_ignore_ascii_case(id)).find_map(|(pid, ..)| path(*pid))
+}
+
 pub fn go_to(id: &str, name: &str) {
     if !pins::valid_app_id(id) {
         return;
     }
     let (id, name) = (id.to_string(), name.to_string());
-    launch_in_background(move || match windows_of(&winwatch::enum_tasks(), &app_keys(&id), &name).first() {
-        Some(w) => winwatch::activate(w.hwnd),
-        None if !pins::launch_app(&id) => log::debug("a notification's app failed to open"),
-        None => {}
+    let icons = crate::taskbar::tray_apps();
+    launch_in_background(move || {
+        let mut keys = app_keys(&id);
+        let by_file = keys.exe.is_none().then(|| named_by_file(&id, &crate::tools::office::processes(), crate::taskmgr::sys::exe_path)).flatten();
+        keys.exe = keys.exe.or_else(|| by_file.clone());
+        let open = || windows_of(&winwatch::enum_tasks(), &keys, &name).first().map(|w| w.hwnd);
+        if let Some(h) = open() {
+            return winwatch::activate(h);
+        }
+        if let Some(exe) = tray_program(&id, &keys) {
+            let answered = || winwatch::foreground().and_then(winwatch::program_of).is_some_and(|p| crate::taskbar::same_program(&p, exe));
+            for double in [false, true] {
+                if !icons.click(exe, double) {
+                    if double {
+                        return;
+                    }
+                    break;
+                }
+                let since = std::time::Instant::now();
+                while since.elapsed() < TRAY_WAIT {
+                    std::thread::sleep(TRAY_STEP);
+                    if let Some(h) = open() {
+                        return winwatch::activate(h);
+                    }
+                    if answered() {
+                        return;
+                    }
+                }
+                if double {
+                    return log::debug("an app didn't answer the clicks on its icon");
+                }
+            }
+        }
+        let opened = pins::launch_app(&id) || by_file.as_deref().is_some_and(pins::launch);
+        if !opened {
+            log::debug("an app failed to open");
+        }
     });
 }
 
@@ -147,6 +195,30 @@ mod tests {
 
     fn first(windows: &[TaskWindow], keys: &PinKeys, name: &str) -> Option<isize> {
         windows_of(windows, keys, name).first().map(|w| w.hwnd)
+    }
+
+    #[test]
+    fn only_a_desktop_app_of_its_own_is_gone_to_by_its_tray_icon() {
+        let keys = |exe: Option<&str>| PinKeys { aumid: None, exe: exe.map(String::from) };
+        let qq = keys(Some(r"C:\Program Files\Tencent\QQNT\QQ.exe"));
+        assert_eq!(tray_program("QQ", &qq), qq.exe.as_deref());
+        assert_eq!(tray_program("Tencent.QQ_abc!App", &qq), None, "from the Store");
+        assert_eq!(tray_program("Tool", &keys(Some(r"C:\Python\pythonw.exe"))), None);
+        assert_eq!(tray_program("Tool", &keys(None)), None);
+    }
+
+    #[test]
+    fn a_player_named_by_its_file_is_found_among_the_running_programs() {
+        let all = [(4, 0, "System".to_string()), (8, 4, "spotify.exe".into()), (9, 8, "Spotify.exe".into()), (12, 4, "python.exe".into())];
+        let path = |pid: u32| (pid != 8).then(|| format!(r"C:\Apps\{pid}\Spotify.exe"));
+        let found = named_by_file("Spotify.exe", &all, path);
+        assert_eq!(found.as_deref(), Some(r"C:\Apps\9\Spotify.exe"), "the first whose path Windows tells");
+        for id in ["Spotify", "AIMP.exe", "python.exe", r"C:\Apps\Spotify.exe"] {
+            assert_eq!(named_by_file(id, &all, path), None, "{id}");
+        }
+        let window = TaskWindow { aumid: Some("Spotify".into()), title: "A song".into(), ..win(7, r"C:\Apps\9\Spotify.exe") };
+        let keys = PinKeys { aumid: Some("Spotify.exe".into()), exe: found };
+        assert_eq!(first(&[window], &keys, "Spotify"), Some(7));
     }
 
     fn win(hwnd: isize, exe: &str) -> TaskWindow {

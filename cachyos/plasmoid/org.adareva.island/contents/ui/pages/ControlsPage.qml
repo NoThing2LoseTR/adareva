@@ -91,6 +91,10 @@ Item {
     property bool hasBluetooth: false
     property bool nightLight: false
     property bool hasNightLight: false
+    property bool hasVideos: false
+    property bool videosStopped: false
+    property bool videosRest: false
+    readonly property bool videosPlay: !videosStopped && !videosRest
     function readToggles() {
         island.run("nmcli radio wifi", (code, out) => {
             page.hasWifi = code === 0;
@@ -100,6 +104,11 @@ Item {
             page.hasBluetooth = v !== null;
             page.bluetooth = v === true;
         }, true);
+        island.videoState((any, stopped, resting) => {
+            page.hasVideos = any;
+            page.videosStopped = stopped;
+            page.videosRest = resting;
+        });
         island.busGet("org.kde.KWin", "/org/kde/KWin/NightLight", "org.kde.KWin.NightLight", "enabled", v => {
             page.hasNightLight = v !== null;
             page.nightLight = v === true;
@@ -542,6 +551,22 @@ Item {
                             title: Ui.Dil.t("Rahatsız etme")
                             on: page.island.doNotDisturb
                             onClicked: page.island.setDoNotDisturb(!page.island.doNotDisturb)
+                        }
+                        Tile {
+                            visible: page.hasVideos
+                            icon: page.videosPlay ? "media-playback-start" : "media-playback-pause"
+                            title: Ui.Dil.t("Videolar")
+                            note: page.videosPlay ? Ui.Dil.t("Oynuyor") : page.videosStopped ? Ui.Dil.t("Durdu") : Ui.Dil.t("Pilde durdu")
+                            on: page.videosPlay
+                            onClicked: {
+                                const stop = page.videosPlay;
+                                page.island.stopVideos(stop, ok => {
+                                    if (ok) {
+                                        page.videosStopped = stop;
+                                        page.videosRest = false;
+                                    }
+                                });
+                            }
                         }
                         Tile {
                             icon: "system-lock-screen"

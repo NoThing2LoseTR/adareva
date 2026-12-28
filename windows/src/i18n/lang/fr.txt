@@ -3,7 +3,11 @@
 0 min	0 min
 1 event	1 événement
 1 item, {}	1 élément, {}
+1 year	1 an
 1–4 h, depending on how full the disks are	1 à 4 h, selon le remplissage des disques
+2 weeks	2 semaines
+2 years	2 ans
+3 months	3 mois
 7 days	7 jours
 A disk shared with Linux may be damaged while it is on	S'il est activé, un disque partagé avec Linux peut être endommagé
 A few GB	Quelques Go
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} n'a pas f
 Adareva {} is running	Adareva {} est en cours d'exécution
 Adareva's controls on the island, or Windows' quick settings	Les contrôles Adareva sur l'îlot, ou les paramètres rapides de Windows
 Adareva's own dock	Le dock d'Adareva
+Adareva's own share of this PC, as in Task Manager	La part de ce PC que prend Adareva, comme dans le Gestionnaire des tâches
 Add a reminder, e.g. Meeting 15:30	Ajouter un rappel, ex. Réunion 15:30
 Add a task, e.g. Pay rent friday	Ajouter une tâche, ex. Payer le loyer 18:00
 Add a time, like 6pm or tomorrow	Ajoutez une heure, comme 18:00 ou « tomorrow »
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Impr. écran
 Ctrl+Shift+S	Ctrl+Maj+S
 Ctrl+Shift+Space	Ctrl+Maj+Espace
 Ctrl+Space	Ctrl+Espace
+Cut	Couper
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation en a besoin ; demande un redémarrage
 DNS and icon caches	Caches DNS et icônes
 Daily	Quotidien
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	Le volume de chaque appli est d
 Each gives a code once that only this PC shows. All of them can only look.	Chacun donne une fois un code que seul ce PC affiche. Tous ne peuvent que regarder.
 Earlier reports	Rapports précédents
 Empty	Vide
+Empty Recycle Bin	Vider la Corbeille
 Empty pill	Pilule vide
 End	Terminer
 End task	Fin de tâche
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	Planification du GPU à accélération ma
 Has stopped sending	N'envoie plus rien
 Health report	Rapport de santé
 Heartbeat	Battement de cœur
+Heat warning	Alerte de chaleur
 Heavy rain	Fortes pluies
 Hidden	Masqué
 Hidden (password). Click to copy it again.	Masqué (mot de passe). Cliquez pour le recopier.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	Maintenez et faites glisser où vous voule
 Hold it down and drag	Maintenez enfoncé et faites glisser
 Hopping dots	Points sautillants
 Hover	Survoler
+How everything is done, step by step	Comment tout faire, étape par étape
 How fast the dock moves	Vitesse de déplacement du dock
 How large the app icons are	Taille des icônes d'application
 How long the pointer rests before it opens	Durée de survol avant l'ouverture
@@ -401,6 +410,7 @@ IME mode	Mode IME
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	L'IP et le DNS saisis à la main sont supprimés aussi ; il faut redémarrer ensuite
 Icon size	Taille des icônes
 Icon zoom	Zoom des icônes
+Icons by the clock	Icônes près de l'horloge
 Icons grow under the pointer	Les icônes grossissent sous le pointeur
 Icons on a side dock	Icônes sur un dock latéral
 If CHKDSK finds errors, they are repaired when the PC starts next	Si CHKDSK trouve des erreurs, elles sont réparées au prochain démarrage du PC
@@ -461,6 +471,7 @@ Jobs: {} · {}	Tâches : {} · {}
 Just before that	Juste avant
 Keep on the shelf	Garder sur l'étagère
 Keep password copies	Conserver les mots de passe copiés
+Keep screen time	Conserver le temps d'écran
 Keep the apps you use most here	Gardez ici les apps que vous utilisez le plus
 Keep what you copy	Conserver ce que vous copiez
 Kept in the Files tab	Conservé dans l'onglet Fichiers
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice n'a pas pu convertir ce fichi
 LibreOffice isn't there any more	LibreOffice n'est plus installé
 LibreOffice took too long	LibreOffice a mis trop de temps
 Light	Clair
+Light under the pointer	Lumière sous le pointeur
 Limits	Limites
 Line on Show desktop	Ligne sur Afficher le Bureau
 Line under the song	Ligne sous le morceau
@@ -519,6 +531,7 @@ Memory	Mémoire
 Memory integrity	Intégrité de la mémoire
 Memory speed	Vitesse de la mémoire
 Memory test	Test de la mémoire
+Memory: {} MB	Mémoire : {} Mo
 Menu delay	Délai des menus
 Menus without delay	Menus sans délai
 Microphone	Microphone
@@ -528,6 +541,7 @@ Microphone mute	Micro coupé
 Microphone on the dock	Microphone sur le dock
 Microsoft Defender's full scan, with the USB disks that are plugged in	Analyse complète de Microsoft Defender, avec les disques USB branchés
 Microsoft Store cache	Cache du Microsoft Store
+Middle-click closes an app	Le clic du milieu ferme une application
 Minimal	Minimaliste
 Minutes before it starts	Minutes avant le démarrage
 Mirror Windows notifications in the island	Reproduire les notifications Windows dans l'îlot
@@ -535,6 +549,7 @@ Mobile hotspot	Point d'accès mobile
 Mobile hotspot isn't available on this connection	Point d'accès mobile indisponible sur cette connexion
 Mono	Gris
 Mono audio	Audio mono
+Month	Mois
 Monthly maintenance	Maintenance mensuelle
 Monthly reminder	Rappel mensuel
 More Bluetooth settings	Plus de paramètres Bluetooth
@@ -580,6 +595,7 @@ Night light	Éclairage nocturne
 Night light can't be changed on this Windows build	Impossible de modifier l'éclairage nocturne sur cette build de Windows
 No AI apps found on this PC.	Aucune app d'IA trouvée sur ce PC.
 No Wi-Fi adapter	Aucune carte Wi-Fi
+No app has an icon there now.	Aucune application n'y a d'icône pour le moment.
 No app matches	Aucune app ne correspond
 No cookies to delete	Aucun cookie à supprimer
 No dock here	Pas de dock ici
@@ -643,13 +659,16 @@ Of the time on the small island	De l'heure sur le petit îlot
 Of the words in the island, the dock and Settings	Des textes de l'îlot, du dock et des Paramètres
 Off	Désactivé
 Off, with background recording	Désactivé, avec enregistrement en arrière-plan
+Off: it opens a new window, as on Windows' taskbar	Désactivé : il ouvre une nouvelle fenêtre, comme sur la barre des tâches de Windows
 Off: nothing is counted. It never leaves your PC.	Désactiver cet onglet arrête le suivi du temps d’écran. Les données restent sur votre PC.
+Off: switch Play on to see it	Désactivée : activez « Lire » pour la voir
 Off: the Windows key still opens Start	Désactivé : la touche Windows ouvre toujours Démarrer
 Off: they wait for the charger, and the battery lasts longer	Désactivé : elles attendent le chargeur, et la batterie dure plus longtemps
 Office couldn't be started	Impossible de démarrer Office
 Office couldn't convert that file	Office n'a pas pu convertir ce fichier
 Office took too long	Office a mis trop de temps
 Old update components	Anciens composants de mise à jour
+Older days go at the next start or the next day	Le reste est supprimé au redémarrage ou le lendemain
 On	Activé
 On the closed island, between the cover and the bars	Sur l'île fermée, entre la pochette et les barres
 On the island, 10 minutes before each one starts	Sur l'îlot, 10 minutes avant chaque début
@@ -692,6 +711,7 @@ Opens Windows' own pages	Ouvre les pages de Windows
 Opens Windows' search	Ouvre la recherche Windows
 Opens or closes the island from any app	Ouvre ou ferme l'îlot depuis n'importe quelle application
 Opens the Search tab from any app	Ouvre l'onglet Recherche depuis n'importe quelle application
+Opens with a click; drop files on it to delete them	S'ouvre d'un clic ; déposez-y des fichiers pour les supprimer
 Optimisations for windowed games	Optimisations pour les jeux fenêtrés
 Optimisations for windowed games on	Optimisations pour les jeux fenêtrés activées
 Or copy a website's link or a program's path, then press Paste link.	Ou copiez le lien d'un site web ou le chemin d'un programme, puis appuyez sur Coller le lien.
@@ -702,14 +722,19 @@ Other screen	Autre écran
 Other settings	Autres réglages
 Over USB	Par USB
 Over Wi-Fi	Par Wi-Fi
+Over its red limit ({} °C) for a minute	Une minute au-dessus de sa limite rouge ({} °C)
 PC screen only	Écran du PC uniquement
 Paired	Associé
 Partly cloudy	Partiellement nuageux
 Passwords, history and open tabs stay; a browser that is open is skipped	Mots de passe, historique et onglets restent ; un navigateur ouvert est ignoré
+Paste	Coller
 Paste link	Coller le lien
 Paste on click	Coller au clic
 Pause notch	Suspendre l'encoche
 Paused	En pause
+Paused: a program is fullscreen	En pause : un programme est en plein écran
+Paused: a window is in front of it	En pause : une fenêtre la cache
+Paused: the PC is on its battery	En pause : le PC est sur batterie
 Performance settings	Réglages de performances
 Permission wasn't given	Autorisation refusée
 Permission wasn't given; nothing was done.	L'autorisation n'a pas été donnée ; rien n'a été fait.
@@ -748,6 +773,8 @@ Printers and scanners	Imprimantes et scanners
 Privacy and security	Confidentialité et sécurité
 Processor	Processeur
 Processor, at most	Processeur, au plus
+Processor: {} now, {} on average	Processeur : {} maintenant, {} en moyenne
+Processor: {} on average	Processeur : {} en moyenne
 Program updates	Mise à jour des programmes
 Programs and Features	Programmes et fonctionnalités
 Programs and scripts	Programmes et scripts
@@ -811,6 +838,7 @@ Right-click the island, then Settings	Clic droit sur l'îlot, puis Paramètres
 Rose	Rose
 Runs, but sends nothing	Ouvert, mais n'envoie rien
 Same as Windows	Comme Windows
+Same as before	Comme avant
 Save your open files, or call it off below.	Enregistrez vos fichiers ouverts, ou annulez ci-dessous.
 Save your open files, or call it off.	Enregistrez vos fichiers ouverts, ou annulez.
 Saved as {}	Enregistré sous {}
@@ -839,6 +867,7 @@ Search the web for “{}”	Rechercher « {} » sur le web
 Second screen only	Deuxième écran uniquement
 Secured	Sécurisé
 See what others reported	Voir ce que d'autres ont signalé
+Select all	Tout sélectionner
 Sends its readings	Envoie ses mesures
 Sensor screen	Écran de capteurs
 Set HWiNFO up	Configurer HWiNFO
@@ -954,6 +983,7 @@ That kind of file can't be converted	Ce type de fichier ne peut pas être conver
 That link gives a web page, not a calendar: copy the secret (iCal) address.	Ce lien mène à une page web, pas à un calendrier : copiez l'adresse secrète (iCal).
 That picture couldn't be written	Impossible d'écrire cette image
 That time is over	Cette heure est passée
+The AI apps on this PC are all in the AI tab.	Toutes les apps d'IA de ce PC sont déjà dans l’onglet IA.
 The PC restarts in {}	Le PC redémarre dans {}
 The PC shuts down in {}	Le PC s'éteint dans {}
 The PC went off, or the maintenance was ended from outside.	Le PC s'est éteint, ou la maintenance a été arrêtée de l'extérieur.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	Impossible d’ouvrir le f
 The first time, the converter is downloaded once: {} MB	La première fois, le convertisseur est téléchargé : {} Mo
 The fix didn't start	La correction n'a pas démarré
 The form opens with this and the program's latest records.	Le formulaire s'ouvre avec ceci et les derniers journaux du programme.
+The graphics card is very hot: {} °C	La carte graphique est très chaude : {} °C
 The island	L'îlot
 The island changes at once	L'îlot change aussitôt
 The island in fullscreen	L'îlot en plein écran
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	La langue, 
 The large island that opens under the pointer. It opens as you move this, to show what changes.	Le grand îlot qui s'ouvre sous le pointeur. Il s'ouvre pendant le réglage, pour montrer le résultat.
 The last full scan was broken off	La dernière analyse complète a été interrompue
 The last ones show here	Vos captures récentes s’affichent ici
+The light square behind the icon you point at	Le carré clair derrière l'icône pointée
 The link didn't answer: check the internet connection, or copy it again.	Le lien ne répond pas : vérifiez la connexion Internet ou copiez-le à nouveau.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	La maintenance n'a pas pu démarrer (code {}). PowerShell est peut-être bloqué sur ce PC.
 The maintenance didn't start	La maintenance n'a pas démarré
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	Le panneau s'ouvre sans code à taper.
 The picture service didn't answer	Le service d'images ne répond pas
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	La pastille en haut de l'écran. Pointez-la : musique, calendrier, notes, recherche et plus.
 The previous Windows (Windows.old)	L'ancien Windows (Windows.old)
+The processor is very hot: {} °C	Le processeur est très chaud : {} °C
 The processor stays at its quickest; uses a little more electricity	Le processeur reste au plus vif ; consomme un peu plus d'électricité
 The same move of the mouse always goes the same distance	Le même geste de la souris parcourt toujours la même distance
 The saving one	L'économe
@@ -1046,6 +1079,7 @@ This is the newest	C'est la version la plus récente
 This needs Microsoft Office or LibreOffice	Microsoft Office ou LibreOffice est nécessaire
 This replaces your settings, notes, tasks and reminders.	Cela remplace vos paramètres, notes, tâches et rappels.
 Thunderstorm	Orage
+Ticked ones stay on the dock, the others go under ^	Les cochées restent sur le dock, les autres vont sous ^
 Time for a full maintenance	C'est l'heure d'une maintenance complète
 Time for the monthly maintenance	C'est l'heure de la maintenance mensuelle
 Time's up	Temps écoulé
@@ -1068,6 +1102,7 @@ Try again	Réessayer
 Try another word, or another tab	Essayez un autre mot ou un autre onglet
 Turn auto-hide off	Désactiver le masquage auto
 Turn auto-hide on	Activer le masquage auto
+Turn on Adareva's taskbar to choose them here.	Activez la barre des tâches d'Adareva pour les choisir ici.
 Turn on location for desktop apps to see networks	Activez la localisation pour les applications de bureau afin de voir les réseaux
 Turns update services back on that were turned off, and sets the clock	Réactive les services de mise à jour désactivés et met l'horloge à l'heure
 Type your town to see it here	Saisissez votre ville pour l'afficher ici
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	Ce qui remplit le disque, Assistant Stockage
 What goes along	Ce qui est joint
 What goes back	Ce qui est remis
 What is in it is deleted for good	Son contenu est supprimé pour de bon
+What it takes	Ce qu'il consomme
 What the closed island shows	Ce qu'affiche l'îlot fermé
 What will be done is written under each. Windows asks for an administrator's permission once.	Ce qui sera fait est écrit sous chacune. Windows demande une fois l'autorisation d'un administrateur.
 What you copy, kept for later	Ce que vous copiez, gardé pour plus tard
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	Quand un réseau se connecte ou se décon
 When nothing is playing	Quand rien n'est en lecture
 When several apps have music, the island shows this one	Si plusieurs applications diffusent de la musique, l’îlot affiche le lecteur choisi
 When the dock hides	Quand le dock se masque
+When the processor or the graphics card stays over its red limit for a minute	Quand le processeur ou la carte graphique reste une minute au-dessus de sa limite rouge
 Where Adareva goes	Dossier d'installation d'Adareva
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Où les barres sont pleines et la lumière change. Les nombres gris ont été trouvés et valent tant qu'un champ est vide. Celui de l'alimentation ne peut être lu par aucun programme : il est sur son étiquette.
 Where the island is. On every screen, it opens on the one you point at.	Où se trouve l'îlot. Sur tous les écrans, il s'ouvre sur celui que vous pointez.
@@ -1227,6 +1264,7 @@ Working on it…	En cours…
 Write something down…	Notez quelque chose…
 Write the report	Écrire le rapport
 W{}	S{}
+Year	Année
 Yellow light from	Lumière jaune dès
 Yes, restart now	Oui, redémarrer maintenant
 Yesterday	Hier
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget n'a pas
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} valeurs viennent de HWiNFO, choisies par Adareva. Il démarre tout seul avec Windows.
 {} videos	{} vidéos
 {} — {} windows	{} — {} fenêtres
+{}% less	{} % de moins
+{}% more	{} % de plus
 {}, and 1–4 h for the virus scan	{}, et 1 à 4 h pour l'analyse antivirus
 {}, feels like {}	{}, ressenti {}
 {}: Settings › Data & about	{}: Paramètres › Données et infos

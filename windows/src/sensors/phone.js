@@ -1,11 +1,11 @@
 (function () {
   var root = document.documentElement, ask = window.fetch, answered = Date.now(), lock = null, asking = false, film = null;
-  var version = 'ADAREVA_VERSION', came = Date.now();
+  var version = 'ADAREVA_VERSION', came = Date.now(), loading = false, stuck = false, frame = false, missed = 0;
   var night = document.createElement('div');
   night.id = 'gece';
   night.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:2147483647;display:none';
   document.body.appendChild(night);
-  var agent = navigator.userAgent, apple = /iP(hone|ad|od)/.test(agent) || (/Mac/.test(agent) && 'ontouchend' in document);
+  var agent = navigator.userAgent, android = /Android/.test(agent), apple = /iP(hone|ad|od)/.test(agent) || (/Mac/.test(agent) && 'ontouchend' in document);
   var go = root.requestFullscreen || root.webkitRequestFullscreen, touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   var alone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
   var tr = root.lang === 'tr', tapped = false, hint = null;
@@ -86,21 +86,60 @@
     if (film) film.pause();
     night.style.display = 'block';
   }
+  function visible() { return document.visibilityState === 'visible'; }
+  function again() { loading = true; location.reload(); }
+  function leave() {
+    if (!android || loading) return;
+    try { ask.call(window, '/sensors.json?gizli=1', { cache: 'no-store', credentials: 'same-origin', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  var turn = 0, touched = 0;
+  addEventListener('touchstart', function () { touched = Date.now(); }, true);
+  function redraw() {
+    var all = document.getElementById('yer');
+    if (!android || !visible() || !all || Date.now() - touched < 3000) return;
+    root.style.backgroundColor = ++turn % 2 ? '#03051b' : '#03051a';
+    all.style.display = 'none';
+    all.getBoundingClientRect();
+    all.style.display = '';
+  }
+  setInterval(redraw, 15000);
+  function drawing() {
+    if (!android || !visible()) { missed = 0; return; }
+    if (!frame) {
+      frame = true;
+      missed = 0;
+      requestAnimationFrame(function () { frame = stuck = false; });
+      return;
+    }
+    if (++missed < 4 || stuck) return;
+    var last = Date.now();
+    try { last = Number(sessionStorage.getItem('adareva-cizim')) || 0; sessionStorage.setItem('adareva-cizim', Date.now()); } catch (e) {}
+    if (Date.now() - last > 600000) again();
+    else stuck = true;
+  }
   window.fetch = function (url, more) {
-    if (url === '/sensors.json' && go && touch && !tapped && !full() && !alone && document.visibilityState === 'visible') url += '?dokun=1';
+    if (url === '/sensors.json' && stuck && location.hostname === 'localhost') return Promise.reject(new Error('nothing is drawn'));
+    if (url === '/sensors.json' && android && !visible()) url += '?gizli=1';
+    else if (url === '/sensors.json' && go && touch && !tapped && !full() && !alone && visible()) url += '?dokun=1';
     return ask.call(window, url, more).then(function (res) {
       if (res.headers.get('X-Adareva-Bye')) { answered = Date.now() - 45001; rest(); return res; }
       answered = Date.now();
       night.style.display = 'none';
       hold();
       var now = res.headers.get('X-Adareva-Version');
-      if (now && now !== version && answered - came > 5000) location.reload();
+      if (now && now !== version && answered - came > 5000) again();
       return res;
     });
   };
   setInterval(function () {
     if (silent()) rest();
+    drawing();
   }, 5000);
-  document.addEventListener('visibilitychange', hold);
+  document.addEventListener('visibilitychange', function () {
+    if (visible()) setTimeout(redraw, 500);
+    else leave();
+    hold();
+  });
+  addEventListener('pagehide', leave);
   hold();
 })();

@@ -3,7 +3,11 @@
 0 min	0 phút
 1 event	1 sự kiện
 1 item, {}	1 mục, {}
+1 year	1 năm
 1–4 h, depending on how full the disks are	1–4 giờ, tùy ổ đĩa đầy đến đâu
+2 weeks	2 tuần
+2 years	2 năm
+3 months	3 tháng
 7 days	7 ngày
 A disk shared with Linux may be damaged while it is on	Khi đang bật, ổ đĩa dùng chung với Linux có thể bị hỏng
 A few GB	Vài GB
@@ -38,6 +42,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} không ch
 Adareva {} is running	Adareva {} đang chạy
 Adareva's controls on the island, or Windows' quick settings	Các điều khiển của Adareva trên island, hoặc cài đặt nhanh của Windows
 Adareva's own dock	Dock riêng của Adareva
+Adareva's own share of this PC, as in Task Manager	Phần tài nguyên máy mà Adareva dùng, như trong Trình quản lý Tác vụ
 Add a reminder, e.g. Meeting 15:30	Thêm lời nhắc, ví dụ: Họp 15:30
 Add a task, e.g. Pay rent friday	Thêm việc, ví dụ: Trả tiền nhà 18:00
 Add a time, like 6pm or tomorrow	Thêm giờ, ví dụ 6pm hoặc “tomorrow”
@@ -211,6 +216,7 @@ Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
+Cut	Cắt
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation cần nó; phải khởi động lại
 DNS and icon caches	Bộ nhớ đệm DNS và biểu tượng
 Daily	Hằng ngày
@@ -264,6 +270,7 @@ Each app's volume is in Adareva's Quick Controls	Âm lượng từng ứng dụn
 Each gives a code once that only this PC shows. All of them can only look.	Mỗi thiết bị nhập một lần mã chỉ hiện trên PC này. Tất cả chỉ có thể xem.
 Earlier reports	Báo cáo trước đây
 Empty	Trống
+Empty Recycle Bin	Dọn sạch Thùng rác
 Empty pill	Dạng con nhộng trống
 End	Kết thúc
 End task	Kết thúc tác vụ
@@ -376,6 +383,7 @@ Hardware-accelerated GPU scheduling on	Bật lập lịch GPU tăng tốc phần
 Has stopped sending	Đã ngừng gửi
 Health report	Báo cáo tình trạng
 Heartbeat	Nhịp tim
+Heat warning	Cảnh báo nhiệt
 Heavy rain	Mưa lớn
 Hidden	Ẩn
 Hidden (password). Click to copy it again.	Đã ẩn (mật khẩu). Nhấp để sao chép lại.
@@ -386,6 +394,7 @@ Hold it and drag it where you want it	Giữ và kéo đến nơi bạn muốn
 Hold it down and drag	Giữ và kéo
 Hopping dots	Chấm nhảy
 Hover	Di chuột
+How everything is done, step by step	Cách làm mọi thứ, từng bước một
 How fast the dock moves	Tốc độ di chuyển của dock
 How large the app icons are	Kích thước biểu tượng ứng dụng
 How long the pointer rests before it opens	Thời gian con trỏ dừng trước khi mở
@@ -401,6 +410,7 @@ IME mode	Chế độ IME
 IP and DNS typed by hand are deleted too; a restart is needed afterwards	IP và DNS nhập tay cũng bị xóa; sau đó cần khởi động lại
 Icon size	Kích thước biểu tượng
 Icon zoom	Phóng to biểu tượng
+Icons by the clock	Biểu tượng cạnh đồng hồ
 Icons grow under the pointer	Biểu tượng phóng to dưới con trỏ
 Icons on a side dock	Biểu tượng trên dock cạnh
 If CHKDSK finds errors, they are repaired when the PC starts next	Nếu CHKDSK tìm thấy lỗi, chúng được sửa khi PC khởi động lần tới
@@ -461,6 +471,7 @@ Jobs: {} · {}	Việc: {} · {}
 Just before that	Ngay trước đó
 Keep on the shelf	Giữ trên ngăn tệp
 Keep password copies	Lưu các bản sao mật khẩu
+Keep screen time	Lưu thời gian sử dụng
 Keep the apps you use most here	Giữ các ứng dụng bạn dùng nhiều nhất ở đây
 Keep what you copy	Lưu những gì bạn sao chép
 Kept in the Files tab	Được lưu trong tab Tệp
@@ -486,6 +497,7 @@ LibreOffice couldn't convert that file	LibreOffice không thể chuyển đổi 
 LibreOffice isn't there any more	LibreOffice không còn ở đó nữa
 LibreOffice took too long	LibreOffice mất quá nhiều thời gian
 Light	Sáng
+Light under the pointer	Ánh sáng dưới con trỏ
 Limits	Giới hạn
 Line on Show desktop	Đường kẻ khi Hiện màn hình nền
 Line under the song	Đường dưới bài hát
@@ -519,6 +531,7 @@ Memory	Bộ nhớ
 Memory integrity	Tính toàn vẹn của bộ nhớ
 Memory speed	Tốc độ bộ nhớ
 Memory test	Kiểm tra bộ nhớ
+Memory: {} MB	Bộ nhớ: {} MB
 Menu delay	Độ trễ của menu
 Menus without delay	Menu không trễ
 Microphone	Micrô
@@ -528,6 +541,7 @@ Microphone mute	Tắt tiếng micrô
 Microphone on the dock	Micrô trên dock
 Microsoft Defender's full scan, with the USB disks that are plugged in	Quét toàn bộ bằng Microsoft Defender, cả ổ USB đang cắm
 Microsoft Store cache	Bộ nhớ đệm Microsoft Store
+Middle-click closes an app	Nhấp chuột giữa để đóng ứng dụng
 Minimal	Tối giản
 Minutes before it starts	Số phút trước khi bắt đầu
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
@@ -535,6 +549,7 @@ Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
 Mono	Đơn sắc
 Mono audio	Âm thanh đơn âm
+Month	Tháng
 Monthly maintenance	Bảo trì hằng tháng
 Monthly reminder	Nhắc hằng tháng
 More Bluetooth settings	Thêm cài đặt Bluetooth
@@ -580,6 +595,7 @@ Night light	Ánh sáng ban đêm
 Night light can't be changed on this Windows build	Không thể đổi Ánh sáng ban đêm trên bản dựng Windows này
 No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy này.
 No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
+No app has an icon there now.	Hiện không có ứng dụng nào có biểu tượng ở đó.
 No app matches	Không có ứng dụng nào khớp
 No cookies to delete	Không có cookie để xóa
 No dock here	Không có dock ở đây
@@ -643,13 +659,16 @@ Of the time on the small island	Của giờ trên island nhỏ
 Of the words in the island, the dock and Settings	Ngôn ngữ của island, dock và Cài đặt
 Off	Tắt
 Off, with background recording	Tắt, có ghi trong nền
+Off: it opens a new window, as on Windows' taskbar	Tắt: mở một cửa sổ mới, như trên thanh tác vụ của Windows
 Off: nothing is counted. It never leaves your PC.	Khi tắt, thời gian sử dụng không được ghi lại. Dữ liệu chỉ lưu trên máy.
+Off: switch Play on to see it	Đang tắt: bật “Phát” để xem
 Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
 Off: they wait for the charger, and the battery lasts longer	Tắt: video chờ cắm sạc, và pin dùng được lâu hơn
 Office couldn't be started	Không thể khởi động Office
 Office couldn't convert that file	Office không thể chuyển đổi tệp đó
 Office took too long	Office mất quá nhiều thời gian
 Old update components	Thành phần cập nhật cũ
+Older days go at the next start or the next day	Ngày cũ hơn bị xóa khi khởi động lại hoặc sang ngày mới
 On	Bật
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
@@ -692,6 +711,7 @@ Opens Windows' own pages	Mở các trang của chính Windows
 Opens Windows' search	Mở tìm kiếm của Windows
 Opens or closes the island from any app	Mở hoặc đóng đảo từ bất kỳ ứng dụng nào
 Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
+Opens with a click; drop files on it to delete them	Mở bằng một cú nhấp; thả tệp vào để xóa
 Optimisations for windowed games	Tối ưu hóa cho trò chơi trong cửa sổ
 Optimisations for windowed games on	Bật tối ưu hóa cho trò chơi trong cửa sổ
 Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
@@ -702,14 +722,19 @@ Other screen	Màn hình khác
 Other settings	Cài đặt khác
 Over USB	Qua USB
 Over Wi-Fi	Qua Wi-Fi
+Over its red limit ({} °C) for a minute	Vượt giới hạn đỏ ({} °C) đã một phút
 PC screen only	Chỉ màn hình PC
 Paired	Đã ghép nối
 Partly cloudy	Có mây rải rác
 Passwords, history and open tabs stay; a browser that is open is skipped	Mật khẩu, lịch sử và thẻ đang mở được giữ; trình duyệt đang mở được bỏ qua
+Paste	Dán
 Paste link	Dán liên kết
 Paste on click	Dán khi nhấp
 Pause notch	Tạm dừng notch
 Paused	Đã tạm dừng
+Paused: a program is fullscreen	Đã tạm dừng: có chương trình đang toàn màn hình
+Paused: a window is in front of it	Đã tạm dừng: có cửa sổ che phía trước
+Paused: the PC is on its battery	Đã tạm dừng: máy tính đang dùng pin
 Performance settings	Cài đặt hiệu suất
 Permission wasn't given	Chưa được cấp quyền
 Permission wasn't given; nothing was done.	Chưa được cấp quyền; chưa làm gì cả.
@@ -748,6 +773,8 @@ Printers and scanners	Máy in & máy quét
 Privacy and security	Quyền riêng tư & bảo mật
 Processor	Bộ xử lý
 Processor, at most	Bộ xử lý, tối đa
+Processor: {} now, {} on average	Bộ xử lý: hiện tại {}, trung bình {}
+Processor: {} on average	Bộ xử lý: trung bình {}
 Program updates	Cập nhật chương trình
 Programs and Features	Chương trình và tính năng
 Programs and scripts	Chương trình và tập lệnh
@@ -811,6 +838,7 @@ Right-click the island, then Settings	Nhấp chuột phải vào đảo, rồi c
 Rose	Hồng
 Runs, but sends nothing	Đang chạy nhưng không gửi gì
 Same as Windows	Giống Windows
+Same as before	Như trước
 Save your open files, or call it off below.	Hãy lưu các tệp đang mở, hoặc hủy ở bên dưới.
 Save your open files, or call it off.	Hãy lưu các tệp đang mở, hoặc hủy.
 Saved as {}	Đã lưu thành {}
@@ -839,6 +867,7 @@ Search the web for “{}”	Tìm “{}” trên web
 Second screen only	Chỉ màn hình thứ hai
 Secured	Có bảo mật
 See what others reported	Xem người khác đã báo gì
+Select all	Chọn tất cả
 Sends its readings	Đang gửi số đo
 Sensor screen	Màn hình cảm biến
 Set HWiNFO up	Thiết lập HWiNFO
@@ -954,6 +983,7 @@ That kind of file can't be converted	Không thể chuyển đổi loại tệp �
 That link gives a web page, not a calendar: copy the secret (iCal) address.	Liên kết đó trả về một trang web, không phải lịch: hãy sao chép địa chỉ bí mật (iCal).
 That picture couldn't be written	Không thể ghi ảnh đó
 That time is over	Thời điểm đó đã qua
+The AI apps on this PC are all in the AI tab.	Mọi ứng dụng AI trên máy này đã có trong thẻ AI.
 The PC restarts in {}	PC khởi động lại sau {}
 The PC shuts down in {}	PC tắt sau {}
 The PC went off, or the maintenance was ended from outside.	PC đã tắt, hoặc bảo trì bị kết thúc từ bên ngoài.
@@ -973,6 +1003,7 @@ The file couldn't be opened. Was it moved or deleted?	Không thể mở tệp. T
 The first time, the converter is downloaded once: {} MB	Lần đầu, bộ chuyển đổi được tải một lần: {} MB
 The fix didn't start	Việc sửa chưa bắt đầu
 The form opens with this and the program's latest records.	Biểu mẫu mở ra với những điều này và các bản ghi mới nhất của chương trình.
+The graphics card is very hot: {} °C	Card đồ họa rất nóng: {} °C
 The island	Đảo
 The island changes at once	Đảo thay đổi ngay lập tức
 The island in fullscreen	Island khi toàn màn hình
@@ -983,6 +1014,7 @@ The language, the parts, the colours and the keys, one after another	Ngôn ngữ
 The large island that opens under the pointer. It opens as you move this, to show what changes.	Island lớn mở ra dưới con trỏ. Nó mở khi bạn kéo thanh này để cho thấy thay đổi.
 The last full scan was broken off	Lần quét toàn bộ gần nhất bị ngắt giữa chừng
 The last ones show here	Ảnh chụp màn hình gần đây sẽ hiện ở đây
+The light square behind the icon you point at	Ô vuông sáng phía sau biểu tượng bạn trỏ vào
 The link didn't answer: check the internet connection, or copy it again.	Liên kết không phản hồi: hãy kiểm tra kết nối internet, hoặc sao chép lại.
 The maintenance couldn't start (code {}). PowerShell may be blocked on this PC.	Không bắt đầu được bảo trì (mã {}). Có thể PowerShell bị chặn trên PC này.
 The maintenance didn't start	Bảo trì chưa bắt đầu
@@ -1001,6 +1033,7 @@ The panel opens with no code to type.	Bảng mở ra mà không cần gõ mã.
 The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Thanh bo tròn ở đầu màn hình. Trỏ vào để mở nhạc, lịch, ghi chú, tìm kiếm và hơn nữa.
 The previous Windows (Windows.old)	Windows trước đây (Windows.old)
+The processor is very hot: {} °C	Bộ xử lý rất nóng: {} °C
 The processor stays at its quickest; uses a little more electricity	Bộ xử lý luôn phản hồi nhanh nhất; tốn thêm chút điện
 The same move of the mouse always goes the same distance	Cùng một cử động chuột luôn đi cùng một quãng
 The saving one	Card tiết kiệm
@@ -1046,6 +1079,7 @@ This is the newest	Bạn đang dùng phiên bản mới nhất
 This needs Microsoft Office or LibreOffice	Cần có Microsoft Office hoặc LibreOffice
 This replaces your settings, notes, tasks and reminders.	Thao tác này thay thế cài đặt, ghi chú, tác vụ và lời nhắc của bạn.
 Thunderstorm	Dông
+Ticked ones stay on the dock, the others go under ^	Mục được chọn ở lại trên dock, các mục khác nằm dưới ^
 Time for a full maintenance	Đến lúc bảo trì toàn bộ
 Time for the monthly maintenance	Đến lúc bảo trì hằng tháng
 Time's up	Hết giờ
@@ -1068,6 +1102,7 @@ Try again	Thử lại
 Try another word, or another tab	Thử từ khác, hoặc tab khác
 Turn auto-hide off	Tắt tự động ẩn
 Turn auto-hide on	Bật tự động ẩn
+Turn on Adareva's taskbar to choose them here.	Bật thanh tác vụ của Adareva để chọn chúng tại đây.
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turns update services back on that were turned off, and sets the clock	Bật lại các dịch vụ cập nhật đã bị tắt và chỉnh đồng hồ
 Type your town to see it here	Nhập tên thành phố để xem thời tiết
@@ -1134,6 +1169,7 @@ What fills the disk, Storage Sense	Thứ gì làm đầy ổ đĩa, Cảm biến
 What goes along	Những gì được gửi kèm
 What goes back	Những gì được hoàn lại
 What is in it is deleted for good	Mọi thứ trong đó bị xóa vĩnh viễn
+What it takes	Mức sử dụng
 What the closed island shows	Những gì island hiển thị khi đóng
 What will be done is written under each. Windows asks for an administrator's permission once.	Việc sẽ làm được ghi dưới từng mục. Windows hỏi quyền quản trị viên một lần.
 What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
@@ -1142,6 +1178,7 @@ When a network connects or disconnects	Khi mạng được kết nối hoặc ng
 When nothing is playing	Khi không phát gì
 When several apps have music, the island shows this one	Khi nhiều ứng dụng cùng phát nhạc, island sẽ hiển thị thông tin từ ứng dụng này
 When the dock hides	Khi nào dock ẩn
+When the processor or the graphics card stays over its red limit for a minute	Khi bộ xử lý hoặc card đồ họa vượt giới hạn đỏ suốt một phút
 Where Adareva goes	Nơi Adareva xuất hiện
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Mức mà thanh đầy và đèn đổi màu. Số màu xám được tự tìm thấy và có hiệu lực khi ô để trống. Không chương trình nào đọc được số của bộ nguồn: nó ghi trên nhãn.
 Where the island is. On every screen, it opens on the one you point at.	Nơi đặt island. Trên mọi màn hình, nó mở ở màn hình bạn trỏ vào.
@@ -1227,6 +1264,7 @@ Working on it…	Đang xử lý…
 Write something down…	Ghi gì đó xuống…
 Write the report	Viết báo cáo
 W{}	Tuần {}
+Year	Năm
 Yellow light from	Đèn vàng từ
 Yes, restart now	Có, khởi động lại ngay
 Yesterday	Hôm qua
@@ -1301,6 +1339,8 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	{} giá trị tới từ HWiNFO, do Adareva chọn. Nó tự mở cùng Windows.
 {} videos	{} video
 {} — {} windows	{} — {} cửa sổ
+{}% less	Giảm {}%
+{}% more	Tăng {}%
 {}, and 1–4 h for the virus scan	{}, và 1–4 giờ để quét vi-rút
 {}, feels like {}	{}, cảm giác như {}
 {}: Settings › Data & about	{}: Cài đặt › Dữ liệu và thông tin ứng dụng

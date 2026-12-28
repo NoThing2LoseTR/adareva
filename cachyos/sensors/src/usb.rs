@@ -21,6 +21,8 @@ const SILENT: Duration = Duration::from_secs(8);
 const BYE_TIME: Duration = Duration::from_millis(2600);
 const TAP_AGAIN: Duration = Duration::from_secs(15);
 const TAPS: u32 = 3;
+const LOST: Duration = Duration::from_secs(30);
+const REVIVE_AGAIN: Duration = Duration::from_secs(600);
 const LOOK_MOST: Duration = Duration::from_secs(120);
 const DEAF: u32 = 2;
 const OFFLINE: Duration = Duration::from_secs(15);
@@ -41,6 +43,7 @@ static LINES: Mutex<Vec<(u64, TcpStream)>> = Mutex::new(Vec::new());
 static DARK: (Mutex<usize>, Condvar) = (Mutex::new(0), Condvar::new());
 static TELL: Mutex<Option<Sender<Word>>> = Mutex::new(None);
 static PAGE_SEEN: Mutex<Option<Instant>> = Mutex::new(None);
+static ON_CABLE: Mutex<Option<(Instant, bool)>> = Mutex::new(None);
 static TAP_ASKED: Mutex<Option<Instant>> = Mutex::new(None);
 
 pub fn state() -> State {
@@ -57,6 +60,16 @@ pub fn page_seen() {
     if let Ok(mut seen) = PAGE_SEEN.lock() {
         *seen = Some(Instant::now());
     }
+}
+
+pub fn page_on_cable(in_sight: bool) {
+    if let Ok(mut last) = ON_CABLE.lock() {
+        *last = Some((Instant::now(), in_sight));
+    }
+}
+
+fn without_a_word(last: Option<(Instant, bool)>, since: Instant) -> Option<Duration> {
+    last.filter(|(at, in_sight)| *in_sight && *at >= since).map(|(at, _)| at.elapsed())
 }
 
 pub fn tap_wanted() {
@@ -155,6 +168,7 @@ struct Phone {
     renew: bool,
     deaf: u32,
     taps: (u32, Instant),
+    revived: Option<Instant>,
 }
 
 pub struct Usb {
@@ -399,6 +413,13 @@ impl Watch {
                     phone.ready = Some((model, Instant::now()));
                 } else if said == "yeni" {
                     phone.renew = true;
+                } else if said == "yenilendi" {
+                    note(t!("telefondaki sayfa susmuştu (tarayıcısı takılmış olabilir), yeniden açıldı"));
+                    phone.revived = Some(Instant::now());
+                    phone.taps.0 = 0;
+                    if let Ok(mut last) = ON_CABLE.lock() {
+                        *last = None;
+                    }
                 } else if said == "uyandi" {
                     log("telefon: ekranı kararmıştı, yakıldı");
                 } else if let Some(line) = said.strip_prefix("gunluk ") {
@@ -442,7 +463,7 @@ impl Watch {
         self.count += 1;
         let (no, from, tell) = (self.count, line.try_clone()?, self.tell.clone());
         std::thread::Builder::new().name("sensor-phone".into()).spawn(move || listen(no, from, &tell))?;
-        Ok(Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()) })
+        Ok(Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None })
     }
 
     fn greet(&mut self) {
@@ -500,9 +521,20 @@ impl Watch {
             return;
         }
         let port = self.port;
+        let last = ON_CABLE.lock().ok().and_then(|l| *l).filter(|_| self.phones.len() == 1);
+        let mut dying = false;
         for phone in self.phones.iter_mut().filter(|p| p.page) {
             match adb::has_tunnel(&phone.serial, port) {
-                Ok(true) => phone.deaf = 0,
+                Ok(true) => {
+                    phone.deaf = 0;
+                    let silent = phone.ready.as_ref().and_then(|(_, since)| without_a_word(last, *since));
+                    if let Some(silent) = silent.filter(|_| phone.revived.is_none_or(|at| at.elapsed() >= REVIVE_AGAIN)) {
+                        dying = true;
+                        if silent >= LOST {
+                            let _ = phone.line.write_all(format!("yenile http://localhost:{port}/\n").as_bytes());
+                        }
+                    }
+                }
                 Ok(false) if adb::tunnel(&phone.serial, port).is_ok() => {
                     note(t!("telefonun bilgisayara yolu kapanmıştı, yeniden açıldı"));
                     phone.deaf = 0;
@@ -523,8 +555,8 @@ impl Watch {
                 }
             }
         }
-        let well = self.phones.iter().all(|p| p.page && p.deaf == 0);
-        let wait = if well { (self.check.1 * 2).min(LOOK_MOST) } else { BEAT };
+        let well = !dying && self.phones.iter().all(|p| p.page && p.deaf == 0);
+        let wait = if well { (self.check.1 * 2).min(LOOK_MOST) } else if dying { BEAT - Duration::from_secs(1) } else { BEAT };
         self.check = (Instant::now() + wait, wait);
     }
 
@@ -559,7 +591,7 @@ mod tests {
         let line = TcpStream::connect(l.local_addr().unwrap()).unwrap();
         let far = l.accept().unwrap().0;
         far.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
-        (Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()) }, far)
+        (Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None }, far)
     }
 
     #[test]
@@ -568,7 +600,7 @@ mod tests {
         assert!(s.starts_with("on=300"), "{}", &s[..40]);
         assert!(!s.lines().any(|l| l.trim_start().starts_with('#')) && !s.contains('\r'));
         assert!(s.len() < 4000, "older phones take 4 KB at once: {}", s.len());
-        for word in ["karardi", "hazir ", "yeni", "uyandi", "gunluk ", "sayfa*)", "-)", "-t $quiet"] {
+        for word in ["karardi", "hazir ", "yeni", "uyandi", "yenilendi", "gunluk ", "sayfa*)", "yenile*)", "-)", "-t $quiet"] {
             assert!(s.contains(word), "{word}");
         }
         assert!(!s.contains("stayon"), "nothing keeps the screen on without us");
@@ -620,6 +652,22 @@ mod tests {
         w.hear(list(&[]));
         assert!(w.later.is_empty(), "unplugged");
         assert!(w.free() > Duration::from_secs(60), "nothing to do until a phone comes");
+    }
+
+    #[test]
+    fn a_page_that_was_left_said_so_and_one_that_died_didnt() {
+        let now = Instant::now();
+        let ago = |secs| now - Duration::from_secs(secs);
+        assert!(without_a_word(Some((ago(40), true)), ago(100)).is_some_and(|silent| silent >= LOST), "it was in sight and fell silent");
+        assert!(without_a_word(Some((ago(3), true)), ago(100)).is_some_and(|silent| silent < LOST), "it may only be slow");
+        assert_eq!(without_a_word(Some((ago(40), false)), ago(100)), None, "closed, or another app is in front");
+        assert_eq!(without_a_word(Some((ago(40), true)), ago(20)), None, "that was before this phone came");
+        assert_eq!(without_a_word(None, ago(100)), None, "never seen");
+        let mut w = watch();
+        w.phones.push(phone(1, "a").0);
+        w.phones[0].taps.0 = TAPS;
+        w.hear(Word::Said(1, "yenilendi".into()));
+        assert!(w.phones[0].revived.is_some() && w.phones[0].taps.0 == 0);
     }
 
     #[test]

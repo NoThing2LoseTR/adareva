@@ -105,6 +105,9 @@ impl Host {
     }
 
     pub(super) fn on_bar_left(&mut self, i: usize) {
+        if self.dragged_on == Some(self.bars[i].hwnd.0 as isize) {
+            return;
+        }
         if self.peek.as_ref().is_some_and(|p| p.bar == i) {
             self.hover = None;
             self.tip.hide();
@@ -217,7 +220,9 @@ impl Host {
                         }
                         self.look_again();
                     } else {
-                        winwatch::activate_from(p.hwnd, h);
+                        let (from, bar) = (p.hwnd, p.bar);
+                        self.note_button(h, bar);
+                        winwatch::activate_from(from, h);
                         self.close_peek();
                     }
                 }

@@ -40,19 +40,21 @@ impl Picture {
         let side = one * count as f32;
         let at = (((card.x + (card.w - side) / 2.0) / px).round() * px, ((card.y + 56.0) / px).round() * px);
         p.round_rect(RectF { x: at.0, y: at.1, w: side, h: side }, 10.0, Rgba(0xFF, 0xFF, 0xFF, 0xFF));
-        for y in 0..self.code.size() {
-            let mut x = 0;
-            while x < self.code.size() {
-                let mut n = 0;
-                while x + n < self.code.size() && self.code.get_module(x + n, y) {
-                    n += 1;
+        p.upright(RectF { x: at.0, y: at.1, w: side, h: side }, |p, at| {
+            for y in 0..self.code.size() {
+                let mut x = 0;
+                while x < self.code.size() {
+                    let mut n = 0;
+                    while x + n < self.code.size() && self.code.get_module(x + n, y) {
+                        n += 1;
+                    }
+                    if n > 0 {
+                        p.round_rect(RectF { x: at.x + (x + AROUND) as f32 * one, y: at.y + (y + AROUND) as f32 * one, w: n as f32 * one, h: one }, 0.0, Rgba(0, 0, 0, 0xFF));
+                    }
+                    x += n.max(1);
                 }
-                if n > 0 {
-                    p.round_rect(RectF { x: at.0 + (x + AROUND) as f32 * one, y: at.1 + (y + AROUND) as f32 * one, w: n as f32 * one, h: one }, 0.0, Rgba(0, 0, 0, 0xFF));
-                }
-                x += n.max(1);
             }
-        }
+        });
         let quiet = Rgba(0xFF, 0xFF, 0xFF, 0xA8);
         p.text(tr("The panel opens with no code to type."), line(366.0, 20.0), &centred(13.0, WHITE));
         let left = guests::ticket_left().unwrap_or_default();
@@ -61,7 +63,10 @@ impl Picture {
         let label = tr("Close");
         let b = p.text_width(label, &TextStyle { size: 13.0, ..TextStyle::default() }).ceil() + 44.0;
         let at = RectF { x: card.x + (card.w - b) / 2.0, y: card.y + 446.0, w: b, h: 32.0 };
+        let light = widgets::is_light();
+        widgets::set_light(false);
         widgets::button_in(p, ptr, at, label);
+        widgets::set_light(light);
         at
     }
 }

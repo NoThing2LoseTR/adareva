@@ -6,6 +6,7 @@ import QtCore
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import ".." as Ui
+import "../arama.js" as Arama
 
 KCM.SimpleKCM {
     id: root
@@ -81,8 +82,8 @@ KCM.SimpleKCM {
         save(list);
     }
     readonly property var matches: {
-        const s = search.trim().toLocaleLowerCase(Qt.locale("tr_TR"));
-        return installed.filter(a => !chosen.includes(a.id) && (s === "" || a.ad.toLocaleLowerCase(Qt.locale("tr_TR")).includes(s) || a.id.toLowerCase().includes(s) || (a.aciklama || "").toLocaleLowerCase(Qt.locale("tr_TR")).includes(s)));
+        const s = Arama.katla(search.trim());
+        return installed.filter(a => !chosen.includes(a.id) && (s === "" || Arama.katla(a.ad).includes(s) || Arama.katla(a.id).includes(s) || Arama.katla(a.aciklama || "").includes(s)));
     }
 
     ColumnLayout {

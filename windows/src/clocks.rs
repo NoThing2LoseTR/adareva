@@ -155,7 +155,12 @@ impl ScreenClock {
         let (cw, ch) = island_size_dip(&cfg.island, self.size);
         let sh = shoulder_dip(&cfg.island, self.size);
         let full = RectF { x: sh, y: 0.0, w: cw - 2.0 * sh, h: ch };
-        draw_on(self.visual.content_surface(), &dev.dwrite, cache, theme, self.monitor.scale, |p| draw_closed(p, full, self.size, theme, cfg, face))
+        draw_on(self.visual.content_surface(), &dev.dwrite, cache, theme, self.monitor.scale, |p| {
+            if crate::i18n::rtl() {
+                p.mirror(cw);
+            }
+            draw_closed(p, full, self.size, theme, cfg, face)
+        })
     }
 
     fn follow(&mut self, dev: &RenderDevice, cache: &TextCache, theme: &Theme, cfg: &Config, face: &Closed) {
