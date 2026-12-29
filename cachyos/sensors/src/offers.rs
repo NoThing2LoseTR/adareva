@@ -7,15 +7,19 @@ use crate::convert::{self, Kind, To, Tools};
 use crate::filee::formats::{self, Family, Format, Get, Pack};
 use crate::filee::run::{self, Answer, How};
 use crate::filee::table::ALL;
+use crate::filee::tasks::{self, Task};
 use crate::filee::{engine, job};
 use crate::jobs::Progress;
+use crate::{edit, film, names};
 
 const MERGE: &str = "merge-pdf";
 const FILEE: &str = "filee:";
+const OWN: &str = "kendi:";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum What {
     Own(To),
+    Do(&'static Task),
     Filee(How),
 }
 
@@ -25,14 +29,22 @@ impl What {
             What::Own(to) => to.key().into(),
             What::Filee(How::To(f)) => format!("{FILEE}{}", f.id),
             What::Filee(How::Recipe(r)) => format!("{FILEE}{r}"),
+            What::Filee(How::Task(t)) => format!("{FILEE}{}", t.id),
+            What::Do(t) => format!("{OWN}{}", t.id),
         }
     }
 
     pub fn from_key(key: &str) -> Option<What> {
+        if let Some(id) = key.strip_prefix(OWN) {
+            return tasks::by_id(id).map(What::Do);
+        }
         match key.strip_prefix(FILEE) {
             None => To::from_key(key).map(What::Own),
             Some(MERGE) => Some(What::Filee(How::Recipe(MERGE))),
-            Some(id) => formats::by_id(id).filter(|f| f.made).map(|f| What::Filee(How::To(f))),
+            Some(id) => {
+                let task = tasks::by_id(id).filter(|t| t.filees()).map(|t| What::Filee(How::Task(t)));
+                task.or_else(|| formats::by_id(id).filter(|f| f.made).map(|f| What::Filee(How::To(f))))
+            }
         }
     }
 }
@@ -45,6 +57,7 @@ pub struct Offer {
     pub family: Family,
     pub wanted: bool,
     pub packs: Vec<&'static Pack>,
+    pub task: Option<&'static Task>,
 }
 
 #[derive(Debug, Default)]
@@ -68,9 +81,11 @@ impl Lot {
     pub fn of(files: &[PathBuf], tools: &Tools) -> Option<Lot> {
         let mut files: Vec<PathBuf> = files.iter().filter(|f| formats::of_thing(f).is_some()).cloned().collect();
         let first = formats::of_thing(files.first()?)?;
+        let film = tools.ffmpeg && convert::kind_of(files.first()?) == Some(Kind::Video);
+        let side = if film { film::side(&files) } else { None };
         for _ in 0..2 {
             let formats = formats_of(&files);
-            let offers = offers(&files, &formats, tools, &run::known);
+            let offers = offers(&files, &formats, tools, side, &run::known);
             if !offers.is_empty() {
                 return Some(Lot { files, formats, offers });
             }
@@ -81,17 +96,17 @@ impl Lot {
 }
 
 fn format_of(to: To) -> Option<&'static Format> {
-    (to != To::Mp4Small).then(|| formats::by_id(to.ending())).flatten()
+    (!matches!(to, To::Mp4At(_))).then(|| formats::by_id(to.ending())).flatten()
 }
 
 fn offer(what: What, f: &'static Format, wanted: bool, packs: Vec<&'static Pack>) -> Offer {
     let (label, ending) = f.label();
-    Offer { what, label, ending, family: f.group.family(), wanted, packs }
+    Offer { what, label, ending, family: f.group.family(), wanted, packs, task: None }
 }
 
-fn offers(files: &[PathBuf], formats: &[&'static Format], tools: &Tools, known: &dyn Fn(&Format) -> Option<Answer>) -> Vec<Offer> {
+fn offers(files: &[PathBuf], formats: &[&'static Format], tools: &Tools, side: Option<u32>, known: &dyn Fn(&Format) -> Option<Answer>) -> Vec<Offer> {
     let kind = files.first().and_then(|f| convert::kind_of(f)).filter(|k| files.iter().all(|f| convert::kind_of(f) == Some(*k)));
-    let own = kind.map(|k| convert::offers(k, files, tools)).unwrap_or_default();
+    let own = kind.map(|k| convert::offers(k, files, tools, side)).unwrap_or_default();
     let answers: Vec<Option<Answer>> = formats.iter().map(|f| known(f)).collect();
     let through_filee = |to: &'static Format| -> Option<Vec<&'static Pack>> {
         let mut all: Vec<&'static Pack> = Vec::new();
@@ -113,6 +128,7 @@ fn offers(files: &[PathBuf], formats: &[&'static Format], tools: &Tools, known: 
         }
         Some(all)
     };
+    let sizes = |f: &'static Format| own.iter().filter(|to| matches!(to, To::Mp4At(_))).map(|to| Offer { label: to.label(), ..offer(What::Own(*to), f, true, Vec::new()) }).collect::<Vec<_>>();
     let already = |to: &Format| formats.iter().all(|f| *f == to);
     let mut wanted: Vec<&'static Format> = Vec::new();
     for id in formats.iter().flat_map(|f| f.wanted()) {
@@ -133,18 +149,32 @@ fn offers(files: &[PathBuf], formats: &[&'static Format], tools: &Tools, known: 
         } else if let Some(packs) = through_filee(to) {
             out.push(offer(What::Filee(How::To(to)), to, is_wanted, packs));
         }
-        if to.id == "mp4" && own.contains(&To::Mp4Small) {
-            out.push(Offer { label: To::Mp4Small.label(), ..offer(What::Own(To::Mp4Small), to, true, Vec::new()) });
+        if to.id == "mp4" {
+            out.extend(sizes(to));
         }
     }
     if let [one] = formats
         && one.id == "mp4"
-        && own.contains(&To::Mp4Small)
     {
-        out.insert(0, Offer { label: To::Mp4Small.label(), ..offer(What::Own(To::Mp4Small), one, true, Vec::new()) });
+        out.splice(0..0, sizes(one));
     }
     join(files, formats, &mut out);
+    if !out.is_empty() {
+        out.extend(tasks::of(formats, files.len()).filter_map(|t| to_do(t, files, formats, tools)));
+    }
     out
+}
+
+fn to_do(t: &'static Task, files: &[PathBuf], formats: &[&'static Format], tools: &Tools) -> Option<Offer> {
+    let own = edit::can(t, files, tools);
+    if !own && !t.filees() {
+        return None;
+    }
+    let needs = t.needs.iter().map(|id| formats::pack(id)).collect::<Option<Vec<_>>>()?;
+    let packs = needs.into_iter().filter(|p| !own && !is_here(p)).collect();
+    let what = if own { What::Do(t) } else { What::Filee(How::Task(t)) };
+    let family = formats.first().map_or(Family::Others, |f| f.group.family());
+    Some(Offer { what, label: names::label(t), ending: None, family, wanted: t.main, packs, task: Some(t) })
 }
 
 fn join(files: &[PathBuf], formats: &[&'static Format], out: &mut Vec<Offer>) {
@@ -159,16 +189,17 @@ fn join(files: &[PathBuf], formats: &[&'static Format], out: &mut Vec<Offer>) {
     out.insert(to_pdf.map_or(0, |i| i + 1), one);
 }
 
-fn size_text(bytes: u64) -> String {
+pub fn size_text(bytes: u64) -> String {
     let b = bytes as f64;
     let (v, unit) = match bytes {
-        0..1_000 => return format!("{bytes} bayt"),
+        0..1_000 => return if crate::dil::turkish() { format!("{bytes} bayt") } else { format!("{bytes} bytes") },
         1_000..1_000_000 => (b / 1e3, "KB"),
         1_000_000..1_000_000_000 => (b / 1e6, "MB"),
         _ => (b / 1e9, "GB"),
     };
     let t = if v >= 100.0 || unit == "KB" { format!("{v:.0}") } else { format!("{v:.1}") };
-    format!("{} {unit}", t.trim_end_matches(".0").replace('.', ","))
+    let t = t.trim_end_matches(".0");
+    if crate::dil::turkish() { format!("{} {unit}", t.replace('.', ",")) } else { format!("{t} {unit}") }
 }
 
 fn name(p: &Path) -> String {
@@ -220,17 +251,20 @@ pub fn answer(files: &[PathBuf]) -> Value {
         json!({
             "ad": o.label, "uzanti": o.ending, "hedef": o.what.key(), "onde": o.wanted, "grup": o.family.name(),
             "gerek": o.packs.iter().map(|p| pack_json(p)).collect::<Vec<_>>(),
+            "is": o.task.is_some(), "simge": o.task.map_or("", names::icon), "alt": o.task.and_then(names::note).unwrap_or_default(),
         })
     };
-    let usual = lot.offers.iter().filter(|o| o.wanted);
-    let rest = Family::ALL.iter().flat_map(|f| lot.offers.iter().filter(move |o| !o.wanted && o.family == *f));
+    let formats = || lot.offers.iter().filter(|o| o.task.is_none());
+    let usual = formats().filter(|o| o.wanted);
+    let rest = Family::ALL.iter().flat_map(|f| formats().filter(move |o| !o.wanted && o.family == *f));
+    let tasks = lot.offers.iter().filter(|o| o.task.is_some());
     json!({
         "dosyalar": lot.files.iter().map(|p| p.to_string_lossy()).collect::<Vec<_>>(),
         "ad": called(&lot.files),
         "bicim": kinds(&lot.formats),
         "boyut": if bytes > 0 { size_text(bytes) } else { String::new() },
         "simge": lot.formats.first().map_or("notlar", |f| if f.id == formats::FOLDER { "dosyalar" } else { f.group.family().icon() }),
-        "secenekler": usual.chain(rest).map(one).collect::<Vec<_>>(),
+        "secenekler": usual.chain(rest).chain(tasks).map(one).collect::<Vec<_>>(),
         "indirme": if through_filee && !engine::ready() { engine::MB } else { 0 },
         "soruluyor": run::is_asked(&lot.formats),
         "kurulu": formats::here().split('+').filter(|h| !h.is_empty()).collect::<Vec<_>>(),
@@ -239,6 +273,7 @@ pub fn answer(files: &[PathBuf]) -> Value {
 
 fn step_of(o: Option<&Offer>) -> String {
     match o {
+        Some(o) if o.task.is_some() => o.label.into(),
         Some(o) if o.label == t!("Klasöre çıkar") => t!("Arşiv klasöre çıkarılıyor").into(),
         Some(Offer { label, ending: Some(e), .. }) => t!("Dönüştürülüyor: {}", format!("{label} ({})", e.to_uppercase())),
         Some(o) => t!("Dönüştürülüyor: {}", o.label),
@@ -247,7 +282,8 @@ fn step_of(o: Option<&Offer>) -> String {
 }
 
 pub fn make(files: &[PathBuf], what: What, also: &[&'static Pack], progress: &Progress) -> Result<Vec<String>, String> {
-    let lot = Lot::of(files, &convert::tools()).ok_or(t!("Bu dosyalar dönüştürülemiyor."))?;
+    let tools = convert::tools();
+    let lot = Lot::of(files, &tools).ok_or(t!("Bu dosyalar dönüştürülemiyor."))?;
     let offer = lot.offers.iter().find(|o| o.what == what);
     let step = step_of(offer);
     let mut packs = offer.map(|o| o.packs.clone()).unwrap_or_default();
@@ -267,6 +303,11 @@ pub fn make(files: &[PathBuf], what: What, also: &[&'static Pack], progress: &Pr
                 progress.say(&step);
             }
             job::make(&engine::program(), &lot.files, how, progress).map_err(|e| if progress.stopped() { e } else { failed })
+        }
+        What::Do(t) if t.id == tasks::EDIT => Err(t!("Bu dönüştürme yapılamıyor.").into()),
+        What::Do(t) => {
+            progress.say(&step);
+            edit::make(&tools, &lot.files, t, progress)
         }
         What::Filee(how) => {
             job::prepare(&packs, progress)?;
@@ -290,7 +331,12 @@ mod tests {
 
     fn list(files: &[&str], tools: &Tools, known: &dyn Fn(&Format) -> Option<Answer>) -> Vec<Offer> {
         let files = p(files);
-        offers(&files, &formats_of(&files), tools, known)
+        offers(&files, &formats_of(&files), tools, None, known).into_iter().filter(|o| o.task.is_none()).collect()
+    }
+
+    fn tasks_of(files: &[&str], tools: &Tools) -> Vec<Offer> {
+        let files = p(files);
+        offers(&files, &formats_of(&files), tools, None, &|_| None).into_iter().filter(|o| o.task.is_some()).collect()
     }
 
     fn labels(o: &[Offer]) -> Vec<&str> {
@@ -327,13 +373,13 @@ mod tests {
     #[test]
     fn films_go_through_ffmpeg_here_and_filee_does_the_rest() {
         let o = list(&["/a/x.mkv"], &all(), &|_| None);
-        assert_eq!(labels(&o), ["MP4", "MP4 (720p)", "MOV", "WEBM", "AVI", "GIF", "MP3", "M4A", "WAV"]);
-        assert_eq!((o[0].what, o[2].packs.len()), (What::Own(To::Mp4), 0));
+        assert_eq!(labels(&o), ["MP4", "MP4 (1080p)", "MP4 (720p)", "MOV", "WEBM", "AVI", "GIF", "MP3", "M4A", "WAV"]);
+        assert_eq!((o[0].what, o[3].packs.len()), (What::Own(To::Mp4), 0));
         let bare = Tools::default();
         let o = list(&["/a/x.mkv"], &bare, &|_| None);
         assert!(o.iter().all(|o| o.packs[0].id == "ffmpeg"), "without FFmpeg Filee fetches one");
         let o = list(&["/a/x.mp4"], &all(), &|_| None);
-        assert_eq!(labels(&o)[..2], ["MP4 (720p)", "MKV"]);
+        assert_eq!(labels(&o)[..3], ["MP4 (1080p)", "MP4 (720p)", "MKV"]);
     }
 
     #[test]
@@ -357,13 +403,33 @@ mod tests {
     }
 
     #[test]
+    fn what_else_can_be_done_comes_after_the_formats() {
+        let own = |o: &[Offer]| o.iter().filter(|o| matches!(o.what, What::Do(_))).map(|o| o.task.unwrap().id).collect::<Vec<_>>();
+        let o = tasks_of(&["/a/x.jpg"], &all());
+        assert_eq!(labels(&o)[..5], ["Küçült", "Yarı boy", "Sola döndür", "Sağa döndür", "Konum bilgisini sil"]);
+        assert_eq!(own(&o), ["compress-image", "half-size", "rotate-left", "rotate-right", "clean-picture", "grayscale", "flip-horizontal", "double-size"]);
+        assert!(o.iter().all(|o| o.wanted == o.task.unwrap().main && o.packs.is_empty()));
+        assert!(own(&tasks_of(&["/a/x.heic"], &all())).is_empty());
+        let films = tasks_of(&["/a/x.mp4", "/a/y.mkv"], &all());
+        assert_eq!(own(&films), ["for-whatsapp", "for-youtube", "for-discord", "for-mail", "no-sound"]);
+        assert_eq!(own(&tasks_of(&["/a/x.mp4"], &all()))[0], "edit-video", "one at a time");
+        let join = films.iter().find(|o| o.label == "Tek dosyada birleştir").unwrap();
+        assert_eq!(join.what, What::Filee(How::Task(join.task.unwrap())));
+        assert!(!tasks_of(&["/a/x.mp4"], &Tools::default()).iter().any(|o| o.task.unwrap().id == "for-discord"), "it takes ffmpeg");
+        assert!(tasks_of(&["/a/x.ttf", "/a/y.mp3"], &all()).is_empty());
+        assert_eq!(labels(&tasks_of(&["/a/x.docx", "/a/y.xlsx"], &all())), ["Hepsi tek ZIP"]);
+    }
+
+    #[test]
     fn what_the_island_asks_for_is_known_by_its_key() {
         let webp = What::Filee(How::To(formats::by_id("webp").unwrap()));
-        for w in [What::Own(To::Mp4Small), webp, What::Filee(How::Recipe(MERGE))] {
+        let task = |id| tasks::by_id(id).unwrap();
+        for w in [What::Own(To::Mp4At(1440)), webp, What::Filee(How::Recipe(MERGE)), What::Do(task("for-discord")), What::Filee(How::Task(task("pdf-split")))] {
             assert_eq!(What::from_key(&w.key()), Some(w));
         }
         assert_eq!(What::from_key("filee:merge-pdf"), Some(What::Filee(How::Recipe("merge-pdf"))));
         assert_eq!((What::from_key("filee:yok"), What::from_key("exe"), What::from_key("filee:")), (None, None, None));
+        assert_eq!((What::from_key("filee:for-discord"), What::from_key("kendi:yok")), (None, None), "Filee has no such recipe");
     }
 
     #[test]

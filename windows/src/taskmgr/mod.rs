@@ -1,5 +1,9 @@
+pub mod apps;
 pub mod calc;
 pub mod endtask;
+pub mod look;
 pub mod panel;
+pub mod past;
 pub mod sampler;
 pub(crate) mod sys;
+pub mod window;

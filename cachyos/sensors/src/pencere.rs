@@ -98,11 +98,11 @@ fn runner() -> Option<PathBuf> {
     jobs::which("qml6").or_else(|| known.iter().map(PathBuf::from).find(|p| p.is_file()))
 }
 
-pub fn run(file: &str, port: &str, guide: bool) -> String {
+pub fn run(file: &str, port: &str, about: Option<&str>) -> String {
     use std::os::unix::process::CommandExt;
     let Some(qml) = runner() else { return t!("qml6 bulunamadı (qt6-declarative paketi)").into() };
     let mut cmd = Command::new(qml);
-    cmd.env("QT_QUICK_CONTROLS_STYLE", "org.kde.desktop").args(["-a", "widget", file, "--"]).args(guide.then_some("rehber")).arg(port);
+    cmd.env("QT_QUICK_CONTROLS_STYLE", "org.kde.desktop").args(["-a", "widget", file, "--"]).args(about).arg(port);
     cmd.env("QT_WAYLAND_DISABLED_INTERFACES", "xdg_toplevel_icon_manager_v1");
     cmd.exec().to_string()
 }

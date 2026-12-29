@@ -1,5 +1,43 @@
 # Sürümler · Releases
 
+## 0.0.3
+
+**TR**
+- Görev Yöneticisi kendi penceresinde: uygulamalar, işlemci, bellek, ekran kartı ve disk yükü, son bir dakika, öncelik ve verimlilik modu (Windows).
+- Görev Yöneticisi'nde Geçmiş: kurulduğu günden beri en çok hangi uygulama yordu, istediğin ana dönünce o anda ne çalışıyordu (Windows).
+- Adadaki Görev Yöneticisi'nde her uygulamanın ekran kartı yükü ve kartlarda son bir dakikanın eğrisi (Windows).
+- Yeni sürüm hazır olunca ada haber verir: tıklarsan hemen, tıklamazsan 6 dakika boşta kalınca kurulur (Windows).
+- Adaya bırakılan dosya yalnız çevrilmez: küçülür, birleşir, döner, konum bilgisi silinir, Discord'a sığar, sayfalarına ayrılır.
+- Video düzenleyici: kırp, baştan sondan kes, döndür, aynala, sesini kaldır. Yalnız kesilen video, 4K da olsa, hiç bozulmaz.
+- Videolar 4K, 1440p, 1080p ya da 720p yapılır; WhatsApp, YouTube, Discord ve e-posta için tek tıkla, sığdığı kadar net hazırlanır.
+- Bakım'da Disk alanı: bütün disklerdeki dosyalar büyükten küçüğe, klasörlerin haritası, gereksizi çöp kutusuna göndermek.
+- Müzik sekmesinden Apple Music açılır; kurulu değilse Microsoft Mağazası'ndaki sayfası gelir (Windows).
+- Müzik sekmesinde çalanın kendi ses sürgüsü (CachyOS).
+- Düzeltildi: Ekran kilitliyken ya da tam ekran bir pencere açık unutulunca güncelleme kendiliğinden kurulmayabiliyordu (Windows).
+- Düzeltildi: Müzik sekmesindeki ses sürgüsü bazı uygulamalarda çalanın değil bütün bilgisayarın sesini kısıyordu (Windows).
+- Düzeltildi: Bakım, öbür disklerdeki çöp kutusunu boş sanıyordu (CachyOS).
+- Düzeltildi: Türkçe kılavuzdaki Bakım resimleri İngilizceydi.
+- Düzeltildi: Apple Music çalarken şarkı ileri geri sarılamıyordu (Windows).
+- Düzeltildi: Dock'ta saatin yanındaki bir uygulamanın simgesi bazen boş kalıyordu; yeri tıklanıyor ama resmi görünmüyordu (Windows).
+
+**EN**
+- The Task Manager in its own window: apps, processor, memory, graphics card and disk load, the last minute, priority and efficiency mode (Windows).
+- History in the Task Manager: which apps have worked the PC most since the first day, and who was busy at any moment you go back to (Windows).
+- The island's Task Manager shows each app's graphics card load, and the last minute as curves (Windows).
+- When a new version is ready the island says so: click and it goes in at once, or it goes in after 6 minutes away (Windows).
+- A file dropped on the island isn't only converted: it is made smaller, joined, turned, cleared of its location, fitted for Discord or split into pages.
+- A video editor: crop, trim, rotate, mirror, remove the sound. A video that is only trimmed loses nothing, in 4K either.
+- Videos become 4K, 1440p, 1080p or 720p; one click makes them for WhatsApp, YouTube, Discord or e-mail, as sharp as fits.
+- Disk space in Maintenance: the files of all disks from large to small, a map of the folders, and the bin for what you don't need.
+- Apple Music opens from the Music tab; when it isn't installed, its Microsoft Store page does (Windows).
+- What plays has a volume slider of its own in the Music tab (CachyOS).
+- Fixed: With the screen locked, or a fullscreen window left open, an update could fail to go in by itself (Windows).
+- Fixed: With some apps the Music tab's volume slider changed the whole PC's volume, not that of what plays (Windows).
+- Fixed: Maintenance took the bin on the other disks for empty (CachyOS).
+- Fixed: The Turkish guide showed the maintenance pages in English.
+- Fixed: A song in Apple Music couldn't be moved forward or back (Windows).
+- Fixed: The icon of an app by the dock's clock sometimes stayed empty: it could be clicked, but its picture was missing (Windows).
+
 ## 0.0.2
 
 **TR**

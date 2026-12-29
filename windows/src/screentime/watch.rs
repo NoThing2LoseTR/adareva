@@ -7,9 +7,11 @@ use std::time::{Duration, Instant};
 
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
 use windows::Win32::System::Power::{CallNtPowerInformation, ES_DISPLAY_REQUIRED, SystemExecutionState};
+use windows::Win32::System::RemoteDesktop::{WTS_CURRENT_SESSION, WTSFreeMemory, WTSINFOEX_LEVEL1_W, WTSINFOEXW, WTSQuerySessionInformationW, WTSSessionInfoEx};
 use windows::Win32::System::SystemInformation::{GetTickCount, GetTickCount64};
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO};
 use windows::Win32::UI::WindowsAndMessaging::{GA_ROOTOWNER, GetAncestor, GetForegroundWindow, GetWindowThreadProcessId};
+use windows::core::PWSTR;
 
 use super::{App, Icon, Log, News, RECENT, too_old};
 use crate::calendar::dates::Day;
@@ -338,7 +340,31 @@ pub fn idle_ms() -> u32 {
     if unsafe { GetLastInputInfo(&mut i) }.as_bool() { unsafe { GetTickCount() }.wrapping_sub(i.dwTime) } else { 0 }
 }
 
-fn playing() -> bool {
+pub fn screen_locked() -> bool {
+    session().is_some_and(|s| s.SessionFlags == LOCKED)
+}
+
+pub fn signed_in() -> Option<i64> {
+    const TO_1970: i64 = 11_644_473_600;
+    session().filter(|s| s.LogonTime > 0).map(|s| s.LogonTime / 10_000_000 - TO_1970)
+}
+
+fn session() -> Option<WTSINFOEX_LEVEL1_W> {
+    let (mut said, mut long) = (PWSTR::null(), 0u32);
+    unsafe {
+        if WTSQuerySessionInformationW(None, WTS_CURRENT_SESSION, WTSSessionInfoEx, &mut said, &mut long).is_err() || said.is_null() {
+            return None;
+        }
+        let whole = long as usize >= size_of::<WTSINFOEXW>();
+        let info = whole.then(|| said.0.cast::<WTSINFOEXW>().read_unaligned());
+        WTSFreeMemory(said.0.cast());
+        info.filter(|i| i.Level == 1).map(|i| i.Data.WTSInfoExLevel1)
+    }
+}
+
+const LOCKED: i32 = 0;
+
+pub fn playing() -> bool {
     let mut state = 0u32;
     let out = Some((&mut state as *mut u32).cast());
     let read = unsafe { CallNtPowerInformation(SystemExecutionState, None, 0, out, size_of::<u32>() as u32) };

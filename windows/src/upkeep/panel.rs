@@ -1,5 +1,6 @@
 use std::time::{Duration, Instant};
 
+use super::disk::{self, kind::Kind};
 use super::facts::{self, Facts};
 use super::history::{self, Last, Past};
 use super::run::{self, Run, Stage};
@@ -17,6 +18,9 @@ use crate::ui::line_icon::LineIcon;
 use crate::ui::painter::{Align, Painter, TextStyle};
 use crate::ui::tabs::TabNews;
 
+const DISK: &str = k!("Windows' disk");
+const BAR_H: f32 = 5.0;
+const BAR_ROOM: f32 = 11.0;
 const LAST: &str = k!("Last maintenance");
 const GLYPH: char = '\u{E90F}';
 const GLYPH_DONE: char = '\u{E73E}';
@@ -32,6 +36,7 @@ pub enum UpkeepAction {
     Preset(Preset),
     Stop,
     Past,
+    Disk,
     Seen,
 }
 
@@ -41,6 +46,7 @@ pub struct UpkeepPanel {
     last: Last,
     remind: bool,
     facts: Facts,
+    filled: Vec<(Kind, u64)>,
     run: Run,
     open: bool,
     popups: Vec<PopupKind>,
@@ -122,7 +128,7 @@ impl UpkeepPanel {
             rows.push((LAST, words, mind));
         }
         if let Some((free, all)) = f.drive {
-            rows.push((k!("Windows' disk"), trf("{} free", &[&size(free)]), free < all / 10));
+            rows.push((DISK, trf("{} free", &[&size(free)]), free < all / 10));
         }
         rows.push((k!("Temporary files"), f.temp.map_or("…".into(), size), f.temp.is_some_and(|b| b > 5 << 30)));
         if f.reboot_pending {
@@ -138,6 +144,7 @@ impl UpkeepPanel {
             None => (k!("Monthly maintenance"), tr("It is time").into(), true),
         });
         let mut y = inner.y + kit::CAPTION_H + 6.0;
+        let mut left = rows.len();
         for (name, words, mind) in rows {
             let row = RectF { y, h: LINE_H, ..inner };
             if row.y + row.h > bottom.y {
@@ -148,12 +155,46 @@ impl UpkeepPanel {
             p.text(tr(name), row, &st);
             let right = TextStyle { size: 12.5, weight: 500, color: if mind { MIND } else { theme.text }, align: Align::Right, ..TextStyle::default() };
             p.text(&words, RectF { x: row.x + nw, w: row.w - nw, ..row }, &right);
-            if name == LAST {
-                let lit = RectF { x: row.x - 6.0, w: row.w + 12.0, ..row };
-                p.light_as(lit, kit::ROW_R);
-                hits.push(HitRegion { rect: lit, action: Action::Upkeep(UpkeepAction::Past), drag: false });
+            let bar = name == DISK && y + LINE_H * left as f32 + BAR_ROOM <= bottom.y;
+            if bar && let Some((free, all)) = f.drive {
+                self.draw_disk(p, RectF { y: y + LINE_H + 1.0, h: BAR_H, ..inner }, free, all);
             }
-            y += LINE_H;
+            let tall = if bar { LINE_H + BAR_ROOM } else { LINE_H };
+            left -= 1;
+            if let Some(a) = [(LAST, UpkeepAction::Past), (DISK, UpkeepAction::Disk)].into_iter().find(|(n, _)| *n == name).map(|(_, a)| a) {
+                let lit = RectF { x: row.x - 6.0, w: row.w + 12.0, h: tall, ..row };
+                p.light_as(lit, kit::ROW_R);
+                hits.push(HitRegion { rect: lit, action: Action::Upkeep(a), drag: false });
+            }
+            y += tall;
+        }
+    }
+
+    fn draw_disk(&self, p: &mut Painter, r: RectF, free: u64, all: u64) {
+        let used = all.saturating_sub(free);
+        p.round_rect(r, BAR_H / 2.0, fade(p.theme.text, 0x1E));
+        let w = r.w * used as f32 / all.max(1) as f32;
+        let known: u64 = self.filled.iter().map(|(_, size)| size).sum();
+        if known == 0 {
+            p.round_rect(RectF { w: w.max(BAR_H), ..r }, BAR_H / 2.0, p.theme.accent);
+            return;
+        }
+        let mut colours: Vec<([u8; 3], u64)> = Vec::new();
+        for (k, size) in &self.filled {
+            let c = k.colour();
+            match colours.iter_mut().find(|(o, _)| *o == c) {
+                Some((_, sum)) => *sum += size,
+                None => colours.push((c, *size)),
+            }
+        }
+        let mut x = r.x;
+        for (c, size) in colours {
+            let part = w * size as f32 / known as f32;
+            if part >= 2.0 {
+                let [r_, g, b] = c.map(|c| c + ((255 - c) as f32 * 0.28) as u8);
+                p.round_rect(RectF { x, w: part - 1.0, ..r }, 1.5, Rgba(r_, g, b, 0xFF));
+            }
+            x += part;
         }
     }
 
@@ -216,6 +257,7 @@ impl UpkeepPanel {
     fn act(&mut self, a: UpkeepAction, ctx: &mut Ctx) {
         match a {
             UpkeepAction::Window => window::open(ctx.dev, None, ctx.cfg, ctx.tx),
+            UpkeepAction::Disk => window::open_disk(ctx.dev, ctx.cfg, ctx.tx),
             UpkeepAction::Preset(c) => window::open(ctx.dev, Some(c), ctx.cfg, ctx.tx),
             UpkeepAction::Past => {
                 let Some(p) = &self.past else { return };
@@ -250,6 +292,7 @@ impl Panel for UpkeepPanel {
         self.remind = ctx.cfg.upkeep.remind;
         self.hear();
         self.read_past();
+        self.filled = disk::kept();
         facts::look(false, ctx.tx);
     }
 
@@ -282,7 +325,7 @@ impl Panel for UpkeepPanel {
         let was = self.run.active();
         self.hear();
         match news {
-            News::Facts => {}
+            News::Facts | News::Disk => {}
             News::Run if self.open && self.read.is_none_or(|t| t.elapsed() > Duration::from_secs(5)) => self.read_past(),
             News::Run => {}
             News::Due => {
@@ -388,6 +431,10 @@ mod tests {
         for p in Preset::ALL {
             assert!(hits.contains(&Action::Upkeep(UpkeepAction::Preset(p))), "{} fits", p.name());
         }
+        assert!(hits.contains(&Action::Upkeep(UpkeepAction::Disk)));
+        let mut p = panel();
+        p.filled = vec![(Kind::Game, 136 << 30), (Kind::System, 63 << 30), (Kind::Video, 46 << 30), (Kind::Program, 21 << 30), (Kind::Data, 20 << 30), (Kind::Download, 14 << 30)];
+        assert_eq!(drawn("tab-upkeep-disk", p).len(), hits.len());
         assert!(hits.contains(&Action::Upkeep(UpkeepAction::Window)) && hits.contains(&Action::Upkeep(UpkeepAction::Past)));
         drawn("tab-upkeep-first", UpkeepPanel { past: None, last: Last::default(), facts: Facts { reboot_pending: false, scan: Some(None), ..panel().facts }, ..panel() });
         let hits = drawn("tab-upkeep-running", UpkeepPanel { run: running(Stage::Running), ..panel() });

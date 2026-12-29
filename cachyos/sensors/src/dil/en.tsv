@@ -440,8 +440,7 @@ Güncelleme bir soru soruyorsa burada cevaplanır	If the update asks something, 
 CachyOS'un kendi araçları: sürücüler, çekirdekler, düzeltmeler	CachyOS' own tools: drivers, kernels, fixes
 Geri dönüş noktaları	Snapshots
 Btrfs Assistant: anlık görüntüler, geri dönme	Btrfs Assistant: snapshots, going back to one
-Diski ne dolduruyor	What fills the disk
-Filelight: klasörlerin büyüklüğü halka halka	Filelight: the size of the folders, ring by ring
+Klasörlerin büyüklüğü, halka halka	The size of the folders, ring by ring
 Sistem İzleyicisi	System Monitor
 İşlemci, bellek, disk ve ağ, canlı	Processor, memory, disk and network, live
 Başlangıç uygulamaları	Startup apps
@@ -841,3 +840,95 @@ Ekran kartı çok ısındı: {} °C	The graphics card is very hot: {} °C
 Bir dakikadır kırmızı sınırın ({} °C) üstünde.	It has been over its red limit ({} °C) for a minute.
 Kullandığı	What it takes
 Kullanım kılavuzu	User guide
+Bu video {} MB'a sığmayacak kadar uzun	That film is too long to fit into {} MB
+Bu video zaten {} MB'tan küçük	That film is smaller than {} MB as it is
+Daha fazla küçülmüyor	It doesn't get any smaller
+Bu dosya okunamadı	This file couldn't be read
+Önce {}, şimdi {}	{} before, {} now
+Bu videoda siyah şerit yok	There are no black bars in it
+Bu resimde boş kenar yok	There is nothing see-through in it
+Küçült	Make smaller
+Yarı boy	Half the size
+İki katına büyüt	Twice the size
+Tek dosyada birleştir	Join into one
+Sola döndür	Turn left
+Sağa döndür	Turn right
+Konum bilgisini sil	Remove location info
+Bilgilerini sil	Remove its details
+Arka planı sil	Remove the background
+Boş kenarları kırp	Trim empty edges
+Siyah beyaz	Black and white
+Aynala	Mirror
+Video yap	Make a video of them
+Sayfalara böl	A file for each page
+Taranmış sayfayı temizle	Clean up a scan
+Yazısını aranabilir yap	Make its text searchable
+Bir yaprağa iki sayfa	Two pages a sheet
+Tek uzun resim	One long picture
+Discord için	For Discord
+E-posta için	For e-mail
+Sessiz	Without sound
+Dik kırp (9:16)	Crop upright (9:16)
+Siyah şeritleri at	Cut off black bars
+iPhone zil sesi	iPhone ringtone
+Hepsi tek ZIP	All in one ZIP
+küçük	smaller
+yarı boy	half size
+iki kat	twice the size
+birleşik	joined
+döndürülmüş	turned
+temiz	clean
+arka plansız	no background
+kırpılmış	trimmed
+siyah beyaz	black and white
+aynalı	mirrored
+sayfalar	pages
+aranabilir	searchable
+ikili	two a sheet
+uzun	long
+sessiz	no sound
+hepsi	all
+Bu klasörde	In this folder
+Geri kalan daha küçük dosyalar, hepsi: {}	All the smaller files together: {}
+İçine bakılamayan yerler: {}	What couldn't be looked into: {}
+Diskler taranıyor: {} · {} dosya	Looking through the disks: {} · {} files
+{}: {} boş	{}: {} free
+Tarama: {}	Scanned: {}
+İçine bakmak için bir klasöre bas.	Press a folder to look into it.
+Neler yapılabileceğini görmek için bir dosyaya bas.	Press a file to see what can be done with it.
+Diskin tamamı. İçine bakmak için bir klasöre bas.	A whole disk. Press a folder to look into it.
+Bakım'da burayı doğru biçimde temizleyen bir iş var.	Maintenance has a job that clears this place the right way.
+Sistem kullanıyor, bu yüzden buradan silinmez.	The system uses it, so it isn't deleted from here.
+Bir programın dosyası, program kaldırılınca gider.	It belongs to a program and goes when that is uninstalled.
+İçinde oyun var: silersen o oyunlar çalışmaz.	There are games in it, which won't work without it.
+Bir oyuna ait: silersen o oyun çalışmaz.	It belongs to a game, which won't work without it.
+Bir programa ait: silersen o program çalışmayabilir.	It belongs to a program, which may stop working without it.
+Bir programın verisi: silersen ayarları ve kaydettikleri gidebilir.	A program's data: its settings and what it saved may go with it.
+Klasörün kendisi kalmalı; içindekiler silinebilir.	The folder itself has to stay; what is in it can be deleted.
+Tarama bitince silinebilir.	It can be deleted once the scan is done.
+İçinde sisteme ait bir şey var, bu yüzden bütün olarak silinmez.	Something in it belongs to the system, so it isn't deleted as a whole.
+Önbellek: gerekince program yeniden yapar.	A cache: the program makes it anew when it needs it.
+Buluttaki bir klasörde: buradan silersen öbür cihazlarından da silinir.	It is in a cloud folder: deleted here, it is gone on your other devices too.
+Silersen çöp kutusuna gider, oradan geri alabilirsin.	When you delete it, it goes into the trash; you can take it back from there.
+Bu buradan silinemez	This can't be deleted from here
+Küçük dosyalar	Smaller files
+Bütün diskler	All disks
+Bu diskte çöp kutusu açılamadı: {}	This disk's trash couldn't be opened: {}
+Bu diskteki çöp kutusu kullanılamıyor	This disk's trash can't be used
+{} yıl önce	{} year ago¦{} years ago
+Disk alanı	Disk space
+Çöp kutusuna giden: {}. Çöp kutusu boşalınca yer açılır.	Sent to the trash: {}. Emptying it frees the room.
+Artık yerinde değil; listeden de çıktı.	It isn't there any more; it has left the list too.
+Bu video zaten böyle	This video is already like that
+Bu video YouTube'a olduğu gibi yüklenebilir	This video can go to YouTube just as it is
+Video hazırlanıyor	Making the video
+Video hazır	Your video is ready
+Videoyu düzenle	Edit video
+WhatsApp için	For WhatsApp
+YouTube için	For YouTube
+kırp, kes, döndür	crop, trim, rotate
+en iyi kalite	best quality
+e-posta	email
+kesilmiş	trimmed
+düzenlenmiş	edited
+Resim bulunamadı	No picture found

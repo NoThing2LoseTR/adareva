@@ -18,8 +18,8 @@ use crate::log;
 use crate::net::Net;
 
 pub const VERSION: &str = super::table::FROM;
-const SHA256: &str = "54eeaeca7fba17de06acb259e7977e60d15954c42acb74f80282589baac6ca0c";
-const SIZE: u64 = 179_648_491;
+const SHA256: &str = "e065718e82a939eb547234567bcb9ded4016a3e9204d7c801c553403f8d625f4";
+const SIZE: u64 = 180_255_687;
 pub const MB: u32 = 180;
 
 const PROGRAM: &str = "filee-cli.exe";
@@ -40,6 +40,18 @@ pub fn own_data() -> PathBuf {
 
 pub fn packs_in(dir: &Path) -> PathBuf {
     home_in(dir).join("data").join("engines")
+}
+
+pub fn pack_file(pack: &str, name: &str) -> Option<PathBuf> {
+    fn find(dir: &Path, name: &str, deep: u8) -> Option<PathBuf> {
+        let here = dir.join(name);
+        if here.is_file() {
+            return Some(here);
+        }
+        let inner = std::fs::read_dir(dir).ok().filter(|_| deep > 0)?;
+        inner.flatten().map(|e| e.path()).filter(|p| p.is_dir()).find_map(|p| find(&p, name, deep - 1))
+    }
+    find(&own_data().join("engines").join(pack), name, 4)
 }
 
 pub fn program() -> PathBuf {

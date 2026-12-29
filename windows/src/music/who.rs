@@ -36,7 +36,7 @@ pub fn is_number(id: &str) -> bool {
     id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-fn of_package(id: &str, exe: &str) -> bool {
+pub fn of_package(id: &str, exe: &str) -> bool {
     let Some((name, publisher)) = id.split_once('!').and_then(|(family, _)| family.rsplit_once('_')) else { return false };
     let (start, end) = (format!("{name}_").to_ascii_lowercase(), format!("__{publisher}").to_ascii_lowercase());
     exe.to_ascii_lowercase().split(['\\', '/']).any(|part| part.starts_with(&start) && part.ends_with(&end))
@@ -125,6 +125,11 @@ fn right_in(exe: &str, folder: &str) -> bool {
     exe.len() > folder.len() + 1 && exe.is_char_boundary(folder.len()) && same(&exe[..folder.len()], folder) && !exe[folder.len() + 1..].contains(['\\', '/'])
 }
 
+pub fn hints_at(id: &str, exe: &str) -> bool {
+    let s = stem(exe);
+    s.len() >= 4 && id.to_ascii_lowercase().split(|c: char| !c.is_ascii_alphanumeric()).any(|t| t.starts_with(&s))
+}
+
 fn pick(id: &str, all: &[(u32, String)], folder: Option<&str>) -> Option<String> {
     let ours = |exe: &str| match folder {
         Some(f) => right_in(exe, f),
@@ -138,7 +143,7 @@ fn pick(id: &str, all: &[(u32, String)], folder: Option<&str>) -> Option<String>
             None => count.push((exe, 1)),
         }
     }
-    count.into_iter().rev().max_by_key(|(_, n)| *n).map(|(e, _)| e.to_string())
+    count.into_iter().rev().max_by_key(|(e, n)| (id.contains('!') && hints_at(id, e), *n)).map(|(e, _)| e.to_string())
 }
 
 fn began(process: HANDLE) -> Option<u64> {
@@ -270,6 +275,7 @@ mod tests {
             r"C:\Program Files\Zen Browser\browser\helper.exe",
             r"C:\Users\You\AppData\Roaming\Spotify\Spotify.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files\WindowsApps\AppleInc.AppleMusicWin_1.5.7.0_x64__nzyj5cx40ttqa\AMPLibraryAgent.exe",
             r"C:\Program Files\WindowsApps\AppleInc.AppleMusicWin_1.5.7.0_x64__nzyj5cx40ttqa\AppleMusic.exe",
         ]);
         let found = |id: &str, folder: Option<&str>| pick(id, &all, folder).map(|e| file_name(&e).to_string());

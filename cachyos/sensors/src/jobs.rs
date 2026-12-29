@@ -40,6 +40,7 @@ struct Job {
     error: String,
     step: String,
     note: String,
+    sizes: String,
     missing: Vec<String>,
     stop: Arc<AtomicBool>,
 }
@@ -98,12 +99,21 @@ impl Progress {
         self.change(|j| j.note = note.to_string());
     }
 
+    pub fn sizes(&self, sizes: &str) {
+        self.change(|j| j.sizes = sizes.to_string());
+    }
+
     pub fn miss(&self, id: &str) {
         self.change(|j| {
             if !j.missing.iter().any(|m| m == id) {
                 j.missing.push(id.to_string());
             }
         });
+    }
+
+    #[cfg(test)]
+    pub fn halt(&self) {
+        self.stop.store(true, Ordering::SeqCst);
     }
 
     pub fn stopped(&self) -> bool {
@@ -115,7 +125,7 @@ pub fn start(work: impl FnOnce(&Progress) -> Result<Vec<String>, String> + Send 
     let id = NEXT.fetch_add(1, Ordering::SeqCst);
     let stop = Arc::new(AtomicBool::new(false));
     if let Ok(mut jobs) = JOBS.lock() {
-        jobs.push(Job { id, state: State::Running, part: 0.0, made: Vec::new(), error: String::new(), step: String::new(), note: String::new(), missing: Vec::new(), stop: stop.clone() });
+        jobs.push(Job { id, state: State::Running, part: 0.0, made: Vec::new(), error: String::new(), step: String::new(), note: String::new(), sizes: String::new(), missing: Vec::new(), stop: stop.clone() });
         let extra = jobs.len().saturating_sub(KEPT);
         let finished: Vec<u64> = jobs.iter().filter(|j| j.state != State::Running).map(|j| j.id).take(extra).collect();
         jobs.retain(|j| !finished.contains(&j.id));
@@ -147,7 +157,7 @@ pub fn status(id: u64) -> Option<Value> {
     let j = jobs.iter().find(|j| j.id == id)?;
     Some(json!({
         "no": j.id, "durum": j.state.word(), "ilerleme": (j.part * 1000.0).round() / 1000.0, "yapilan": j.made, "hata": j.error,
-        "adim": j.step, "not": j.note, "eksik": j.missing,
+        "adim": j.step, "not": j.note, "boylar": j.sizes, "eksik": j.missing,
     }))
 }
 
@@ -176,8 +186,17 @@ fn tail(text: &str) -> String {
     out
 }
 
-fn wait(mut child: Child, progress: &Progress, most: Duration, errors: std::thread::JoinHandle<String>, meanwhile: &mut dyn FnMut()) -> Result<(), String> {
+fn worked(pid: u32) -> Option<u64> {
+    let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    let mut rest = stat.rsplit_once(')')?.1.split_whitespace().skip(11);
+    Some(rest.next()?.parse::<u64>().ok()? + rest.next()?.parse::<u64>().ok()?)
+}
+
+const STUCK: Duration = Duration::from_secs(60);
+
+fn wait(mut child: Child, progress: &Progress, (most, stuck): (Duration, Option<Duration>), errors: std::thread::JoinHandle<String>, meanwhile: &mut dyn FnMut()) -> Result<(), String> {
     let started = Instant::now();
+    let mut last = (worked(child.id()), started);
     loop {
         match child.try_wait() {
             Ok(Some(status)) => {
@@ -190,6 +209,14 @@ fn wait(mut child: Child, progress: &Progress, most: Duration, errors: std::thre
                 return Err(if progress.stopped() { t!("Durduruldu").into() } else { t!("Çok uzun sürdü").into() });
             }
             Ok(None) => {
+                let now = worked(child.id());
+                if now != last.0 {
+                    last = (now, Instant::now());
+                } else if stuck.is_some_and(|s| last.1.elapsed() > s) {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    return Err("stuck".into());
+                }
                 meanwhile();
                 std::thread::sleep(Duration::from_millis(100));
             }
@@ -216,7 +243,7 @@ pub fn run_while(mut cmd: Command, progress: &Progress, most: Duration, meanwhil
         let _ = err.read_to_string(&mut s);
         s
     });
-    wait(child, progress, most, errors, meanwhile)?;
+    wait(child, progress, (most, None), errors, meanwhile)?;
     Ok(reader.join().unwrap_or_default())
 }
 
@@ -309,7 +336,7 @@ pub fn ffmpeg(args: &[&str], seconds: Option<f64>, progress: &Progress, (from, t
         let _ = err.read_to_string(&mut s);
         s
     });
-    wait(child, progress, Duration::from_secs(6 * 3600), errors, &mut || {})
+    wait(child, progress, (Duration::from_secs(6 * 3600), Some(STUCK)), errors, &mut || {})
 }
 
 pub fn free_name(dir: &Path, stem: &str, ending: &str) -> PathBuf {
@@ -323,6 +350,17 @@ pub fn free_name(dir: &Path, stem: &str, ending: &str) -> PathBuf {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn one_that_waits_for_ever_is_ended() {
+        let asleep = |secs: &str| Command::new("sleep").arg(secs).spawn().unwrap();
+        let none = || std::thread::spawn(String::new);
+        let begun = Instant::now();
+        let got = wait(asleep("30"), &Progress::unheard(), (Duration::from_secs(60), Some(Duration::from_secs(1))), none(), &mut || {});
+        assert_eq!((got, begun.elapsed() < Duration::from_secs(5)), (Err("stuck".into()), true));
+        assert_eq!(wait(asleep("2"), &Progress::unheard(), (Duration::from_secs(60), None), none(), &mut || {}), Ok(()));
+        assert!(worked(std::process::id()).is_some() && worked(u32::MAX).is_none());
+    }
 
     #[test]
     fn a_job_says_how_it_went() {

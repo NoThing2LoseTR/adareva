@@ -380,6 +380,21 @@ impl Painter<'_> {
         });
     }
 
+    pub fn turned_image(&mut self, bmp: &ID2D1Bitmap1, r: RectF, turns: u8, mirrored: bool) {
+        self.upright(r, |p, r| unsafe {
+            let (w, h) = if turns % 2 == 1 { (r.h, r.w) } else { (r.w, r.h) };
+            let (sin, cos) = [(0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0)][turns as usize % 4];
+            let turn = Matrix3x2 { m11: cos, m12: sin, m21: -sin, m22: cos, m31: 0.0, m32: 0.0 };
+            let there = Matrix3x2 { m11: if mirrored { -1.0 } else { 1.0 }, m12: 0.0, m21: 0.0, m22: 1.0, m31: r.x + r.w / 2.0, m32: r.y + r.h / 2.0 };
+            let mut was = Matrix3x2::default();
+            p.ctx.GetTransform(&mut was);
+            p.ctx.SetTransform(&(turn * there * was));
+            let own = RectF { x: -w / 2.0, y: -h / 2.0, w, h };
+            let _ = p.ctx.DrawBitmap(bmp, Some(&d2d_rect(own)), 1.0, D2D1_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC, None, None);
+            p.ctx.SetTransform(&was);
+        });
+    }
+
     pub fn image(&mut self, bmp: &ID2D1Bitmap1, r: RectF, radius: f32) {
         self.upright(r, |p, r| unsafe {
             let size = bmp.GetSize();
@@ -474,8 +489,6 @@ impl Painter<'_> {
             }
         }
         self.stroke(&pts, 1.6, c);
-        let end = pts[last];
-        self.circle(end.x, end.y, 2.4, c);
     }
 
     pub fn fading_stroke(&mut self, pts: &[Vector2], width: f32, c: Rgba, from: Vector2, to: Vector2) {

@@ -326,7 +326,8 @@ pub fn ago(at: i64, now: i64) -> String {
     match days(at, now) {
         0 | 1 => ago_short(at, now),
         d @ ..60 => trf("{} days ago", &[&d]),
-        d => trf("{} months ago", &[&(d / 30)]),
+        d @ ..730 => trf("{} months ago", &[&(d / 30)]),
+        d => trf("{} years ago", &[&(d / 365)]),
     }
 }
 

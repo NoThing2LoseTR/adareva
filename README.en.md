@@ -3,9 +3,9 @@
 <p align="center"><a href="https://github.com/NoThing2LoseTR/adareva"><img src="resimler/dil-tr.svg" alt="Türkçe oku" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
@@ -19,11 +19,11 @@ It is one light program written in Rust, for **Windows 11** and for **CachyOS** 
 <p align="center"><img src="resimler/video-en.webp" alt="Scenes from the video" width="100%"></p>
 
 <details>
-<summary><b>Watch the whole video, with sound</b> (1 minute 20 seconds)</summary>
+<summary><b>Watch the whole video, with sound</b> (1 minute 38 seconds)</summary>
 
-https://github.com/user-attachments/assets/7186b596-0646-4ef9-91b1-1bc6058adc2b
+https://github.com/user-attachments/assets/6220e331-e13c-433e-8878-ac67e93e8381
 
-<p align="center">It starts muted; the speaker on the player turns the sound on. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Promo.mp4">Download it in full size (40 MB)</a></p>
+<p align="center">It starts muted; the speaker on the player turns the sound on. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Promo.mp4">Download it in full size (48 MB)</a></p>
 
 </details>
 
@@ -31,23 +31,26 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 
 <p align="center"><img src="resimler/ada-en.jpg" alt="Tabs of the island: music, search with AI assistants, quick controls, files, task manager and notes" width="100%"></p>
 
+<p align="center"><img src="resimler/pencere-en.jpg" alt="Four windows: task manager, its history since day one, the video editor and disk space" width="100%"></p>
+
 ## What is in it
 
 | | |
 | --- | --- |
 | **Music** | The playing song with a line that moves to its sound, in seven drawings. Synced lyrics if you turn them on. |
 | **Search and AI** | Apps, files, settings and sums in one field; ChatGPT, Claude, Gemini and others one click above it. |
-| **Files** | Drop a file on the island: it shows what it can become, about 200 formats, converted on your own PC. A shelf for things on their way elsewhere, and screenshots. |
+| **Files** | Drop a file on the island: it shows what it can become and what else can be done with it. About 200 formats; make it smaller, join, split into pages, turn, take the location out of a photo. It all happens on your own PC and the original never changes. A shelf for things on their way elsewhere, and screenshots. |
+| **Video editor** | Drop a video on the island: crop it, trim it, turn it, take its sound out, pick a size from 4K to 720p. There are ready settings for places like YouTube and e-mail. A video you only trim keeps its picture untouched. |
 | **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi, Bluetooth, night light. |
 | **Notes, tasks, calendar** | "Pay the bill tomorrow" goes to tomorrow by itself. |
-| **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. |
-| **Maintenance** | Cleaning, repairs, updates, a virus scan and settings; you choose what is done, and it ends in a single report. |
+| **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. On Windows it also has its own window and a **history**: go back to any day since you installed it and see what wore your PC out. |
+| **Maintenance** | Cleaning, repairs, updates, a virus scan and settings; you choose what is done, and it ends in a single report. **Disk space** shows what filled your disk: the largest file on top, with a map of the folders. |
 | **Screen time, clipboard, notifications, weather, timers, apps** | Each a tab; turn off the ones you don't need and put the rest in your order. |
 | **Video wallpapers** | A different one on each monitor. They stop by themselves behind a game or a full window, and while a laptop runs on its battery. |
 | **Dock** | An island of its own for your windows, or your usual taskbar: your choice. |
 | **Phone sensor screen** | See below. |
 
-**[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 47 pages with pictures. Arrows show where to press.
+**[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 52 pages with pictures. Arrows show where to press.
 
 On CachyOS it is part of KDE Plasma 6: the island, the dock and the video wallpaper sit on your own desktop, and removing Adareva brings your old panels back.
 
@@ -71,13 +74,13 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip), open it and run `Adareva-Setup`.
+1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip), open it and run `Adareva-Setup`.
 2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
 3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
 
 **CachyOS** (Arch with KDE Plasma 6 should do too)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz) and unpack it.
+1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz) and unpack it.
 2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
 
 The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.
@@ -100,7 +103,7 @@ The phone page is off until you turn it on. Notes, clipboard and settings stay i
 
 ## Languages
 
-- **Windows:** English, Turkish, German, French, Spanish, Portuguese, Russian, Chinese, Japanese, Korean, Vietnamese, Hindi, Hebrew.
+- **Windows:** English, Turkish, German, French, Spanish, Portuguese, Russian, Simplified and Traditional Chinese, Japanese, Korean, Vietnamese, Hindi, Hebrew.
 - **CachyOS:** English and Turkish.
 
 It takes your system's language by itself; you can change it in the settings. The phone screen and the report at the end of a maintenance are in English or Turkish.

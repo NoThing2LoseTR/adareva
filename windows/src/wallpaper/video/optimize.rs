@@ -330,8 +330,10 @@ fn transcode(source: &Path, part: &Path, g: &Goal, stop: &AtomicBool, progress: 
     }
 }
 
+const NAME: &str = "ffmpeg.exe";
+const PROBE: &str = "ffprobe.exe";
+
 pub fn ffmpeg() -> Option<PathBuf> {
-    const NAME: &str = "ffmpeg.exe";
     let mut places: Vec<PathBuf> = Vec::new();
     if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
         places.push(dir.join(NAME));
@@ -349,10 +351,19 @@ pub fn ffmpeg() -> Option<PathBuf> {
     if let Some(path) = std::env::var_os("PATH") {
         places.extend(std::env::split_paths(&path).map(|d| d.join(NAME)));
     }
-    places.into_iter().find(|p| p.is_file())
+    places.extend(crate::tools::filee::engine::pack_file("ffmpeg", NAME));
+    places.retain(|p| p.is_file());
+    let whole = places.iter().position(|p| p.with_file_name(PROBE).is_file());
+    (!places.is_empty()).then(|| places.swap_remove(whole.unwrap_or(0)))
 }
 
-fn hidden(program: &Path) -> Command {
+pub fn ffmpeg_and_probe() -> Option<(PathBuf, PathBuf)> {
+    let ffmpeg = ffmpeg()?;
+    let probe = ffmpeg.with_file_name(PROBE);
+    probe.is_file().then_some((ffmpeg, probe))
+}
+
+pub fn hidden(program: &Path) -> Command {
     use std::os::windows::process::CommandExt;
     let mut c = Command::new(program);
     c.creation_flags(CREATE_NO_WINDOW);

@@ -348,37 +348,44 @@ pub fn app_name(app_id: &str) -> String {
     }
 }
 
-fn player_row<'a>(apps: &'a [AppVolume], app_id: &str, playing: bool, last: Option<&str>, started: &dyn Fn(&AppVolume, &AppVolume) -> bool) -> Option<&'a AppVolume> {
+fn player_row<'a>(apps: &'a [AppVolume], app_id: &str, playing: bool, last: Option<&str>, started: &dyn Fn(&AppVolume) -> bool) -> Option<&'a AppVolume> {
     let found = who::program(app_id);
     let id = app_id.to_ascii_lowercase();
     let id = if id == "308046b0af4a39cb" { "firefox".to_string() } else { id };
     let tokens: Vec<&str> = id.split(|c: char| !c.is_ascii_alphanumeric()).filter(|t| !t.is_empty()).collect();
-    let named = |a: &&AppVolume| {
+    let is_found = |a: &AppVolume| found.as_deref().is_some_and(|exe| a.key.eq_ignore_ascii_case(exe));
+    let named = |a: &AppVolume| {
         let exe = a.key.rsplit(['\\', '/']).next().unwrap_or(&a.key).to_ascii_lowercase();
         let stem = exe.strip_suffix(".exe").unwrap_or(&exe);
         !stem.is_empty() && tokens.iter().any(|t| *t == stem || (stem.len() >= 4 && t.starts_with(stem)))
     };
-    let named = |a: &&AppVolume| match &found {
-        Some(exe) if apps.iter().any(|a| a.key.eq_ignore_ascii_case(exe)) => a.key.eq_ignore_ascii_case(exe),
-        _ => named(a),
-    };
-    let own = apps.iter().filter(|a| a.active || !playing).find(named);
-    if !playing || own.is_some_and(|a| a.peak > 0.0) {
+    let known = apps.iter().any(is_found);
+    let mine = |a: &AppVolume| if known { is_found(a) || who::of_package(&id, &a.key) } else { named(a) || who::of_package(&id, &a.key) };
+    let heard = |a: &AppVolume| playing && a.active && a.peak > 0.0;
+    let was = |a: &AppVolume| last == Some(a.key.as_str());
+    let own = apps.iter().filter(|a| mine(a)).rev().max_by_key(|a| (heard(a), was(a), a.active, is_found(a), named(a)));
+    if !playing || own.is_some_and(heard) {
         return own;
     }
-    let player = apps.iter().find(named)?;
-    let sounds = |a: &AppVolume| a.active && (a.peak > 0.0 || last == Some(a.key.as_str()));
-    apps.iter().find(|a| a.key != player.key && sounds(a) && started(player, a)).or(own)
+    apps.iter().filter(|a| !mine(a) && a.active && (heard(a) || was(a)) && started(a)).max_by_key(|a| heard(a)).or(own)
 }
 
-fn started_by(all: &[(u32, u32, String)], player: &AppVolume, helper: &AppVolume) -> bool {
-    helper.pids.iter().any(|pid| descends(*pid, &player.pids, &|p| all.iter().find(|(id, ..)| *id == p).map(|(_, parent, _)| *parent)))
+fn started_by(all: &[(u32, u32, String)], from: &[u32], helper: &AppVolume) -> bool {
+    helper.pids.iter().any(|pid| descends(*pid, from, &|p| all.iter().find(|(id, ..)| *id == p).map(|(_, parent, _)| *parent)))
+}
+
+fn processes_of(all: &[(u32, u32, String)], app_id: &str) -> Vec<u32> {
+    let Some(exe) = who::program(app_id) else { return Vec::new() };
+    let name = exe.rsplit(['\\', '/']).next().unwrap_or(&exe);
+    all.iter().filter(|(.., n)| n.eq_ignore_ascii_case(name)).map(|p| p.0).collect()
 }
 
 fn descends(pid: u32, from: &[u32], parent: &dyn Fn(u32) -> Option<u32>) -> bool {
     const STEPS: usize = 4;
     std::iter::successors(parent(pid), |p| parent(*p)).take(STEPS).any(|p| from.contains(&p))
 }
+
+const LOOK_AGAIN_MS: u64 = 1500;
 
 fn now_ms() -> u64 {
     unsafe { GetTickCount64() }
@@ -400,6 +407,7 @@ pub struct MusicPanel {
     audio: Option<Audio>,
     volume: Option<(f32, bool)>,
     volume_key: Option<String>,
+    looked: u64,
     volume_bar: Option<RectF>,
     over_volume: bool,
     line: MusicLine,
@@ -430,6 +438,7 @@ impl MusicPanel {
             audio: None,
             volume: None,
             volume_key: None,
+            looked: 0,
             volume_bar: None,
             over_volume: false,
             line: MusicLine::default(),
@@ -445,13 +454,21 @@ impl MusicPanel {
 
     fn refresh_volume(&mut self) {
         self.audio = Audio::new().ok();
+        self.looked = now_ms();
         let last = self.volume_key.take();
         self.output = None;
-        self.volume = self.audio.as_ref().and_then(Audio::volume);
+        self.volume = None;
         let row = match (&self.audio, &self.snap) {
             (Some(audio), Some(snap)) => {
                 let all = std::cell::OnceCell::new();
-                let started = |p: &AppVolume, h: &AppVolume| started_by(all.get_or_init(crate::tools::office::processes), p, h);
+                let started = |h: &AppVolume| {
+                    let (all, from) = all.get_or_init(|| {
+                        let all = crate::tools::office::processes();
+                        let from = processes_of(&all, &snap.app_id);
+                        (all, from)
+                    });
+                    started_by(all, from, h)
+                };
                 player_row(&audio.apps(), &snap.app_id, snap.playing, last.as_deref(), &started).cloned()
             }
             _ => None,
@@ -502,14 +519,10 @@ impl MusicPanel {
 
     fn apply_volume(&mut self, f: f32) {
         let f = f.clamp(0.0, 1.0);
-        if let Some(a) = &self.audio {
-            let done = match &self.volume_key {
-                Some(key) => a.set_app_volume(key, f),
-                None => a.set_volume(f),
-            };
-            if let Err(e) = done {
-                log::debug(&format!("music volume: {e}"));
-            }
+        if let (Some(a), Some(key)) = (&self.audio, &self.volume_key)
+            && let Err(e) = a.set_app_volume(key, f)
+        {
+            log::debug(&format!("music volume: {e}"));
         }
         if let Some(v) = &mut self.volume {
             v.0 = f;
@@ -626,6 +639,7 @@ impl Panel for MusicPanel {
         self.open = true;
         self.line = ctx.cfg.music.line;
         self.motion.forget_time();
+        self.refresh_volume();
         self.listen();
         if self.snap.is_none() {
             self.places = empty::places(ctx.dev, &ctx.cfg.music.player, ctx.cfg.taskbar.pinned.as_deref().unwrap_or_default(), ctx.cfg.music.icons_only);
@@ -649,6 +663,9 @@ impl Panel for MusicPanel {
         };
         let accent = self.accent(theme.accent);
         let now = now_ms();
+        if self.open && s.playing && self.volume_key.is_none() && now.saturating_sub(self.looked) > LOOK_AGAIN_MS {
+            self.refresh_volume();
+        }
         let key = (s.title.clone(), s.artist.clone());
         let last = self.shown_pos.as_ref().filter(|(k, _)| *k == key).map(|(_, p)| *p);
         let pos = steady_position(last, estimate_position(&s, now), s.playing);
@@ -745,13 +762,9 @@ impl Panel for MusicPanel {
                 true
             }
             Action::ToggleMute => {
-                if let (Some(a), Some(v)) = (&self.audio, &mut self.volume) {
+                if let (Some(a), Some(key), Some(v)) = (&self.audio, &self.volume_key, &mut self.volume) {
                     let m = !v.1;
-                    let done = match &self.volume_key {
-                        Some(key) => a.set_app_mute(key, m),
-                        None => a.set_speaker_mute(m),
-                    };
-                    match done {
+                    match a.set_app_mute(key, m) {
                         Ok(()) => v.1 = m,
                         Err(e) => log::debug(&format!("music mute: {e}")),
                     }
@@ -775,14 +788,6 @@ impl Panel for MusicPanel {
                 self.refresh_volume();
                 self.listen();
                 true
-            }
-            AppEvent::Volume { level, muted, .. } => {
-                if self.volume_key.is_some() {
-                    false
-                } else {
-                    self.volume = Some((*level, *muted));
-                    self.snap.is_some()
-                }
             }
             AppEvent::ConfigChanged => {
                 self.line = ctx.cfg.music.line;
@@ -978,7 +983,7 @@ mod tests {
     fn the_player_row_is_found_by_program_name() {
         let app = |key: &str| AppVolume { key: key.into(), name: String::new(), level: 0.5, active: true, ..Default::default() };
         let apps = vec![app(r"c:\apps\Spotify.exe"), app(r"c:\apps\chrome.exe"), app(r"c:\apps\msedge.exe"), app(r"c:\apps\firefox.exe")];
-        let key = |id| player_row(&apps, id, true, None, &|_, _| false).map(|r| r.key.as_str());
+        let key = |id| player_row(&apps, id, true, None, &|_| false).map(|r| r.key.as_str());
         assert_eq!(key("Spotify.exe"), Some(r"c:\apps\Spotify.exe"));
         assert_eq!(key("SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"), Some(r"c:\apps\Spotify.exe"));
         assert_eq!(key("Chrome"), Some(r"c:\apps\chrome.exe"));
@@ -989,19 +994,36 @@ mod tests {
     }
 
     #[test]
-    fn a_playing_player_that_is_silent_itself_leaves_the_slider_on_the_main_volume() {
-        let app = |active| AppVolume { key: r"c:\apps\Spotifast.exe".into(), name: String::new(), level: 0.5, active, ..Default::default() };
-        let player_row = |apps: &[AppVolume], id: &str, playing| player_row(apps, id, playing, None, &|_, _| false).cloned();
-        assert!(player_row(&[app(false)], "Spotifast.exe", true).is_none());
-        assert!(player_row(&[app(true)], "Spotifast.exe", true).is_some());
-        assert!(player_row(&[app(false)], "Spotifast.exe", false).is_some());
+    fn the_slider_is_the_players_own_and_never_anyone_elses() {
+        let app = |key: &str, active| AppVolume { key: key.into(), level: 0.5, active, peak: if active { 0.3 } else { 0.0 }, ..Default::default() };
+        let row = |apps: &[AppVolume], playing| player_row(apps, "Spotifast.exe", playing, None, &|_| false).map(|a| a.key.clone());
+        let (own, other) = (r"c:\apps\Spotifast.exe", r"c:\apps\chrome.exe");
+        for (active, playing) in [(false, true), (true, true), (false, false)] {
+            assert_eq!(row(&[app(other, true), app(own, active)], playing).as_deref(), Some(own));
+        }
+        assert_eq!(row(&[app(other, true)], true), None, "not found: no slider at all");
+    }
+
+    #[test]
+    fn apple_musics_slider_is_not_its_silent_helpers() {
+        let folder = r"C:\Program Files\WindowsApps\AppleInc.AppleMusicWin_1.5.7.0_x64__nzyj5cx40ttqa\";
+        let app = |name: &str, active, peak| AppVolume { key: format!("{folder}{name}"), level: 0.5, active, peak, ..Default::default() };
+        let id = "AppleInc.AppleMusicWin_nzyj5cx40ttqa!App";
+        let row = |apps: &[AppVolume], playing| player_row(apps, id, playing, None, &|_| false).map(|a| a.key[folder.len()..].to_string());
+        for found in ["AMPLibraryAgent.exe", "AppleMusic.exe"] {
+            who::pretend(id, &format!("{folder}{found}"));
+            assert_eq!(row(&[app("AMPLibraryAgent.exe", false, 0.0), app("AppleMusic.exe", true, 0.4)], true).as_deref(), Some("AppleMusic.exe"));
+        }
+        for playing in [true, false] {
+            assert_eq!(row(&[app("AMPLibraryAgent.exe", false, 0.0), app("AppleMusic.exe", false, 0.0)], playing).as_deref(), Some("AppleMusic.exe"));
+        }
     }
 
     #[test]
     fn a_silent_players_slider_moves_the_program_it_started_for_the_sound() {
         let app = |key: &str, peak: f32, pid: u32| AppVolume { key: key.into(), level: 0.5, active: true, peak, pids: vec![pid], ..Default::default() };
         let apps = [app(r"c:\a\chrome.exe", 0.4, 30), app(r"c:\s\soloist.exe", 0.3, 20), app(r"c:\s\spotifast.exe", 0.0, 10)];
-        let started = |p: &AppVolume, h: &AppVolume| descends(h.pids[0], &p.pids, &|pid| (pid == 20).then_some(10));
+        let started = |h: &AppVolume| started_by(&[(20, 10, "soloist.exe".into()), (10, 1, "spotifast.exe".into())], &[10], h);
         let after = |apps: &[AppVolume], last: Option<&str>| player_row(apps, "Spotifast.exe", true, last, &started).map(|a| a.key.clone());
         let row = |apps: &[AppVolume]| after(apps, None);
         assert_eq!(row(&apps).as_deref(), Some(r"c:\s\soloist.exe"), "never another app's sound");

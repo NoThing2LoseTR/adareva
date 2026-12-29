@@ -125,6 +125,7 @@ pub enum SortBy {
     #[default]
     Cpu,
     Memory,
+    Gpu,
 }
 
 #[derive(Clone, Debug, PartialEq, Deserialize)]
@@ -838,11 +839,48 @@ impl TaskbarCfg {
 pub struct TaskMgrCfg {
     pub rows: usize,
     pub sort: SortBy,
+    pub history: PastTime,
 }
 
 impl Default for TaskMgrCfg {
     fn default() -> Self {
-        Self { rows: 8, sort: SortBy::Cpu }
+        Self { rows: 8, sort: SortBy::Cpu, history: PastTime::OneYear }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize)]
+pub enum PastTime {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "1 week")]
+    OneWeek,
+    #[serde(rename = "3 months")]
+    ThreeMonths,
+    #[serde(rename = "1 year")]
+    OneYear,
+    #[serde(rename = "2 years")]
+    TwoYears,
+}
+
+impl PastTime {
+    pub fn name(self) -> &'static str {
+        match self {
+            PastTime::Off => "off",
+            PastTime::OneWeek => "1 week",
+            PastTime::ThreeMonths => "3 months",
+            PastTime::OneYear => "1 year",
+            PastTime::TwoYears => "2 years",
+        }
+    }
+
+    pub const fn days(self) -> Option<i64> {
+        match self {
+            PastTime::Off => None,
+            PastTime::OneWeek => Some(7),
+            PastTime::ThreeMonths => Some(92),
+            PastTime::OneYear => Some(366),
+            PastTime::TwoYears => Some(731),
+        }
     }
 }
 
@@ -1357,6 +1395,15 @@ mod tests {
         let c = parse("[taskbar]\nlanguage = false\nstart_logo = \"windows\"\n").unwrap();
         assert!(!c.taskbar.language);
         assert_eq!(c.taskbar.start_logo, StartLogo::Windows);
+    }
+
+    #[test]
+    fn what_the_pc_did_is_kept_for_a_year_until_chosen() {
+        assert_eq!(parse("").unwrap().taskmgr.history, PastTime::OneYear);
+        assert_eq!(parse("[taskmgr]\nrows = 9").unwrap().taskmgr.history, PastTime::OneYear);
+        for k in [PastTime::Off, PastTime::OneWeek, PastTime::ThreeMonths, PastTime::OneYear, PastTime::TwoYears] {
+            assert_eq!(parse(&format!("[taskmgr]\nhistory = \"{}\"", k.name())).unwrap().taskmgr.history, k);
+        }
     }
 
     #[test]

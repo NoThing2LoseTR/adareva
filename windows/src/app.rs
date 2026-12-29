@@ -493,7 +493,7 @@ fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
 }
 
 fn takes_click(popup: Option<&PopupKind>) -> bool {
-    app_of_popup(popup).is_some()
+    app_of_popup(popup).is_some() || matches!(popup, Some(PopupKind::Update { .. }))
 }
 
 fn panel_ids(cfg: &Config) -> Vec<PanelId> {
@@ -541,6 +541,7 @@ impl App {
         crate::calendar::feeds::set_notes(cfg.calendar.notes);
         crate::music::session::set_player(&cfg.music.player);
         crate::screentime::watch::set_keep(cfg.screentime.keep.days());
+        crate::taskmgr::past::watch::set(cfg.taskmgr.history.days());
         let panels = arrange_panels(&panel_ids(&cfg), Vec::new(), &tx);
         config::watch::spawn(config::data_dir(), tx.clone());
         crate::render::lost::tell(hwnd);
@@ -828,6 +829,15 @@ impl App {
             News::Shot(Err(e)) => {
                 log::debug(&format!("screenshot not kept: {e}"));
                 self.note(tools::panel::GLYPH_TROUBLE, tr("No screenshot"), tr("It couldn't be saved"));
+            }
+            News::Film(film) => {
+                use tools::film::News;
+                match film {
+                    News::Side { .. } => {}
+                    News::Open(file) => tools::film::window::open(&self.dev, file, self.cfg.current.active_theme().accent, &self.tx),
+                    News::Made(file) => self.note(tools::panel::GLYPH_DONE, tr("Your video is ready"), &trf("Saved as {}", &[&tools::panel::file_name(file)])),
+                    News::Unmade(why) => self.note(tools::panel::GLYPH_TROUBLE, tr("That didn't work"), why),
+                }
             }
             News::Shots(_) | News::Progress { .. } | News::Converted { .. } | News::Known | News::Looked { .. } => {}
         }
@@ -1723,6 +1733,10 @@ impl App {
                 self.on_shelf(&n);
                 self.route_to_panels(&AppEvent::Shelf(n));
             }
+            AppEvent::TaskSample(s) if s.wide => crate::taskmgr::window::hear(&s),
+            AppEvent::TaskSample(_) => self.route_to_panels(&e),
+            AppEvent::Past(told) => crate::taskmgr::window::hear_past(told),
+            AppEvent::Upkeep(crate::upkeep::News::Disk) => crate::upkeep::window::refresh_disk(),
             AppEvent::Upkeep(n) => {
                 if matches!(n, crate::upkeep::News::Counting) {
                     crate::upkeep::window::open(&self.dev, None, &self.cfg.current, &self.tx);
@@ -1762,6 +1776,7 @@ impl App {
             }
             AppEvent::AppIcon { aumid, size, pixels } => {
                 crate::ui::app_icons::add(&self.dev, aumid, size, &pixels);
+                crate::taskmgr::window::refresh();
                 self.redraw();
             }
             AppEvent::Identity(ref how) => {
@@ -1807,7 +1822,6 @@ impl App {
             | AppEvent::DailyWallpaper
             | AppEvent::Search(_)
             | AppEvent::Apps(_)
-            | AppEvent::TaskSample(_)
             | AppEvent::ScreenTime(_)
             | AppEvent::ClipboardChanged
             | AppEvent::Notifications(_)
@@ -1925,6 +1939,7 @@ impl App {
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);
         crate::screentime::watch::set_keep(self.cfg.current.screentime.keep.days());
+        crate::taskmgr::past::watch::set(self.cfg.current.taskmgr.history.days());
         self.tray.set_visible(tray_visible(&self.cfg.current));
         let cfg = &self.cfg.current;
         taskbar::sync(cfg, &self.dev, &self.tx);
@@ -2266,8 +2281,9 @@ impl App {
 
     fn on_quiet_update(&mut self) {
         let shown = matches!(self.presence_beneath_saver(), Presence::Normal | Presence::Slim);
+        let free = update::undisturbed(shown, crate::screentime::watch::screen_locked, crate::screentime::watch::playing);
         let counting = self.panels.iter().any(|p| p.countdown().is_some());
-        if shown && !counting && !tools::convert::busy() && !crate::upkeep::run::now().active() && !crate::settings::window::at_work() {
+        if free && !counting && !tools::convert::busy() && !crate::upkeep::run::now().active() && !crate::settings::window::at_work() {
             self.install_update();
         }
     }
@@ -2277,8 +2293,9 @@ impl App {
             update::Status::Ready(o) => o.version.clone(),
             _ => String::new(),
         };
-        if update::note(s) && !self.cfg.current.general.updates {
-            self.note(GLYPH_UPDATE, tr("Update ready"), &trf("{}: Settings › Data & about", &[&version]));
+        if update::note(s) {
+            let by_itself = self.cfg.current.general.updates && update::goes_in_by_itself(&version);
+            self.push_popup(PopupKind::Update { version, by_itself });
         }
         crate::settings::window::refresh();
     }
@@ -2843,6 +2860,7 @@ impl App {
                 Some(LRESULT(0))
             }
             WM_ENDSESSION if wparam.0 != 0 => {
+                crate::taskmgr::past::watch::save_now();
                 crate::sensors::rest_phones();
                 None
             }
@@ -2854,7 +2872,10 @@ impl App {
             }
             WM_POWERBROADCAST => {
                 match wparam.0 as u32 {
-                    PBT_APMSUSPEND => crate::sensors::rest_phones(),
+                    PBT_APMSUSPEND => {
+                        crate::taskmgr::past::watch::save_now();
+                        crate::sensors::rest_phones();
+                    }
                     PBT_APMRESUMEAUTOMATIC | PBT_APMRESUMESUSPEND => {
                         let hwnd = self.hwnd();
                         self.hotkeys.renew(hwnd);
@@ -2885,6 +2906,14 @@ impl App {
                     }
                     self.dwell.block_until_leave();
                     self.close_popup();
+                } else if matches!(popup, Some(PopupKind::Update { .. })) {
+                    self.waiting.extend(self.popups.clear());
+                    unsafe {
+                        let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
+                    }
+                    self.dwell.block_until_leave();
+                    self.close_popup();
+                    self.install_update();
                 }
                 Some(LRESULT(0))
             }
@@ -2998,6 +3027,7 @@ impl App {
 impl Drop for App {
     fn drop(&mut self) {
         crate::wallpaper::video::shutdown();
+        crate::taskmgr::past::watch::save_now();
         crate::sensors::stop();
         taskbar::shutdown();
         tools::convert::end();
@@ -3073,6 +3103,11 @@ pub fn load_startup_config() -> (Config, Option<config::ConfigError>) {
     startup_config(&read_config_text())
 }
 
+fn unread_history(text: &str) -> config::PastTime {
+    let off = text.lines().filter_map(|l| l.split_once('=')).any(|(k, v)| k.trim() == "history" && v.trim().starts_with("\"off\""));
+    if off { config::PastTime::Off } else { config::PastTime::TwoYears }
+}
+
 fn startup_config(text: &str) -> (Config, Option<config::ConfigError>) {
     match config::parse_most(text) {
         Ok((mut c, left_out)) => {
@@ -3082,11 +3117,15 @@ fn startup_config(text: &str) -> (Config, Option<config::ConfigError>) {
             if !left_out.is_empty() && c.screentime.keep == config::KeepTime::TwoWeeks {
                 c.screentime.keep = config::KeepTime::TwoYears;
             }
+            if !left_out.is_empty() && c.taskmgr.history == config::PastTime::OneYear {
+                c.taskmgr.history = unread_history(text);
+            }
             (c, left_out.into_iter().find(config::ConfigError::is_slip))
         }
         Err(e) => {
             let mut c = Config::default();
             c.screentime.keep = config::KeepTime::TwoYears;
+            c.taskmgr.history = unread_history(text);
             (c, Some(e))
         }
     }
@@ -3157,6 +3196,15 @@ mod tests {
         assert_eq!(keep("[screentime"), config::KeepTime::TwoYears);
         let (cfg, e) = startup_config("");
         assert!(e.is_none() && cfg.screentime.keep == config::KeepTime::TwoWeeks);
+    }
+
+    #[test]
+    fn a_config_with_a_mistake_keeps_the_pcs_past_and_never_starts_it() {
+        let history = |text: &str| startup_config(text).0.taskmgr.history;
+        assert_eq!(history(""), config::PastTime::OneYear);
+        assert_eq!(history("[taskmgr]\nhistory = \"forever\""), config::PastTime::TwoYears);
+        assert_eq!(history("[taskmgr]\nhistory = \"1 week\"\n[general]\nno_such_key = 1"), config::PastTime::OneWeek);
+        assert_eq!(history("[taskmgr]\nhistory = \"off\"\n[general"), config::PastTime::Off);
     }
 
     #[test]
@@ -3479,6 +3527,8 @@ mod tests {
         assert_eq!(app_of_popup(Some(&notice(""))), None, "nothing known to open");
         assert_eq!(app_of_popup(Some(&PopupKind::Error("x".into()))), None);
         assert_eq!(app_of_popup(None), None);
+        assert!(takes_click(Some(&PopupKind::Update { version: "9.0.0".into(), by_itself: true })), "it puts the new version in place");
+        assert!(!takes_click(Some(&PopupKind::Error("x".into()))) && !takes_click(None));
     }
 
     #[test]

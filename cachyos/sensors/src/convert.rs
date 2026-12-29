@@ -1,10 +1,10 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
-use crate::dil;
-use crate::tn;
-use crate::t;
 
+use crate::edit::No;
+use crate::film::plan::Wish;
+use crate::{dil, film, t, tn};
 use crate::jobs::{self, Progress};
 use crate::media::{self, PICTURE_ENDINGS};
 
@@ -50,7 +50,7 @@ pub enum To {
     M4a,
     Mp3,
     Mp4,
-    Mp4Small,
+    Mp4At(u32),
     Pdf,
     Png,
     Pptx,
@@ -61,7 +61,7 @@ pub enum To {
     Xlsx,
 }
 
-const TARGETS: [(To, &str, &str, &str); 17] = [
+const TARGETS: [(To, &str, &str, &str); 20] = [
     (To::Bmp, "bmp", "BMP", "bmp"),
     (To::Csv, "csv", "CSV", "csv"),
     (To::Docx, "docx", "Word", "docx"),
@@ -70,7 +70,10 @@ const TARGETS: [(To, &str, &str, &str); 17] = [
     (To::M4a, "m4a", "M4A", "m4a"),
     (To::Mp3, "mp3", "MP3", "mp3"),
     (To::Mp4, "mp4", "MP4", "mp4"),
-    (To::Mp4Small, "mp4-720", "MP4 (720p)", "mp4"),
+    (To::Mp4At(2160), "mp4-2160", "MP4 (4K)", "mp4"),
+    (To::Mp4At(1440), "mp4-1440", "MP4 (1440p)", "mp4"),
+    (To::Mp4At(1080), "mp4-1080", "MP4 (1080p)", "mp4"),
+    (To::Mp4At(720), "mp4-720", "MP4 (720p)", "mp4"),
     (To::Pdf, "pdf", tn!("PDF"), "pdf"),
     (To::Png, "png", "PNG", "png"),
     (To::Pptx, "pptx", "PowerPoint", "pptx"),
@@ -98,6 +101,10 @@ impl To {
         self.row().3
     }
 
+    pub fn sizes() -> impl Iterator<Item = To> {
+        TARGETS.iter().map(|t| t.0).filter(|t| matches!(t, To::Mp4At(_)))
+    }
+
     pub fn from_key(k: &str) -> Option<To> {
         TARGETS.iter().find(|t| t.1 == k).map(|t| t.0)
     }
@@ -122,7 +129,7 @@ pub fn tools() -> Tools {
     }
 }
 
-pub fn offers(kind: Kind, files: &[PathBuf], t: &Tools) -> Vec<To> {
+pub fn offers(kind: Kind, files: &[PathBuf], t: &Tools, side: Option<u32>) -> Vec<To> {
     let pages = [To::Jpg, To::Png].map(|to| (t.pdftoppm, to));
     let possible: Vec<(bool, To)> = match kind {
         Kind::Picture => {
@@ -130,7 +137,11 @@ pub fn offers(kind: Kind, files: &[PathBuf], t: &Tools) -> Vec<To> {
             vec![(any, To::Png), (any, To::Jpg), (t.magick.is_some(), To::Pdf), (any, To::Tiff), (any, To::Bmp)]
         }
         Kind::Sound => [To::Mp3, To::M4a, To::Wav, To::Flac].map(|to| (t.ffmpeg, to)).to_vec(),
-        Kind::Video => [To::Mp4, To::Mp4Small, To::Mp3, To::Wav].map(|to| (t.ffmpeg, to)).to_vec(),
+        Kind::Video => {
+            let own = side.unwrap_or(1080 + 1);
+            let sizes = To::sizes().filter(|to| matches!(to, To::Mp4At(s) if *s < own));
+            [To::Mp4].into_iter().chain(sizes).chain([To::Mp3, To::Wav]).map(|to| (t.ffmpeg, to)).collect()
+        }
         Kind::Pdf => [(t.soffice.is_some(), To::Docx), (t.pdftotext, To::Txt)].into_iter().chain(pages).collect(),
         Kind::Document | Kind::Sheet | Kind::Slides if t.soffice.is_none() => Vec::new(),
         Kind::Document => [To::Pdf, To::Docx, To::Txt, To::Rtf].map(|to| (true, to)).into_iter().chain(pages).collect(),
@@ -188,18 +199,9 @@ fn stem(p: &Path) -> String {
     p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "dosya".into())
 }
 
-fn ffmpeg_args(to: To, nvenc: bool) -> Vec<&'static str> {
-    let video_codec: &[&str] = if nvenc { &["-c:v", "h264_nvenc", "-preset", "p5", "-cq", "21"] } else { &["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"] };
+fn ffmpeg_args(to: To) -> Vec<&'static str> {
     let mut a: Vec<&str> = Vec::new();
     match to {
-        To::Mp4 | To::Mp4Small => {
-            a.extend(["-map", "0:v:0", "-map", "0:a:0?"]);
-            a.extend(video_codec);
-            if to == To::Mp4Small {
-                a.extend(["-vf", "scale=-2:'min(720,ih)'"]);
-            }
-            a.extend(["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]);
-        }
         To::Mp3 => a.extend(["-vn", "-map", "0:a:0", "-c:a", "libmp3lame", "-q:a", "2"]),
         To::M4a => a.extend(["-vn", "-map", "0:a:0", "-c:a", "aac", "-b:a", "192k"]),
         To::Wav => a.extend(["-vn", "-map", "0:a:0", "-c:a", "pcm_s16le"]),
@@ -281,30 +283,29 @@ fn pdf_pages(src: &Path, to: To, progress: &Progress) -> Result<PathBuf, String>
     Ok(dir)
 }
 
-fn one(t: &Tools, kind: Kind, src: &Path, to: To, nvenc: bool, progress: &Progress, part: (f64, f64)) -> Result<Vec<String>, String> {
+fn one(t: &Tools, kind: Kind, src: &Path, to: To, progress: &Progress, part: (f64, f64)) -> Result<Vec<String>, String> {
     let dir = out_dir(src);
     let name = stem(src);
     let path = |s: &Path| s.to_string_lossy().into_owned();
     match kind {
+        Kind::Video if matches!(to, To::Mp4 | To::Mp4At(_)) => {
+            let own = film::own(src)?;
+            let side = if let To::Mp4At(s) = to { Some(s).filter(|s| *s < own.w.min(own.h)) } else { None };
+            let wish = Wish { side, common: true, ..Wish::default() };
+            match film::make(src, &wish, progress, part) {
+                Ok((made, _)) => Ok(vec![path(&made)]),
+                Err(No::Pointless(why) | No::Cannot(why)) => Err(why),
+            }
+        }
         Kind::Sound | Kind::Video => {
             let seconds = media::facts(src).ok().and_then(|f| f.seconds).or_else(|| sound_seconds(src));
             let dest = jobs::free_name(&dir, &name, to.ending());
             let tmp = dir.join(format!(".{}.adareva.{}", name, to.ending()));
             let (s, d) = (path(src), path(&tmp));
             let mut args: Vec<&str> = vec!["-i", &s];
-            args.extend(ffmpeg_args(to, nvenc));
+            args.extend(ffmpeg_args(to));
             args.push(&d);
-            let done = jobs::ffmpeg(&args, seconds, progress, part).or_else(|e| {
-                if nvenc && matches!(to, To::Mp4 | To::Mp4Small) && !progress.stopped() {
-                    let mut again: Vec<&str> = vec!["-i", &s];
-                    again.extend(ffmpeg_args(to, false));
-                    again.push(&d);
-                    jobs::ffmpeg(&again, seconds, progress, part)
-                } else {
-                    Err(e)
-                }
-            });
-            match done {
+            match jobs::ffmpeg(&args, seconds, progress, part) {
                 Ok(()) => {
                     std::fs::rename(&tmp, &dest).map_err(|e| e.to_string())?;
                     Ok(vec![path(&dest)])
@@ -328,7 +329,7 @@ fn one(t: &Tools, kind: Kind, src: &Path, to: To, nvenc: bool, progress: &Progre
             } else {
                 let (s, d) = (path(src), path(&dest));
                 let mut args: Vec<&str> = vec!["-i", &s];
-                args.extend(ffmpeg_args(to, false));
+                args.extend(ffmpeg_args(to));
                 args.push(&d);
                 jobs::ffmpeg(&args, None, progress, part)?;
             }
@@ -369,7 +370,8 @@ pub fn convert(files: &[PathBuf], to: To, progress: &Progress) -> Result<Vec<Str
     let t = tools();
     let kind = files.first().and_then(|f| kind_of(f)).ok_or(t!("Bu dosyalar dönüştürülemiyor."))?;
     let files: Vec<PathBuf> = files.iter().filter(|f| kind_of(f) == Some(kind)).cloned().collect();
-    if !offers(kind, &files, &t).contains(&to) {
+    let side = if kind == Kind::Video { film::side(&files) } else { None };
+    if !offers(kind, &files, &t, side).contains(&to) {
         return Err(missing(kind, &t).unwrap_or(t!("Bu dönüştürme yapılamıyor.")).to_string());
     }
     if kind == Kind::Picture && to == To::Pdf {
@@ -382,11 +384,6 @@ pub fn convert(files: &[PathBuf], to: To, progress: &Progress) -> Result<Vec<Str
         jobs::run(cmd, progress, Duration::from_secs(600))?;
         return Ok(vec![dest.to_string_lossy().into_owned()]);
     }
-    let nvenc = kind == Kind::Video && jobs::which("ffmpeg").is_some() && {
-        let mut cmd = Command::new("ffmpeg");
-        cmd.args(["-hide_banner", "-encoders"]);
-        jobs::run(cmd, &Progress::quiet(), Duration::from_secs(10)).is_ok_and(|o| o.contains("h264_nvenc"))
-    };
     let mut made = Vec::new();
     let mut failed: Vec<String> = Vec::new();
     let n = files.len() as f64;
@@ -396,7 +393,7 @@ pub fn convert(files: &[PathBuf], to: To, progress: &Progress) -> Result<Vec<Str
         }
         let part = (i as f64 / n, (i + 1) as f64 / n);
         progress.set(part.0);
-        match one(&t, kind, f, to, nvenc, progress, part) {
+        match one(&t, kind, f, to, progress, part) {
             Ok(m) => made.extend(m),
             Err(e) => failed.push(format!("{}: {e}", f.file_name().map(|n| n.to_string_lossy()).unwrap_or_default())),
         }
@@ -434,15 +431,18 @@ mod tests {
     #[test]
     fn what_is_offered_depends_on_the_programs_here() {
         let all = Tools { ffmpeg: true, magick: Some(p("/usr/bin/magick")), soffice: Some(p("/usr/bin/soffice")), pdftoppm: true, pdftotext: true };
-        assert_eq!(offers(Kind::Picture, &[p("a.png")], &all), vec![To::Jpg, To::Pdf, To::Tiff, To::Bmp]);
-        assert_eq!(offers(Kind::Picture, &[p("a.jpeg")], &all), vec![To::Png, To::Pdf, To::Tiff, To::Bmp]);
-        assert_eq!(offers(Kind::Video, &[p("a.mp4")], &all), vec![To::Mp4Small, To::Mp3, To::Wav]);
-        assert_eq!(offers(Kind::Pdf, &[p("a.pdf")], &all), vec![To::Docx, To::Txt, To::Jpg, To::Png]);
+        assert_eq!(offers(Kind::Picture, &[p("a.png")], &all, None), vec![To::Jpg, To::Pdf, To::Tiff, To::Bmp]);
+        assert_eq!(offers(Kind::Picture, &[p("a.jpeg")], &all, None), vec![To::Png, To::Pdf, To::Tiff, To::Bmp]);
+        let film = |side| offers(Kind::Video, &[p("a.mp4")], &all, side);
+        assert_eq!(film(None), [To::Mp4At(1080), To::Mp4At(720), To::Mp3, To::Wav]);
+        assert_eq!(film(Some(2160))[..3], [To::Mp4At(1440), To::Mp4At(1080), To::Mp4At(720)]);
+        assert_eq!((film(Some(720)), film(Some(4320))[0]), (vec![To::Mp3, To::Wav], To::Mp4At(2160)));
+        assert_eq!(offers(Kind::Pdf, &[p("a.pdf")], &all, None), vec![To::Docx, To::Txt, To::Jpg, To::Png]);
         let bare = Tools { ffmpeg: true, ..Tools::default() };
-        assert_eq!(offers(Kind::Document, &[p("a.docx")], &bare), vec![]);
+        assert_eq!(offers(Kind::Document, &[p("a.docx")], &bare, None), vec![]);
         assert_eq!(missing(Kind::Document, &bare), Some("Belgeler için LibreOffice gerekli: sudo pacman -S libreoffice-fresh"));
-        assert_eq!(offers(Kind::Picture, &[p("a.webp")], &bare), vec![To::Png, To::Jpg, To::Tiff, To::Bmp]);
-        assert_eq!(offers(Kind::Pdf, &[p("a.pdf")], &bare), vec![]);
+        assert_eq!(offers(Kind::Picture, &[p("a.webp")], &bare, None), vec![To::Png, To::Jpg, To::Tiff, To::Bmp]);
+        assert_eq!(offers(Kind::Pdf, &[p("a.pdf")], &bare, None), vec![]);
     }
 
     #[test]
@@ -450,7 +450,7 @@ mod tests {
         for (to, key, ..) in TARGETS {
             assert_eq!((to.key(), To::from_key(key)), (key, Some(to)));
         }
-        assert_eq!(To::from_key("mp4-720"), Some(To::Mp4Small));
+        assert_eq!(To::from_key("mp4-720"), Some(To::Mp4At(720)));
         assert_eq!(To::from_key("exe"), None);
     }
 

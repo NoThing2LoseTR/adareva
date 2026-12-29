@@ -275,6 +275,10 @@ impl SearchPanel {
                 true
             }
             Target::Answer(answer) => copy_answer(answer, ctx.hwnd),
+            Target::Page(pages::DISK) => {
+                crate::upkeep::window::open_disk(ctx.dev, ctx.cfg, ctx.tx);
+                true
+            }
             t => open(t, &f.name, show, &self.many),
         };
         self.selected = i;

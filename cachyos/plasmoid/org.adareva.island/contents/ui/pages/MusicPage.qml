@@ -6,6 +6,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 import ".." as Ui
 import "../cizgi.js" as Cizgi
+import "../../code/tepsi.js" as Tepsi
 
 Item {
     id: page
@@ -22,6 +23,7 @@ Item {
         function onPlayingChanged() {
             page.player?.updatePosition();
             page.positionAt = Date.now();
+            page.readSound();
         }
         function onTrackChanged() {
             page.player?.updatePosition();
@@ -35,6 +37,67 @@ Item {
         const rate = player && player.rate > 0 ? player.rate : 1;
         const gone = island.playing ? Math.min(5000, Date.now() - positionAt) * 1000 * rate : 0;
         return Math.min(1, (position + gone) / length);
+    }
+
+    property var sound: null
+    property int soundTurn: 0
+    function readSound() {
+        if (!shown || !player || volume.pressed || soundSet.running) {
+            return;
+        }
+        const turn = ++soundTurn;
+        const who = {pids: [player.kdePid ?? 0, player.instancePid ?? 0], adlar: [player.desktopEntry ?? "", player.identity ?? ""], parca: island.track, caliyor: island.playing};
+        island.run("pactl -f json list sink-inputs; echo; echo ---; ps -eo pid=,ppid=", (code, out) => {
+            if (turn === page.soundTurn) {
+                page.sound = Tepsi.playerStreams(out, who);
+            }
+        });
+    }
+    function setSound(v) {
+        const s = sound;
+        if (!s) {
+            return;
+        }
+        soundTurn++;
+        sound = {nolar: s.nolar, ses: v, sessiz: false};
+        soundSet.unmute = soundSet.unmute || s.sessiz;
+        if (!soundSet.running) {
+            soundSet.start();
+        }
+    }
+    function muteSound() {
+        const s = sound;
+        if (!s) {
+            return;
+        }
+        soundTurn++;
+        sound = {nolar: s.nolar, ses: s.ses, sessiz: !s.sessiz};
+        island.run(s.nolar.map(n => "pactl set-sink-input-mute " + n + (s.sessiz ? " 0" : " 1")).join("; "));
+    }
+    Timer {
+        id: soundSet
+        property bool unmute: false
+        interval: 100
+        onTriggered: {
+            if (page.sound) {
+                const at = Math.round(page.sound.ses * 100) + "%";
+                page.island.run(page.sound.nolar.map(n => (unmute ? "pactl set-sink-input-mute " + n + " 0; " : "") + "pactl set-sink-input-volume " + n + " " + at).join("; "));
+            }
+            unmute = false;
+        }
+    }
+    onPlayerChanged: {
+        sound = null;
+        soundTurn++;
+        soundSet.stop();
+        readSound();
+    }
+    Timer {
+        interval: 2500
+        repeat: true
+        running: page.shown && page.island.hasMusic
+        triggeredOnStart: true
+        onTriggered: page.readSound()
     }
 
     function go(us) {
@@ -204,78 +267,124 @@ Item {
                 }
             }
 
-            PlasmaComponents.ToolButton {
-                icon.name: "media-skip-backward"
-                icon.width: Kirigami.Units.iconSizes.smallMedium
-                icon.height: Kirigami.Units.iconSizes.smallMedium
-                enabled: page.player ? page.player.canGoPrevious : false
-                onClicked: page.player.Previous()
-            }
-            Rectangle {
-                id: play
-                Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.6)
-                Layout.preferredHeight: Layout.preferredWidth
-                radius: width / 2
-                color: press.pressed ? Qt.darker(page.accent, 1.15) : over.hovered ? Qt.lighter(page.accent, 1.08) : page.accent
-                scale: press.pressed ? 0.95 : 1
-                Behavior on scale {
-                    NumberAnimation {
-                        duration: Kirigami.Units.shortDuration
+            ColumnLayout {
+                Layout.fillWidth: false
+                Layout.alignment: Qt.AlignVCenter
+                spacing: Kirigami.Units.smallSpacing
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: Kirigami.Units.largeSpacing * 2
+                    PlasmaComponents.ToolButton {
+                        icon.name: "media-skip-backward"
+                        icon.width: Kirigami.Units.iconSizes.smallMedium
+                        icon.height: Kirigami.Units.iconSizes.smallMedium
+                        enabled: page.player ? page.player.canGoPrevious : false
+                        onClicked: page.player.Previous()
                     }
-                }
-                Row {
-                    anchors.centerIn: parent
-                    visible: page.island.playing
-                    spacing: Math.round(play.width * 0.11)
-                    Repeater {
-                        model: 2
-                        Rectangle {
-                            width: Math.round(play.width * 0.11)
-                            height: Math.round(play.width * 0.36)
-                            radius: width / 2
-                            color: "#141414"
+                    Rectangle {
+                        id: play
+                        Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 2.6)
+                        Layout.preferredHeight: Layout.preferredWidth
+                        radius: width / 2
+                        color: press.pressed ? Qt.darker(page.accent, 1.15) : over.hovered ? Qt.lighter(page.accent, 1.08) : page.accent
+                        scale: press.pressed ? 0.95 : 1
+                        Behavior on scale {
+                            NumberAnimation {
+                                duration: Kirigami.Units.shortDuration
+                            }
                         }
+                        Row {
+                            anchors.centerIn: parent
+                            visible: page.island.playing
+                            spacing: Math.round(play.width * 0.11)
+                            Repeater {
+                                model: 2
+                                Rectangle {
+                                    width: Math.round(play.width * 0.11)
+                                    height: Math.round(play.width * 0.36)
+                                    radius: width / 2
+                                    color: "#141414"
+                                }
+                            }
+                        }
+                        Canvas {
+                            anchors.centerIn: parent
+                            anchors.horizontalCenterOffset: Math.round(play.width * 0.03)
+                            width: Math.round(play.width * 0.42)
+                            height: width
+                            visible: !page.island.playing
+                            onPaint: {
+                                const c = getContext("2d");
+                                c.reset();
+                                c.fillStyle = c.strokeStyle = "#141414";
+                                c.lineWidth = 3;
+                                c.lineJoin = "round";
+                                c.beginPath();
+                                c.moveTo(width * 0.2, height * 0.14);
+                                c.lineTo(width * 0.86, height * 0.5);
+                                c.lineTo(width * 0.2, height * 0.86);
+                                c.closePath();
+                                c.fill();
+                                c.stroke();
+                            }
+                        }
+                        HoverHandler {
+                            id: over
+                            cursorShape: Qt.PointingHandCursor
+                        }
+                        TapHandler {
+                            id: press
+                            onTapped: page.island.playPause()
+                        }
+                        Accessible.role: Accessible.Button
+                        Accessible.name: page.island.playing ? Ui.Dil.t("Duraklat") : Ui.Dil.t("Çal")
+                        Accessible.onPressAction: page.island.playPause()
+                    }
+                    PlasmaComponents.ToolButton {
+                        icon.name: "media-skip-forward"
+                        icon.width: Kirigami.Units.iconSizes.smallMedium
+                        icon.height: Kirigami.Units.iconSizes.smallMedium
+                        enabled: page.player ? page.player.canGoNext : false
+                        onClicked: page.player.Next()
                     }
                 }
-                Canvas {
-                    anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: Math.round(play.width * 0.03)
-                    width: Math.round(play.width * 0.42)
-                    height: width
-                    visible: !page.island.playing
-                    onPaint: {
-                        const c = getContext("2d");
-                        c.reset();
-                        c.fillStyle = c.strokeStyle = "#141414";
-                        c.lineWidth = 3;
-                        c.lineJoin = "round";
-                        c.beginPath();
-                        c.moveTo(width * 0.2, height * 0.14);
-                        c.lineTo(width * 0.86, height * 0.5);
-                        c.lineTo(width * 0.2, height * 0.86);
-                        c.closePath();
-                        c.fill();
-                        c.stroke();
+                RowLayout {
+                    id: volumeRow
+                    objectName: "calaninSesi"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: Math.round(Kirigami.Units.gridUnit * 1.3)
+                    spacing: Kirigami.Units.smallSpacing
+                    opacity: page.sound ? 1 : 0
+                    enabled: page.sound !== null
+                    readonly property bool silent: !!page.sound && (page.sound.sessiz || page.sound.ses === 0)
+                    Ui.AdarevaIcon {
+                        Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 1.05)
+                        Layout.preferredHeight: Layout.preferredWidth
+                        name: volumeRow.silent ? "sessiz" : "hoparlor"
+                        opacity: 0.75
+                        HoverHandler {
+                            id: overMute
+                            cursorShape: Qt.PointingHandCursor
+                        }
+                        TapHandler {
+                            onTapped: page.muteSound()
+                        }
+                        QQC2.ToolTip.text: page.sound && page.sound.sessiz ? Ui.Dil.t("Çalanın sesini aç") : Ui.Dil.t("Çalanın sesini kapat")
+                        QQC2.ToolTip.visible: overMute.hovered
+                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
+                    PlasmaComponents.Slider {
+                        id: volume
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: Kirigami.Units.gridUnit * 4
+                        from: 0
+                        to: 1
+                        stepSize: 0.01
+                        value: page.sound && !page.sound.sessiz ? Math.min(1, page.sound.ses) : 0
+                        onMoved: page.setSound(value)
+                        Accessible.name: Ui.Dil.t("Çalanın sesi")
                     }
                 }
-                HoverHandler {
-                    id: over
-                    cursorShape: Qt.PointingHandCursor
-                }
-                TapHandler {
-                    id: press
-                    onTapped: page.island.playPause()
-                }
-                Accessible.role: Accessible.Button
-                Accessible.name: page.island.playing ? Ui.Dil.t("Duraklat") : Ui.Dil.t("Çal")
-                Accessible.onPressAction: page.island.playPause()
-            }
-            PlasmaComponents.ToolButton {
-                icon.name: "media-skip-forward"
-                icon.width: Kirigami.Units.iconSizes.smallMedium
-                icon.height: Kirigami.Units.iconSizes.smallMedium
-                enabled: page.player ? page.player.canGoNext : false
-                onClicked: page.player.Next()
             }
         }
 

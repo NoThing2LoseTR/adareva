@@ -36,7 +36,7 @@ pub fn same(a: &[u8], b: &[u8]) -> bool {
     a.len() == b.len() && a.iter().zip(b).fold(0, |d, (x, y)| d | (x ^ y)) == 0
 }
 
-fn uid() -> u32 {
+pub fn uid() -> u32 {
     unsafe extern "C" {
         fn getuid() -> u32;
     }

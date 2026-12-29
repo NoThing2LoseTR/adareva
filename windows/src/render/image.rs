@@ -195,9 +195,18 @@ pub fn icon_bitmap(dev: &RenderDevice, icon: HICON, max_px: u32) -> Result<ID2D1
     upload_pbgra(dev, w, h, &px)
 }
 
-pub fn sign_bitmap(dev: &RenderDevice, icon: HICON, max_px: u32, dark: bool) -> Result<ID2D1Bitmap1> {
+pub fn sign_bitmap(dev: &RenderDevice, icon: HICON, max_px: u32, dark: bool) -> Result<Option<ID2D1Bitmap1>> {
     let (w, h, px) = icon_px(icon, max_px)?;
-    upload_pbgra(dev, w, h, &readable_sign(px, dark))
+    if nothing_in(&px) {
+        return Ok(None);
+    }
+    upload_pbgra(dev, w, h, &readable_sign(px, dark)).map(Some)
+}
+
+const UNSEEN_ALPHA: u8 = 8;
+
+pub fn nothing_in(px: &[u8]) -> bool {
+    px.chunks_exact(4).all(|p| p[3] <= UNSEEN_ALPHA)
 }
 
 const SIGN_ALPHA: u8 = 0x60;
@@ -243,7 +252,20 @@ fn icon_px(icon: HICON, max_px: u32) -> Result<(u32, u32, Vec<u8>)> {
 
 #[cfg(test)]
 mod tests {
-    use super::readable_sign;
+    use super::{nothing_in, readable_sign};
+
+    #[test]
+    fn a_clear_picture_has_nothing_in_it() {
+        assert!(nothing_in(&[]) && nothing_in(&[0; 64]) && nothing_in(&[3, 3, 3, 8]));
+        assert!(!nothing_in(&[0, 0, 0, 0, 0, 0, 0, 40]));
+        use crate::taskbar::tray::held::tests::plain_icon;
+        unsafe {
+            let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
+        }
+        let clear = |bgra| nothing_in(&super::icon_px(plain_icon(bgra).handle(), 24).unwrap().2);
+        assert!(!clear([0, 0, 255, 255]) && !clear([0, 0, 0, 255]));
+        assert!(clear([0, 0, 0, 0]));
+    }
 
     #[test]
     fn a_plain_sign_is_turned_around_only_where_it_is_lost() {

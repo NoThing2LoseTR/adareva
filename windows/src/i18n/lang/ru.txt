@@ -3,23 +3,29 @@
 0 min	0 мин
 1 event	1 событие
 1 item, {}	1 объект, {}
+1 week	1 неделя
 1 year	1 год
 1–4 h, depending on how full the disks are	1–4 ч, смотря насколько заполнены диски
 2 weeks	2 недели
 2 years	2 года
 3 months	3 месяца
 7 days	7 дней
+720p, 64 MB at most	720p, до 64 МБ
+A cache: the program makes it anew when it needs it.	Кэш: программа создаст его заново, когда понадобится.
 A disk shared with Linux may be damaged while it is on	Пока он включён, диск, общий с Linux, может быть повреждён
 A few GB	Несколько ГБ
+A file for each page	Файл на страницу
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Кадр из видео: там Windows их не воспроизводит. Ваши картинки вернутся, когда это выключено.
 A graphics card for each game, Auto HDR	Видеокарта для каждой игры, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	Идёт обслуживание. По кнопке «Отмена» оно продолжится; перезапустить можно, когда оно закончится.
 A new device is asked for a code. It then stands here and on the island.	У нового устройства спрашивается код. Он появится здесь и на острове.
 A new device sees the sensor screen	Экран датчиков видит новое устройство
 A note before events	Напоминание перед событиями
+A program's data: its settings and what it saved may go with it.	Данные программы: могут пропасть её настройки и сохранённое.
 A restart is needed	Нужен перезапуск
 A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	Тонкая линия никогда не закрывает их вкладки. Или окна начинаются под островом, а полоса рядом остаётся свободной.
 A thin strip at the end of the dock	Тонкая полоса в конце дока
+A whole disk. Press a folder to look into it.	Весь диск. Нажмите на папку, чтобы заглянуть в неё.
 AI	ИИ
 AI apps on this PC, a website, or any program	ИИ-приложения на этом ПК, сайт или любая программа
 About this PC	О системе
@@ -39,6 +45,7 @@ Adareva isn't in that folder any more	Adareva больше нет в этой п
 Adareva needs Windows 11.	Для Adareva нужна Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva воспроизводит здесь ваши видеообои. Выберите их на острове в разделе Обои › Видео; остальное — в Параметрах Adareva › Общие.
 Adareva {} didn't work here. The version before it is back.	Adareva {} здесь не заработала. Возвращена предыдущая версия.
+Adareva {} is ready	Adareva {} готова
 Adareva {} is running	Adareva {} запущен
 Adareva's controls on the island, or Windows' quick settings	Элементы управления Adareva на острове или быстрые параметры Windows
 Adareva's own dock	Собственный док Adareva
@@ -49,6 +56,7 @@ Add a time, like 6pm or tomorrow	Добавьте время, например 1
 Add an app	Добавить приложение
 Add your own	Добавить свои
 Addresses	Адреса
+Administrator	Администратор
 Ads and suggestions	Реклама и предложения
 Ads, suggestions and telemetry off	Реклама, предложения и телеметрия выключены
 Advertising ID	Идентификатор рекламы
@@ -60,9 +68,12 @@ Airplane mode	Режим «в самолете»
 All	Все
 All apps	Все приложения
 All day	Весь день
+All disks	Все диски
 All files	Все файлы
+All in one ZIP	Всё в один ZIP
 All off	Всё выключено
 All set	Всё готово
+All the smaller files together: {}	Все остальные файлы поменьше вместе: {}
 All up to date	Всё обновлено
 All {}	Все ({})
 Allow USB debugging on the phone's screen	Разрешите отладку по USB на экране телефона
@@ -87,9 +98,11 @@ Apps, Windows settings and your files, by name	Приложения, парам�
 Archives	Архивы
 Area	Область
 As Windows ({})	Как в Windows ({})
+As it fits	Сколько поместится
 As it is	Как есть
 As it was before	Как было раньше
 As the panel shows them. An empty field keeps the name that was found.	Как их показывает панель. Пустое поле оставляет найденное имя.
+Asleep	Сон
 Assistants	Ассистенты
 Auto	Авто
 Automatic	Автоматически
@@ -103,7 +116,9 @@ Behaviour	Поведение
 Best performance when plugged in	Лучшая производительность при питании от сети
 Better restart first	Лучше сначала перезапустить
 Between the floating island and the screen's edge	Между плавающим островом и краем экрана
+Bigger than it is: it fills the screen but gets no sharper.	Больше исходного: заполнит экран, но чётче не станет.
 Black	Черная
+Black and white	Чёрно-белое
 Blue screen dumps	Дампы синего экрана
 Blue screen dumps on	Дампы синего экрана включены
 Bluetooth	Bluetooth
@@ -122,6 +137,7 @@ Browser caches	Кэши браузеров
 Browser cookies	Файлы cookie браузеров
 Built-in screen	Встроенный экран
 Busy	Занят
+Busy for	Работало
 By USB or Wi-Fi, laid out by itself for what this PC has	По USB или Wi-Fi, сама складывается из того, что есть в этом ПК
 Calendar	Календарь
 Call it off, stay on	Отменить, оставить включённым
@@ -141,12 +157,15 @@ Checking the link…	Проверка ссылки…
 Checks the file system; you can use the PC meanwhile	Проверяет файловую систему; ПК в это время можно пользоваться
 Choose a file	Выбрать файл
 Choose a video	Выбрать видео
+Choose an app	Выберите приложение
 Choose files	Выбрать файлы
 Choose one only if you have that problem	Выбирайте, только если есть такая проблема
+Choose that job	Выбрать эту задачу
 Choose the parts	Выберите нужное
 Choosing the values the panel shows…	Выбираем значения для панели…
 Chosen jobs	Выбранные задачи
 City	Город
+Clean up a scan	Очистить скан
 Clean-up	Очистка
 Cleaning, repairs, settings and a virus scan, chosen in a window	Очистка, восстановление, настройки и проверка на вирусы, выбираются в окне
 Clear	Очистить
@@ -160,6 +179,7 @@ Clears temporary files by itself once a month	Сам удаляет времен
 Click	Клик
 Click one to show or hide it in Search	Нажмите на ассистента, чтобы показать или скрыть его в поиске
 Click to add	Нажмите, чтобы добавить
+Click to put it in place	Нажмите, чтобы установить
 Clicking an item also pastes it where you were typing	Щелчок по элементу также вставляет его туда, где вы печатали
 Clipboard	Буфер обмена
 Clipboard history	Журнал буфера обмена
@@ -212,11 +232,14 @@ Counts an app's new notifications on its icon	Показывает число н
 Cover	Обложка
 Cover and title	Обложка и название
 Crash analysis	Анализ сбоев
+Crop	Кадр
+Crop upright (9:16)	Вертикально (9:16)
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Пробел
 Ctrl+Space	Ctrl+Пробел
 Cut	Вырезать
+Cut off black bars	Убрать чёрные полосы
 DLSS Frame Generation needs it; takes a restart	Нужно для DLSS Frame Generation; требует перезапуска
 DNS and icon caches	Кэши DNS и значков
 Daily	Ежедневно
@@ -225,12 +248,15 @@ Data folder	Папка данных
 Data usage	Использование данных
 Date and time	Дата и время
 Date on the island's clock	Дата на часах острова
+Day	День
 Day and month	День и месяц
 Default apps	Приложения по умолчанию
 Delete all	Удалить всё
 Delete it?	Удалить?
 Delete settings and history too	Также удалить параметры и журнал
+Delete the history	Удалить историю
 Deletes old versions that are no longer needed; frees space	Удаляет старые версии, которые больше не нужны; освобождает место
+Desktop	Рабочий стол
 Desktop PCs only	Только настольные ПК
 Device Manager	Диспетчер устройств
 Devices on Wi-Fi	Устройства в Wi-Fi
@@ -240,21 +266,28 @@ Disk	Диск
 Disk Cleanup	Очистка диска
 Disk Management	Управление дисками
 Disk check (CHKDSK)	Проверка диска (CHKDSK)
+Disk space	Место на диске
+Disk {}	Диск {}
 Disks	Диски
 Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	Диски, температуры, память, драйверы, автозапуск; о новом BIOS только сообщает
 Display	Дисплей
 Do not disturb	Не беспокоить
+Do something else	Сделать другое
 Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	Видите одно уведомление дважды? Отключите баннеры этого приложения в Windows и включите это: тогда его покажет только остров.
 Dock	Док
 Documents	Документы
+Doesn't answer	Не отвечает
 Done	Сделано
 Done: {}	Сделано: {}
 Down and up beside the icon, every second	Загрузка и отдача рядом со значком, каждую секунду
 Download and convert	Скачать и преобразовать
+Download and go on	Скачать и продолжить
+Downloads	Загрузки
 Drag all	Перетащить все
 Drag files over the island to keep them here, then drag them out anywhere	Перетащите файлы на остров, чтобы сохранить их здесь, а потом перетащите куда угодно
 Drag it onto the island and pick a format	Перетащите его на остров и выберите формат
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	Выделите область или щелкните окно  ·  Enter — весь экран  ·  Esc
+Drag the picture's edges and corners.	Тяните за края и углы картинки.
 Drive optimisation	Оптимизация дисков
 Drive {}	Диск {}
 Driver updates	Обновления драйверов
@@ -266,13 +299,17 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	Вкл
 Duplicate	Повторяющийся
 Dynamic Island and dock	Динамический остров и док
 E-books	Электронные книги
+E-mail	Почта
 Each app's volume is in Adareva's Quick Controls	Громкость каждого приложения есть в «Быстром управлении» Adareva
 Each gives a code once that only this PC shows. All of them can only look.	Каждое один раз вводит код, который виден только на этом ПК. Все могут только смотреть.
 Earlier reports	Прежние отчёты
+Edit video	Изменить видео
+Efficiency mode	Режим эффективности
 Empty	Пусто
 Empty Recycle Bin	Очистить корзину
 Empty pill	Пустая капсула
 End	Завершить
+End here	Закончить здесь
 End task	Снять задачу
 Energy saver	Экономия энергии
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter — открыть  ·  Ctrl+Enter — показать папку  ·  Esc — закрыть
@@ -283,17 +320,20 @@ Every part of Adareva with pictures and arrows. It opens as a PDF	Все час�
 Every screen	Все экраны
 Export	Экспорт
 Extend	Расширить
+Extensions	Расширения
 Fans	Вентиляторы
 Fast Startup	Быстрый запуск
 Fast Startup is turned off	Быстрый запуск выключается
 Fast Startup off	Быстрый запуск выключен
 Fetched from LRCLIB using only the song title and artist	Загружается из LRCLIB только по названию песни и исполнителю
 Fetches damaged parts of Windows anew from the internet	Заново берёт повреждённые части Windows из интернета
+File	Файл
 File shelf	Полка файлов
 Files	Файлы
 Files left over from installed updates	Файлы, оставшиеся от установленных обновлений
 Files that can be converted	Файлы, которые можно преобразовать
 Files to convert	Файлы для преобразования
+Files: {}	Файлов: {}
 Find an app	Найти приложение
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Найдите «URL подписки на календарь» (или «Фид календаря проекта» у проекта).
 Finish	Готово
@@ -310,11 +350,17 @@ Folder	Папка
 Folder with 1 item	Папка: 1 элемент
 Folder with 10,000 items or more	Папка: 10 000 элементов и больше
 Folder with {} items	Папка, элементов: {}
+Folders	Папки
 Follow mouse	Следовать за мышью
 Fonts	Шрифты
+For Discord	Для Discord
+For WhatsApp	Для WhatsApp
+For YouTube	Для YouTube
+For e-mail	Для почты
 For one device, {} more	Для одного устройства, осталось {}
 For print jobs that are stuck	Для застрявших заданий печати
 For sites that don't open and icons that look wrong	Для сайтов, которые не открываются, и неправильных значков
+For the Task Manager's History; it stays on this PC	Для истории в диспетчере задач; остаётся на этом ПК
 For the weather in the Widgets tab	Для погоды на вкладке «Виджеты»
 For {} on Wi-Fi	Для {} в Wi-Fi
 Force end	Завершить принудительно
@@ -323,6 +369,7 @@ Found 1 event in {} ✓	Найдено 1 событие в «{}» ✓
 Found by itself, now and whenever something changes	Находится само, сейчас и при каждом изменении
 Found {} events in {} ✓	Событий в «{1}»: {0} ✓
 Four short steps. Everything here can be changed later in Settings.	Четыре коротких шага. Всё это можно изменить позже в параметрах.
+Free	Свободно
 Frequent	Частые
 From the section you switch "Daily" on for in the Wallpapers tab	Из раздела, для которого включено «Ежедневно» на вкладке «Обои»
 From the top	Сверху
@@ -349,10 +396,14 @@ Ghibli	Ghibli
 GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub попросит войти; учётная запись бесплатна. Не пишите ничего личного: это могут прочитать все.
 GitHub couldn't be asked	Не удалось связаться с GitHub
 Glass	Стекло
+Go on measuring	Продолжить измерение
+Goes in once you are away for {} minutes. Click: now	После {} мин простоя. Клик: сразу
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Google's adb tool is needed for a phone on USB	Для телефона по USB нужна программа adb от Google
+Graphics	Графика
 Graphics card	Видеокарта
 Graphics card, at most	Видеокарта, не больше
+Graphics helper	Помощник графики
 Graphics settings	Настройки графики
 Graphite	Графит
 Group Policy	Групповая политика
@@ -375,6 +426,7 @@ HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO
 HWiNFO starts again; waiting for its values…	HWiNFO запускается снова; ждём его значения…
 HWiNFO's page	Страница HWiNFO
 Had been turned off	Были выключены
+Half the size	Вдвое меньше
 Hang from the edge like the notch, or float above it	Свисать с края, как вырез, или парить над ним
 Hanging	Подвесной
 Hanging joins the top edge like a laptop notch	Подвесной примыкает к верхнему краю, как вырез ноутбука
@@ -385,13 +437,18 @@ Health report	Отчёт о состоянии
 Heartbeat	Пульс
 Heat warning	Предупреждение о нагреве
 Heavy rain	Ливень
+Helpers	Помощники
 Hidden	Скрыт
 Hidden (password). Click to copy it again.	Скрыто (пароль). Щелкните, чтобы скопировать снова.
 Hidden on screen and encrypted for your Windows account	Скрыто на экране и зашифровано для вашей учетной записи Windows
 Hides	Скрывается
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Скрывает панель задач Windows. Вернуть: правый щелчок по доку › «Показать панель задач Windows».
+High	Высокий
+Highest: {}	Максимум: {}
+History	История
 Hold it and drag it where you want it	Удерживайте и перетащите куда нужно
 Hold it down and drag	Зажмите и перетащите
+Hold the figures	Остановить показания
 Hopping dots	Прыгающие точки
 Hover	Наведение
 How everything is done, step by step	Как всё делается, шаг за шагом
@@ -423,8 +480,10 @@ If you downloaded a newer one, open that file instead.	Если вы скача�
 Images	Изображения
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	В проводнике и на рабочем столе; стрелки — дальше, Пробел или Esc — закрыть
 In a phone's browser at home, with a code. Windows may ask to let Adareva through.	В браузере телефона дома, по коду. Windows может спросить, пропускать ли Adareva.
+In all	Всего
 In the browser	В браузере
 In the island's Wallpapers tab, one for each screen	На вкладке «Обои» острова, своё для каждого экрана
+In this folder	В этой папке
 In use	Используется
 In {} days	Через {} дн.
 Install	Установить
@@ -442,14 +501,24 @@ Installing. Windows asks for your permission for notifications…	Установ
 Installing…	Установка…
 Installing… Windows may ask for permission.	Установка… Windows может запросить разрешение.
 Internet check	Проверка интернета
+Into the Recycle Bin	В корзину
 Island	Остров
 Island in the music's colour	Остров в цвет музыки
+It belongs to a game, which won't work without it.	Относится к игре: без этого она не запустится.
+It belongs to a program and goes when that is uninstalled.	Относится к программе и исчезнет при её удалении.
+It belongs to a program, which may stop working without it.	Относится к программе: без этого она может не работать.
+It can be deleted once the scan is done.	Удалить можно будет после завершения проверки.
 It couldn't be put in that folder: {}	Не удалось поместить в эту папку: {}
 It couldn't be saved	Не удалось сохранить снимок экрана
 It couldn't be started: {}	Не удалось запустить: {}
 It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	Не получилось. HWiNFO настроен как раньше; в руководстве показано, как сделать это вручную.
+It doesn't close by itself	Само не закрывается
+It doesn't get any smaller	Меньше уже не получится
+It has only just begun	Запись только началась
+It is being put into the Recycle Bin…	Перемещается в корзину…
 It is completed by a restart.	Завершится после перезапуска.
 It is downloaded once ({} MB); after that it is there.	Загружается один раз ({} МБ), дальше уже есть.
+It is in OneDrive: deleted here, it is gone on your other devices too.	Это в OneDrive: удалите здесь, и оно исчезнет на других ваших устройствах.
 It is in Search already.	Этот ассистент уже есть в поиске.
 It is in {}	Расположение: {}
 It is on the Apps tab now	Теперь на вкладке «Приложения»
@@ -464,20 +533,25 @@ It was installed, but isn't found. Restart Adareva.	Установлено, но
 Items to keep	Сколько элементов хранить
 Its converter is inside Adareva: drag files onto the island	Его конвертер есть в Adareva: перетащите файлы на остров
 Its level; a click opens the volume, the wheel over it turns it	Показывает громкость; щелчок открывает её, колёсико над значком меняет
+Its own ({})	Как есть ({})
 Its port is taken. Looking for a free one…	Порт занят. Идёт поиск свободного…
 Its settings and history are gone too.	Его параметры и журнал тоже удалены.
 Its settings are kept for the next time.	Его параметры сохранены на будущее.
 Jobs: {} · {}	Задачи: {} · {}
+Join into one	Объединить в один
 Just before that	Непосредственно перед этим
 Keep on the shelf	Оставить на полке
 Keep password copies	Сохранять скопированные пароли
 Keep screen time	Хранить экранное время
 Keep the apps you use most here	Держите здесь приложения, которыми пользуетесь чаще всего
+Keep what the PC was busy with	Хранить, чем был занят ПК
 Keep what you copy	Сохранять скопированное
 Kept in the Files tab	Сохранено на вкладке «Файлы»
+Kept: {} - {} ({})	Останется: {} - {} ({})
 Keyboard language	Язык клавиатуры
 Language	Язык
 Language and region	Язык и регион
+Last changed	Изменён
 Last done	В последний раз
 Last full maintenance: {}	Последнее полное обслуживание: {}
 Last job: {}	Последняя задача: {}
@@ -512,19 +586,28 @@ Lock and permission screens	Экраны блокировки и разреше�
 Lock screen	Экран блокировки
 Lock the screen	Заблокировать экран
 Lock when it ends	Блокировать по окончании
+Look closer	Приблизить
 Looking at what this PC measures. It takes a minute…	Смотрим, что измеряет этот ПК. Это займёт минуту…
 Looking for apps on this PC…	Поиск приложений на этом ПК…
 Looking outside…	Смотрим в окно…
+Looking through the disks: {} · Files: {}	Просмотр дисков: {} · Файлов: {}
 Looking…	Поиск…
 Looking… Windows may ask for your location first	Поиск… Windows может сначала запросить ваше расположение
 Looks for what may be behind blue screens, freezes and games that crash	Ищет, что может стоять за синими экранами, зависаниями и вылетами игр
 Looks once a day, and puts it in place when nobody is at the PC	Проверяет раз в день и устанавливает, когда за ПК никого нет
+Low	Низкий
 Lower shows more of what is behind the island and the dock	Чем ниже, тем лучше видно то, что за островом и доком
 Lyrics and colours while something plays	Текст песни и цвета во время воспроизведения
 Lyrics on closed island	Текст песни на закрытом острове
+Made as sharp as fits.	Настолько чётко, насколько поместится.
+Made by	Создатель
 Magnifier	Экранная лупа
 Main screen	Основной экран
 Maintenance	Обслуживание
+Maintenance has a job that clears this place the right way.	В обслуживании есть задача, которая правильно очищает это место.
+Make a video of them	Сделать видео
+Make its text searchable	Текст с поиском
+Make smaller	Уменьшить
 Maximised windows fill the whole screen, and the dock lies over them	Развёрнутые окна занимают весь экран, а док лежит поверх них
 Measuring…	Измерение…
 Memory	Память
@@ -544,6 +627,7 @@ Microsoft Store cache	Кэш Microsoft Store
 Middle-click closes an app	Щелчок средней кнопкой закрывает приложение
 Minimal	Минимализм
 Minutes before it starts	Минут до запуска
+Mirror	Отразить
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
 Mobile hotspot	Мобильный хот-спот
 Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
@@ -570,6 +654,7 @@ Muted	Без звука
 Muted apps	Заглушенные приложения
 My own choice	Мой выбор
 NPU	NPU
+Name	Имя
 Names and order	Имена и порядок
 Narrator	Экранный диктор
 Nature	Природа
@@ -600,6 +685,7 @@ No app has an icon there now.	Сейчас там нет значков прил
 No app matches	Нет подходящих приложений
 No cookies to delete	Нет файлов cookie для удаления
 No dock here	Здесь без дока
+No file larger than 1 MB here	Здесь нет файлов больше 1 МБ
 No job is chosen	Не выбрано ни одной задачи
 No lyrics for this track	Нет текста для этой песни
 No matches	Нет совпадений
@@ -610,6 +696,7 @@ No output device	Нет устройства вывода
 No paired devices	Нет сопряженных устройств
 No phone. Turn on USB debugging on it and plug it in	Телефона нет. Включите на нём отладку по USB и подключите его
 No place by that name	Место с таким названием не найдено
+No preview for this video; it can still be made.	Предпросмотра нет, но сделать видео можно.
 No problems	Проблем нет
 No screenshot	Не удалось сделать снимок
 No setting is saved that the maintenance changed	Нет сохранённых настроек, которые изменило обслуживание
@@ -621,6 +708,8 @@ None. Use the bell-off button on a notification to mute its app.	Нет. Что�
 None. Use the button on a clipboard item to skip its app.	Нет. Чтобы исключить приложение, нажмите кнопку у скопированного из него элемента буфера обмена.
 Normal	Обычная
 Not all converted	Преобразовано не все
+Not all of it could be deleted	Не всё удалось удалить
+Not all of them worked	Получилось не всё
 Not at all	Никогда
 Not available	Недоступно
 Not connected	Нет подключения
@@ -636,12 +725,18 @@ Not set up	Не настроено
 Not supported on this Windows build	Не поддерживается в этой сборке Windows
 Not there now	Больше нет на месте
 Notch	Вырез
+Noted since {}	Записи с {}
 Notes	Заметки
 Notes & tasks	Заметки и задачи
 Nothing came out of that file	При преобразовании не создано ни одного файла
 Nothing copied yet	Пока ничего не скопировано
 Nothing counted here yet	Экранное время ещё не записано
+Nothing did	Ничего не выделялось
+Nothing has been changed yet.	Пока ничего не изменено.
+Nothing is noted	Ничего не записывается
+Nothing is noted now	Сейчас ничего не пишется
 Nothing is sent before you send it yourself.	Ничего не отправляется, пока вы сами её не отправите.
+Nothing noted	Нет записей
 Nothing on this day	В этот день ничего нет
 Nothing playing	Ничего не воспроизводится
 Nothing to do	Задач нет
@@ -671,14 +766,17 @@ Office took too long	Office слишком долго не отвечал
 Old update components	Старые компоненты обновлений
 Older days go at the next start or the next day	Старое удаляется при запуске или с новым днём
 On	Вкл.
+On average	В среднем
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
 On, with background recording	Вкл., с записью в фоне
 On: {}	Вкл.: {}
 One PDF	Один PDF
+One long picture	Одна длинная картинка
 One moment	Минутку
 One-click maintenance	Обслуживание одним щелчком
+Only an administrator may end it	Завершить может только администратор
 Only its clock stays	Остаются часы
 Only looks, changes nothing	Только смотрит, ничего не меняет
 Only open apps	Только открытые
@@ -692,15 +790,19 @@ Open Outlook's shared calendar settings with the button below.	Откройте 
 Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Откройте Outlook: Параметры (шестерёнка), Календарь, Общие календари. Там нет? Тогда в браузере.
 Open Todoist's integration settings with the button below.	Откройте настройки интеграций Todoist кнопкой ниже.
 Open after hovering	Открывать после наведения
+Open apps	Открытые приложения
 Open config file	Открыть файл конфигурации
 Open corners	Углы в открытом виде
 Open data folder	Открыть папку данных
+Open for	Открыто
 Open height	Высота в открытом виде
+Open in a window	Открыть в окне
 Open island	Открыть остров
 Open island key	Клавиша открытия острова
 Open network	Открытая сеть
 Open ones are closed, updated and opened again; save your work first	Открытые закрываются, обновляются и открываются снова; сначала сохраните работу
 Open the Maintenance window	Открыть окно обслуживания
+Open the folder	Открыть папку
 Open the panel	Открыть панель
 Open the report	Открыть отчёт
 Open the window	Открыть окно
@@ -716,6 +818,7 @@ Opens with a click; drop files on it to delete them	Открывается ще�
 Optimisations for windowed games	Оптимизация для игр в окне
 Optimisations for windowed games on	Оптимизация для игр в окне включена
 Or copy a website's link or a program's path, then press Paste link.	Или скопируйте ссылку на сайт или путь к программе и нажмите «Вставить ссылку».
+Or do this	Или сделать это
 Other	Другое
 Other files	Другие файлы
 Other formats	Другие форматы
@@ -725,6 +828,7 @@ Over USB	По USB
 Over Wi-Fi	По Wi-Fi
 Over its red limit ({} °C) for a minute	Уже минуту выше красной границы ({} °C)
 PC screen only	Только экран компьютера
+Pages	Страницы
 Paired	Сопряжено
 Partly cloudy	Переменная облачность
 Passwords, history and open tabs stay; a browser that is open is skipped	Пароли, история и вкладки остаются; открытый браузер пропускается
@@ -767,11 +871,16 @@ Power plan	Схема питания
 Power plans	Схемы электропитания
 Power supply	Блок питания
 Press Enter to save	Нажмите Enter, чтобы сохранить
+Press a file to see what can be done with it.	Нажмите на файл, чтобы увидеть, что с ним можно сделать.
+Press a folder to look into it.	Нажмите на папку, чтобы заглянуть в неё.
 Preview files with Space	Просмотр файлов клавишей Пробел
 Print Screen	Print Screen
 Printers	Принтеры
 Printers and scanners	Принтеры и сканеры
+Priority	Приоритет
 Privacy and security	Конфиденциальность и защита
+Process {}	Процесс {}
+Processes	Процессы
 Processor	Процессор
 Processor, at most	Процессор, не больше
 Processor: {} now, {} on average	Процессор: сейчас {}, в среднем {}
@@ -784,6 +893,7 @@ Project	Проецирование
 Project page	Страница проекта
 Put back	Вернуть
 Put settings back	Вернуть настройки
+Put the sound back	Вернуть звук
 Puts the PC to sleep	Переводит компьютер в спящий режим
 Putting settings back	Возврат настроек
 QR code	QR-код
@@ -795,6 +905,7 @@ Quick settings button	Кнопка быстрых настроек
 Quietly; a program may close for a moment while it is updated	Тихо; программа может на миг закрыться, пока обновляется
 Quit	Выход
 Rain	Дождь
+Reading the video…	Читаю видео…
 Ready choices	Готовые наборы
 Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
 Rebuild the search index	Перестроить индекс поиска
@@ -811,6 +922,10 @@ Remote Desktop	Удаленный рабочий стол
 Remove	Удалить
 Remove Adareva	Удалить Adareva
 Remove Adareva from this PC?	Удалить Adareva с этого компьютера?
+Remove its details	Убрать сведения
+Remove location info	Убрать место съёмки
+Remove the background	Убрать фон
+Remove the sound	Убрать звук
 Remove {}	Удалить {}
 Removed: {}.	Удалено: {}.
 Removing. Windows may ask for your permission…	Удаление. Windows может запросить разрешение…
@@ -826,6 +941,7 @@ Reset Windows Update	Сбросить Windows Update
 Reset the network settings	Сбросить настройки сети
 Reset the shader cache	Сбросить кэш шейдеров
 Resets it if the Store doesn't open; then the Store opens	Сбрасывает его, если Store не открывается; потом Store откроется
+Resolution	Разрешение
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	Наведите указатель на остров вверху экрана, чтобы открыть его. Он запускается вместе с Windows; это и все остальное настраивается в его параметрах.
 Restart	Перезапустить
 Restart if needed	Перезапустить, если нужно
@@ -837,19 +953,25 @@ Right	Справа
 Right-click menus and submenus open at once; they look the same	Контекстные и вложенные меню открываются сразу; вид не меняется
 Right-click the island, then Settings	Щёлкните остров правой кнопкой, затем «Параметры»
 Rose	Роза
+Rotate and sound	Поворот и звук
+Running in the background	Работают в фоне
 Runs, but sends nothing	Работает, но ничего не передаёт
 Same as Windows	Как в Windows
 Same as before	Как раньше
+Save	Сохранить
 Save your open files, or call it off below.	Сохраните открытые файлы или отмените ниже.
 Save your open files, or call it off.	Сохраните открытые файлы или отмените.
 Saved as {}	Сохранено как {}
 Saved just now	Сохранено только что
 Saved {} ago	Сохранено {} назад
 Saved. Anyone who has the file can read the notes in it.	Сохранено. Любой, у кого есть этот файл, может прочитать заметки в нём.
+Saved: {}	Сохранено: {}
 Say Yes when Windows asks	Нажмите «Да», когда Windows спросит
+Scan again	Просканировать снова
 Scanned today	Проверено сегодня
 Scanned yesterday	Проверено вчера
 Scanned {} days ago	Проверено {} дн. назад
+Scanned: {}	Проверено: {}
 Screen	Экран
 Screen layout	Расположение экранов
 Screen time	Экранное время
@@ -871,6 +993,7 @@ See what others reported	Посмотреть, о чём сообщали дру
 Select all	Выделить всё
 Sends its readings	Передаёт показания
 Sensor screen	Экран датчиков
+Sent to the Recycle Bin: {}. Emptying it frees the room.	Отправлено в корзину: {}. Место освободится, когда её очистят.
 Set HWiNFO up	Настроить HWiNFO
 Set up	Настроить
 Setting up	Настройка
@@ -880,11 +1003,14 @@ Settings error	Ошибка параметров
 Settings › Sensor screen › Set HWiNFO up	Настройки › Экран датчиков › Настроить HWiNFO
 Settings, notes, tasks and reminders in one file	Параметры, заметки, задачи и напоминания в одном файле
 Shape	Форма
+Share of all the work; memory on average, disk in all	Доля всей работы; память в среднем, диск всего
 Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows
 Show desktop	Показать рабочий стол
 Show hidden icons	Показать скрытые значки
+Show in its folder	Показать в папке
 Show it	Показать
+Show its file	Показать файл
 Show notch	Показать вырез
 Show notifications	Показывать уведомления
 Show the current line on the closed island while playing	Показывать текущую строку на закрытом острове во время воспроизведения
@@ -906,6 +1032,7 @@ Sign-ins, settings and games stay; what is open is skipped	Входы, наст�
 Signs you out of every site; you have to sign in again	Вы выйдете со всех сайтов; входить придётся заново
 Size	Размер
 Sleep	Спящий режим
+Smaller files	Файлы поменьше
 Snow	Снег
 So that the cause of a crash can be found afterwards	Чтобы потом можно было найти причину сбоя
 Solid when closed	Непрозрачный в закрытом виде
@@ -914,12 +1041,14 @@ Some changes need a restart.	Часть изменений требует пер
 Some files are still in use: {}	Некоторые файлы еще используются: {}
 Something doesn't work? A form on the project's page takes it	Что-то не работает? На странице проекта есть форма
 Something else	Что-то другое
+Something in it belongs to Windows, so it isn't deleted as a whole.	Внутри есть что-то от Windows, поэтому целиком не удаляется.
 Something unexpected went wrong	Произошло что-то непредвиденное
 Sound	Звук
 Sound devices	Звуковые устройства
 Sound on the dock	Звук в доке
 Sound output	Вывод звука
 Sound wave	Звуковая волна
+Source quality	Качество исходника
 Space	Космос
 Space between an island dock and the screen edge	Расстояние между доком-островом и краем экрана
 Speakers	Динамики
@@ -927,6 +1056,8 @@ Start	Пуск
 Start HWiNFO	Запустить HWiNFO
 Start at the top and add below, or centred along the side	Начинать сверху и добавлять ниже, или выравнивать по центру вдоль края
 Start button	Кнопка «Пуск»
+Start exactly where I chose	Начать точно с выбранного места
+Start here	Начать здесь
 Start on the dock	«Пуск» на доке
 Start settings	Параметры меню «Пуск»
 Start with Windows	Запускать вместе с Windows
@@ -935,6 +1066,7 @@ Startup and where the island shows	Запуск и где показываетс
 Startup apps	Автозагрузка
 Stay on	Оставить включённым
 Stays	Остаётся
+Stays on this PC	Только на этом ПК
 Step by step, for sound, network, printer and other problems	По шагам: звук, сеть, принтер и другие проблемы
 Sticky keys	Залипание клавиш
 Sticky keys aren't available	Залипание клавиш недоступно
@@ -947,6 +1079,7 @@ Storage Sense on	Контроль памяти включён
 Subtitles	Субтитры
 Sunset	Закат
 Switch on what you want. The rest stays out of the way.	Включите то, что нужно. Остальное не будет мешать.
+Switched off	Выключен
 Synced lyrics	Синхронизированный текст
 System	Система
 System Restore	Восстановление системы
@@ -978,6 +1111,8 @@ That file can't be read	Не удается прочитать этот файл
 That file has a password	Этот файл защищен паролем
 That file has no name	У этого файла нет имени
 That file is empty	Этот файл пуст
+That film is smaller than {} MB as it is	Видео и так меньше {} МБ
+That film is too long to fit into {} MB	Видео слишком длинное для {} МБ
 That folder can't be written to	В эту папку нельзя записывать
 That isn't a calendar link: copy the link first, then press Paste link.	Это не ссылка на календарь: сначала скопируйте ссылку, затем нажмите «Вставить ссылку».
 That kind of file can't be converted	Файлы такого типа нельзя преобразовать
@@ -985,11 +1120,14 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Эт
 That picture couldn't be written	Не удалось записать изображение
 That time is over	Это время уже прошло
 The AI apps on this PC are all in the AI tab.	Все ИИ-приложения на этом ПК уже на вкладке ИИ.
+The PC is on for {}	Компьютер включён {}
+The PC needs it: it can't be ended	Он нужен компьютеру: завершить нельзя
 The PC restarts in {}	ПК перезапустится через {}
 The PC shuts down in {}	ПК выключится через {}
 The PC went off, or the maintenance was ended from outside.	ПК выключился, или обслуживание завершили извне.
 The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	ПК выключился, или обслуживание завершили извне. Последняя задача: {}. Можно начать снова; сделанное остаётся сделанным.
 The Windows logo in your accent colour, or in Windows' blue	Логотип Windows в цвете акцента или в синем цвете Windows
+The app itself	Само приложение
 The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	Не удалось переместить папку приложения, поэтому ничего не изменилось. Закройте то, что в ней открыто, и попробуйте ещё раз: {}
 The backup couldn't be restored. Nothing was changed.	Не удалось восстановить резервную копию. Ничего не изменено.
 The backup couldn't be saved.	Не удалось сохранить резервную копию.
@@ -1003,6 +1141,7 @@ The dock sits in the middle of this edge	Док располагается по�
 The file couldn't be opened. Was it moved or deleted?	Не удалось открыть файл. Его переместили или удалили?
 The first time, the converter is downloaded once: {} MB	В первый раз загружается конвертер: {} МБ
 The fix didn't start	Исправление не началось
+The folder itself has to stay; what is in it can be deleted.	Сама папка должна остаться; её содержимое можно удалить.
 The form opens with this and the program's latest records.	Форма открывается с этим и с последними записями программы.
 The graphics card is very hot: {} °C	Видеокарта очень горячая: {} °C
 The island	Остров
@@ -1031,6 +1170,8 @@ The offline scan is under Scan options	Автономная проверка н�
 The old values are kept; one button puts them back	Прежние значения сохраняются; одна кнопка их возвращает
 The one playing	Активный плеер
 The panel opens with no code to type.	Панель откроется без ввода кода.
+The picture is taken over as it is: lossless and quick.	Картинка берётся как есть: без потерь и быстро.
+The picture is written anew, with no difference you can see.	Картинка записывается заново, разницы не видно.
 The picture service didn't answer	Сервис изображений не ответил
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Плашка вверху экрана. Наведите на неё: музыка, календарь, заметки, поиск и другое.
 The previous Windows (Windows.old)	Прежняя Windows (Windows.old)
@@ -1045,6 +1186,7 @@ The update couldn't be put in place. Nothing has changed.	Не удалось у
 The update is being fetched again	Обновление загружается повторно
 The video can't be read	Не удаётся прочитать видео
 The video couldn't be saved	Не удалось сохранить видео
+The video is fine already, send it as it is.	Видео уже подходит, отправляйте как есть.
 The weather service didn't answer	Сервис погоды не ответил
 The window couldn't be opened.	Не удалось открыть окно.
 Their copies stay out of the history	Содержимое, скопированное из этих приложений, не попадает в журнал.
@@ -1052,6 +1194,8 @@ Theme	Тема
 Theme, shape and size of the island	Тема, форма и размер острова
 Themes	Темы
 Themes without an accent of their own use it, and follow when it changes	Темы без собственного акцента используют его и следуют за ним при смене
+There are games in it, which won't work without it.	Внутри игры: без этого они не запустятся.
+There are no black bars in it	В нём нет чёрных полос
 There are no tables in that file	В этом файле нет таблиц
 There is no room for the converter	Нет места для конвертера
 There is no room for the pictures	Недостаточно места для изображений
@@ -1059,6 +1203,7 @@ There is no room to work in	Не удалось создать временну�
 There is no sound in that file	В этом файле нет звука
 There is no update	Обновлений нет
 There is no wallpaper of your own to go back to	Нет ваших собственных обоев, чтобы вернуться к ним
+There is nothing see-through in it	В ней нет прозрачных мест
 There was no full maintenance yet	Полного обслуживания ещё не было
 These never pop up	Уведомления этих приложений не всплывают на острове
 They appear here once something reads them.	Они появятся здесь, как только их кто-то прочитает.
@@ -1077,8 +1222,11 @@ This file isn't whole ({} names)	Файл поврежден (имен: {})
 This is Adareva {}	Это Adareva {}
 This is no Adareva backup, or it is damaged.	Это не резервная копия Adareva, или она повреждена.
 This is the newest	Это последняя версия
+This moment	Этот момент
 This needs Microsoft Office or LibreOffice	Для этого нужен Microsoft Office или LibreOffice
 This replaces your settings, notes, tasks and reminders.	Это заменит ваши параметры, заметки, задачи и напоминания.
+This video can go to YouTube just as it is	Видео можно загрузить на YouTube как есть
+This video is already like that	Видео и так такое
 Thunderstorm	Гроза
 Ticked ones stay on the dock, the others go under ^	Отмеченные остаются в доке, остальные скрыты под ^
 Time for a full maintenance	Пора провести полное обслуживание
@@ -1087,25 +1235,34 @@ Time's up	Время вышло
 Timer	Таймер
 To a wireless screen	На беспроводной экран
 To drag out again anywhere	Чтобы потом перетащить куда угодно
+To stay lossless, it starts at {}.	Чтобы обойтись без потерь, начнётся с {}.
 Today	Сегодня
 Today {} to {}	Сегодня от {} до {}
 Today's	Обои дня
 Todo	Задачи
 Tomorrow	Завтра
+Too long to fit in {} MB: choose a part of it.	Слишком длинное для {} МБ: выберите часть.
 Tools	Средства
 Top	Сверху
 Touchpad	Сенсорная панель
 Town or city	Город или населенный пункт
 Tray icons	Значки в трее
+Trim empty edges	Обрезать пустые края
 Troubleshoot	Устранение неполадок
 Troubleshooting	Устранение неполадок
 Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
+Turn into	Превратить в
+Turn it on	Включить
+Turn left	Повернуть влево
 Turn on Adareva's taskbar to choose them here.	Включите панель задач Adareva, чтобы выбрать их здесь.
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
+Turn right	Повернуть вправо
 Turns update services back on that were turned off, and sets the clock	Включает выключенные службы обновления и сверяет часы
+Twice the size	Вдвое больше
+Two pages a sheet	Две страницы на листе
 Type your town to see it here	Введите свой город, чтобы видеть погоду здесь
 Typing	Ввод
 Ultimate Performance power plan	Схема питания «Максимальная производительность»
@@ -1116,13 +1273,13 @@ Unpacking the archive	Распаковка архива
 Unpacking the converter	Подготовка конвертера
 Unpin from taskbar	Открепить от панели задач
 Unread badges	Значки непрочитанного
+Unsaved work in it may be lost	Несохранённая работа может пропасть
 Until {}	До {}
 Untitled window	Окно без названия
 Up to 8 calendars can be followed.	Можно подписаться не более чем на 8 календарей.
 Update	Обновить
 Update by itself	Обновлять автоматически
 Update programs (winget)	Обновить программы (winget)
-Update ready	Обновление готово
 Updated	Обновлено
 Updated. Here is what changed:	Обновлено. Вот что изменилось:
 Updates	Обновления
@@ -1130,6 +1287,7 @@ Updates and security	Обновления и безопасность
 Updates: {}	Обновления: {}
 Use Adareva's taskbar	Использовать панель задач Adareva
 User guide	Руководство пользователя
+Users	Пользователи
 VPN	VPN
 Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	Значений, изменённых обслуживанием, станет как было: {}. Удалённые файлы не вернутся
 Version	Версия
@@ -1138,6 +1296,7 @@ Version {}. It is on this PC already	Версия {}. Она уже есть н�
 Version {}. On this PC: {}	Версия {}. На этом ПК: {}
 Version {}. This PC has a newer one: {}	Версия {}. На этом ПК есть новее: {}
 Video	Видео
+Video editor	Видеоредактор
 Video wallpapers	Видеообои
 Video wallpapers can't be shown on this PC	Видеообои нельзя показать на этом ПК
 Video wallpapers can't be shown on this desktop	Видеообои нельзя показать на этом рабочем столе
@@ -1164,25 +1323,34 @@ Weather	Погода
 Web results in Start	Результаты из интернета в «Пуске»
 Web results in Start's search too; Xbox and Game Pass aren't affected	И результаты из интернета в поиске «Пуска»; Xbox и Game Pass не затрагиваются
 Website	Сайт
+Week	Неделя
 Weekday	День недели
 Welcome to Adareva	Добро пожаловать в Adareva
+What couldn't be looked into: {}	Не удалось просмотреть: {}
 What drops down from the island	Что выпадает из острова
 What fills the disk, Storage Sense	Чем занят диск, «Контроль памяти»
 What goes along	Что прилагается
 What goes back	Что вернётся
 What is in it is deleted for good	Её содержимое удаляется навсегда
 What it takes	Сколько он занимает
+What stood out	Что выделялось
+What the PC is busy with is noted from now on. The first minutes show here soon.	С этого момента записывается, чем занят ПК. Первые минуты скоро появятся здесь.
 What the closed island shows	Что показывает закрытый остров
+What took the most	Что забрало больше всего
 What will be done is written under each. Windows asks for an administrator's permission once.	Под каждой написано, что будет сделано. Windows один раз спросит разрешение администратора.
 What you copy, kept for later	Скопированное, сохраненное на потом
 What's new	Что нового
 Whatever you start shows up here	Здесь появится все, что вы запустите
 When a network connects or disconnects	Когда сеть подключается или отключается
+When it is on, you can go back and see what the PC was busy with, and which apps it was.	Когда запись включена, можно вернуться назад и увидеть, чем был занят ПК и какие это были приложения.
 When nothing is playing	Когда ничего не играет
 When several apps have music, the island shows this one	Если музыку воспроизводят несколько приложений, на острове виден выбранный плеер
 When the dock hides	Когда док скрывается
 When the processor or the graphics card stays over its red limit for a minute	Когда процессор или видеокарта минуту остаются выше красной границы
+When you delete it, it goes into the Recycle Bin.	При удалении попадёт в корзину.
+Where	Где
 Where Adareva goes	Куда установить Adareva
+Where it goes	Куда отправить
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	Где полоски полны и меняется свет. Серые числа найдены сами и действуют, пока поле пустое. Число блока питания не может прочесть ни одна программа: оно на его наклейке.
 Where the island is. On every screen, it opens on the one you point at.	Где находится остров. На всех экранах он открывается на том, куда вы наведёте.
 Where things are kept, and the version	Где хранятся данные, и версия
@@ -1234,6 +1402,7 @@ Windows didn't change the mobile hotspot	Windows не изменила моби�
 Windows didn't take the certificate	Windows не приняла сертификат
 Windows didn't take the picture	Windows не приняла изображение
 Windows didn't turn {} on	Не удалось включить: {}
+Windows doesn't let it be changed	Windows не даёт это изменить
 Windows features	Компоненты Windows
 Windows go under the dock	Окна заходят под док
 Windows has no support for this file's format	Windows не поддерживает формат этого файла
@@ -1248,9 +1417,12 @@ Windows settings	Параметры Windows
 Windows starts it when the PC is idle: each screen's video, with the clock on top	Windows запускает её, когда ПК простаивает: видео каждого экрана с часами сверху
 Windows tool	Средство Windows
 Windows troubleshooters	Средства устранения неполадок Windows
+Windows uses it, so it isn't deleted from here.	Это нужно Windows, поэтому отсюда не удаляется.
+Windows' Task Manager	Диспетчер задач Windows
 Windows' disk	Диск с Windows
 Windows' folder wasn't found	Папка Windows не найдена
 Windows' notification settings	Уведомления Windows
+Windows' own	Самой Windows
 Windows' own repair tools	Средства восстановления самой Windows
 Windows' own tool; leaves the Downloads folder alone	Средство самой Windows; не трогает папку «Загрузки»
 Windows' picture support is missing	В Windows нет поддержки изображений
@@ -1262,6 +1434,7 @@ Without it the panel shows what Windows tells. It adds the processor's temperatu
 Without it you can't go back to the earlier version of Windows	Без неё нельзя вернуться к прежней версии Windows
 Without it, right-click the island for Settings and Quit	Без него щёлкните остров правой кнопкой для настроек и выхода
 Without it, the strip lights up only under the pointer	Без неё полоса подсвечивается только под указателем
+Without sound	Без звука
 Without the mouse or the keyboard	Без мыши и клавиатуры
 Working on it…	Выполняется…
 Write something down…	Запишите что-нибудь…
@@ -1269,29 +1442,58 @@ Write the report	Написать сообщение
 W{}	Нед. {}
 Year	Год
 Yellow light from	Жёлтый свет с
+Yes, into the Recycle Bin	Да, в корзину
 Yes, restart now	Да, перезапустить сейчас
 Yesterday	Вчера
+You can close the window; you'll be told when it's done.	Окно можно закрыть: когда будет готово, придёт уведомление.
 You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	Это окно можно закрыть, обслуживание продолжится. Вкладка «Обслуживание» на острове показывает ход.
+You can take it back out of the Recycle Bin.	Можно вернуть из корзины.
 You're all caught up	Новых уведомлений нет
 Your calendars	Ваши календари
 Your info	Ваши данные
 Your name, the PC's name, network addresses and the names of your files are left out.	Ваше имя, имя компьютера, сетевые адреса и имена ваших файлов убираются.
+Your video is ready	Видео готово
 Your {} minute timer	Таймер на {} мин
 Yours	Ваши
+all	всё
 at most {} min	не больше {} мин
+best quality	лучшее качество
+black and white	чёрно-белое
+clean	чистый
+crop, trim, rotate	кадр, длина, поворот
+cropped	кадрировано
+edited	изменено
+email	почта
 ffmpeg couldn't make the video smaller	ffmpeg не удалось уменьшить видео
+half size	половина
+iPhone ringtone	Рингтон для iPhone
+joined	вместе
+long	длинное
 min	мин
+mirrored	отражено
 needs one more download	нужна ещё одна загрузка
+no background	без фона
 no room for it on the panel	на панели для него нет места
+no sound	без звука
 none	нет
 not on this PC yet	пока нет на этом компьютере
 now	сейчас
+pages	страницы
 permission wasn't given	разрешение не получено
+searchable	с поиском
+shortened	укорочено
 since {}	с {}
+smaller	уменьшено
 suggestions	предложения
 telemetry	телеметрия
+the picture stays as good	картинка не портится
+the way YouTube asks for it	как советует YouTube
 there is no app to update	нет приложения для обновления
 took {}	заняло {}
+trimmed	обрезано
+turned	повёрнуто
+twice the size	вдвое больше
+two a sheet	по две на листе
 under 1 min	менее 1 мин
 up to {} W	до {} Вт
 web results	результаты из интернета
@@ -1301,9 +1503,12 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} GB/s	{} ГБ/с
 {} KB/s	{} КБ/с
 {} MB	{} МБ
+{} MB at most	до {} МБ
 {} MB/s	{} МБ/с
 {} PDFs	PDF: {}
+{} TB	{} ТБ
 {} a day	{} в день
+{} before, {} now	Было {}, стало {}
 {} bytes	{} Б
 {} couldn't be downloaded. Check the internet connection and try again.	Не удалось загрузить {}. Проверьте подключение к Интернету и повторите попытку.
 {} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	Не удалось удалить {}; это можно сделать в Параметрах Windows, в разделе «Установленные приложения».
@@ -1341,12 +1546,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} spreadsheets	Таблиц: {}
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	Из HWiNFO приходит значений: {}, их выбрала Adareva. Он сам запускается вместе с Windows.
 {} videos	Видео: {}
+{} years ago	{} г. назад
 {} — {} windows	{} — окон: {}
 {}% less	на {}% меньше
 {}% more	на {}% больше
 {}, and 1–4 h for the virus scan	{} и 1–4 ч на проверку на вирусы
 {}, feels like {}	{}, ощущается как {}
-{}: Settings › Data & about	{}: Параметры › Данные и сведения
+{}, last minute	{}, последняя минута
+{}: {} free	{}: свободно {}
 {}; the last one was broken off	{}; последняя была прервана
 {}d	{} дн.
 {}h	{} ч

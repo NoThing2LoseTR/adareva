@@ -36,8 +36,12 @@ const SETUP: &str = "Adareva-Setup.exe";
 const FETCHED: &str = "release.zip";
 const EVERY: Duration = Duration::from_secs(24 * 60 * 60);
 const FIRST: Duration = Duration::from_secs(60);
-const QUIET_LOOK: Duration = Duration::from_secs(60);
-const QUIET_MS: u32 = 5 * 60 * 1000;
+const AGAIN: Duration = Duration::from_secs(10 * 60);
+const QUIET_MS: u32 = 330_000;
+pub const QUIET_MIN: u32 = 6;
+const QUIET_LOOK: Duration = Duration::from_secs(10);
+const MOST_TRIES: u32 = 3;
+const NEXT_TRY: Duration = Duration::from_secs(60 * 60);
 const TRIAL: Duration = Duration::from_secs(20);
 const MOST_STARTS: u32 = 3;
 pub const BACK: &str = "back";
@@ -149,13 +153,44 @@ fn after(found: Option<Status>, ready: &Option<Offer>) -> Status {
     }
 }
 
+fn quiet_wait(idle: u32) -> Duration {
+    match QUIET_MS.saturating_sub(idle) {
+        0 => QUIET_LOOK,
+        left => Duration::from_millis(u64::from(left) + 50),
+    }
+}
+
+fn tries(said: &str, version: &str) -> u32 {
+    let mut lines = said.lines().map(str::trim);
+    if lines.next() != Some(version) { 0 } else { lines.next().and_then(|n| n.parse().ok()).unwrap_or(1) }
+}
+
+fn failed(version: &str, for_good: bool) {
+    let before = tries(&std::fs::read_to_string(failed_file()).unwrap_or_default(), version);
+    let n = if for_good { MOST_TRIES } else { before + 1 };
+    let _ = std::fs::write(failed_file(), format!("{version}\n{n}\n"));
+}
+
+pub fn goes_in_by_itself(version: &str) -> bool {
+    tries(&std::fs::read_to_string(failed_file()).unwrap_or_default(), version) < MOST_TRIES
+}
+
+fn may_try(version: &str) -> bool {
+    let since = || std::fs::metadata(failed_file()).and_then(|m| m.modified()).ok()?.elapsed().ok();
+    goes_in_by_itself(version) && (tries(&std::fs::read_to_string(failed_file()).unwrap_or_default(), version) == 0 || since().is_none_or(|t| t >= NEXT_TRY))
+}
+
+pub fn undisturbed(shown: bool, locked: impl FnOnce() -> bool, kept_on: impl FnOnce() -> bool) -> bool {
+    shown || locked() || !kept_on()
+}
+
 fn run(feed: &str, tx: &EventSender, asked: &Receiver<()>, by_itself: bool) {
     let mut ready: Option<Offer> = None;
     let mut next = Instant::now() + FIRST;
     loop {
         let left = next.saturating_duration_since(Instant::now());
         let woken = match (by_itself, &ready) {
-            (true, Some(_)) => asked.recv_timeout(left.min(QUIET_LOOK)),
+            (true, Some(_)) => asked.recv_timeout(left.min(quiet_wait(crate::screentime::watch::idle_ms()))),
             (true, None) => asked.recv_timeout(left),
             (false, _) => asked.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
@@ -163,9 +198,8 @@ fn run(feed: &str, tx: &EventSender, asked: &Receiver<()>, by_itself: bool) {
             return;
         }
         if woken.is_err() && Instant::now() < next {
-            let failed = std::fs::read_to_string(failed_file()).unwrap_or_default();
             if let Some(o) = &ready
-                && failed.trim() != o.version
+                && may_try(&o.version)
                 && crate::screentime::watch::idle_ms() >= QUIET_MS
                 && !crate::power::on_battery()
             {
@@ -173,8 +207,8 @@ fn run(feed: &str, tx: &EventSender, asked: &Receiver<()>, by_itself: bool) {
             }
             continue;
         }
-        next = Instant::now() + EVERY;
         let found = look(feed).inspect_err(|e| log::debug(&format!("update: {e}"))).ok();
+        next = Instant::now() + if found.is_some() { EVERY } else { AGAIN };
         let now = after(found, &ready);
         if let Status::Ready(o) = &now {
             ready = Some(o.clone());
@@ -231,7 +265,7 @@ pub fn install() -> Result<(), String> {
         let _ = setup.wait();
         log::debug(&format!("update: the setup of {} couldn't do it", offer.version));
         let _ = std::fs::remove_file(&from);
-        let _ = std::fs::write(failed_file(), &offer.version);
+        failed(&offer.version, false);
         AT_WORK.store(false, Ordering::Release);
         if let Some(app) = app {
             app.send(AppEvent::UpdateFailed);
@@ -332,9 +366,8 @@ pub fn finish(app: HWND) -> Option<Finished> {
     crate::setup::old::tidy();
     let went = went(&data_dir());
     match &went {
-        Some(Finished::Not(version) | Finished::Back(version)) => {
-            let _ = std::fs::write(failed_file(), version);
-        }
+        Some(Finished::Not(version)) => failed(version, false),
+        Some(Finished::Back(version)) => failed(version, true),
         Some(Finished::New) => {
             let app = app.0 as usize;
             net::spawn("update-trial", move || {
@@ -445,6 +478,42 @@ mod tests {
         assert!(fetched(&offer).is_some());
         STATUS.set(Status::Ready(offer));
         install().unwrap();
+    }
+
+    #[test]
+    fn it_looks_again_just_when_the_time_is_over() {
+        assert_eq!(quiet_wait(0), Duration::from_millis(330_050));
+        assert!(quiet_wait(0) + 2 * QUIET_LOOK < Duration::from_secs(u64::from(QUIET_MIN) * 60));
+        assert_eq!(quiet_wait(QUIET_MS - 1000), Duration::from_millis(1050));
+        assert_eq!(quiet_wait(QUIET_MS), QUIET_LOOK);
+        assert_eq!(quiet_wait(u32::MAX), QUIET_LOOK);
+    }
+
+    #[test]
+    fn a_locked_screen_or_a_forgotten_window_is_no_film() {
+        let (yes, no) = (|| true, || false);
+        assert!(undisturbed(true, no, yes), "nothing covers the screen");
+        assert!(undisturbed(false, yes, yes), "locked: nobody looks at it");
+        assert!(undisturbed(false, no, no), "left there, and the screen may go dark");
+        assert!(!undisturbed(false, no, yes), "a film or a game goes on");
+    }
+
+    #[test]
+    fn what_failed_is_tried_again_but_not_for_ever() {
+        assert_eq!((tries("", "0.0.3"), tries("0.0.2\n3\n", "0.0.3")), (0, 0));
+        assert_eq!((tries("0.0.3", "0.0.3"), tries("0.0.3\r\n2\r\n", "0.0.3")), (1, 2));
+        let _ = std::fs::create_dir_all(data_dir());
+        let _ = std::fs::remove_file(failed_file());
+        assert!(may_try("0.0.3") && goes_in_by_itself("0.0.3"));
+        failed("0.0.3", false);
+        assert!(!may_try("0.0.3") && goes_in_by_itself("0.0.3"), "later");
+        assert!(may_try("0.0.4"), "another one at once");
+        failed("0.0.3", false);
+        failed("0.0.3", false);
+        assert!(!goes_in_by_itself("0.0.3"));
+        failed("0.0.4", true);
+        assert!(!goes_in_by_itself("0.0.4"), "it was there and didn't work");
+        let _ = std::fs::remove_file(failed_file());
     }
 
     #[test]

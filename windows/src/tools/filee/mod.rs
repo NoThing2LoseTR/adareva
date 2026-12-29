@@ -3,6 +3,7 @@ pub mod formats;
 pub mod job;
 pub mod run;
 pub mod table;
+pub mod tasks;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub enum Step {

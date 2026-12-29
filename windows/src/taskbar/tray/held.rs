@@ -20,6 +20,7 @@ use super::settings::{self, IconSetting, read_look};
 use super::{wide_handle, windows_sign};
 use crate::events::WM_APP_TRAY;
 use crate::log;
+use crate::render::image::nothing_in;
 use crate::taskmgr::sys;
 use windows::core::{Result, w};
 
@@ -105,6 +106,18 @@ impl Finder {
         icons
     }
 
+    pub fn saved(&mut self, id: TrayId, uid: u32, exe: &str) -> Option<(Arc<OwnedIcon>, String)> {
+        self.read_settings(Whose::Explorer);
+        let guid = if let TrayId::Guid(g) = id { Some(g) } else { None };
+        let (tip, png) = read_look(&settings::setting_of(&self.settings, guid, uid, exe)?.key);
+        let com = unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) };
+        let icon = png.and_then(|b| icon_from_png(&b));
+        if com.is_ok() {
+            unsafe { CoUninitialize() };
+        }
+        Some((icon?, tip))
+    }
+
     fn read_settings(&mut self, whose: Whose) {
         let stamp = settings::stamp();
         if whose == Whose::Everyone || stamp.is_none() || stamp != self.stamp {
@@ -165,7 +178,11 @@ fn held_icon(s: &IconSetting, w: &Owner, uid: u32) -> Icon {
 
 fn icon_from_png(png: &[u8]) -> Option<Arc<OwnedIcon>> {
     let (w, h, px) = decode(png).map_err(|e| log::debug(&format!("tray: saved picture failed: {e}"))).ok()?;
-    let data = icon_resource(w, h, &without_backing(w as usize, h as usize, px));
+    let px = without_backing(w as usize, h as usize, px);
+    if nothing_in(&px) {
+        return None;
+    }
+    let data = icon_resource(w, h, &px);
     let icon = unsafe { CreateIconFromResourceEx(&data, true, ICON_FORMAT, w as i32, h as i32, LR_DEFAULTCOLOR) }.ok()?;
     Some(Arc::new(OwnedIcon::new(icon)))
 }
@@ -280,7 +297,7 @@ fn window_pids() -> Vec<(u32, u32)> {
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
 
     fn owner(hwnd: u32, image: &str) -> Owner {
@@ -298,6 +315,14 @@ mod tests {
         assert_eq!(hwnds(&setting(Some(1), r"C:\Tools\fan.exe")), vec![1, 3]);
         assert!(hwnds(&setting(None, r"C:\Tools\fan.exe")).is_empty());
         assert!(hwnds(&setting(Some(1), "")).is_empty());
+    }
+
+    pub fn plain_icon(bgra: [u8; 4]) -> OwnedIcon {
+        let mut data = icon_resource(16, 16, &bgra.repeat(256));
+        if bgra[3] == 0 {
+            data[40 + 16 * 16 * 4..].fill(0xFF);
+        }
+        OwnedIcon::new(unsafe { CreateIconFromResourceEx(&data, true, ICON_FORMAT, 16, 16, LR_DEFAULTCOLOR) }.unwrap())
     }
 
     #[test]

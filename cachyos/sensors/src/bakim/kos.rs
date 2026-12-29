@@ -352,13 +352,19 @@ pub fn short() -> Value {
     json!({"asama": r.stage.id(), "bitisAni": r.state.goes_at, "bekliyor": gecmis::last().waits(zaman::now())})
 }
 
+pub fn window_asked() -> Option<Instant> {
+    WINDOW.lock().unwrap_or_else(|e| e.into_inner()).seen
+}
+
+pub const DISK: &str = "disk-alani";
+
 pub fn call_window(preset: &str) -> bool {
     let lock = || WINDOW.lock().unwrap_or_else(|e| e.into_inner());
     let asked = Instant::now();
     {
         let mut w = lock();
         w.front += 1;
-        w.preset = Preset::ALL.into_iter().find(|p| p.slug() == preset).map_or(String::new(), |p| p.slug().into());
+        w.preset = Preset::ALL.into_iter().map(Preset::slug).chain([DISK]).find(|s| *s == preset).unwrap_or_default().into();
         if w.seen.is_none_or(|t| t.elapsed() > Duration::from_secs(5)) {
             return false;
         }
@@ -378,7 +384,7 @@ const TOOLS: [(&str, &str, &str, &str); 11] = [
     (tn!("Sistemi terminalde güncelle"), tn!("Güncelleme bir soru soruyorsa burada cevaplanır"), "pacman", "t:sudo pacman -Syu"),
     ("CachyOS Hello", tn!("CachyOS'un kendi araçları: sürücüler, çekirdekler, düzeltmeler"), "cachyos-hello", "cachyos-hello"),
     (tn!("Geri dönüş noktaları"), tn!("Btrfs Assistant: anlık görüntüler, geri dönme"), "btrfs-assistant-launcher", "btrfs-assistant-launcher"),
-    (tn!("Diski ne dolduruyor"), tn!("Filelight: klasörlerin büyüklüğü halka halka"), "filelight", "filelight"),
+    ("Filelight", tn!("Klasörlerin büyüklüğü, halka halka"), "filelight", "filelight"),
     (tn!("Sistem İzleyicisi"), tn!("İşlemci, bellek, disk ve ağ, canlı"), "plasma-systemmonitor", "plasma-systemmonitor"),
     (tn!("Başlangıç uygulamaları"), tn!("Oturum açılınca kendiliğinden başlayanlar"), "systemsettings", "systemsettings kcm_autostart"),
     (tn!("Güç yönetimi"), tn!("Uyku, ekranın kararması, güç profili"), "systemsettings", "systemsettings kcm_powerdevilprofilesconfig"),
@@ -525,7 +531,15 @@ fn rows(run: &Run, last: &Last, at: i64) -> Value {
         None => (t!("Aylık bakım"), t!("Zamanı geldi").into(), true),
     });
     let report = past.map(|p| p.report).filter(|p| p.exists()).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
-    all.iter().map(|(n, w, mind)| json!({"ad": n, "deger": w, "dikkat": mind, "dosya": if *n == t!("Son bakım") { report.as_str() } else { "" }})).collect()
+    all.iter()
+        .map(|(n, w, mind)| {
+            let mut row = json!({"ad": n, "deger": w, "dikkat": mind, "dosya": if *n == t!("Son bakım") { report.as_str() } else { "" }});
+            if *n == t!("CachyOS diski") {
+                (row["sayfa"], row["serit"]) = (DISK.into(), crate::disk::kept().into());
+            }
+            row
+        })
+        .collect()
 }
 
 fn all_jobs(last: &Last, at: i64) -> Value {

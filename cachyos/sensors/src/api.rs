@@ -5,7 +5,7 @@ use std::time::Duration;
 use serde_json::{Value, json};
 
 use crate::jobs::{self, Progress};
-use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, drives, duvar, guests, guncelle, kisayol, media, offers, paket, pencere, procs, yedek, t};
+use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kisayol, media, offers, paket, pencere, procs, yedek, t};
 
 pub struct Request<'a> {
     pub method: &'a str,
@@ -281,7 +281,7 @@ pub fn save_settings(v: &Value) -> Result<(), String> {
 }
 
 pub fn handle(r: &Request) -> Reply {
-    if r.path == "/api/kucuk" {
+    if r.path == "/api/kucuk" || r.path == "/api/kare" {
         if token().is_empty() || !anahtar::same(param(r.query, "jeton").unwrap_or_default().as_bytes(), token().as_bytes()) {
             return problem("403 Forbidden", "jeton");
         }
@@ -289,6 +289,13 @@ pub fn handle(r: &Request) -> Reply {
         let e = media::ending(&path);
         if !path.is_absolute() || !(media::VIDEO_ENDINGS.contains(&e.as_str()) || media::PICTURE_ENDINGS.contains(&e.as_str())) {
             return problem("400 Bad Request", t!("Resim ya da video değil"));
+        }
+        if r.path == "/api/kare" {
+            let at = param(r.query, "an").and_then(|a| a.parse().ok()).unwrap_or(f64::NAN);
+            return match film::is_film(&path).then(|| film::picture(&path, at)) {
+                Some(Ok(bytes)) => Reply { status: "200 OK", kind: "image/jpeg", body: bytes, restart: false },
+                _ => problem("404 Not Found", t!("Resim bulunamadı")),
+            };
         }
         return match media::thumbnail(&path).and_then(|p| std::fs::read(p).map_err(|e| e.to_string())) {
             Ok(bytes) => Reply { status: "200 OK", kind: "image/jpeg", body: bytes, restart: false },
@@ -377,6 +384,16 @@ pub fn handle(r: &Request) -> Reply {
             }
             let also = offers::packs(&body["gerek"]);
             json_reply(json!({"no": jobs::start(move |p| offers::make(&files, to, &also, p))}))
+        }
+        ("POST", "/api/film" | "/api/film/sonuc" | "/api/film/yap") => {
+            let Some(file) = body.get("yol").and_then(Value::as_str).map(PathBuf::from).filter(|f| film::is_film(f)) else { return problem("400 Bad Request", t!("Bu dosya okunamadı")) };
+            let wish = film::wish(&body["istek"]);
+            let said = match r.path {
+                "/api/film" => film::look(&file),
+                "/api/film/sonuc" => film::outcome(&file, &wish),
+                _ => Ok(json!({"no": jobs::start(move |p| film::job(&file, &wish, p))})),
+            };
+            said.map_or_else(|why| problem("400 Bad Request", &why), json_reply)
         }
         ("GET", "/api/is") => match param(r.query, "no").and_then(|n| n.parse().ok()).and_then(jobs::status) {
             Some(mut v) => {
@@ -484,6 +501,8 @@ pub fn handle(r: &Request) -> Reply {
             json_reply(json!({"tamam": true}))
         }
         ("POST", "/api/bakim/pencere") => json_reply(json!({"acik": bakim::kos::call_window(body.get("hazir").and_then(Value::as_str).unwrap_or(""))})),
+        ("GET", "/api/disk") => json_reply(disk::json(r.query)),
+        ("POST", "/api/disk") => disk::press(&body).map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(disk::json(body.get("sor").and_then(Value::as_str).unwrap_or("")))),
         ("GET", "/api/guncelleme") => json_reply(guncelle::json()),
         ("GET", "/api/yenilikler") => json_reply(guncelle::news_json()),
         ("POST", "/api/yenilikler") => {

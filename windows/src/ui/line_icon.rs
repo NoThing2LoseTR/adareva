@@ -78,6 +78,19 @@ pub enum LineIcon {
     Download,
     Film,
     Wrench,
+    Shrink,
+    Half,
+    Join,
+    TurnLeft,
+    TurnRight,
+    NoPlace,
+    Cut,
+    Chat,
+    Mail,
+    Crop,
+    Phone,
+    PlayBox,
+    Mirror,
 }
 
 impl LineIcon {
@@ -163,6 +176,19 @@ impl LineIcon {
             LineIcon::Play => "M8 5.5v13l10.5-6.5z",
             LineIcon::Pause => "M9 6v12 M15 6v12",
             LineIcon::Wrench => "M19.9 6.2l-3.4 3.4-2.1-2.1 3.4-3.4a5 5 0 0 0-6.3 6.3L4.7 17.2a1.5 1.5 0 0 0 2.1 2.1L13.6 12.5a5 5 0 0 0 6.3-6.3z",
+            LineIcon::Shrink => "M20 4l-6 6 M14 5v5h5 M4 20l6-6 M10 19v-5H5",
+            LineIcon::Half => "M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5z M4.5 12h6a1.5 1.5 0 0 1 1.5 1.5v6",
+            LineIcon::Join => "M5.5 5h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M13.5 5h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M9 12h6",
+            LineIcon::TurnLeft => "M5 8.5h9a5.5 5.5 0 0 1 0 11h-3 M8.5 5L5 8.5 8.5 12",
+            LineIcon::TurnRight => "M19 8.5h-9a5.5 5.5 0 0 0 0 11h3 M15.5 5L19 8.5 15.5 12",
+            LineIcon::NoPlace => "M12 20.5c3.8-3.9 6-7.2 6-10.3a6 6 0 0 0-12 0c0 3.1 2.2 6.4 6 10.3z M4 4l16 16",
+            LineIcon::Cut => "M9 6.8a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0 M9 17.2a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0 M8.6 8.2L20 17 M8.6 15.8L20 7",
+            LineIcon::Chat => "M6 5h12a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-5.5L8 20v-3.5H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+            LineIcon::Mail => "M5.5 5.5h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z M4.2 7.5L12 13.2 19.8 7.5",
+            LineIcon::Crop => "M7.5 3.5v11a2 2 0 0 0 2 2h11 M3.5 7.5h11a2 2 0 0 1 2 2v11",
+            LineIcon::Phone => "M8.5 3.5h7a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z M11 17.6h2",
+            LineIcon::PlayBox => "M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z M10.2 9.2l4.8 2.8-4.8 2.8z",
+            LineIcon::Mirror => "M12 3.5v17 M9 7L3.5 17H9z M15 7l5.5 10H15z",
             LineIcon::Pin => "M9 4h6 M10 4v5.5L7 13.5h10l-3-4V4 M12 13.5V20",
         }
     }
@@ -373,7 +399,8 @@ impl Painter<'_> {
 mod tests {
     use super::*;
 
-    const ALL: [LineIcon; 59] = [
+    const ALL: [LineIcon; 72] = [
+        LineIcon::Shrink, LineIcon::Half, LineIcon::Join, LineIcon::TurnLeft, LineIcon::TurnRight, LineIcon::NoPlace, LineIcon::Cut, LineIcon::Chat, LineIcon::Mail,
         LineIcon::Music, LineIcon::Search, LineIcon::Calendar, LineIcon::Tasks, LineIcon::Notes, LineIcon::Widgets, LineIcon::Picture, LineIcon::Folder,
         LineIcon::Apps, LineIcon::Screenshot, LineIcon::Convert, LineIcon::Shelf, LineIcon::Pulse, LineIcon::Hourglass, LineIcon::Clipboard, LineIcon::Bell,
         LineIcon::Sliders, LineIcon::Gear, LineIcon::Chip, LineIcon::Speaker, LineIcon::SpeakerOff, LineIcon::Mic, LineIcon::MicOff, LineIcon::Sun,
@@ -381,6 +408,7 @@ mod tests {
         LineIcon::Leaf, LineIcon::Captions, LineIcon::Hotspot, LineIcon::Share, LineIcon::Cast, LineIcon::Screens, LineIcon::Screen, LineIcon::Globe,
         LineIcon::Printer, LineIcon::Power, LineIcon::Refresh, LineIcon::Plus, LineIcon::Close, LineIcon::Area, LineIcon::Trash, LineIcon::Open,
         LineIcon::Check, LineIcon::Left, LineIcon::Right, LineIcon::Down, LineIcon::Back, LineIcon::Pin, LineIcon::Pencil, LineIcon::Play, LineIcon::Pause, LineIcon::Download, LineIcon::Film,
+        LineIcon::Crop, LineIcon::Phone, LineIcon::PlayBox, LineIcon::Mirror,
     ];
 
     fn ends(f: &Figure) -> impl Iterator<Item = Vector2> + '_ {

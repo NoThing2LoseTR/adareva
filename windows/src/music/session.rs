@@ -16,7 +16,7 @@ use windows::core::{Interface, Result, RuntimeType};
 use super::newsong::NewSong;
 use super::timeline::{ART_RETRIES, SessionState, art_retry_due, choose_art, held, pick_session, prefer};
 use super::who::{self, Player};
-use super::{MediaSnapshot, MusicAction};
+use super::{MediaSnapshot, MusicAction, apple};
 use crate::events::{AppEvent, EventSender};
 use crate::log;
 
@@ -162,6 +162,18 @@ impl MusicService {
         }
         let Ok(shown) = self.shared.shown.lock() else { return };
         let Some(s) = &shown.session else { return };
+        if let Some(what) = by_its_window(s, a) {
+            let weak = Arc::downgrade(&self.shared);
+            let id = s.SourceAppUserModelId().map(|h| h.to_string_lossy()).unwrap_or_default();
+            return apple::act(&id, what, move || {
+                if let Some(shared) = weak.upgrade()
+                    && let Ok(mut st) = shared.state.lock()
+                {
+                    st.last_sent = None;
+                }
+                refresh(&weak);
+            });
+        }
         let r = match a {
             MusicAction::PlayPause => s.TryTogglePlayPauseAsync().map(drop),
             MusicAction::Next => s.TrySkipNextAsync().map(drop),
@@ -176,6 +188,19 @@ impl MusicService {
             log::debug(&format!("media action failed: {e}"));
         }
     }
+}
+
+fn declines_seek(s: &Session) -> bool {
+    s.GetPlaybackInfo().and_then(|p| p.Controls()).and_then(|c| c.IsPlaybackPositionEnabled()).is_ok_and(|on| !on)
+}
+
+fn by_its_window(s: &Session, a: MusicAction) -> Option<apple::Do> {
+    let what = match a {
+        MusicAction::Seek(f) if declines_seek(s) => apple::Do::Seek(f),
+        MusicAction::Prev if s.GetPlaybackInfo().and_then(|p| p.Controls()).and_then(|c| c.IsPreviousEnabled()).is_ok_and(|on| !on) => apple::Do::Back,
+        _ => return None,
+    };
+    apple::is(&s.SourceAppUserModelId().ok()?.to_string_lossy()).then_some(what)
 }
 
 impl MusicService {
@@ -468,7 +493,7 @@ fn snapshot(st: &mut State, i: usize) -> Option<(MediaSnapshot, i64)> {
     let info = t.session.GetPlaybackInfo().ok();
     let raw_rate = info.as_ref().and_then(|p| p.PlaybackRate().ok()).and_then(|r| r.Value().ok()).unwrap_or(1.0);
     let rate = if raw_rate.is_finite() && raw_rate > 0.0 { raw_rate } else { 1.0 };
-    let no_seek = info.as_ref().and_then(|p| p.Controls().ok()).and_then(|c| c.IsPlaybackPositionEnabled().ok()) == Some(false);
+    let no_seek = declines_seek(&t.session) && !apple::is(&t.id);
     let (position_ms, duration_ms, start_ticks, updated_at_ms) = match t.session.GetTimelineProperties() {
         Ok(tl) => {
             let start = tl.StartTime().map(|d| d.duration).unwrap_or(0);

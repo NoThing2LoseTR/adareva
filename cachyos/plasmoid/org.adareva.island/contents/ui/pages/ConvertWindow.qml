@@ -18,11 +18,13 @@ Item {
 
     implicitHeight: choosing ? head.height + (alarm.visible ? alarm.height + gap * 2 : 0) + list.height + foot.height + gap * 4 : Math.round(gu * 15)
 
-    readonly property var usual: conv.offers.filter(o => o.onde)
+    readonly property var usual: conv.offers.filter(o => o.onde && !o.is)
+    readonly property var tasks: conv.offers.filter(o => o.is && o.onde)
+    readonly property var otherTasks: conv.offers.filter(o => o.is && !o.onde)
     readonly property var groups: {
         const out = [];
         for (const o of conv.offers) {
-            if (o.onde) {
+            if (o.onde || o.is) {
                 continue;
             }
             const last = out.length ? out[out.length - 1] : null;
@@ -39,6 +41,55 @@ Item {
         textFormat: Text.PlainText
         opacity: 0.65
         font.pixelSize: Math.round(win.gu * 0.68)
+    }
+    component Heading: PlasmaComponents.Label {
+        textFormat: Text.PlainText
+        opacity: 0.65
+        font.pixelSize: Math.round(win.gu * 0.68)
+        font.weight: Font.Bold
+    }
+    component Chips: Flow {
+        id: chips
+        property var offers: []
+        spacing: win.gap
+        Repeater {
+            model: chips.offers
+            Rectangle {
+                id: chip
+                required property var modelData
+                width: chipRow.width + Math.round(win.gu * 1.1)
+                height: Math.round(win.gu * 1.55)
+                radius: height / 2
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, chipHover.hovered ? 0.14 : 0.07)
+                Row {
+                    id: chipRow
+                    anchors.centerIn: parent
+                    spacing: Kirigami.Units.smallSpacing
+                    Ui.AdarevaIcon {
+                        visible: chip.modelData.gerek.length > 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.round(win.gu * 0.72)
+                        height: width
+                        name: "indir"
+                        weight: 2
+                        opacity: 0.7
+                    }
+                    PlasmaComponents.Label {
+                        textFormat: Text.PlainText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: chip.modelData.uzanti ? chip.modelData.ad + " (" + chip.modelData.uzanti.toUpperCase() + ")" : chip.modelData.ad
+                        font.pixelSize: Math.round(win.gu * 0.7)
+                    }
+                }
+                HoverHandler {
+                    id: chipHover
+                    cursorShape: Qt.PointingHandCursor
+                }
+                TapHandler {
+                    onTapped: win.conv.choose(chip.modelData)
+                }
+            }
+        }
     }
     component Corner: Item {
         id: corner
@@ -170,24 +221,63 @@ Item {
             width: flick.width
             spacing: win.gap * 2
 
-            Grid {
-                id: tiles
+            Column {
                 visible: win.usual.length > 0
                 width: parent.width
-                columns: Math.max(1, Math.floor((width + win.gap) / (win.gu * 5.2 + win.gap)))
                 spacing: win.gap
-                readonly property real cell: (width + win.gap) / columns - win.gap
-                Repeater {
-                    model: win.choosing ? win.usual : []
-                    Ui.FormatTile {
-                        required property var modelData
-                        width: tiles.cell
-                        height: Math.round(win.gu * 2.3)
-                        label: modelData.ad
-                        ending: modelData.uzanti || ""
-                        fetched: modelData.gerek.length > 0
-                        onClicked: win.conv.choose(modelData)
+                Heading {
+                    visible: win.tasks.length > 0
+                    text: Ui.Dil.buyuk(Ui.Dil.t("Neye dönüşsün"))
+                }
+                Grid {
+                    id: tiles
+                    width: parent.width
+                    columns: Math.max(1, Math.floor((width + win.gap) / (win.gu * 5.2 + win.gap)))
+                    spacing: win.gap
+                    readonly property real cell: (width + win.gap) / columns - win.gap
+                    Repeater {
+                        model: win.choosing ? win.usual : []
+                        Ui.FormatTile {
+                            required property var modelData
+                            width: tiles.cell
+                            height: Math.round(win.gu * 2.3)
+                            label: modelData.ad
+                            ending: modelData.uzanti || ""
+                            fetched: modelData.gerek.length > 0
+                            onClicked: win.conv.choose(modelData)
+                        }
                     }
+                }
+            }
+            Column {
+                visible: win.tasks.length + win.otherTasks.length > 0
+                width: parent.width
+                spacing: win.gap
+                Heading {
+                    text: Ui.Dil.buyuk(Ui.Dil.t("Ya da şunu yap"))
+                }
+                Grid {
+                    id: taskTiles
+                    visible: win.tasks.length > 0
+                    width: parent.width
+                    columns: Math.max(1, Math.floor((width + win.gap) / (win.gu * 7.6 + win.gap)))
+                    spacing: win.gap
+                    readonly property real cell: (width + win.gap) / columns - win.gap
+                    Repeater {
+                        model: win.choosing ? win.tasks : []
+                        Ui.TaskTile {
+                            required property var modelData
+                            offer: modelData
+                            width: taskTiles.cell
+                            height: Math.round(win.gu * 2.3)
+                            onClicked: win.conv.choose(modelData)
+                        }
+                    }
+                }
+                Chips {
+                    visible: offers.length > 0
+                    width: parent.width
+                    offers: win.choosing ? win.otherTasks : []
                 }
             }
             Repeater {
@@ -197,54 +287,12 @@ Item {
                     required property var modelData
                     width: list.width
                     spacing: win.gap
-                    PlasmaComponents.Label {
-                        textFormat: Text.PlainText
+                    Heading {
                         text: Ui.Dil.buyuk(group.modelData[0])
-                        opacity: 0.65
-                        font.pixelSize: Math.round(win.gu * 0.68)
-                        font.weight: Font.Bold
                     }
-                    Flow {
+                    Chips {
                         width: parent.width
-                        spacing: win.gap
-                        Repeater {
-                            model: group.modelData[1]
-                            Rectangle {
-                                id: chip
-                                required property var modelData
-                                width: chipRow.width + Math.round(win.gu * 1.1)
-                                height: Math.round(win.gu * 1.55)
-                                radius: height / 2
-                                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, chipHover.hovered ? 0.14 : 0.07)
-                                Row {
-                                    id: chipRow
-                                    anchors.centerIn: parent
-                                    spacing: Kirigami.Units.smallSpacing
-                                    Ui.AdarevaIcon {
-                                        visible: chip.modelData.gerek.length > 0
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: Math.round(win.gu * 0.72)
-                                        height: width
-                                        name: "indir"
-                                        weight: 2
-                                        opacity: 0.7
-                                    }
-                                    PlasmaComponents.Label {
-                                        textFormat: Text.PlainText
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: chip.modelData.uzanti ? chip.modelData.ad + " (" + chip.modelData.uzanti.toUpperCase() + ")" : chip.modelData.ad
-                                        font.pixelSize: Math.round(win.gu * 0.7)
-                                    }
-                                }
-                                HoverHandler {
-                                    id: chipHover
-                                    cursorShape: Qt.PointingHandCursor
-                                }
-                                TapHandler {
-                                    onTapped: win.conv.choose(chip.modelData)
-                                }
-                            }
-                        }
+                        offers: group.modelData[1]
                     }
                 }
             }
@@ -290,8 +338,8 @@ Item {
         icon: "indir"
         title: Ui.Dil.t("%1 için %2 gerekiyor").arg(win.conv.chosen ? win.conv.chosen.ad : "").arg(needs.map(g => g.ad).join(" + "))
         detail: win.conv.trouble !== "" ? win.conv.trouble
-            : win.conv.installing ? Ui.Dil.t("Kuruluyor… Sorulursa parolanızı girin; bitince dönüştürme kendiliğinden başlar.")
-            : packages ? Ui.Dil.t("CachyOS'un paketlerinden bir kez kurulur. Açılan pencere parolanızı sorar; kurulunca dönüştürme kendiliğinden başlar.")
+            : win.conv.installing ? Ui.Dil.t("Kuruluyor… Sorulursa parolanızı girin; bitince iş kendiliğinden başlar.")
+            : packages ? Ui.Dil.t("CachyOS'un paketlerinden bir kez kurulur. Açılan pencere parolanızı sorar; kurulunca iş kendiliğinden başlar.")
             : Ui.Dil.t("Bir kez indirilir (%1 MB), sonra hep hazır olur.").arg(win.conv.toFetch)
         Flow {
             Layout.alignment: Qt.AlignHCenter
@@ -299,7 +347,7 @@ Item {
             spacing: Kirigami.Units.smallSpacing * 2
             PlasmaComponents.Button {
                 icon.name: "download"
-                text: asking.packages ? Ui.Dil.t("Kur") : Ui.Dil.t("İndir ve dönüştür")
+                text: asking.packages ? Ui.Dil.t("Kur") : win.conv.doing ? Ui.Dil.t("İndir ve sürdür") : Ui.Dil.t("İndir ve dönüştür")
                 enabled: !win.conv.installing
                 onClicked: asking.packages ? win.conv.install() : win.conv.start()
             }
@@ -310,7 +358,7 @@ Item {
                 onClicked: win.conv.installInTerminal()
             }
             PlasmaComponents.Button {
-                text: Ui.Dil.t("Başka bir biçim seç")
+                text: win.conv.doing ? Ui.Dil.t("Başka bir şey seç") : Ui.Dil.t("Başka bir biçim seç")
                 onClicked: win.conv.again()
             }
         }
@@ -342,7 +390,7 @@ Item {
         readonly property string first: win.conv.made.length ? win.conv.made[0] : ""
         icon: "onay"
         title: win.conv.madeText()
-        detail: win.conv.note !== "" ? win.conv.note : Ui.Dil.t("Eski dosyanın yanına kaydedildi; eski dosya değişmedi")
+        detail: win.conv.note !== "" ? win.conv.note : win.conv.sizes !== "" ? win.conv.sizes : Ui.Dil.t("Eski dosyanın yanına kaydedildi; eski dosya değişmedi")
         Rectangle {
             id: result
             Layout.fillWidth: true
@@ -429,7 +477,7 @@ Item {
             }
             PlasmaComponents.Button {
                 icon.name: "document-export"
-                text: Ui.Dil.t("Başka biçim")
+                text: win.conv.doing ? Ui.Dil.t("Başka bir şey yap") : Ui.Dil.t("Başka biçim")
                 onClicked: win.conv.again()
             }
         }

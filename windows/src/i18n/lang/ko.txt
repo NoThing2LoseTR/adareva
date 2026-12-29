@@ -3,23 +3,29 @@
 0 min	0분
 1 event	일정 1개
 1 item, {}	항목 1개, {}
+1 week	1주
 1 year	1년
 1–4 h, depending on how full the disks are	디스크 사용량에 따라 1~4시간
 2 weeks	2주
 2 years	2년
 3 months	3개월
 7 days	7일
+720p, 64 MB at most	720p, 최대 64MB
+A cache: the program makes it anew when it needs it.	캐시: 필요하면 프로그램이 다시 만듭니다.
 A disk shared with Linux may be damaged while it is on	켜져 있으면 Linux와 함께 쓰는 디스크가 손상될 수 있습니다
 A few GB	몇 GB
+A file for each page	페이지마다 파일 하나
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows는 여기에서 동영상을 재생하지 않으므로 동영상의 한 장면을 표시합니다. 끄면 원래 사진이 돌아옵니다.
 A graphics card for each game, Auto HDR	게임마다 그래픽 카드 선택, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	유지 관리가 진행 중입니다. 취소하면 그대로 계속되며, 끝난 뒤 다시 시작할 수 있습니다.
 A new device is asked for a code. It then stands here and on the island.	새 장치에는 코드를 묻습니다. 코드는 여기와 아일랜드에 표시됩니다.
 A new device sees the sensor screen	새 장치가 센서 화면을 보고 있습니다
 A note before events	일정 전 알림
+A program's data: its settings and what it saved may go with it.	프로그램의 데이터입니다. 설정과 저장한 내용이 사라질 수 있습니다.
 A restart is needed	다시 시작해야 합니다
 A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	얇은 선은 탭을 가리지 않습니다. 또는 창이 아일랜드 아래에서 시작하고 옆의 띠는 비워 둡니다.
 A thin strip at the end of the dock	독 끝의 얇은 막대
+A whole disk. Press a folder to look into it.	드라이브 전체입니다. 폴더를 누르면 안을 볼 수 있습니다.
 AI	AI
 AI apps on this PC, a website, or any program	이 PC의 AI 앱, 웹사이트 또는 모든 프로그램
 About this PC	이 PC 정보
@@ -39,6 +45,7 @@ Adareva isn't in that folder any more	Adareva가 더 이상 그 폴더에 없습
 Adareva needs Windows 11.	Adareva를 사용하려면 Windows 11이 필요합니다.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva가 여기에서 동영상 배경 화면을 재생합니다. 동영상은 아일랜드의 배경 화면 › 동영상에서 고르고, 나머지는 Adareva 설정 › 일반에 있습니다.
 Adareva {} didn't work here. The version before it is back.	Adareva {}이(가) 이 PC에서 작동하지 않아 이전 버전으로 되돌렸습니다.
+Adareva {} is ready	Adareva {} 준비 완료
 Adareva {} is running	Adareva {} 실행 중입니다
 Adareva's controls on the island, or Windows' quick settings	아일랜드의 Adareva 컨트롤 또는 Windows 빠른 설정
 Adareva's own dock	Adareva 전용 독
@@ -49,6 +56,7 @@ Add a time, like 6pm or tomorrow	시간을 추가하세요(예: 6pm, tomorrow)
 Add an app	앱 추가
 Add your own	직접 추가
 Addresses	주소
+Administrator	관리자
 Ads and suggestions	광고 및 제안
 Ads, suggestions and telemetry off	광고, 제안, 원격 분석 끄기
 Advertising ID	광고 ID
@@ -60,9 +68,12 @@ Airplane mode	비행기 모드
 All	전체
 All apps	모든 앱
 All day	종일
+All disks	모든 드라이브
 All files	모든 파일
+All in one ZIP	모두 ZIP 하나로
 All off	모두 꺼짐
 All set	준비 완료
+All the smaller files together: {}	나머지 작은 파일 모두: {}
 All up to date	모두 최신입니다
 All {}	전체 ({})
 Allow USB debugging on the phone's screen	휴대폰 화면에서 USB 디버깅을 허용하세요
@@ -87,9 +98,11 @@ Apps, Windows settings and your files, by name	앱, Windows 설정, 파일을 �
 Archives	압축 파일
 Area	영역
 As Windows ({})	Windows와 동일 ({})
+As it fits	맞는 만큼
 As it is	그대로
 As it was before	이전 상태로
 As the panel shows them. An empty field keeps the name that was found.	패널에 표시되는 이름입니다. 비워 두면 찾은 이름을 씁니다.
+Asleep	절전 상태
 Assistants	어시스턴트
 Auto	자동
 Automatic	자동
@@ -103,7 +116,9 @@ Behaviour	동작
 Best performance when plugged in	전원 연결 시 최고 성능
 Better restart first	먼저 다시 시작하는 것이 좋습니다
 Between the floating island and the screen's edge	떠 있는 아일랜드와 화면 가장자리 사이
+Bigger than it is: it fills the screen but gets no sharper.	원본보다 큼: 화면은 채우지만 더 선명해지지는 않습니다.
 Black	검정
+Black and white	흑백
 Blue screen dumps	블루 스크린 덤프
 Blue screen dumps on	블루 스크린 덤프 켜기
 Bluetooth	Bluetooth
@@ -122,6 +137,7 @@ Browser caches	브라우저 캐시
 Browser cookies	브라우저 쿠키
 Built-in screen	내장 화면
 Busy	바쁨
+Busy for	사용 시간
 By USB or Wi-Fi, laid out by itself for what this PC has	USB 또는 Wi-Fi로, 이 PC에 있는 것에 맞춰 저절로 배치됩니다
 Calendar	캘린더
 Call it off, stay on	취소하고 켜 두기
@@ -141,12 +157,15 @@ Checking the link…	링크 확인 중…
 Checks the file system; you can use the PC meanwhile	파일 시스템을 검사합니다. 그동안 PC를 쓸 수 있습니다
 Choose a file	파일 선택
 Choose a video	동영상 선택
+Choose an app	앱 선택
 Choose files	파일 선택
 Choose one only if you have that problem	해당 문제가 있을 때만 선택하세요
+Choose that job	그 작업 선택
 Choose the parts	사용할 기능 선택
 Choosing the values the panel shows…	패널에 표시할 값을 고르는 중…
 Chosen jobs	선택한 작업
 City	도시
+Clean up a scan	스캔 정리
 Clean-up	정리
 Cleaning, repairs, settings and a virus scan, chosen in a window	정리, 복구, 설정, 바이러스 검사를 창에서 선택
 Clear	지우기
@@ -160,6 +179,7 @@ Clears temporary files by itself once a month	한 달에 한 번 임시 파일�
 Click	클릭
 Click one to show or hide it in Search	어시스턴트를 클릭하면 검색에서 표시하거나 숨길 수 있습니다
 Click to add	클릭하여 추가
+Click to put it in place	클릭하면 설치합니다
 Clicking an item also pastes it where you were typing	항목을 클릭하면 입력하던 곳에 바로 붙여 넣습니다
 Clipboard	클립보드
 Clipboard history	클립보드 기록
@@ -212,11 +232,14 @@ Counts an app's new notifications on its icon	앱 아이콘에 새 알림 수를
 Cover	커버
 Cover and title	커버와 제목
 Crash analysis	충돌 분석
+Crop	자르기
+Crop upright (9:16)	세로로 자르기 (9:16)
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
 Cut	잘라내기
+Cut off black bars	검은 띠 자르기
 DLSS Frame Generation needs it; takes a restart	DLSS Frame Generation에 필요합니다. 다시 시작해야 합니다
 DNS and icon caches	DNS 및 아이콘 캐시
 Daily	매일
@@ -225,12 +248,15 @@ Data folder	데이터 폴더
 Data usage	데이터 사용량
 Date and time	날짜 및 시간
 Date on the island's clock	아일랜드 시계의 날짜
+Day	일
 Day and month	일과 월
 Default apps	기본 앱
 Delete all	모두 삭제
 Delete it?	삭제할까요?
 Delete settings and history too	설정과 기록도 삭제
+Delete the history	기록 삭제
 Deletes old versions that are no longer needed; frees space	더 이상 필요 없는 이전 버전을 지워 공간을 늘립니다
+Desktop	바탕 화면
 Desktop PCs only	데스크톱 PC만
 Device Manager	장치 관리자
 Devices on Wi-Fi	Wi-Fi의 장치
@@ -240,21 +266,28 @@ Disk	디스크
 Disk Cleanup	디스크 정리
 Disk Management	디스크 관리
 Disk check (CHKDSK)	디스크 검사(CHKDSK)
+Disk space	디스크 공간
+Disk {}	드라이브 {}
 Disks	디스크
 Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	디스크, 온도, 메모리, 드라이버, 시작 프로그램. 새 BIOS는 알려 주기만 합니다
 Display	디스플레이
 Do not disturb	방해 금지
+Do something else	다른 작업 하기
 Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	같은 알림이 두 번 보이나요? Windows에서 해당 앱의 배너를 끄고 이것을 켜세요. 그러면 아일랜드에만 표시됩니다.
 Dock	독
 Documents	문서
+Doesn't answer	응답 없음
 Done	완료
 Done: {}	완료: {}
 Down and up beside the icon, every second	아이콘 옆에 다운로드와 업로드를 매초 표시
 Download and convert	다운로드 후 변환
+Download and go on	다운로드하고 계속
+Downloads	다운로드
 Drag all	모두 끌기
 Drag files over the island to keep them here, then drag them out anywhere	파일을 아일랜드로 끌어오면 여기에 보관됩니다. 나중에 어디로든 다시 끌어 놓으세요
 Drag it onto the island and pick a format	아일랜드로 끌어다 놓고 형식을 고르세요
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	영역을 드래그하거나 창을 클릭  ·  Enter: 전체 화면  ·  Esc
+Drag the picture's edges and corners.	화면의 가장자리와 모서리를 끌어 보세요.
 Drive optimisation	드라이브 최적화
 Drive {}	드라이브 {}
 Driver updates	드라이버 업데이트
@@ -266,13 +299,17 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	나중
 Duplicate	복제
 Dynamic Island and dock	다이내믹 아일랜드와 독
 E-books	전자책
+E-mail	이메일
 Each app's volume is in Adareva's Quick Controls	앱별 볼륨은 Adareva의 빠른 컨트롤에 있습니다
 Each gives a code once that only this PC shows. All of them can only look.	이 PC에만 표시되는 코드를 각각 한 번 입력합니다. 모두 보기만 할 수 있습니다.
 Earlier reports	이전 보고서
+Edit video	동영상 편집
+Efficiency mode	효율성 모드
 Empty	비어 있음
 Empty Recycle Bin	휴지통 비우기
 Empty pill	빈 캡슐
 End	끝내기
+End here	여기서 끝
 End task	작업 끝내기
 Energy saver	에너지 절약
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: 열기  ·  Ctrl+Enter: 폴더 표시  ·  Esc: 닫기
@@ -283,17 +320,20 @@ Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva의 모
 Every screen	모든 화면
 Export	내보내기
 Extend	확장
+Extensions	확장 프로그램
 Fans	팬
 Fast Startup	빠른 시작
 Fast Startup is turned off	빠른 시작을 끕니다
 Fast Startup off	빠른 시작 끄기
 Fetched from LRCLIB using only the song title and artist	곡 제목과 아티스트만 사용해 LRCLIB에서 가져옵니다
 Fetches damaged parts of Windows anew from the internet	손상된 Windows 구성 요소를 인터넷에서 새로 받습니다
+File	파일
 File shelf	파일 선반
 Files	파일
 Files left over from installed updates	설치된 업데이트가 남긴 파일
 Files that can be converted	변환할 수 있는 파일
 Files to convert	변환할 파일
+Files: {}	파일: {}
 Find an app	앱 찾기
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	“Calendar Subscription URL”(또는 프로젝트의 “Project calendar feed”)을 찾으세요.
 Finish	마침
@@ -310,11 +350,17 @@ Folder	폴더
 Folder with 1 item	항목 1개가 있는 폴더
 Folder with 10,000 items or more	항목 10,000개 이상이 있는 폴더
 Folder with {} items	항목 {}개가 있는 폴더
+Folders	폴더
 Follow mouse	마우스 따라가기
 Fonts	글꼴
+For Discord	Discord용
+For WhatsApp	WhatsApp용
+For YouTube	YouTube용
+For e-mail	이메일용
 For one device, {} more	기기 한 대용, {} 남음
 For print jobs that are stuck	멈춘 인쇄 작업용
 For sites that don't open and icons that look wrong	열리지 않는 사이트와 잘못 보이는 아이콘용
+For the Task Manager's History; it stays on this PC	작업 관리자의 기록용이며 이 PC에만 남습니다
 For the weather in the Widgets tab	위젯 탭의 날씨에 사용
 For {} on Wi-Fi	Wi-Fi의 {}용
 Force end	강제 종료
@@ -323,6 +369,7 @@ Found 1 event in {} ✓	{}에서 일정 1개를 찾음 ✓
 Found by itself, now and whenever something changes	지금, 그리고 무언가 바뀔 때마다 스스로 찾습니다
 Found {} events in {} ✓	{1}에서 일정 {0}개를 찾음 ✓
 Four short steps. Everything here can be changed later in Settings.	짧은 네 단계입니다. 모두 나중에 설정에서 바꿀 수 있습니다.
+Free	자유
 Frequent	자주 사용
 From the section you switch "Daily" on for in the Wallpapers tab	배경 화면 탭에서 "매일"을 켠 섹션에서 가져옵니다
 From the top	위에서
@@ -349,10 +396,14 @@ Ghibli	Ghibli
 GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub에 로그인해야 합니다. 계정은 무료입니다. 누구나 읽을 수 있으니 개인적인 내용은 쓰지 마세요.
 GitHub couldn't be asked	GitHub에 확인할 수 없습니다
 Glass	유리
+Go on measuring	측정 계속
+Goes in once you are away for {} minutes. Click: now	{}분 자리를 비우면 설치합니다. 클릭: 지금
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
 Google's adb tool is needed for a phone on USB	USB로 연결한 휴대폰에는 Google의 adb 도구가 필요합니다
+Graphics	그래픽
 Graphics card	그래픽 카드
 Graphics card, at most	그래픽 카드, 최대
+Graphics helper	그래픽 도우미
 Graphics settings	그래픽 설정
 Graphite	그래파이트
 Group Policy	그룹 정책
@@ -375,6 +426,7 @@ HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO
 HWiNFO starts again; waiting for its values…	HWiNFO를 다시 여는 중, 값을 기다립니다…
 HWiNFO's page	HWiNFO 페이지
 Had been turned off	꺼져 있었습니다
+Half the size	절반 크기
 Hang from the edge like the notch, or float above it	노치처럼 가장자리에 붙이거나 위에 띄웁니다
 Hanging	매달기
 Hanging joins the top edge like a laptop notch	매달기는 노트북 노치처럼 위쪽 가장자리에 붙습니다
@@ -385,13 +437,18 @@ Health report	상태 보고서
 Heartbeat	심장 박동
 Heat warning	과열 경고
 Heavy rain	폭우
+Helpers	도우미
 Hidden	숨김
 Hidden (password). Click to copy it again.	숨김(암호). 클릭하면 다시 복사합니다.
 Hidden on screen and encrypted for your Windows account	화면에서 숨기고 Windows 계정용으로 암호화합니다
 Hides	숨김
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	켜져 있는 동안 Windows 작업 표시줄을 숨깁니다. 독을 마우스 오른쪽 단추로 클릭해 Windows 작업 표시줄 표시를 선택하세요.
+High	높음
+Highest: {}	최고: {}
+History	기록
 Hold it and drag it where you want it	누른 채 원하는 곳으로 끌어 놓으세요
 Hold it down and drag	누른 채로 끌어 놓으세요
+Hold the figures	수치 멈추기
 Hopping dots	통통 튀는 점
 Hover	마우스 올리기
 How everything is done, step by step	모든 사용법을 차근차근
@@ -423,8 +480,10 @@ If you downloaded a newer one, open that file instead.	더 새로운 버전을 �
 Images	이미지
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	파일 탐색기와 바탕 화면에서 사용, 화살표 키로 이동, Space 또는 Esc로 닫기
 In a phone's browser at home, with a code. Windows may ask to let Adareva through.	집에서 휴대폰 브라우저로, 코드를 입력해 엽니다. Windows가 Adareva 통과를 허용할지 물을 수 있습니다.
+In all	전체
 In the browser	브라우저에서
 In the island's Wallpapers tab, one for each screen	아일랜드의 배경 화면 탭에서 화면마다 하나씩
+In this folder	이 폴더 안
 In use	사용 중
 In {} days	{}일 후
 Install	설치
@@ -442,14 +501,24 @@ Installing. Windows asks for your permission for notifications…	설치 중입�
 Installing…	설치 중…
 Installing… Windows may ask for permission.	설치 중… Windows에서 권한을 요청할 수 있습니다.
 Internet check	인터넷 확인
+Into the Recycle Bin	휴지통으로
 Island	아일랜드
 Island in the music's colour	음악 색상의 아일랜드
+It belongs to a game, which won't work without it.	게임의 것입니다. 삭제하면 그 게임은 실행되지 않습니다.
+It belongs to a program and goes when that is uninstalled.	프로그램의 것이며 프로그램을 제거하면 사라집니다.
+It belongs to a program, which may stop working without it.	프로그램의 것입니다. 삭제하면 실행되지 않을 수 있습니다.
+It can be deleted once the scan is done.	검사가 끝나면 삭제할 수 있습니다.
 It couldn't be put in that folder: {}	해당 폴더에 넣을 수 없습니다: {}
 It couldn't be saved	스크린샷을 저장할 수 없습니다
 It couldn't be started: {}	시작할 수 없습니다: {}
 It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	잘되지 않았습니다. HWiNFO는 이전 설정으로 되돌렸습니다. 직접 하는 방법은 안내서에 있습니다.
+It doesn't close by itself	스스로 닫히지 않습니다
+It doesn't get any smaller	더 줄일 수 없습니다
+It has only just begun	이제 막 시작했습니다
+It is being put into the Recycle Bin…	휴지통으로 옮기는 중…
 It is completed by a restart.	다시 시작하면 완료됩니다.
 It is downloaded once ({} MB); after that it is there.	한 번만 다운로드하면 됩니다({} MB). 그다음부터는 바로 사용할 수 있습니다.
+It is in OneDrive: deleted here, it is gone on your other devices too.	OneDrive에 있습니다. 여기서 삭제하면 다른 기기에서도 사라집니다.
 It is in Search already.	이미 검색에 있는 어시스턴트입니다.
 It is in {}	위치: {}
 It is on the Apps tab now	이제 앱 탭에 있습니다
@@ -464,20 +533,25 @@ It was installed, but isn't found. Restart Adareva.	설치했지만 찾을 수 �
 Items to keep	보관할 항목 수
 Its converter is inside Adareva: drag files onto the island	변환기는 Adareva 안에 있습니다: 파일을 아일랜드로 끌어오세요
 Its level; a click opens the volume, the wheel over it turns it	음량을 표시합니다. 클릭하면 음량이 열리고, 위에서 휠을 돌리면 바뀝니다
+Its own ({})	원본 ({})
 Its port is taken. Looking for a free one…	포트가 사용 중입니다. 빈 포트를 찾는 중…
 Its settings and history are gone too.	설정과 기록도 삭제되었습니다.
 Its settings are kept for the next time.	설정은 다음에 사용할 수 있도록 보관됩니다.
 Jobs: {} · {}	작업: {} · {}
+Join into one	하나로 합치기
 Just before that	바로 그 전
 Keep on the shelf	선반에 보관
 Keep password copies	복사한 암호 보관
 Keep screen time	화면 사용 시간 보관
 Keep the apps you use most here	가장 자주 쓰는 앱을 여기에 두세요
+Keep what the PC was busy with	PC가 무엇을 했는지 보관
 Keep what you copy	복사한 항목 보관
 Kept in the Files tab	파일 탭에 보관됨
+Kept: {} - {} ({})	남는 부분: {} - {} ({})
 Keyboard language	키보드 언어
 Language	언어
 Language and region	언어 및 지역
+Last changed	마지막 변경
 Last done	마지막 실행
 Last full maintenance: {}	마지막 전체 유지 관리: {}
 Last job: {}	마지막 작업: {}
@@ -512,19 +586,28 @@ Lock and permission screens	잠금 화면과 권한 화면
 Lock screen	잠금 화면
 Lock the screen	화면 잠그기
 Lock when it ends	끝나면 잠그기
+Look closer	자세히 보기
 Looking at what this PC measures. It takes a minute…	이 PC가 무엇을 측정하는지 확인하는 중입니다. 1분쯤 걸립니다…
 Looking for apps on this PC…	이 PC에서 앱을 찾는 중…
 Looking outside…	바깥 날씨 확인 중…
+Looking through the disks: {} · Files: {}	드라이브 살펴보는 중: {} · 파일: {}
 Looking…	찾는 중…
 Looking… Windows may ask for your location first	찾는 중… Windows에서 먼저 위치를 물을 수 있습니다
 Looks for what may be behind blue screens, freezes and games that crash	블루 스크린, 멈춤, 게임 충돌의 원인이 될 만한 것을 찾습니다
 Looks once a day, and puts it in place when nobody is at the PC	하루에 한 번 확인하고, PC를 쓰지 않을 때 설치합니다
+Low	낮음
 Lower shows more of what is behind the island and the dock	낮출수록 아일랜드와 독 뒤가 더 잘 보입니다
 Lyrics and colours while something plays	재생 중 가사와 색상
 Lyrics on closed island	닫힌 아일랜드에 가사 표시
+Made as sharp as fits.	담을 수 있는 만큼 선명하게 만듭니다.
+Made by	만든 곳
 Magnifier	돋보기
 Main screen	기본 화면
 Maintenance	유지 관리
+Maintenance has a job that clears this place the right way.	유지 관리에 이곳을 올바르게 비우는 작업이 있습니다.
+Make a video of them	동영상 만들기
+Make its text searchable	텍스트 검색 가능하게
+Make smaller	용량 줄이기
 Maximised windows fill the whole screen, and the dock lies over them	최대화된 창이 화면 전체를 채우고 독은 그 위에 놓입니다
 Measuring…	측정 중…
 Memory	메모리
@@ -544,6 +627,7 @@ Microsoft Store cache	Microsoft Store 캐시
 Middle-click closes an app	가운데 클릭으로 앱 닫기
 Minimal	미니멀
 Minutes before it starts	시작까지 걸리는 분
+Mirror	좌우 반전
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시
 Mobile hotspot	모바일 핫스팟
 Mobile hotspot isn't available on this connection	이 연결에서는 모바일 핫스팟을 사용할 수 없습니다
@@ -570,6 +654,7 @@ Muted	음소거됨
 Muted apps	음소거된 앱
 My own choice	직접 선택
 NPU	NPU
+Name	이름
 Names and order	이름과 순서
 Narrator	내레이터
 Nature	자연
@@ -600,6 +685,7 @@ No app has an icon there now.	지금 그곳에 아이콘이 있는 앱이 없습
 No app matches	일치하는 앱 없음
 No cookies to delete	지울 쿠키가 없습니다
 No dock here	여기에는 독 없음
+No file larger than 1 MB here	여기에는 1MB보다 큰 파일이 없습니다
 No job is chosen	선택한 작업이 없습니다
 No lyrics for this track	이 곡의 가사가 없습니다
 No matches	일치 항목 없음
@@ -610,6 +696,7 @@ No output device	출력 장치 없음
 No paired devices	페어링된 장치 없음
 No phone. Turn on USB debugging on it and plug it in	휴대폰이 없습니다. 휴대폰에서 USB 디버깅을 켜고 연결하세요
 No place by that name	해당 이름의 장소가 없습니다
+No preview for this video; it can still be made.	이 동영상은 미리 볼 수 없지만 만들 수는 있습니다.
 No problems	문제 없음
 No screenshot	스크린샷 캡처 실패
 No setting is saved that the maintenance changed	유지 관리가 바꾼 설정이 저장되어 있지 않습니다
@@ -621,6 +708,8 @@ None. Use the bell-off button on a notification to mute its app.	없음. 알림�
 None. Use the button on a clipboard item to skip its app.	없음. 클립보드 항목의 버튼을 눌러 복사한 원본 앱을 제외하세요.
 Normal	보통
 Not all converted	일부만 변환됨
+Not all of it could be deleted	일부를 삭제하지 못했습니다
+Not all of them worked	일부는 실패했습니다
 Not at all	숨기지 않음
 Not available	사용할 수 없음
 Not connected	연결되지 않음
@@ -636,12 +725,18 @@ Not set up	설정되지 않음
 Not supported on this Windows build	이 Windows 빌드에서는 지원되지 않음
 Not there now	지금은 없음
 Notch	노치
+Noted since {}	{}부터 기록
 Notes	메모
 Notes & tasks	메모 및 할 일
 Nothing came out of that file	변환된 파일이 생성되지 않았습니다
 Nothing copied yet	아직 복사한 항목이 없습니다
 Nothing counted here yet	아직 기록된 화면 사용 시간이 없습니다
+Nothing did	특별한 것이 없습니다
+Nothing has been changed yet.	아직 바뀐 것이 없습니다.
+Nothing is noted	기록하지 않고 있습니다
+Nothing is noted now	지금은 기록하지 않음
 Nothing is sent before you send it yourself.	직접 보내기 전에는 아무것도 전송되지 않습니다.
+Nothing noted	기록 없음
 Nothing on this day	이날 일정 없음
 Nothing playing	재생 중인 항목 없음
 Nothing to do	할 일이 없습니다
@@ -671,14 +766,17 @@ Office took too long	Office가 너무 오래 걸렸습니다
 Old update components	이전 업데이트 구성 요소
 Older days go at the next start or the next day	더 오래된 날은 다음 시작 때나 다음 날 삭제됩니다
 On	켬
+On average	평균
 On the closed island, between the cover and the bars	닫힌 아일랜드에서 커버와 막대 사이에 표시
 On the island, 10 minutes before each one starts	각 일정 시작 10분 전에 아일랜드에 표시
 On the left, under “Settings for my calendars”, pick a calendar.	왼쪽의 “내 캘린더의 설정”에서 캘린더를 선택하세요.
 On, with background recording	켜짐, 백그라운드 녹화 켜짐
 On: {}	켜짐: {}
 One PDF	PDF 하나로
+One long picture	긴 그림 하나
 One moment	잠시만 기다려 주세요
 One-click maintenance	원클릭 유지 관리
+Only an administrator may end it	관리자만 끝낼 수 있습니다
 Only its clock stays	시계만 남김
 Only looks, changes nothing	보기만 하고 아무것도 바꾸지 않습니다
 Only open apps	열린 앱만
@@ -692,15 +790,19 @@ Open Outlook's shared calendar settings with the button below.	아래 단추로 
 Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	Outlook 열기: 설정(톱니바퀴), 일정, 공유 일정. 없으면 브라우저에서 여세요.
 Open Todoist's integration settings with the button below.	아래 단추로 Todoist의 통합 설정을 여세요.
 Open after hovering	마우스를 올린 후 열기
+Open apps	열린 앱
 Open config file	구성 파일 열기
 Open corners	열림 상태 모서리
 Open data folder	데이터 폴더 열기
+Open for	열린 시간
 Open height	열림 상태 높이
+Open in a window	창에서 열기
 Open island	아일랜드 열기
 Open island key	아일랜드 열기 키
 Open network	개방형 네트워크
 Open ones are closed, updated and opened again; save your work first	열린 프로그램은 닫고 업데이트한 뒤 다시 엽니다. 먼저 작업을 저장하세요
 Open the Maintenance window	유지 관리 창 열기
+Open the folder	폴더 열기
 Open the panel	패널 열기
 Open the report	보고서 열기
 Open the window	창 열기
@@ -716,6 +818,7 @@ Opens with a click; drop files on it to delete them	클릭하면 열리고, 파�
 Optimisations for windowed games	창 모드 게임 최적화
 Optimisations for windowed games on	창 모드 게임 최적화 켜기
 Or copy a website's link or a program's path, then press Paste link.	또는 웹사이트 링크나 프로그램 경로를 복사한 다음 링크 붙여넣기를 누르세요.
+Or do this	또는 이 작업
 Other	기타
 Other files	다른 파일
 Other formats	기타 형식
@@ -725,6 +828,7 @@ Over USB	USB로
 Over Wi-Fi	Wi-Fi로
 Over its red limit ({} °C) for a minute	1분째 빨간색 한계({} °C) 초과
 PC screen only	PC 화면만
+Pages	페이지
 Paired	페어링됨
 Partly cloudy	구름 조금
 Passwords, history and open tabs stay; a browser that is open is skipped	암호, 기록, 열린 탭은 남습니다. 열려 있는 브라우저는 건너뜁니다
@@ -767,11 +871,16 @@ Power plan	전원 계획
 Power plans	전원 관리 옵션
 Power supply	전원 공급 장치
 Press Enter to save	Enter를 눌러 저장
+Press a file to see what can be done with it.	파일을 누르면 할 수 있는 일이 나옵니다.
+Press a folder to look into it.	폴더를 누르면 안을 볼 수 있습니다.
 Preview files with Space	Space로 파일 미리 보기
 Print Screen	Print Screen
 Printers	프린터
 Printers and scanners	프린터 및 스캐너
+Priority	우선순위
 Privacy and security	개인 정보 및 보안
+Process {}	프로세스 {}
+Processes	프로세스
 Processor	프로세서
 Processor, at most	프로세서, 최대
 Processor: {} now, {} on average	프로세서: 현재 {}, 평균 {}
@@ -784,6 +893,7 @@ Project	프로젝트
 Project page	프로젝트 페이지
 Put back	되돌리기
 Put settings back	설정 되돌리기
+Put the sound back	소리 되돌리기
 Puts the PC to sleep	PC를 절전 모드로 전환합니다
 Putting settings back	설정을 되돌리는 중
 QR code	QR 코드
@@ -795,6 +905,7 @@ Quick settings button	빠른 설정 버튼
 Quietly; a program may close for a moment while it is updated	조용히 진행합니다. 업데이트하는 동안 프로그램이 잠깐 닫힐 수 있습니다
 Quit	종료
 Rain	비
+Reading the video…	동영상 읽는 중…
 Ready choices	준비된 선택
 Ready to paste; each one is saved in your Screenshots folder too	바로 붙여넣기 가능, 스크린샷 폴더에도 저장됩니다
 Rebuild the search index	검색 색인 다시 만들기
@@ -811,6 +922,10 @@ Remote Desktop	원격 데스크톱
 Remove	제거
 Remove Adareva	Adareva 제거
 Remove Adareva from this PC?	이 PC에서 Adareva를 제거할까요?
+Remove its details	세부 정보 지우기
+Remove location info	위치 정보 지우기
+Remove the background	배경 지우기
+Remove the sound	소리 없애기
 Remove {}	{} 제거
 Removed: {}.	제거됨: {}.
 Removing. Windows may ask for your permission…	제거 중입니다. Windows에서 권한을 요청할 수 있습니다…
@@ -826,6 +941,7 @@ Reset Windows Update	Windows Update 초기화
 Reset the network settings	네트워크 설정 초기화
 Reset the shader cache	셰이더 캐시 초기화
 Resets it if the Store doesn't open; then the Store opens	Store가 열리지 않을 때 초기화합니다. 이후 Store가 열립니다
+Resolution	해상도
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	화면 위쪽의 아일랜드에 포인터를 올리면 열립니다. Windows와 함께 시작되며, 이 옵션을 비롯한 모든 항목은 설정에 있습니다.
 Restart	다시 시작
 Restart if needed	필요하면 다시 시작
@@ -837,19 +953,25 @@ Right	오른쪽
 Right-click menus and submenus open at once; they look the same	오른쪽 클릭 메뉴와 하위 메뉴가 바로 열립니다. 모양은 같습니다
 Right-click the island, then Settings	아일랜드를 마우스 오른쪽 단추로 클릭한 다음 설정
 Rose	로즈
+Rotate and sound	회전과 소리
+Running in the background	백그라운드에서 실행 중
 Runs, but sends nothing	실행 중이지만 아무것도 보내지 않음
 Same as Windows	Windows와 동일
 Same as before	이전과 같음
+Save	저장
 Save your open files, or call it off below.	열린 파일을 저장하거나 아래에서 취소하세요.
 Save your open files, or call it off.	열린 파일을 저장하거나 취소하세요.
 Saved as {}	{}(으)로 저장됨
 Saved just now	방금 저장됨
 Saved {} ago	{} 전에 저장됨
 Saved. Anyone who has the file can read the notes in it.	저장했습니다. 이 파일이 있는 사람은 안의 메모를 읽을 수 있습니다.
+Saved: {}	저장함: {}
 Say Yes when Windows asks	Windows에서 물으면 예를 선택하세요
+Scan again	다시 검사
 Scanned today	오늘 검사함
 Scanned yesterday	어제 검사함
 Scanned {} days ago	{}일 전에 검사함
+Scanned: {}	검사: {}
 Screen	화면
 Screen layout	화면 배치
 Screen time	화면 사용 시간
@@ -871,6 +993,7 @@ See what others reported	다른 사람의 신고 보기
 Select all	모두 선택
 Sends its readings	값을 보내는 중
 Sensor screen	센서 화면
+Sent to the Recycle Bin: {}. Emptying it frees the room.	휴지통으로 보낸 양: {}. 비우면 공간이 생깁니다.
 Set HWiNFO up	HWiNFO 설정
 Set up	설정
 Setting up	설정 중
@@ -880,11 +1003,14 @@ Settings error	설정 오류
 Settings › Sensor screen › Set HWiNFO up	설정 › 센서 화면 › HWiNFO 설정
 Settings, notes, tasks and reminders in one file	설정, 메모, 작업, 미리 알림을 파일 하나에
 Shape	모양
+Share of all the work; memory on average, disk in all	전체 작업에서 차지한 비율, 메모리는 평균, 디스크는 합계
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
 Show desktop	바탕 화면 보기
 Show hidden icons	숨겨진 아이콘 표시
+Show in its folder	폴더에서 보기
 Show it	폴더에서 보기
+Show its file	파일 보기
 Show notch	노치 표시
 Show notifications	알림 표시
 Show the current line on the closed island while playing	재생 중 닫힌 아일랜드에 현재 가사 줄을 표시합니다
@@ -906,6 +1032,7 @@ Sign-ins, settings and games stay; what is open is skipped	로그인, 설정, �
 Signs you out of every site; you have to sign in again	모든 사이트에서 로그아웃됩니다. 다시 로그인해야 합니다
 Size	크기
 Sleep	절전
+Smaller files	작은 파일
 Snow	눈
 So that the cause of a crash can be found afterwards	나중에 충돌 원인을 찾을 수 있도록
 Solid when closed	닫혔을 때 불투명
@@ -914,12 +1041,14 @@ Some changes need a restart.	일부 변경은 다시 시작해야 합니다.
 Some files are still in use: {}	일부 파일이 아직 사용 중입니다: {}
 Something doesn't work? A form on the project's page takes it	무언가 안 되나요? 프로젝트 페이지의 양식으로 알려 주세요
 Something else	다른 것으로
+Something in it belongs to Windows, so it isn't deleted as a whole.	안에 Windows의 것이 있어서 통째로 삭제하지 않습니다.
 Something unexpected went wrong	예기치 않은 문제가 생겼습니다
 Sound	소리
 Sound devices	사운드 장치
 Sound on the dock	독에 소리 표시
 Sound output	소리 출력
 Sound wave	소리 물결
+Source quality	원본 화질
 Space	우주
 Space between an island dock and the screen edge	아일랜드형 독과 화면 가장자리 사이의 간격
 Speakers	스피커
@@ -927,6 +1056,8 @@ Start	시작
 Start HWiNFO	HWiNFO 시작
 Start at the top and add below, or centred along the side	위에서 시작해 아래에 추가하거나 측면을 따라 가운데 정렬
 Start button	시작 단추
+Start exactly where I chose	고른 곳에서 정확히 시작
+Start here	여기서 시작
 Start on the dock	독에 시작 단추
 Start settings	시작 설정
 Start with Windows	Windows와 함께 시작
@@ -935,6 +1066,7 @@ Startup and where the island shows	시작 및 아일랜드 표시 위치
 Startup apps	시작 앱
 Stay on	켜 두기
 Stays	그대로 표시
+Stays on this PC	이 PC에만 저장
 Step by step, for sound, network, printer and other problems	소리, 네트워크, 프린터 등의 문제를 단계별로 확인합니다
 Sticky keys	고정 키
 Sticky keys aren't available	고정 키를 사용할 수 없습니다
@@ -947,6 +1079,7 @@ Storage Sense on	저장 공간 센스 켜기
 Subtitles	자막
 Sunset	노을
 Switch on what you want. The rest stays out of the way.	원하는 것만 켜세요. 나머지는 방해하지 않습니다.
+Switched off	꺼져 있음
 Synced lyrics	동기화된 가사
 System	시스템
 System Restore	시스템 복원
@@ -978,6 +1111,8 @@ That file can't be read	이 파일을 읽을 수 없습니다
 That file has a password	이 파일은 암호로 보호되어 있습니다
 That file has no name	이 파일에 이름이 없습니다
 That file is empty	빈 파일입니다
+That film is smaller than {} MB as it is	이미 {}MB보다 작은 동영상입니다
+That film is too long to fit into {} MB	{}MB에 담기에는 너무 긴 동영상입니다
 That folder can't be written to	이 폴더에 쓸 수 없습니다
 That isn't a calendar link: copy the link first, then press Paste link.	캘린더 링크가 아닙니다: 먼저 링크를 복사한 다음 링크 붙여넣기를 누르세요.
 That kind of file can't be converted	이 종류의 파일은 변환할 수 없습니다
@@ -985,11 +1120,14 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	이 
 That picture couldn't be written	이 사진을 저장할 수 없습니다
 That time is over	이미 지난 시간입니다
 The AI apps on this PC are all in the AI tab.	이 PC의 AI 앱이 모두 이미 AI 탭에 있습니다.
+The PC is on for {}	PC 켜진 시간: {}
+The PC needs it: it can't be ended	PC에 필요해서 끝낼 수 없습니다
 The PC restarts in {}	{} 후 PC가 다시 시작됩니다
 The PC shuts down in {}	{} 후 PC가 꺼집니다
 The PC went off, or the maintenance was ended from outside.	PC가 꺼졌거나 유지 관리가 외부에서 종료되었습니다.
 The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	PC가 꺼졌거나 유지 관리가 외부에서 종료되었습니다. 마지막 작업: {}. 다시 시작할 수 있으며, 끝난 작업은 그대로 유지됩니다.
 The Windows logo in your accent colour, or in Windows' blue	Windows 로고를 강조 색 또는 Windows 파란색으로
+The app itself	앱 자체
 The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	앱 폴더를 옮길 수 없어서 아무것도 바뀌지 않았습니다. 폴더 안에 열려 있는 것을 닫고 다시 시도하세요: {}
 The backup couldn't be restored. Nothing was changed.	백업을 복원하지 못했습니다. 바뀐 것은 없습니다.
 The backup couldn't be saved.	백업을 저장하지 못했습니다.
@@ -1003,6 +1141,7 @@ The dock sits in the middle of this edge	독이 이 가장자리의 가운데에
 The file couldn't be opened. Was it moved or deleted?	파일을 열 수 없습니다. 이동되었거나 삭제되었나요?
 The first time, the converter is downloaded once: {} MB	처음 한 번 변환기를 다운로드합니다: {} MB
 The fix didn't start	수정을 시작하지 못했습니다
+The folder itself has to stay; what is in it can be deleted.	폴더 자체는 있어야 합니다. 안에 있는 것은 삭제할 수 있습니다.
 The form opens with this and the program's latest records.	양식은 이 내용과 프로그램의 최근 기록이 채워진 상태로 열립니다.
 The graphics card is very hot: {} °C	그래픽 카드가 매우 뜨겁습니다: {} °C
 The island	아일랜드
@@ -1031,6 +1170,8 @@ The offline scan is under Scan options	오프라인 검사는 검사 옵션에 �
 The old values are kept; one button puts them back	이전 값은 보관되며 버튼 하나로 되돌립니다
 The one playing	재생 중인 앱
 The panel opens with no code to type.	코드를 입력하지 않아도 패널이 열립니다.
+The picture is taken over as it is: lossless and quick.	화면을 그대로 옮깁니다: 손실 없이 빠르게.
+The picture is written anew, with no difference you can see.	화면을 새로 쓰지만 눈에 띄는 차이는 없습니다.
 The picture service didn't answer	사진 서비스가 응답하지 않습니다
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	화면 위쪽의 알약 모양입니다. 가리키면 음악, 캘린더, 메모, 검색 등이 열립니다.
 The previous Windows (Windows.old)	이전 Windows(Windows.old)
@@ -1045,6 +1186,7 @@ The update couldn't be put in place. Nothing has changed.	업데이트를 적용
 The update is being fetched again	업데이트를 다시 받는 중입니다
 The video can't be read	동영상을 읽을 수 없습니다
 The video couldn't be saved	동영상을 저장하지 못했습니다
+The video is fine already, send it as it is.	이미 알맞은 동영상입니다. 그대로 보내세요.
 The weather service didn't answer	날씨 서비스가 응답하지 않습니다
 The window couldn't be opened.	창을 열 수 없습니다.
 Their copies stay out of the history	이 앱에서 복사한 내용은 기록에 남지 않습니다.
@@ -1052,6 +1194,8 @@ Theme	테마
 Theme, shape and size of the island	아일랜드의 테마, 모양, 크기
 Themes	테마
 Themes without an accent of their own use it, and follow when it changes	자체 강조 색이 없는 테마는 이 색을 쓰고, 바뀌면 따라갑니다
+There are games in it, which won't work without it.	안에 게임이 있습니다. 삭제하면 그 게임들은 실행되지 않습니다.
+There are no black bars in it	검은 띠가 없습니다
 There are no tables in that file	이 파일에는 표가 없습니다
 There is no room for the converter	변환기를 저장할 공간이 없습니다
 There is no room for the pictures	사진을 저장할 공간이 없습니다
@@ -1059,6 +1203,7 @@ There is no room to work in	임시 폴더를 만들 수 없습니다
 There is no sound in that file	이 파일에는 소리가 없습니다
 There is no update	업데이트가 없습니다
 There is no wallpaper of your own to go back to	되돌릴 기존 배경 화면이 없습니다
+There is nothing see-through in it	투명한 부분이 없습니다
 There was no full maintenance yet	아직 전체 유지 관리를 한 적이 없습니다
 These never pop up	이 앱의 알림은 아일랜드에 팝업으로 표시되지 않습니다
 They appear here once something reads them.	무언가가 값을 읽으면 여기에 나타납니다.
@@ -1077,8 +1222,11 @@ This file isn't whole ({} names)	이 파일이 완전하지 않습니다(이름 
 This is Adareva {}	Adareva {}입니다
 This is no Adareva backup, or it is damaged.	Adareva 백업이 아니거나 손상된 파일입니다.
 This is the newest	최신 버전입니다
+This moment	이 순간
 This needs Microsoft Office or LibreOffice	Microsoft Office 또는 LibreOffice가 필요합니다
 This replaces your settings, notes, tasks and reminders.	지금의 설정, 메모, 작업, 미리 알림을 바꿉니다.
+This video can go to YouTube just as it is	그대로 YouTube에 올릴 수 있는 동영상입니다
+This video is already like that	이미 그런 동영상입니다
 Thunderstorm	뇌우
 Ticked ones stay on the dock, the others go under ^	선택한 아이콘은 독에 남고 나머지는 ^ 아래로 들어갑니다
 Time for a full maintenance	전체 유지 관리를 할 때입니다
@@ -1087,25 +1235,34 @@ Time's up	시간 종료
 Timer	타이머
 To a wireless screen	무선 화면으로
 To drag out again anywhere	어디로든 다시 끌어 놓을 수 있습니다
+To stay lossless, it starts at {}.	손실이 없도록 {}부터 시작합니다.
 Today	오늘
 Today {} to {}	오늘 {}~{}
 Today's	오늘
 Todo	할 일
 Tomorrow	내일
+Too long to fit in {} MB: choose a part of it.	{}MB에 담기에는 너무 깁니다. 일부만 고르세요.
 Tools	도구
 Top	위쪽
 Touchpad	터치패드
 Town or city	도시 또는 지역
 Tray icons	트레이 아이콘
+Trim empty edges	빈 가장자리 자르기
 Troubleshoot	문제 해결
 Troubleshooting	문제 해결
 Try again	다시 시도
 Try another word, or another tab	다른 단어나 다른 탭에서 찾아보세요
 Turn auto-hide off	자동 숨기기 끄기
 Turn auto-hide on	자동 숨기기 켜기
+Turn into	변환할 형식
+Turn it on	켜기
+Turn left	왼쪽으로 회전
 Turn on Adareva's taskbar to choose them here.	여기서 선택하려면 Adareva 작업 표시줄을 켜세요.
 Turn on location for desktop apps to see networks	네트워크를 보려면 데스크톱 앱의 위치 액세스를 켜세요
+Turn right	오른쪽으로 회전
 Turns update services back on that were turned off, and sets the clock	꺼진 업데이트 서비스를 다시 켜고 시계를 맞춥니다
+Twice the size	두 배 크기
+Two pages a sheet	한 장에 두 페이지
 Type your town to see it here	지역을 입력하면 여기에 표시됩니다
 Typing	입력
 Ultimate Performance power plan	최고의 성능 전원 계획
@@ -1116,13 +1273,13 @@ Unpacking the archive	압축을 푸는 중
 Unpacking the converter	변환기 준비 중
 Unpin from taskbar	작업 표시줄에서 제거
 Unread badges	읽지 않음 배지
+Unsaved work in it may be lost	저장하지 않은 작업은 사라질 수 있습니다
 Until {}	{}까지
 Untitled window	제목 없는 창
 Up to 8 calendars can be followed.	캘린더는 최대 8개까지 추가할 수 있습니다.
 Update	업데이트
 Update by itself	자동 업데이트
 Update programs (winget)	프로그램 업데이트(winget)
-Update ready	업데이트 준비됨
 Updated	업데이트됨
 Updated. Here is what changed:	업데이트되었습니다. 바뀐 점:
 Updates	업데이트
@@ -1130,6 +1287,7 @@ Updates and security	업데이트 및 보안
 Updates: {}	업데이트: {}
 Use Adareva's taskbar	Adareva 작업 표시줄 사용
 User guide	사용 안내서
+Users	사용자
 VPN	VPN
 Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	유지 관리가 바꾼 값 중 원래대로 돌아가는 것: {}. 지운 파일은 돌아오지 않습니다
 Version	버전
@@ -1138,6 +1296,7 @@ Version {}. It is on this PC already	버전 {}. 이 PC에 이미 있습니다
 Version {}. On this PC: {}	버전 {}. 이 PC에는 {}
 Version {}. This PC has a newer one: {}	버전 {}. 이 PC에는 더 새로운 버전이 있습니다: {}
 Video	동영상
+Video editor	동영상 편집기
 Video wallpapers	동영상 배경
 Video wallpapers can't be shown on this PC	이 PC에서는 동영상 배경 화면을 표시할 수 없습니다
 Video wallpapers can't be shown on this desktop	이 바탕 화면에서는 동영상 배경 화면을 표시할 수 없습니다
@@ -1164,25 +1323,34 @@ Weather	날씨
 Web results in Start	시작의 웹 결과
 Web results in Start's search too; Xbox and Game Pass aren't affected	시작 검색의 웹 결과도 포함. Xbox와 Game Pass에는 영향이 없습니다
 Website	웹사이트
+Week	주
 Weekday	요일
 Welcome to Adareva	Adareva에 오신 것을 환영합니다
+What couldn't be looked into: {}	살펴볼 수 없던 부분: {}
 What drops down from the island	아일랜드에서 내려오는 항목
 What fills the disk, Storage Sense	디스크를 차지하는 것, 저장 공간 센스
 What goes along	함께 들어가는 내용
 What goes back	되돌아가는 항목
 What is in it is deleted for good	안의 내용이 영구히 삭제됩니다
 What it takes	사용량
+What stood out	눈에 띈 순간
+What the PC is busy with is noted from now on. The first minutes show here soon.	이제부터 PC가 무엇을 하는지 기록합니다. 처음 몇 분이 곧 여기에 표시됩니다.
 What the closed island shows	닫힌 아일랜드에 표시할 내용
+What took the most	가장 많이 쓴 앱
 What will be done is written under each. Windows asks for an administrator's permission once.	할 일은 각 항목 아래에 적혀 있습니다. Windows가 관리자 권한을 한 번 묻습니다.
 What you copy, kept for later	복사한 항목을 나중을 위해 보관
 What's new	새로운 기능
 Whatever you start shows up here	재생하는 음악이 여기에 표시됩니다
 When a network connects or disconnects	네트워크가 연결되거나 끊길 때
+When it is on, you can go back and see what the PC was busy with, and which apps it was.	켜 두면 과거로 돌아가 PC가 무엇으로, 어떤 앱 때문에 바빴는지 볼 수 있습니다.
 When nothing is playing	재생 중이 아닐 때
 When several apps have music, the island shows this one	여러 앱에서 음악을 재생할 때 아일랜드에 표시할 플레이어를 선택합니다
 When the dock hides	독을 숨기는 때
 When the processor or the graphics card stays over its red limit for a minute	프로세서나 그래픽 카드가 1분 동안 빨간색 한계를 넘을 때
+When you delete it, it goes into the Recycle Bin.	삭제하면 휴지통으로 갑니다.
+Where	위치
 Where Adareva goes	Adareva 설치 위치
+Where it goes	보낼 곳
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	막대가 가득 차고 색이 바뀌는 값입니다. 회색 숫자는 자동으로 찾은 값이며 비워 두면 그 값을 씁니다. 전원 공급 장치의 값은 어떤 프로그램도 읽을 수 없습니다. 라벨에 적혀 있습니다.
 Where the island is. On every screen, it opens on the one you point at.	아일랜드가 있는 곳입니다. 모든 화면에서는 가리키는 화면에서 열립니다.
 Where things are kept, and the version	저장 위치 및 버전
@@ -1234,6 +1402,7 @@ Windows didn't change the mobile hotspot	Windows에서 모바일 핫스팟을 �
 Windows didn't take the certificate	Windows에서 인증서를 받아들이지 않았습니다
 Windows didn't take the picture	Windows에서 사진을 적용하지 않았습니다
 Windows didn't turn {} on	Windows에서 {}을(를) 켜지 않았습니다
+Windows doesn't let it be changed	Windows에서 변경할 수 없습니다
 Windows features	Windows 기능
 Windows go under the dock	창이 독 아래까지 확장
 Windows has no support for this file's format	Windows에서 이 파일 형식을 지원하지 않습니다
@@ -1248,9 +1417,12 @@ Windows settings	Windows 설정
 Windows starts it when the PC is idle: each screen's video, with the clock on top	PC가 유휴 상태이면 Windows가 시작합니다. 각 화면의 동영상 위에 시계가 표시됩니다
 Windows tool	Windows 도구
 Windows troubleshooters	Windows 문제 해결사
+Windows uses it, so it isn't deleted from here.	Windows가 사용하므로 여기서는 삭제하지 않습니다.
+Windows' Task Manager	Windows 작업 관리자
 Windows' disk	Windows 디스크
 Windows' folder wasn't found	Windows 폴더를 찾을 수 없습니다
 Windows' notification settings	Windows 알림 설정
+Windows' own	Windows 자체
 Windows' own repair tools	Windows 자체 복구 도구
 Windows' own tool; leaves the Downloads folder alone	Windows 자체 도구입니다. 다운로드 폴더는 건드리지 않습니다
 Windows' picture support is missing	Windows의 사진 지원 기능이 없습니다
@@ -1262,6 +1434,7 @@ Without it the panel shows what Windows tells. It adds the processor's temperatu
 Without it you can't go back to the earlier version of Windows	이것이 없으면 이전 버전의 Windows로 돌아갈 수 없습니다
 Without it, right-click the island for Settings and Quit	없으면 아일랜드를 마우스 오른쪽 단추로 클릭해 설정과 종료
 Without it, the strip lights up only under the pointer	끄면 포인터를 올렸을 때만 표시됩니다
+Without sound	소리 없이
 Without the mouse or the keyboard	마우스나 키보드를 쓰지 않은 시간
 Working on it…	처리 중…
 Write something down…	메모를 입력하세요…
@@ -1269,29 +1442,58 @@ Write the report	신고 작성
 W{}	{}주차
 Year	연간
 Yellow light from	노란색 기준
+Yes, into the Recycle Bin	예, 휴지통으로
 Yes, restart now	예, 지금 다시 시작
 Yesterday	어제
+You can close the window; you'll be told when it's done.	창을 닫아도 됩니다. 끝나면 알려 드립니다.
 You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	이 창을 닫아도 유지 관리는 계속됩니다. 아일랜드의 유지 관리 탭에서 상태를 볼 수 있습니다.
+You can take it back out of the Recycle Bin.	휴지통에서 되돌릴 수 있습니다.
 You're all caught up	모두 확인했습니다
 Your calendars	내 캘린더
 Your info	사용자 정보
 Your name, the PC's name, network addresses and the names of your files are left out.	사용자 이름, PC 이름, 네트워크 주소, 파일 이름은 제외됩니다.
+Your video is ready	동영상이 준비되었습니다
 Your {} minute timer	{}분 타이머
 Yours	내 배경
+all	전체
 at most {} min	최대 {}분
+best quality	최고 화질
+black and white	흑백
+clean	정리됨
+crop, trim, rotate	자르기, 줄이기, 회전
+cropped	자름
+edited	편집함
+email	이메일
 ffmpeg couldn't make the video smaller	ffmpeg에서 동영상을 줄이지 못했습니다
+half size	절반
+iPhone ringtone	iPhone 벨소리
+joined	합침
+long	긴 그림
 min	분
+mirrored	반전
 needs one more download	추가 다운로드 필요
+no background	배경 없음
 no room for it on the panel	패널에 자리가 없습니다
+no sound	무음
 none	없음
 not on this PC yet	아직 이 PC에 없음
 now	방금
+pages	페이지
 permission wasn't given	권한이 부여되지 않음
+searchable	검색 가능
+shortened	줄임
 since {}	{}부터
+smaller	축소
 suggestions	제안
 telemetry	원격 분석
+the picture stays as good	화질이 그대로입니다
+the way YouTube asks for it	YouTube 권장 방식
 there is no app to update	업데이트할 앱이 없음
 took {}	{} 걸림
+trimmed	잘라냄
+turned	회전
+twice the size	두 배
+two a sheet	장당 두 쪽
 under 1 min	1분 미만
 up to {} W	최대 {}W
 web results	웹 결과
@@ -1301,9 +1503,12 @@ winget couldn't install it ({}). Is there an internet connection?	winget으로 �
 {} GB/s	{} GB/s
 {} KB/s	{} KB/s
 {} MB	{} MB
+{} MB at most	최대 {}MB
 {} MB/s	{} MB/s
 {} PDFs	PDF {}개
+{} TB	{} TB
 {} a day	하루 {}
+{} before, {} now	이전 {}, 지금 {}
 {} bytes	{}바이트
 {} couldn't be downloaded. Check the internet connection and try again.	{}을(를) 다운로드하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.
 {} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	{}을(를) 제거하지 못했습니다. Windows 설정의 설치된 앱에서 제거할 수 있습니다.
@@ -1341,12 +1546,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget으로 �
 {} spreadsheets	스프레드시트 {}개
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	HWiNFO에서 값 {}개가 옵니다(Adareva가 선택). Windows와 함께 저절로 시작됩니다.
 {} videos	동영상 {}개
+{} years ago	{}년 전
 {} — {} windows	{} — 창 {}개
 {}% less	{}% 감소
 {}% more	{}% 증가
 {}, and 1–4 h for the virus scan	{}, 바이러스 검사 1~4시간 별도
 {}, feels like {}	{}, 체감 {}
-{}: Settings › Data & about	{}: 설정 › 데이터 및 정보
+{}, last minute	{}, 지난 1분
+{}: {} free	{}: {} 남음
 {}; the last one was broken off	{}, 마지막은 중단됨
 {}d	{}일
 {}h	{}시간

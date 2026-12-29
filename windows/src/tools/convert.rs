@@ -14,6 +14,8 @@ use super::filee::run::How;
 use super::filee::{self, Step};
 use super::office::Made;
 use super::pdf::{self, Page};
+use super::edit::No;
+use super::film::{self, plan::Wish};
 use super::{News, media};
 use crate::events::{AppEvent, EventSender};
 use crate::log;
@@ -58,7 +60,7 @@ pub enum To {
     Bmp,
     Tiff,
     Mp4,
-    Mp4Small,
+    Mp4At(u32),
     Mp3,
     M4a,
     Wav,
@@ -71,6 +73,8 @@ pub enum To {
     Pptx,
 }
 
+pub const SIZES: [To; 4] = [To::Mp4At(2160), To::Mp4At(1440), To::Mp4At(1080), To::Mp4At(720)];
+
 impl To {
     pub fn label(self) -> &'static str {
         match self {
@@ -80,7 +84,10 @@ impl To {
             To::Bmp => "BMP",
             To::Tiff => "TIFF",
             To::Mp4 => "MP4",
-            To::Mp4Small => "MP4 720p",
+            To::Mp4At(2160) => "MP4 4K",
+            To::Mp4At(1440) => "MP4 1440p",
+            To::Mp4At(1080) => "MP4 1080p",
+            To::Mp4At(_) => "MP4 720p",
             To::Mp3 => "MP3",
             To::M4a => "M4A",
             To::Wav => "WAV",
@@ -101,7 +108,7 @@ impl To {
             To::Pdf => "pdf",
             To::Bmp => "bmp",
             To::Tiff => "tiff",
-            To::Mp4 | To::Mp4Small => "mp4",
+            To::Mp4 | To::Mp4At(_) => "mp4",
             To::Mp3 => "mp3",
             To::M4a => "m4a",
             To::Wav => "wav",
@@ -140,11 +147,13 @@ pub fn together(files: &[String]) -> Option<(Kind, Vec<String>)> {
     Some((kind, files.iter().filter(|f| kind_of(f) == Some(kind)).cloned().collect()))
 }
 
-pub fn offers(kind: Kind, files: &[String], engine: Option<Engine>) -> Vec<To> {
+pub fn offers(kind: Kind, files: &[String], engine: Option<Engine>, side: Option<u32>) -> Vec<To> {
+    let own = side.unwrap_or(1080 + 1);
+    let film: Vec<To> = std::iter::once(To::Mp4).chain(SIZES.into_iter().filter(|to| matches!(to, To::Mp4At(s) if *s < own))).chain([To::Mp3, To::Wav]).collect();
     let all: &[To] = match kind {
         Kind::Picture => &[To::Png, To::Jpg, To::Pdf, To::Tiff, To::Bmp],
         Kind::Sound => &[To::Mp3, To::M4a, To::Wav, To::Flac],
-        Kind::Video => &[To::Mp4, To::Mp4Small, To::Mp3, To::Wav],
+        Kind::Video => &film,
         Kind::Pdf if engine == Some(Engine::Libre) => &[To::Docx, To::Jpg, To::Png],
         Kind::Pdf if engine.is_some() => &[To::Docx, To::Txt, To::Jpg, To::Png],
         Kind::Pdf => &[To::Jpg, To::Png],
@@ -156,7 +165,7 @@ pub fn offers(kind: Kind, files: &[String], engine: Option<Engine>) -> Vec<To> {
     let same = |to: To, file: &str| match ending_of(file).as_str() {
         "jpeg" | "jfif" => to == To::Jpg,
         "tif" => to == To::Tiff,
-        e => to != To::Mp4Small && e == to.ending(),
+        e => !matches!(to, To::Mp4At(_)) && e == to.ending(),
     };
     all.iter().copied().filter(|to| !files.iter().all(|f| same(*to, f))).collect()
 }
@@ -192,14 +201,14 @@ pub fn write_new(dir: &Path, stem: &str, ending: &str, bytes: &[u8]) -> io::Resu
     Ok(path)
 }
 
-struct Unfinished(PathBuf);
+pub(super) struct Unfinished(pub(super) PathBuf);
 
 impl Unfinished {
-    fn begin(dir: &Path, name: &str) -> io::Result<Unfinished> {
+    pub(super) fn begin(dir: &Path, name: &str) -> io::Result<Unfinished> {
         write_new(dir, name, "part", &[]).map(Unfinished)
     }
 
-    fn finish(self, dir: &Path, stem: &str, ending: &str) -> io::Result<PathBuf> {
+    pub(super) fn finish(self, dir: &Path, stem: &str, ending: &str) -> io::Result<PathBuf> {
         let from = HSTRING::from(self.0.as_path());
         let moved = |to: &Path| unsafe { MoveFileExW(&from, &HSTRING::from(to), MOVE_FILE_FLAGS(0)) }.map_err(io::Error::from);
         until_free(dir, stem, ending, moved).map(|(path, _)| path)
@@ -217,9 +226,9 @@ pub fn cannot(what: &str, e: impl std::fmt::Display) -> String {
     crate::i18n::tr(what).to_string()
 }
 
-const UNREADABLE: &str = k!("Windows can't read that picture");
+pub(super) const UNREADABLE: &str = k!("Windows can't read that picture");
 
-fn read(wic: &windows::Win32::Graphics::Imaging::IWICImagingFactory, file: &str) -> Result<(u32, u32, Vec<u8>), String> {
+pub(super) fn read(wic: &windows::Win32::Graphics::Imaging::IWICImagingFactory, file: &str) -> Result<(u32, u32, Vec<u8>), String> {
     picture::open(wic, Path::new(file)).and_then(|p| picture::pixels(wic, &p, u32::MAX)).map_err(|e| cannot(UNREADABLE, e))
 }
 
@@ -251,7 +260,7 @@ fn picture_bytes(files: &[String], to: To, stop: &AtomicBool, progress: &dyn Fn(
     Ok(pdf::write(&pages))
 }
 
-const NO_ROOM: &str = k!("That folder can't be written to");
+pub(super) const NO_ROOM: &str = k!("That folder can't be written to");
 
 fn cleaned(name: &str) -> String {
     let ok = |c: char| !c.is_control() && !"<>:\"/\\|?*".contains(c);
@@ -298,18 +307,24 @@ fn place(made: &[Made], dir: &Path, stem: &str, ending: &str, stop: &AtomicBool)
     })
 }
 
-fn make(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress: &(dyn Fn(f32) + Sync)) -> Result<String, String> {
+fn make(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress: &(dyn Fn(f32) + Sync)) -> Result<String, No> {
     let first = Path::new(&files[0]);
-    let (dir, stem) = first.parent().zip(first.file_stem()).ok_or(crate::i18n::tr("That file has no name"))?;
+    if matches!(to, To::Mp4 | To::Mp4At(_)) {
+        let own = film::own(first)?;
+        let side = if let To::Mp4At(s) = to { Some(s).filter(|s| *s < own.w.min(own.h)) } else { None };
+        let wish = Wish { side, common: true, ..Wish::default() };
+        return film::make(first, &wish, stop, progress).map(|(made, _)| made.to_string_lossy().into_owned());
+    }
+    let (dir, stem) = first.parent().zip(first.file_stem()).ok_or_else(|| No::Cannot(crate::i18n::tr("That file has no name").into()))?;
     let stem = stem.to_string_lossy();
     if kind.is_document() {
         let work = WorkDir::new().map_err(|e| cannot(k!("There is no room to work in"), e))?;
         let made = documents::make(first, kind, to, &work, stop, progress)?;
         if stop.load(Ordering::Relaxed) || made.is_empty() {
-            return Err(if made.is_empty() { crate::i18n::tr("Nothing came out of that file").into() } else { String::new() });
+            return Err(if made.is_empty() { No::Cannot(crate::i18n::tr("Nothing came out of that file").into()) } else { No::Stopped });
         }
         let placed = place(&made, dir, &stem, to.ending(), stop).map(|p| p.to_string_lossy().into_owned());
-        return placed.map_err(|e| if e.kind() == ErrorKind::Interrupted { String::new() } else { cannot(NO_ROOM, e) });
+        return placed.map_err(|e| if e.kind() == ErrorKind::Interrupted { No::Stopped } else { No::Cannot(cannot(NO_ROOM, e)) });
     }
     let part = Unfinished::begin(dir, &format!("{stem}.{}", to.ending())).map_err(|e| cannot(NO_ROOM, e))?;
     match kind {
@@ -327,6 +342,21 @@ pub struct Outcome {
     pub why: String,
     pub stopped: bool,
     pub missing: Vec<&'static Pack>,
+    pub sizes: (u64, u64),
+}
+
+impl Outcome {
+    pub(super) fn fail(&mut self, files: &[String], why: String) {
+        if self.failed.is_empty() {
+            self.why = why;
+        }
+        self.failed.extend_from_slice(files);
+    }
+
+    pub(super) fn miss_ffmpeg(&mut self) {
+        let pack = super::filee::formats::pack("ffmpeg").filter(|p| !film::can_edit() && !self.missing.contains(p));
+        self.missing.extend(pack);
+    }
 }
 
 pub fn convert(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress: &(dyn Fn(f32) + Sync)) -> Outcome {
@@ -334,20 +364,23 @@ pub fn convert(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress
     let mut out = Outcome::default();
     for (i, job) in jobs.iter().enumerate() {
         let part = |p: f32| progress((i as f32 + p) / jobs.len() as f32);
-        let done = if stop.load(Ordering::Relaxed) { Err(String::new()) } else { make(job, kind, to, stop, &part) };
-        let done = done.or_else(|why| if why.is_empty() { Err(why) } else { by_filee(job, to, stop, &part).ok_or(why) });
+        let done = if stop.load(Ordering::Relaxed) { Err(No::Stopped) } else { make(job, kind, to, stop, &part) };
         match done {
             Ok(file) => out.made.push(file),
-            Err(why) if why.is_empty() => {
+            Err(No::Stopped) => {
                 out.stopped = true;
                 break;
             }
-            Err(why) => {
-                if out.failed.is_empty() {
-                    out.why = why;
+            Err(No::Pointless(why)) => out.fail(&job[..1], why),
+            Err(No::Cannot(why)) => match by_filee(job, to, stop, &part) {
+                Some(file) => out.made.push(file),
+                None => {
+                    if matches!(to, To::Mp4 | To::Mp4At(_)) {
+                        out.miss_ffmpeg();
+                    }
+                    out.fail(&job[..1], why);
                 }
-                out.failed.push(job[0].clone());
-            }
+            },
         }
         part(1.0);
     }
@@ -360,39 +393,52 @@ fn by_filee(files: &[String], to: To, stop: &AtomicBool, part: &dyn Fn(f32)) -> 
     filee::job::make(files, how, stop, part).made.into_iter().next()
 }
 
-static RUNNING: Mutex<Option<Arc<AtomicBool>>> = Mutex::new(None);
+struct Going {
+    stop: Arc<AtomicBool>,
+    own: bool,
+}
 
-fn running() -> std::sync::MutexGuard<'static, Option<Arc<AtomicBool>>> {
+static RUNNING: Mutex<Vec<Going>> = Mutex::new(Vec::new());
+
+fn running() -> std::sync::MutexGuard<'static, Vec<Going>> {
     RUNNING.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 pub fn busy() -> bool {
-    running().is_some()
+    !running().is_empty()
 }
 
-pub(super) fn begin() -> Arc<AtomicBool> {
+pub fn taken() -> bool {
+    running().iter().any(|g| g.own)
+}
+
+pub(super) fn begin(own: bool) -> Arc<AtomicBool> {
     let stop = Arc::new(AtomicBool::new(false));
-    *running() = Some(stop.clone());
+    running().push(Going { stop: stop.clone(), own });
     stop
 }
 
-pub(super) fn over() {
-    *running() = None;
+pub(super) fn over(stop: &Arc<AtomicBool>) {
+    running().retain(|g| !Arc::ptr_eq(&g.stop, stop));
 }
 
 pub fn end() {
     const WAIT: Duration = Duration::from_secs(3);
     let since = Instant::now();
-    if let Some(stop) = running().as_ref() {
-        stop.store(true, Ordering::Relaxed);
+    for g in running().iter() {
+        g.stop.store(true, Ordering::Relaxed);
     }
-    while running().is_some() && since.elapsed() < WAIT {
+    while busy() && since.elapsed() < WAIT {
         std::thread::sleep(Duration::from_millis(20));
     }
 }
 
 pub fn start(job: u64, files: Vec<String>, kind: Kind, to: To, tx: EventSender) -> Arc<AtomicBool> {
-    let stop = begin();
+    start_with(job, tx, move |stop, progress| convert(&files, kind, to, stop, progress))
+}
+
+pub(super) fn start_with(job: u64, tx: EventSender, make: impl FnOnce(&AtomicBool, &(dyn Fn(f32) + Sync)) -> Outcome + Send + 'static) -> Arc<AtomicBool> {
+    let stop = begin(true);
     let flag = stop.clone();
     net::spawn("convert", move || {
         let tell = std::sync::Mutex::new((tx.clone(), 0.0f32));
@@ -404,8 +450,8 @@ pub fn start(job: u64, files: Vec<String>, kind: Kind, to: To, tx: EventSender) 
                 }
             }
         };
-        let outcome = convert(&files, kind, to, &flag, &progress);
-        over();
+        let outcome = make(&flag, &progress);
+        over(&flag);
         tx.send(AppEvent::Tool(News::Converted { job, outcome }));
     });
     stop
@@ -442,21 +488,30 @@ mod tests {
 
     #[test]
     fn the_format_it_already_has_is_not_offered() {
-        let offers = |k, f: &[&str]| offers(k, &s(f), Some(Engine::Office));
+        let offers = |k, f: &[&str]| offers(k, &s(f), Some(Engine::Office), None);
         assert!(!offers(Kind::Picture, &["a.jpeg"]).contains(&To::Jpg));
         assert!(offers(Kind::Picture, &["a.jpeg", "b.png"]).contains(&To::Jpg));
         assert_eq!(offers(Kind::Document, &["a.docx"]), [To::Pdf, To::Txt, To::Rtf, To::Jpg, To::Png]);
         assert!(offers(Kind::Document, &["a.doc"]).contains(&To::Docx));
         let film = offers(Kind::Video, &["a.mp4"]);
-        assert!(!film.contains(&To::Mp4) && film.contains(&To::Mp4Small) && film.contains(&To::Mp3));
+        assert!(!film.contains(&To::Mp4) && film.contains(&To::Mp4At(720)) && film.contains(&To::Mp3));
+    }
+
+    #[test]
+    fn a_film_is_offered_the_sizes_below_its_own() {
+        let of = |f: &str, side| super::offers(Kind::Video, &s(&[f]), None, side).into_iter().map(To::label).collect::<Vec<_>>();
+        assert_eq!(of("a.mp4", Some(2160)), ["MP4 1440p", "MP4 1080p", "MP4 720p", "MP3", "WAV"]);
+        assert_eq!(of("a.mkv", Some(4320))[..2], ["MP4", "MP4 4K"]);
+        assert_eq!(of("a.mkv", Some(480)), ["MP4", "MP3", "WAV"]);
+        assert_eq!(of("a.mkv", None), ["MP4", "MP4 1080p", "MP4 720p", "MP3", "WAV"]);
     }
 
     #[test]
     fn without_an_office_only_what_windows_can_do_is_offered() {
-        assert_eq!(offers(Kind::Pdf, &s(&["a.pdf"]), None), [To::Jpg, To::Png]);
-        assert!(offers(Kind::Document, &s(&["a.docx"]), None).is_empty());
-        assert!(!offers(Kind::Picture, &s(&["a.webp"]), None).is_empty());
-        assert!(offers(Kind::Pdf, &s(&["a.pdf"]), Some(Engine::Libre)).contains(&To::Docx));
+        assert_eq!(offers(Kind::Pdf, &s(&["a.pdf"]), None, None), [To::Jpg, To::Png]);
+        assert!(offers(Kind::Document, &s(&["a.docx"]), None, None).is_empty());
+        assert!(!offers(Kind::Picture, &s(&["a.webp"]), None, None).is_empty());
+        assert!(offers(Kind::Pdf, &s(&["a.pdf"]), Some(Engine::Libre), None).contains(&To::Docx));
     }
 
     #[test]

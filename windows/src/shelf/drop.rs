@@ -55,7 +55,7 @@ impl Target_Impl {
 impl IDropTarget_Impl for Target_Impl {
     fn DragEnter(&self, data: Ref<IDataObject>, _keys: MODIFIERKEYS_FLAGS, pt: &POINTL, effect: *mut DROPEFFECT) -> Result<()> {
         let files = if dragout::running() { Vec::new() } else { data.as_ref().map(dropped_files).unwrap_or_default() };
-        let convert = TOOLS.load(Ordering::Relaxed) && !convert::busy() && offers::any(&files);
+        let convert = TOOLS.load(Ordering::Relaxed) && !convert::taken() && offers::any(&files);
         let shelf = SHELF.load(Ordering::Relaxed);
         self.convert.store(convert, Ordering::Relaxed);
         self.good.store(convert || (shelf && !files.is_empty()), Ordering::Relaxed);

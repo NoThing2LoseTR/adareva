@@ -28,6 +28,7 @@ pub enum PopupKind {
     Upkeep { glyph: char, title: String, detail: String },
     Heat { card: bool, most: u32, red: u32 },
     Note { glyph: char, title: String, detail: String },
+    Update { version: String, by_itself: bool },
     Code { digits: Option<String>, device: String },
 }
 
@@ -44,7 +45,7 @@ impl PopupKind {
             PopupKind::Timer { .. } => TIMER_MS,
             PopupKind::Code { digits: Some(_), .. } => CODE_MS,
             PopupKind::Code { digits: None, .. } => TIMER_MS,
-            PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } => REMINDER_MS,
+            PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Update { .. } => REMINDER_MS,
             PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } => LONG_MS,
             _ => configured,
         }
@@ -53,7 +54,7 @@ impl PopupKind {
     pub fn size(&self) -> SizeClass {
         match self {
             PopupKind::Volume { .. } | PopupKind::Brightness(_) | PopupKind::Mic(_) | PopupKind::Caps(_) => SizeClass::Level,
-            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Code { .. } => {
+            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } => {
                 SizeClass::Popup
             },
         }
@@ -64,7 +65,7 @@ impl PopupKind {
     }
 
     pub fn can_wait(&self) -> bool {
-        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Code { .. })
+        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Update { .. } | PopupKind::Code { .. })
     }
 
     fn same_variant(&self, other: &PopupKind) -> bool {
@@ -190,6 +191,10 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{EA8F}', head, line, None)
         }
         PopupKind::Note { glyph, title, detail } | PopupKind::Upkeep { glyph, title, detail } => (*glyph, title.clone(), detail.clone(), None),
+        PopupKind::Update { version, by_itself } => {
+            let how = if *by_itself { trf("Goes in once you are away for {} minutes. Click: now", &[&crate::update::QUIET_MIN]) } else { tr("Click to put it in place").into() };
+            ('\u{E896}', trf("Adareva {} is ready", &[version]), how, None)
+        }
         PopupKind::Heat { card, most, red } => {
             let what = if *card { trf("The graphics card is very hot: {} °C", &[most]) } else { trf("The processor is very hot: {} °C", &[most]) };
             ('\u{E7BA}', what, trf("Over its red limit ({} °C) for a minute", &[red]), None)
@@ -212,7 +217,7 @@ fn line_icon(k: &PopupKind) -> Option<LineIcon> {
         PopupKind::Reminder { .. } => LineIcon::Calendar,
         PopupKind::Upkeep { .. } => LineIcon::Wrench,
         PopupKind::Notification { .. } => LineIcon::Bell,
-        PopupKind::Caps(_) | PopupKind::Error(_) | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Code { .. } => return None,
+        PopupKind::Caps(_) | PopupKind::Error(_) | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } => return None,
     })
 }
 
@@ -292,6 +297,15 @@ mod tests {
     }
 
     #[test]
+    fn a_new_version_waits_until_the_island_can_say_it() {
+        let ready = |by_itself| PopupKind::Update { version: "9.0.0".into(), by_itself };
+        assert!(ready(true).can_wait() && ready(true).size() == SizeClass::Popup);
+        let said = popup_content(&ready(true));
+        assert_eq!((said.title.as_str(), said.detail.as_str()), ("Adareva 9.0.0 is ready", "Goes in once you are away for 6 minutes. Click: now"));
+        assert_eq!(popup_content(&ready(false)).detail, "Click to put it in place");
+    }
+
+    #[test]
     fn a_code_waits_and_gives_way_to_what_comes_of_it() {
         let code = |d: &str| PopupKind::Code { digits: Some(d.into()), device: "iPad · Safari".into() };
         let let_in = PopupKind::Code { digits: None, device: "iPad · Safari".into() };
@@ -303,6 +317,20 @@ mod tests {
         q.push(let_in.clone(), 10_000, 1500);
         assert_eq!(q.current(10_000), Some(&let_in));
         assert_eq!(q.deadline(), Some(10_000 + TIMER_MS));
+    }
+
+    #[test]
+    #[ignore = "pictures to look at"]
+    fn picture_update_popup() {
+        use crate::i18n::Lang;
+        for lang in [Lang::En, Lang::Tr, Lang::De, Lang::Ru] {
+            crate::i18n::set(lang);
+            for (by_itself, which) in [(true, "ready"), (false, "click")] {
+                let k = PopupKind::Update { version: "9.0.0".into(), by_itself };
+                crate::ui::painter::shot::clear(&format!("popup-update-{which}-{lang:?}"), 380, 60, |p| draw(p, RectF { x: 0.0, y: 0.0, w: 380.0, h: 60.0 }, &k));
+            }
+        }
+        crate::i18n::set(Lang::En);
     }
 
     #[test]

@@ -284,6 +284,27 @@ fn percent_in(n: impl Display, lang: Lang) -> String {
     if lang == Lang::Tr { format!("%{n}") } else { format!("{n}%") }
 }
 
+pub fn count(n: u64) -> String {
+    count_in(n, current())
+}
+
+fn count_in(n: u64, lang: Lang) -> String {
+    let mark = match lang {
+        Lang::PtBr | Lang::Es | Lang::De | Lang::Vi | Lang::Tr => '.',
+        Lang::Fr | Lang::Ru => '\u{A0}',
+        _ => ',',
+    };
+    let s = n.to_string();
+    let mut out = String::with_capacity(s.len() + s.len() / 3);
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(mark);
+        }
+        out.push(c);
+    }
+    out
+}
+
 pub fn decimal(v: f64, digits: usize) -> String {
     decimal_in(v, digits, current())
 }

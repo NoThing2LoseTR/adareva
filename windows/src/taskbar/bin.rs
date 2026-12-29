@@ -87,6 +87,17 @@ pub(super) fn recycle(files: Vec<String>) {
     });
 }
 
+pub(crate) fn recycle_then(file: String, done: impl FnOnce() + Send + 'static) -> bool {
+    recyclable(&file)
+        && aside("recycle", move || {
+            if let Err(e) = recycle_now(&[file]) {
+                log::debug(&format!("not recycled: {e}"));
+            }
+            ask();
+            done();
+        })
+}
+
 fn recycle_now(files: &[String]) -> Result<()> {
     unsafe {
         let op: IFileOperation = CoCreateInstance(&FileOperation, None, CLSCTX_ALL)?;

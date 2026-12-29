@@ -3,7 +3,7 @@ pub mod arrange;
 mod card;
 pub mod disks;
 pub mod guests;
-mod heat;
+pub mod heat;
 pub mod hwinfo;
 mod itself;
 pub mod panel;
@@ -442,6 +442,11 @@ const RED: u32 = 85;
 static MIND: AtomicBool = AtomicBool::new(false);
 static MINDER: Mutex<Option<std::thread::Thread>> = Mutex::new(None);
 
+pub fn red() -> u32 {
+    let light = OWN.lock().ok().and_then(|o| o.as_ref().map(|p| p.light.clone())).unwrap_or_default();
+    if light.len() == 2 { light[1] } else { RED }
+}
+
 pub fn mind_heat(on: bool) {
     if MIND.swap(on, Ordering::SeqCst) == on || !on {
         return;
@@ -460,8 +465,7 @@ pub fn mind_heat(on: bool) {
                 continue;
             }
             std::thread::sleep(if crate::power::on_battery() { HEAT_SPARING } else { HEAT_EVERY });
-            let light = OWN.lock().ok().and_then(|o| o.as_ref().map(|p| p.light.clone())).unwrap_or_default();
-            let red = if light.len() == 2 { light[1] } else { RED };
+            let red = red();
             let ([c, g], now) = (aside(["cpu.temp", "gpu.temp"]), Instant::now());
             for (part, temp, red, is_card) in [(&mut cpu, c, red, false), (&mut card, g, heat::CARD_RED, true)] {
                 if let Some(most) = part.step(temp, red, now) {
@@ -474,7 +478,7 @@ pub fn mind_heat(on: bool) {
     *minder = begun.ok().map(|t| t.thread().clone());
 }
 
-fn aside<const N: usize>(names: [&str; N]) -> [Option<f64>; N] {
+pub fn aside<const N: usize>(names: [&str; N]) -> [Option<f64>; N] {
     let set = |on: bool| {
         if let Ok(mut w) = WATCH.lock() {
             w.get_or_insert_with(Watch::new).aside = on;

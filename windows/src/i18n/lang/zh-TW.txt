@@ -3,23 +3,29 @@
 0 min	0 分鐘
 1 event	1 個活動
 1 item, {}	1 項，{}
+1 week	1 週
 1 year	1 年
 1–4 h, depending on how full the disks are	1–4 小時，取決於磁碟佔用
 2 weeks	2 週
 2 years	2 年
 3 months	3 個月
 7 days	7 天
+720p, 64 MB at most	720p，最大 64 MB
+A cache: the program makes it anew when it needs it.	快取：程式需要時會重新產生。
 A disk shared with Linux may be damaged while it is on	開啟時，與 Linux 共用的磁碟可能會損壞
 A few GB	幾 GB
+A file for each page	每頁一個檔案
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows 在這些介面不播放影片，因此顯示影片中的一幀。關閉此項後會恢復您自己的圖片。
 A graphics card for each game, Auto HDR	為每個遊戲選擇顯示卡、Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	正在維護。點“取消”會繼續進行；完成後可以重啟。
 A new device is asked for a code. It then stands here and on the island.	新裝置需要輸入程式碼。程式碼會顯示在這裡和靈動島上。
 A new device sees the sensor screen	有新裝置在看感測器螢幕
 A note before events	活動前提醒
+A program's data: its settings and what it saved may go with it.	某個程式的資料：其設定和儲存的內容可能會遺失。
 A restart is needed	需要重啟
 A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	細線不會遮擋標籤頁。也可以讓視窗從靈動島下方開始，旁邊的一條區域則留空。
 A thin strip at the end of the dock	工作列末端的細條
+A whole disk. Press a folder to look into it.	整個磁碟。按一下資料夾查看裡面的內容。
 AI	AI
 AI apps on this PC, a website, or any program	此電腦上的 AI 應用程式、網站或任何程式
 About this PC	系統資訊
@@ -39,6 +45,7 @@ Adareva isn't in that folder any more	Adareva 已不在該資料夾中
 Adareva needs Windows 11.	Adareva 需要 Windows 11。
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva 在這裡播放你的影片桌布。在島的 桌布 › 影片 中選擇；其餘設定在 Adareva 的 設定 › 常規 中。
 Adareva {} didn't work here. The version before it is back.	Adareva {} 無法在此電腦上執行，已恢復之前的版本。
+Adareva {} is ready	Adareva {} 已就緒
 Adareva {} is running	Adareva {} 正在執行
 Adareva's controls on the island, or Windows' quick settings	靈動島上的 Adareva 控制元件，或 Windows 快速設定
 Adareva's own dock	Adareva 自己的工作列
@@ -49,6 +56,7 @@ Add a time, like 6pm or tomorrow	請加上時間，例如 6pm 或 tomorrow
 Add an app	新增應用
 Add your own	新增你自己的
 Addresses	地址
+Administrator	系統管理員
 Ads and suggestions	廣告和建議
 Ads, suggestions and telemetry off	關閉廣告、建議和遙測
 Advertising ID	廣告 ID
@@ -60,9 +68,12 @@ Airplane mode	飛航模式
 All	全部
 All apps	所有應用程式
 All day	全天
+All disks	所有磁碟
 All files	所有檔案
+All in one ZIP	打包成一個 ZIP
 All off	全部已關
 All set	一切就緒
+All the smaller files together: {}	其餘較小的檔案合計：{}
 All up to date	全部為最新
 All {}	全部 ({})
 Allow USB debugging on the phone's screen	請在手機螢幕上允許 USB 除錯
@@ -87,9 +98,11 @@ Apps, Windows settings and your files, by name	依名稱搜尋應用程式、Win
 Archives	壓縮包
 Area	區域
 As Windows ({})	與 Windows 相同 ({})
+As it fits	能放多大就多大
 As it is	保持原樣
 As it was before	恢復原樣
 As the panel shows them. An empty field keeps the name that was found.	與面板上顯示的一致。留空則使用找到的名稱。
+Asleep	睡眠中
 Assistants	助手
 Auto	自動
 Automatic	自動
@@ -103,7 +116,9 @@ Behaviour	行為
 Best performance when plugged in	接通電源時效能最佳
 Better restart first	建議先重啟
 Between the floating island and the screen's edge	懸浮的靈動島與螢幕邊緣之間的距離
+Bigger than it is: it fills the screen but gets no sharper.	比原始大：能填滿螢幕，但不會更清晰。
 Black	黑色
+Black and white	黑白
 Blue screen dumps	藍色畫面轉儲
 Blue screen dumps on	開啟藍色畫面轉儲
 Bluetooth	藍牙
@@ -122,6 +137,7 @@ Browser caches	瀏覽器快取
 Browser cookies	瀏覽器 Cookie
 Built-in screen	內建螢幕
 Busy	忙碌
+Busy for	忙碌時間
 By USB or Wi-Fi, laid out by itself for what this PC has	透過 USB 或 Wi-Fi，按這臺電腦的配置自動排列
 Calendar	行事曆
 Call it off, stay on	取消，保持開機
@@ -141,12 +157,15 @@ Checking the link…	正在檢查連結…
 Checks the file system; you can use the PC meanwhile	檢查檔案系統；期間可以繼續使用電腦
 Choose a file	選擇檔案
 Choose a video	選擇影片
+Choose an app	選擇應用程式
 Choose files	選擇檔案
 Choose one only if you have that problem	僅在遇到該問題時選擇
+Choose that job	選擇該工作
 Choose the parts	選擇功能
 Choosing the values the panel shows…	正在選擇面板顯示的數值…
 Chosen jobs	所選任務
 City	城市
+Clean up a scan	清理掃描檔
 Clean-up	清理
 Cleaning, repairs, settings and a virus scan, chosen in a window	清理、修復、設定和病毒掃描，在視窗中選擇
 Clear	清除
@@ -160,6 +179,7 @@ Clears temporary files by itself once a month	每月自動清理一次臨時檔�
 Click	點選
 Click one to show or hide it in Search	點選助手即可在搜尋中顯示或隱藏該助手
 Click to add	點選新增
+Click to put it in place	按一下即可安裝
 Clicking an item also pastes it where you were typing	按一下項目時，也會將其貼上到你正在輸入的位置
 Clipboard	剪貼簿
 Clipboard history	剪貼簿歷程記錄
@@ -212,11 +232,14 @@ Counts an app's new notifications on its icon	在應用程式圖示上顯示新�
 Cover	封面
 Cover and title	封面和歌名
 Crash analysis	崩潰分析
+Crop	裁剪
+Crop upright (9:16)	裁成直向 (9:16)
 Ctrl+Print Screen	Ctrl+Print Screen
 Ctrl+Shift+S	Ctrl+Shift+S
 Ctrl+Shift+Space	Ctrl+Shift+Space
 Ctrl+Space	Ctrl+Space
 Cut	剪下
+Cut off black bars	去除黑邊
 DLSS Frame Generation needs it; takes a restart	DLSS 幀生成需要它；需要重啟
 DNS and icon caches	DNS 和圖示快取
 Daily	每日
@@ -225,12 +248,15 @@ Data folder	資料資料夾
 Data usage	資料使用量
 Date and time	日期和時間
 Date on the island's clock	靈動島時鐘上的日期
+Day	日
 Day and month	日和月
 Default apps	預設應用程式
 Delete all	全部刪除
 Delete it?	刪除？
 Delete settings and history too	同時刪除設定和歷程記錄
+Delete the history	刪除歷程記錄
 Deletes old versions that are no longer needed; frees space	刪除不再需要的舊版本，釋放空間
+Desktop	桌面
 Desktop PCs only	僅限桌上型電腦
 Device Manager	裝置管理器
 Devices on Wi-Fi	Wi-Fi 上的裝置
@@ -240,21 +266,28 @@ Disk	磁碟
 Disk Cleanup	磁碟清理
 Disk Management	磁碟管理
 Disk check (CHKDSK)	磁碟檢查 (CHKDSK)
+Disk space	磁碟空間
+Disk {}	{} 磁碟
 Disks	磁碟
 Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of	磁碟、溫度、記憶體、驅動、啟動程式；有新 BIOS 時只作提示
 Display	螢幕
 Do not disturb	請勿打擾
+Do something else	做別的事
 Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	同一條通知出現兩次？在 Windows 中關閉該應用的橫幅並開啟此項，就只在靈動島顯示。
 Dock	程式塢
 Documents	文件
+Doesn't answer	沒有回應
 Done	已完成
 Done: {}	已完成：{}
 Down and up beside the icon, every second	在圖示旁顯示下載和上傳速度，每秒更新
 Download and convert	下載並轉換
+Download and go on	下載並繼續
+Downloads	下載
 Drag all	全部拖曳
 Drag files over the island to keep them here, then drag them out anywhere	將檔案拖到靈動島上即可留在這裡，之後可拖出到任意位置
 Drag it onto the island and pick a format	把它拖到靈動島上並選擇格式
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc	拖曳選擇區域，或按一下視窗  ·  Enter 擷取全部  ·  Esc
+Drag the picture's edges and corners.	拖曳畫面的邊和角。
 Drive optimisation	驅動器最佳化
 Drive {}	磁碟機 {}
 Driver updates	驅動程式更新
@@ -266,13 +299,17 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	開啟
 Duplicate	複製
 Dynamic Island and dock	靈動島和工作列
 E-books	電子書
+E-mail	電子郵件
 Each app's volume is in Adareva's Quick Controls	每個應用的音量都在 Adareva 的快捷控制中
 Each gives a code once that only this PC shows. All of them can only look.	每臺裝置輸入一次只在這臺電腦上顯示的程式碼。它們都只能檢視。
 Earlier reports	以前的報告
+Edit video	編輯影片
+Efficiency mode	效率模式
 Empty	空
 Empty Recycle Bin	清理資源回收筒
 Empty pill	空膠囊
 End	結束
+End here	在這裡結束
 End task	結束任務
 Energy saver	節能模式
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 開啟  ·  Ctrl+Enter 顯示所在資料夾  ·  Esc 關閉
@@ -283,17 +320,20 @@ Every part of Adareva with pictures and arrows. It opens as a PDF	用圖片和�
 Every screen	所有螢幕
 Export	匯出
 Extend	延伸
+Extensions	擴充功能
 Fans	風扇
 Fast Startup	快速啟動
 Fast Startup is turned off	關閉快速啟動
 Fast Startup off	關閉快速啟動
 Fetched from LRCLIB using only the song title and artist	只用歌曲名稱和歌手從 LRCLIB 取得
 Fetches damaged parts of Windows anew from the internet	從網上重新獲取損壞的 Windows 元件
+File	檔案
 File shelf	檔案架
 Files	檔案
 Files left over from installed updates	已安裝更新留下的檔案
 Files that can be converted	可轉換的檔案
 Files to convert	要轉換的檔案
+Files: {}	檔案：{}
 Find an app	尋找應用程式
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	找到「行事曆訂閱 URL」（或專案的「專案行事曆來源」）。
 Finish	完成
@@ -310,11 +350,17 @@ Folder	資料夾
 Folder with 1 item	資料夾（1 個項目）
 Folder with 10,000 items or more	資料夾（10,000 個或更多項目）
 Folder with {} items	資料夾（{} 個項目）
+Folders	資料夾
 Follow mouse	跟隨滑鼠
 Fonts	字型
+For Discord	用於 Discord
+For WhatsApp	適合 WhatsApp
+For YouTube	適合 YouTube
+For e-mail	用於郵件
 For one device, {} more	僅限一臺裝置，還剩 {}
 For print jobs that are stuck	用於卡住的列印任務
 For sites that don't open and icons that look wrong	用於打不開的網站和顯示錯誤的圖示
+For the Task Manager's History; it stays on this PC	用於工作管理員的歷程記錄；只留在這部電腦上
 For the weather in the Widgets tab	用於「小工具」索引標籤中的天氣
 For {} on Wi-Fi	用於 Wi-Fi 上的 {}
 Force end	強制結束
@@ -323,6 +369,7 @@ Found 1 event in {} ✓	在 {} 中找到 1 個活動 ✓
 Found by itself, now and whenever something changes	自動檢測，現在以及每次有變化時
 Found {} events in {} ✓	在 {1} 中找到 {0} 個活動 ✓
 Four short steps. Everything here can be changed later in Settings.	只需四個簡短步驟。這裡的一切以後都能在設定中更改。
+Free	自由
 Frequent	常用
 From the section you switch "Daily" on for in the Wallpapers tab	來自你在“桌布”索引標籤中開啟了“每日”的分類
 From the top	頂部
@@ -349,10 +396,14 @@ Ghibli	吉卜力
 GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.	GitHub 會要求登入；賬號免費。請勿填寫私人內容：所有人都能看到。
 GitHub couldn't be asked	無法連線到 GitHub
 Glass	玻璃
+Go on measuring	繼續測量
+Goes in once you are away for {} minutes. Click: now	您離開 {} 分鐘後安裝。按一下：立即安裝
 Google Calendar, Outlook or Todoist, by their secret link	透過私密連結新增 Google 日曆、Outlook 或 Todoist
 Google's adb tool is needed for a phone on USB	透過 USB 連線手機需要 Google 的 adb 工具
+Graphics	顯示卡
 Graphics card	顯示卡
 Graphics card, at most	顯示卡，最高
+Graphics helper	圖形輔助
 Graphics settings	圖形設定
 Graphite	石墨
 Group Policy	群組原則
@@ -375,6 +426,7 @@ HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO
 HWiNFO starts again; waiting for its values…	HWiNFO 正在重新開啟；等待它的數值…
 HWiNFO's page	HWiNFO 的網頁
 Had been turned off	曾被關閉
+Half the size	一半大小
 Hang from the edge like the notch, or float above it	像瀏海一樣貼住邊緣，或懸浮在邊緣上方
 Hanging	貼邊
 Hanging joins the top edge like a laptop notch	貼邊時會像筆記型電腦的瀏海一樣貼合頂部邊緣
@@ -385,13 +437,18 @@ Health report	健康報告
 Heartbeat	心跳
 Heat warning	高溫提醒
 Heavy rain	大雨
+Helpers	輔助程序
 Hidden	隱藏
 Hidden (password). Click to copy it again.	已隱藏（密碼）。按一下可再次複製。
 Hidden on screen and encrypted for your Windows account	在螢幕上隱藏，並針對你的 Windows 帳戶加密
 Hides	隱藏
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	開啟後會隱藏 Windows 工作列。在工作列上按右鍵可選擇「顯示 Windows 工作列」。
+High	高
+Highest: {}	最高：{}
+History	歷程記錄
 Hold it and drag it where you want it	按住並拖到任意位置
 Hold it down and drag	按住並拖曳
+Hold the figures	暫停數值
 Hopping dots	跳動的圓點
 Hover	懸停
 How everything is done, step by step	一步一步說明每項操作
@@ -423,8 +480,10 @@ If you downloaded a newer one, open that file instead.	如果您下載了更新�
 Images	圖片
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes	在檔案檔案總管和桌面中；方向鍵切換，空白鍵或 Esc 關閉
 In a phone's browser at home, with a code. Windows may ask to let Adareva through.	在家裡手機的瀏覽器中輸入程式碼開啟。Windows 可能會詢問是否允許 Adareva 透過。
+In all	總計
 In the browser	在瀏覽器中開啟
 In the island's Wallpapers tab, one for each screen	在靈動島的“桌布”標籤頁，每個螢幕一個
+In this folder	在此資料夾中
 In use	正在使用
 In {} days	{} 天後
 Install	安裝
@@ -442,14 +501,24 @@ Installing. Windows asks for your permission for notifications…	正在安裝�
 Installing…	正在安裝…
 Installing… Windows may ask for permission.	正在安裝… Windows 可能會請求許可。
 Internet check	網路檢查
+Into the Recycle Bin	移至資源回收筒
 Island	靈動島
 Island in the music's colour	靈動島隨音樂變色
+It belongs to a game, which won't work without it.	屬於某個遊戲，刪除後該遊戲無法執行。
+It belongs to a program and goes when that is uninstalled.	屬於某個程式，解除安裝後會一併刪除。
+It belongs to a program, which may stop working without it.	屬於某個程式，刪除後該程式可能無法執行。
+It can be deleted once the scan is done.	掃描完成後可以刪除。
 It couldn't be put in that folder: {}	無法放入該資料夾：{}
 It couldn't be saved	無法儲存截圖
 It couldn't be started: {}	無法啟動：{}
 It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.	沒有成功。HWiNFO 已恢復原來的設定；手動方法見指南。
+It doesn't close by itself	它沒有自行關閉
+It doesn't get any smaller	無法再縮小
+It has only just begun	剛開始記錄
+It is being put into the Recycle Bin…	正在移至資源回收筒…
 It is completed by a restart.	重啟後完成。
 It is downloaded once ({} MB); after that it is there.	只需下載一次 ({} MB)，之後即可直接使用。
+It is in OneDrive: deleted here, it is gone on your other devices too.	它在 OneDrive 中：在這裡刪除，其他裝置上也會消失。
 It is in Search already.	該助手已在搜尋中。
 It is in {}	位於 {}
 It is on the Apps tab now	已新增到“應用”選項卡
@@ -464,20 +533,25 @@ It was installed, but isn't found. Restart Adareva.	已安裝，但找不到。�
 Items to keep	保留項目數
 Its converter is inside Adareva: drag files onto the island	轉換器已內建於 Adareva：將檔案拖到靈動島上
 Its level; a click opens the volume, the wheel over it turns it	顯示音量；按一下開啟音量控制，在圖示上捲動可調整音量
+Its own ({})	原始（{}）
 Its port is taken. Looking for a free one…	埠已被佔用。正在查詢空閒埠…
 Its settings and history are gone too.	其設定和歷程記錄也已刪除。
 Its settings are kept for the next time.	其設定已保留，供下次使用。
 Jobs: {} · {}	任務：{} · {}
+Join into one	合併成一個
 Just before that	在那之前
 Keep on the shelf	放到檔案架
 Keep password copies	保留複製的密碼
 Keep screen time	螢幕使用時間保留期限
 Keep the apps you use most here	把最常用的應用放在這裡
+Keep what the PC was busy with	保留電腦忙碌情況的記錄
 Keep what you copy	保留複製的內容
 Kept in the Files tab	已儲存在“檔案”標籤頁中
+Kept: {} - {} ({})	保留：{} - {}（{}）
 Keyboard language	鍵盤語言
 Language	語言
 Language and region	語言與地區
+Last changed	上次變更
 Last done	上次
 Last full maintenance: {}	上次全面維護：{}
 Last job: {}	最後的任務：{}
@@ -512,19 +586,28 @@ Lock and permission screens	鎖屏和許可權確認介面
 Lock screen	鎖定畫面
 Lock the screen	鎖定螢幕
 Lock when it ends	結束時鎖定
+Look closer	放大檢視
 Looking at what this PC measures. It takes a minute…	正在檢視這臺電腦能測量什麼，大約需要一分鐘…
 Looking for apps on this PC…	正在尋找此電腦上的應用程式…
 Looking outside…	正在取得天氣…
+Looking through the disks: {} · Files: {}	正在查看磁碟：{} · 檔案：{}
 Looking…	正在查詢…
 Looking… Windows may ask for your location first	正在查詢… Windows 可能會先請求你的位置
 Looks for what may be behind blue screens, freezes and games that crash	查詢藍色畫面、宕機和遊戲崩潰的可能原因
 Looks once a day, and puts it in place when nobody is at the PC	每天檢查一次，在無人使用電腦時安裝
+Low	低
 Lower shows more of what is behind the island and the dock	越低，越能看到靈動島和工作列後面的內容
 Lyrics and colours while something plays	播放時顯示歌詞和顏色
 Lyrics on closed island	收起的靈動島顯示歌詞
+Made as sharp as fits.	在限制內盡量清晰。
+Made by	發行者
 Magnifier	放大鏡
 Main screen	主螢幕
 Maintenance	維護
+Maintenance has a job that clears this place the right way.	維護中有一項工作可以正確清理這裡。
+Make a video of them	製作成影片
+Make its text searchable	讓文字可搜尋
+Make smaller	縮小檔案
 Maximised windows fill the whole screen, and the dock lies over them	最大化的視窗占滿整個螢幕，程式塢位於其上方
 Measuring…	正在測量…
 Memory	記憶體
@@ -544,6 +627,7 @@ Microsoft Store cache	Microsoft Store 快取
 Middle-click closes an app	按滑鼠中鍵關閉應用程式
 Minimal	極簡
 Minutes before it starts	開始前的分鐘數
+Mirror	鏡像
 Mirror Windows notifications in the island	在靈動島中同步顯示 Windows 通知
 Mobile hotspot	行動熱點
 Mobile hotspot isn't available on this connection	此連線無法使用行動熱點
@@ -570,6 +654,7 @@ Muted	已靜音
 Muted apps	已靜音的應用程式
 My own choice	自行選擇
 NPU	NPU
+Name	名稱
 Names and order	名稱和順序
 Narrator	朗讀程式
 Nature	自然
@@ -600,6 +685,7 @@ No app has an icon there now.	目前沒有應用程式在那裡顯示圖示。
 No app matches	沒有相符的應用程式
 No cookies to delete	沒有可刪除的 Cookie
 No dock here	此處不顯示程式塢
+No file larger than 1 MB here	這裡沒有大於 1 MB 的檔案
 No job is chosen	未選擇任務
 No lyrics for this track	此曲目沒有歌詞
 No matches	無相符的結果
@@ -610,6 +696,7 @@ No output device	沒有輸出裝置
 No paired devices	沒有已配對的裝置
 No phone. Turn on USB debugging on it and plug it in	沒有手機。請在手機上開啟 USB 除錯並連線
 No place by that name	找不到該地點
+No preview for this video; it can still be made.	這部影片無法預覽，但仍可製作。
 No problems	沒有問題
 No screenshot	截圖失敗
 No setting is saved that the maintenance changed	沒有儲存維護更改過的設定
@@ -621,6 +708,8 @@ None. Use the bell-off button on a notification to mute its app.	無。在通知
 None. Use the button on a clipboard item to skip its app.	暫無。在剪貼簿項目上按按鈕，即可略過其來源應用程式。
 Normal	正常
 Not all converted	未全部轉換
+Not all of it could be deleted	無法全部刪除
+Not all of them worked	部分未能完成
 Not at all	從不
 Not available	不可用
 Not connected	未連線
@@ -636,12 +725,18 @@ Not set up	未設定
 Not supported on this Windows build	此 Windows 版本不支援
 Not there now	已不在原處
 Notch	瀏海
+Noted since {}	自 {} 起記錄
 Notes	筆記
 Notes & tasks	筆記和待辦
 Nothing came out of that file	轉換後未產生檔案
 Nothing copied yet	尚未複製任何內容
 Nothing counted here yet	尚未記錄螢幕使用時間
+Nothing did	沒有特別的
+Nothing has been changed yet.	還沒有任何變更。
+Nothing is noted	沒有在記錄
+Nothing is noted now	目前沒有在記錄
 Nothing is sent before you send it yourself.	在你自己傳送之前，不會傳送任何東西。
+Nothing noted	無記錄
 Nothing on this day	這一天沒有活動
 Nothing playing	未在播放
 Nothing to do	沒有待辦
@@ -671,14 +766,17 @@ Office took too long	Office 花費時間過長
 Old update components	舊的更新元件
 Older days go at the next start or the next day	更早的記錄會在下次啟動時或隔天刪除
 On	開
+On average	平均
 On the closed island, between the cover and the bars	在收起的靈動島上，位於封面和音柱之間
 On the island, 10 minutes before each one starts	在每個活動開始前 10 分鐘顯示在靈動島上
 On the left, under “Settings for my calendars”, pick a calendar.	在左側的「我的日曆設定」下，選擇一個日曆。
 On, with background recording	開，後臺錄製開啟
 On: {}	開啟：{}
 One PDF	一個 PDF
+One long picture	一張長圖
 One moment	請稍候
 One-click maintenance	一鍵維護
+Only an administrator may end it	只有系統管理員可以結束它
 Only its clock stays	僅保留時鐘
 Only looks, changes nothing	只檢視，不作更改
 Only open apps	僅已開啟的應用程式
@@ -692,15 +790,19 @@ Open Outlook's shared calendar settings with the button below.	使用下方的�
 Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.	開啟 Outlook：設定（齒輪）→ 日曆 → 共享日曆。沒有這一項？請在瀏覽器中開啟。
 Open Todoist's integration settings with the button below.	使用下方的按鈕開啟 Todoist 的整合設定。
 Open after hovering	懸停後開啟
+Open apps	開啟的應用程式
 Open config file	開啟設定檔
 Open corners	展開時圓角
 Open data folder	開啟資料資料夾
+Open for	已開啟
 Open height	展開時高度
+Open in a window	在視窗中開啟
 Open island	開啟島嶼
 Open island key	開啟島嶼的按鍵
 Open network	開放網路
 Open ones are closed, updated and opened again; save your work first	開啟的程式會關閉、更新後重新開啟；請先儲存工作
 Open the Maintenance window	開啟維護視窗
+Open the folder	開啟資料夾
 Open the panel	開啟面板
 Open the report	開啟報告
 Open the window	開啟視窗
@@ -716,6 +818,7 @@ Opens with a click; drop files on it to delete them	按一下即可開啟；將�
 Optimisations for windowed games	視窗化遊戲最佳化
 Optimisations for windowed games on	開啟視窗化遊戲最佳化
 Or copy a website's link or a program's path, then press Paste link.	或複製網站連結或程式路徑，然後按“貼上連結”。
+Or do this	或執行以下操作
 Other	其他
 Other files	其他檔案
 Other formats	其他格式
@@ -725,6 +828,7 @@ Over USB	透過 USB
 Over Wi-Fi	透過 Wi-Fi
 Over its red limit ({} °C) for a minute	已超過紅色上限（{} °C）一分鐘
 PC screen only	僅電腦螢幕
+Pages	頁面
 Paired	已配對
 Partly cloudy	多雲
 Passwords, history and open tabs stay; a browser that is open is skipped	保留密碼、歷史記錄和開啟的標籤頁；已開啟的瀏覽器會跳過
@@ -767,11 +871,16 @@ Power plan	電源計劃
 Power plans	電源計畫
 Power supply	電源
 Press Enter to save	按 Enter 儲存
+Press a file to see what can be done with it.	按一下檔案查看可以對它做什麼。
+Press a folder to look into it.	按一下資料夾查看裡面的內容。
 Preview files with Space	按空白鍵預覽檔案
 Print Screen	Print Screen
 Printers	印表機
 Printers and scanners	印表機和掃描器
+Priority	優先順序
 Privacy and security	隱私權與安全性
+Process {}	處理程序 {}
+Processes	處理程序
 Processor	處理器
 Processor, at most	處理器，最高
 Processor: {} now, {} on average	處理器：目前 {}，平均 {}
@@ -784,6 +893,7 @@ Project	投影
 Project page	專案主頁
 Put back	還原
 Put settings back	還原設定
+Put the sound back	恢復聲音
 Puts the PC to sleep	讓電腦進入睡眠狀態
 Putting settings back	正在還原設定
 QR code	二維碼
@@ -795,6 +905,7 @@ Quick settings button	快速設定按鈕
 Quietly; a program may close for a moment while it is updated	靜默進行；更新時程式可能會短暫關閉
 Quit	結束
 Rain	雨
+Reading the video…	正在讀取影片…
 Ready choices	預設選擇
 Ready to paste; each one is saved in your Screenshots folder too	可直接貼上；每張也會儲存在“螢幕截圖”資料夾中
 Rebuild the search index	重建搜尋索引
@@ -811,6 +922,10 @@ Remote Desktop	遠端桌面
 Remove	解除安裝
 Remove Adareva	解除安裝 Adareva
 Remove Adareva from this PC?	要從此電腦解除安裝 Adareva 嗎？
+Remove its details	移除詳細資訊
+Remove location info	移除位置資訊
+Remove the background	移除背景
+Remove the sound	去掉聲音
 Remove {}	解除安裝 {}
 Removed: {}.	已解除安裝：{}。
 Removing. Windows may ask for your permission…	正在解除安裝。Windows 可能會向你要求權限…
@@ -826,6 +941,7 @@ Reset Windows Update	重置 Windows Update
 Reset the network settings	重置網路設定
 Reset the shader cache	重置著色器快取
 Resets it if the Store doesn't open; then the Store opens	Store 打不開時重置；之後會開啟 Store
+Resolution	解析度
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.	將指標停在螢幕頂部的靈動島上即可開啟。它會隨 Windows 啟動；此項及其他所有選項都在其設定中。
 Restart	重新啟動
 Restart if needed	需要時重啟
@@ -837,19 +953,25 @@ Right	右側
 Right-click menus and submenus open at once; they look the same	右鍵選單和子選單立即開啟；外觀不變
 Right-click the island, then Settings	右鍵單擊靈動島，然後選擇“設定”
 Rose	玫瑰
+Rotate and sound	旋轉和聲音
+Running in the background	在背景執行
 Runs, but sends nothing	正在執行，但沒有傳送資料
 Same as Windows	與 Windows 相同
 Same as before	與之前相同
+Save	儲存
 Save your open files, or call it off below.	請儲存開啟的檔案，或在下方取消。
 Save your open files, or call it off.	請儲存開啟的檔案，或取消。
 Saved as {}	已另存為 {}
 Saved just now	剛剛已儲存
 Saved {} ago	{}前已儲存
 Saved. Anyone who has the file can read the notes in it.	已儲存。拿到這個檔案的人都能看到裡面的筆記。
+Saved: {}	已儲存：{}
 Say Yes when Windows asks	Windows 詢問時，請選擇“是”
+Scan again	重新掃描
 Scanned today	今天已掃描
 Scanned yesterday	昨天已掃描
 Scanned {} days ago	{} 天前已掃描
+Scanned: {}	掃描於 {}
 Screen	螢幕
 Screen layout	螢幕布局
 Screen time	螢幕使用時間
@@ -871,6 +993,7 @@ See what others reported	檢視他人的報告
 Select all	全選
 Sends its readings	正在傳送讀數
 Sensor screen	感測器螢幕
+Sent to the Recycle Bin: {}. Emptying it frees the room.	已移至資源回收筒：{}。清空後才會釋出空間。
 Set HWiNFO up	設定 HWiNFO
 Set up	設定
 Setting up	正在設定
@@ -880,11 +1003,14 @@ Settings error	設定錯誤
 Settings › Sensor screen › Set HWiNFO up	設定 › 感測器螢幕 › 設定 HWiNFO
 Settings, notes, tasks and reminders in one file	設定、筆記、任務和提醒都在一個檔案裡
 Shape	形狀
+Share of all the work; memory on average, disk in all	占全部工作的比例；記憶體為平均值，磁碟為總量
 Show Windows taskbar	顯示 Windows 工作列
 Show Windows' taskbar	顯示 Windows 工作列
 Show desktop	顯示桌面
 Show hidden icons	顯示隱藏的圖示
+Show in its folder	在資料夾中顯示
 Show it	顯示檔案
+Show its file	顯示其檔案
 Show notch	顯示瀏海
 Show notifications	顯示通知
 Show the current line on the closed island while playing	播放時在收起的靈動島上顯示目前的歌詞行
@@ -906,6 +1032,7 @@ Sign-ins, settings and games stay; what is open is skipped	保留登入、設定
 Signs you out of every site; you have to sign in again	你會退出所有網站；需要重新登入
 Size	大小
 Sleep	睡眠
+Smaller files	較小的檔案
 Snow	雪
 So that the cause of a crash can be found afterwards	以便日後查詢崩潰原因
 Solid when closed	收起時不透明
@@ -914,12 +1041,14 @@ Some changes need a restart.	部分更改需要重啟。
 Some files are still in use: {}	部分檔案仍在使用中：{}
 Something doesn't work? A form on the project's page takes it	有什麼不正常？專案頁面上有表單
 Something else	換一種格式
+Something in it belongs to Windows, so it isn't deleted as a whole.	裡面有 Windows 的內容，因此不能整個刪除。
 Something unexpected went wrong	發生了意外問題
 Sound	聲音
 Sound devices	聲音裝置
 Sound on the dock	工作列上的聲音
 Sound output	聲音輸出
 Sound wave	聲波
+Source quality	原始畫質
 Space	太空
 Space between an island dock and the screen edge	靈動島樣式工作列與螢幕邊緣的間距
 Speakers	喇叭
@@ -927,6 +1056,8 @@ Start	開始
 Start HWiNFO	啟動 HWiNFO
 Start at the top and add below, or centred along the side	從頂部開始並向下新增，或沿側邊置中
 Start button	開始按鈕
+Start exactly where I chose	正好從我選的位置開始
+Start here	從這裡開始
 Start on the dock	在工作列上顯示“開始”
 Start settings	“開始”設定
 Start with Windows	隨 Windows 啟動
@@ -935,6 +1066,7 @@ Startup and where the island shows	啟動和靈動島顯示位置
 Startup apps	啟動應用程式
 Stay on	保持開機
 Stays	保持顯示
+Stays on this PC	只留在這部電腦
 Step by step, for sound, network, printer and other problems	逐步檢查聲音、網路、印表機等問題
 Sticky keys	相黏鍵
 Sticky keys aren't available	相黏鍵不可用
@@ -947,6 +1079,7 @@ Storage Sense on	開啟儲存感知
 Subtitles	字幕
 Sunset	日落
 Switch on what you want. The rest stays out of the way.	開啟你想要的功能，其餘的不會打擾你。
+Switched off	已關機
 Synced lyrics	同步歌詞
 System	系統
 System Restore	系統還原
@@ -978,6 +1111,8 @@ That file can't be read	無法讀取該檔案
 That file has a password	該檔案受密碼保護
 That file has no name	該檔案沒有名稱
 That file is empty	該檔案為空
+That film is smaller than {} MB as it is	這部影片本來就小於 {} MB
+That film is too long to fit into {} MB	影片太長，無法壓到 {} MB
 That folder can't be written to	無法寫入該資料夾
 That isn't a calendar link: copy the link first, then press Paste link.	這不是行事曆連結：請先複製連結，再按“貼上連結”。
 That kind of file can't be converted	無法轉換此類檔案
@@ -985,11 +1120,14 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	該�
 That picture couldn't be written	無法寫入該圖片
 That time is over	該時間已過
 The AI apps on this PC are all in the AI tab.	此電腦上的 AI 應用程式都已在 AI 索引標籤中。
+The PC is on for {}	電腦已開機 {}
+The PC needs it: it can't be ended	電腦需要它：無法結束
 The PC restarts in {}	電腦將在 {} 後重啟
 The PC shuts down in {}	電腦將在 {} 後關機
 The PC went off, or the maintenance was ended from outside.	電腦已關機，或維護被外部終止。
 The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.	電腦已關機，或維護被外部終止。最後的任務：{}。你可以重新開始；已完成的保持不變。
 The Windows logo in your accent colour, or in Windows' blue	Windows 標誌使用你的強調色或 Windows 藍色
+The app itself	應用程式本身
 The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}	無法移動應用的資料夾，因此沒有做任何更改。請關閉其中開啟的內容後重試：{}
 The backup couldn't be restored. Nothing was changed.	無法還原備份。沒有任何更改。
 The backup couldn't be saved.	無法儲存備份。
@@ -1003,6 +1141,7 @@ The dock sits in the middle of this edge	工作列位於此邊緣的中間
 The file couldn't be opened. Was it moved or deleted?	無法開啟該檔案。它是否已被移動或刪除?
 The first time, the converter is downloaded once: {} MB	首次使用時會下載一次轉換器：{} MB
 The fix didn't start	修復未能開始
+The folder itself has to stay; what is in it can be deleted.	資料夾本身必須保留；裡面的內容可以刪除。
 The form opens with this and the program's latest records.	表單開啟時會帶有這些內容和程式的最新記錄。
 The graphics card is very hot: {} °C	顯示卡溫度很高：{} °C
 The island	靈動島
@@ -1031,6 +1170,8 @@ The offline scan is under Scan options	離線掃描在“掃描選項”中
 The old values are kept; one button puts them back	舊值會保留；一鍵即可還原
 The one playing	正在播放的應用程式
 The panel opens with no code to type.	無需輸入程式碼即可開啟面板。
+The picture is taken over as it is: lossless and quick.	畫面原樣保留：無損且快速。
+The picture is written anew, with no difference you can see.	畫面會重新寫入，肉眼看不出差別。
 The picture service didn't answer	圖片服務沒有回應
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	螢幕頂部的膠囊。指向它即可開啟音樂、日曆、筆記、搜尋等。
 The previous Windows (Windows.old)	以前的 Windows (Windows.old)
@@ -1045,6 +1186,7 @@ The update couldn't be put in place. Nothing has changed.	無法套用更新。�
 The update is being fetched again	正在重新下載更新
 The video can't be read	無法讀取該影片
 The video couldn't be saved	無法儲存該影片
+The video is fine already, send it as it is.	影片已經合適，直接傳送即可。
 The weather service didn't answer	天氣服務沒有回應
 The window couldn't be opened.	無法開啟視窗。
 Their copies stay out of the history	從這些應用程式複製的內容不會儲存在歷程記錄中。
@@ -1052,6 +1194,8 @@ Theme	主題
 Theme, shape and size of the island	靈動島的主題、形狀和大小
 Themes	主題
 Themes without an accent of their own use it, and follow when it changes	本身沒有強調色的主題會使用它，並隨其變化而變
+There are games in it, which won't work without it.	裡面有遊戲，刪除後這些遊戲無法執行。
+There are no black bars in it	其中沒有黑邊
 There are no tables in that file	該檔案中沒有表格
 There is no room for the converter	沒有空間存放轉換器
 There is no room for the pictures	沒有空間存放圖片
@@ -1059,6 +1203,7 @@ There is no room to work in	無法建立臨時資料夾
 There is no sound in that file	該檔案中沒有聲音
 There is no update	沒有可用更新
 There is no wallpaper of your own to go back to	沒有可還原的你自己的桌布
+There is nothing see-through in it	其中沒有透明部分
 There was no full maintenance yet	尚未進行過全面維護
 These never pop up	這些應用程式的通知不會從靈動島跳出
 They appear here once something reads them.	一旦有程式讀取它們，就會顯示在這裡。
@@ -1077,8 +1222,11 @@ This file isn't whole ({} names)	此檔案不完整（{} 個名稱）
 This is Adareva {}	這是 Adareva {}
 This is no Adareva backup, or it is damaged.	這不是 Adareva 備份，或者檔案已損壞。
 This is the newest	已是最新版本
+This moment	此刻
 This needs Microsoft Office or LibreOffice	需要 Microsoft Office 或 LibreOffice
 This replaces your settings, notes, tasks and reminders.	這會替換你的設定、筆記、任務和提醒。
+This video can go to YouTube just as it is	這部影片可直接上傳到 YouTube
+This video is already like that	這部影片本來就是這樣
 Thunderstorm	雷雨
 Ticked ones stay on the dock, the others go under ^	勾選的留在工作列上，其餘的放到 ^ 下
 Time for a full maintenance	該做全面維護了
@@ -1087,25 +1235,34 @@ Time's up	時間到
 Timer	計時器
 To a wireless screen	投到無線螢幕
 To drag out again anywhere	可隨時拖出到任意位置
+To stay lossless, it starts at {}.	為保持無損，從 {} 開始。
 Today	今天
 Today {} to {}	今天 {} 至 {}
 Today's	今日
 Todo	待辦
 Tomorrow	明天
+Too long to fit in {} MB: choose a part of it.	太長，放不進 {} MB：請選擇其中一段。
 Tools	工具
 Top	頂部
 Touchpad	觸控板
 Town or city	城鎮或城市
 Tray icons	系統匣圖示
+Trim empty edges	裁掉空白邊緣
 Troubleshoot	疑難解答
 Troubleshooting	疑難解答
 Try again	重試
 Try another word, or another tab	換個詞，或換個索引標籤試試
 Turn auto-hide off	關閉自動隱藏
 Turn auto-hide on	開啟自動隱藏
+Turn into	轉換成
+Turn it on	開啟
+Turn left	向左旋轉
 Turn on Adareva's taskbar to choose them here.	開啟 Adareva 的工作列後即可在此選擇。
 Turn on location for desktop apps to see networks	開啟桌面應用程式的位置存取權限以檢視網路
+Turn right	向右旋轉
 Turns update services back on that were turned off, and sets the clock	重新開啟被關閉的更新服務，並校準時間
+Twice the size	兩倍大小
+Two pages a sheet	每張兩頁
 Type your town to see it here	輸入你所在的城鎮即可在此顯示
 Typing	輸入
 Ultimate Performance power plan	“卓越效能”電源計劃
@@ -1116,13 +1273,13 @@ Unpacking the archive	正在解壓
 Unpacking the converter	正在準備轉換器
 Unpin from taskbar	從工作列取消固定
 Unread badges	未讀徽章
+Unsaved work in it may be lost	未儲存的內容可能會遺失
 Until {}	直到 {}
 Untitled window	無標題視窗
 Up to 8 calendars can be followed.	最多可追蹤 8 個行事曆。
 Update	更新
 Update by itself	自動更新
 Update programs (winget)	更新程式 (winget)
-Update ready	更新已就緒
 Updated	已更新
 Updated. Here is what changed:	已更新。變更內容：
 Updates	更新
@@ -1130,6 +1287,7 @@ Updates and security	更新和安全
 Updates: {}	更新：{}
 Use Adareva's taskbar	使用 Adareva 的工作列
 User guide	使用指南
+Users	使用者
 VPN	VPN
 Values the maintenance changed that go back to how they were: {}. Cleared files don't come back	維護更改過、將恢復原樣的值：{}。已清理的檔案不會恢復
 Version	版本
@@ -1138,6 +1296,7 @@ Version {}. It is on this PC already	版本 {}。此電腦上已有該版本
 Version {}. On this PC: {}	版本 {}。此電腦上：{}
 Version {}. This PC has a newer one: {}	版本 {}。此電腦上有更新的版本：{}
 Video	影片
+Video editor	影片編輯器
 Video wallpapers	影片桌布
 Video wallpapers can't be shown on this PC	此電腦無法顯示影片桌布
 Video wallpapers can't be shown on this desktop	此桌面無法顯示影片桌布
@@ -1164,25 +1323,34 @@ Weather	天氣
 Web results in Start	“開始”中的網頁結果
 Web results in Start's search too; Xbox and Game Pass aren't affected	也包括“開始”搜尋中的網頁結果；不影響 Xbox 和 Game Pass
 Website	網站
+Week	週
 Weekday	星期
 Welcome to Adareva	歡迎使用 Adareva
+What couldn't be looked into: {}	無法查看的部分：{}
 What drops down from the island	從靈動島下拉顯示的內容
 What fills the disk, Storage Sense	磁碟被什麼佔用、儲存感知
 What goes along	附帶的內容
 What goes back	將還原的專案
 What is in it is deleted for good	其中的內容會永久刪除
 What it takes	占用情況
+What stood out	值得注意的時刻
+What the PC is busy with is noted from now on. The first minutes show here soon.	從現在起會記錄電腦在忙什麼。最初幾分鐘很快就會顯示在這裡。
 What the closed island shows	靈動島收起時顯示的內容
+What took the most	占用最多的應用程式
 What will be done is written under each. Windows asks for an administrator's permission once.	每一項下面寫明瞭要做什麼。Windows 會請求一次管理員許可。
 What you copy, kept for later	保留你複製的內容，供以後使用
 What's new	新功能
 Whatever you start shows up here	你啟動的任何程式都會顯示在這裡
 When a network connects or disconnects	網路連線或斷開時
+When it is on, you can go back and see what the PC was busy with, and which apps it was.	開啟後，您可以回到過去，查看電腦當時在忙什麼、是哪些應用程式。
 When nothing is playing	未播放時
 When several apps have music, the island shows this one	多個應用程式同時播放音樂時，靈動島會顯示所選播放器
 When the dock hides	程式塢何時隱藏
 When the processor or the graphics card stays over its red limit for a minute	處理器或顯示卡超過紅色上限達一分鐘時
+When you delete it, it goes into the Recycle Bin.	刪除後會移至資源回收筒。
+Where	位置
 Where Adareva goes	Adareva 的安裝位置
+Where it goes	傳到哪裡
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.	進度條滿格和顏色變化的數值。灰色數字是自動找到的，留空時使用它們。電源的功率任何程式都無法讀取，請看其標籤。
 Where the island is. On every screen, it opens on the one you point at.	靈動島所在的位置。選擇所有螢幕時，會在指標所在的螢幕上展開。
 Where things are kept, and the version	資料存放位置和版本
@@ -1234,6 +1402,7 @@ Windows didn't change the mobile hotspot	Windows 未更改行動熱點
 Windows didn't take the certificate	Windows 未接受該憑證
 Windows didn't take the picture	Windows 未接受該圖片
 Windows didn't turn {} on	Windows 未能開啟 {}
+Windows doesn't let it be changed	Windows 不允許變更
 Windows features	Windows 功能
 Windows go under the dock	視窗延伸到工作列下方
 Windows has no support for this file's format	Windows 不支援此檔案的格式
@@ -1248,9 +1417,12 @@ Windows settings	Windows 設定
 Windows starts it when the PC is idle: each screen's video, with the clock on top	電腦空閒時由 Windows 啟動：每個螢幕播放各自的影片，上方顯示時鐘
 Windows tool	Windows 工具
 Windows troubleshooters	Windows 疑難解答
+Windows uses it, so it isn't deleted from here.	Windows 會用到，因此不能從這裡刪除。
+Windows' Task Manager	Windows 工作管理員
 Windows' disk	Windows 所在磁碟
 Windows' folder wasn't found	未找到 Windows 資料夾
 Windows' notification settings	Windows 的通知設定
+Windows' own	Windows 本身
 Windows' own repair tools	Windows 自帶的修復工具
 Windows' own tool; leaves the Downloads folder alone	Windows 自帶的工具；不動“下載”資料夾
 Windows' picture support is missing	缺少 Windows 圖片支援元件
@@ -1262,6 +1434,7 @@ Without it the panel shows what Windows tells. It adds the processor's temperatu
 Without it you can't go back to the earlier version of Windows	沒有它就無法回到之前的 Windows 版本
 Without it, right-click the island for Settings and Quit	關閉後，在靈動島上按右鍵即可開啟設定或結束程式
 Without it, the strip lights up only under the pointer	關閉後，該區域僅在指標經過時亮起
+Without sound	去除聲音
 Without the mouse or the keyboard	不使用滑鼠和鍵盤的時間
 Working on it…	正在處理…
 Write something down…	寫點什麼…
@@ -1269,29 +1442,58 @@ Write the report	撰寫報告
 W{}	第 {} 週
 Year	年
 Yellow light from	黃色起點
+Yes, into the Recycle Bin	是，移至資源回收筒
 Yes, restart now	是，立即重啟
 Yesterday	昨天
+You can close the window; you'll be told when it's done.	可以關閉視窗，完成後會通知您。
 You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.	可以關閉此視窗，維護會繼續。靈動島的“維護”標籤頁會顯示進度。
+You can take it back out of the Recycle Bin.	可以從資源回收筒復原。
 You're all caught up	已全部檢視
 Your calendars	你的行事曆
 Your info	帳戶資訊
 Your name, the PC's name, network addresses and the names of your files are left out.	你的名字、電腦名稱、網路地址和檔名都會被去掉。
+Your video is ready	影片已就緒
 Your {} minute timer	你的 {} 分鐘計時器
 Yours	你的
+all	全部
 at most {} min	最多 {} 分鐘
+best quality	最佳畫質
+black and white	黑白
+clean	乾淨
+crop, trim, rotate	裁剪、剪短、旋轉
+cropped	已裁剪
+edited	已編輯
+email	郵件
 ffmpeg couldn't make the video smaller	ffmpeg 無法縮小該影片
+half size	一半
+iPhone ringtone	iPhone 鈴聲
+joined	合併
+long	長圖
 min	分鐘
+mirrored	鏡像
 needs one more download	需要再下載一次
+no background	無背景
 no room for it on the panel	面板上放不下
+no sound	無聲
 none	無
 not on this PC yet	尚未下載到此電腦
 now	剛剛
+pages	頁面
 permission wasn't given	未取得權限
+searchable	可搜尋
+shortened	已剪短
 since {}	自 {} 起
+smaller	縮小
 suggestions	建議
 telemetry	遙測
+the picture stays as good	畫面不變差
+the way YouTube asks for it	依 YouTube 的建議
 there is no app to update	沒有要更新的應用程式
 took {}	用時 {}
+trimmed	已裁剪
+turned	旋轉
+twice the size	兩倍
+two a sheet	每張兩頁
 under 1 min	不到 1 分鐘
 up to {} W	最高 {} W
 web results	網頁結果
@@ -1301,9 +1503,12 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} GB/s	{} GB/秒
 {} KB/s	{} KB/秒
 {} MB	{} MB
+{} MB at most	最大 {} MB
 {} MB/s	{} MB/秒
 {} PDFs	{} 個 PDF
+{} TB	{} TB
 {} a day	每天 {}
+{} before, {} now	之前 {}，現在 {}
 {} bytes	{} 位元組
 {} couldn't be downloaded. Check the internet connection and try again.	無法下載 {}。請檢查網路連線後重試。
 {} couldn't be removed; it can be removed in Windows Settings, under Installed apps.	無法解除安裝 {}；可以在 Windows 設定的“已安裝的應用”中解除安裝。
@@ -1341,12 +1546,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} spreadsheets	{} 個試算表
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.	來自 HWiNFO 的數值共 {} 個，由 Adareva 選擇。它會隨 Windows 自動啟動。
 {} videos	{} 個影片
+{} years ago	{} 年前
 {} — {} windows	{} — {} 個視窗
 {}% less	減少 {}%
 {}% more	增加 {}%
 {}, and 1–4 h for the virus scan	{}，病毒掃描另需 1–4 小時
 {}, feels like {}	{}，體感 {}
-{}: Settings › Data & about	{}: 設定 › 資料和關於
+{}, last minute	{}，最近一分鐘
+{}: {} free	{}：可用 {}
 {}; the last one was broken off	{}；上次中途中斷
 {}d	{}天
 {}h	{}小時

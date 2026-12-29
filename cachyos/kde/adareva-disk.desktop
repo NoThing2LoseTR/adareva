@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva Disk Space
+Name[tr]=Adareva Disk Alanı
+GenericName=What fills the disks
+GenericName[tr]=Diskleri ne dolduruyor
+Comment=All files from large to small, and the folders as a map
+Comment[tr]=Bütün dosyalar büyükten küçüğe, klasörler harita olarak
+Exec=/usr/local/bin/adareva-sensors --disk-alani
+Icon=drive-harddisk
+Terminal=false
+Categories=System;
+Keywords=adareva;disk space;disk usage;large files;largest files;disk full;free up space;storage;
+Keywords[tr]=adareva;disk alanı;büyük dosyalar;en büyük dosyalar;disk doldu;yer aç;depolama;

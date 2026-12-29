@@ -9,9 +9,11 @@ const fn page(name: &'static str, also: &'static str, address: &'static str) -> 
 }
 
 pub const GUIDE: &str = "adareva:guide";
+pub const DISK: &str = "adareva:disk";
 
 pub const PAGES: &[Page] = &[
     page(k!("User guide"), "adareva,guide,help,manual,how to", GUIDE),
+    page(k!("Disk space"), "largest files,big files,disk usage,what fills the disk", DISK),
     page(k!("Settings"), "windows settings,control panel", "ms-settings:"),
     page(k!("Display"), "screen,resolution,scale,monitor", "ms-settings:display"),
     page(k!("Night light"), "blue light,warm", "ms-settings:nightlight"),
@@ -20,7 +22,7 @@ pub const PAGES: &[Page] = &[
     page(k!("Volume mixer"), "app volume", "ms-settings:apps-volume"),
     page(k!("Notifications"), "do not disturb,focus", "ms-settings:notifications"),
     page(k!("Power and battery"), "sleep,energy saver,power mode", "ms-settings:powersleep"),
-    page(k!("Storage"), "disk space,free up,clean", "ms-settings:storagesense"),
+    page(k!("Storage"), "free up,clean", "ms-settings:storagesense"),
     page(k!("Multitasking"), "snap,desktops,alt tab", "ms-settings:multitasking"),
     page(k!("Clipboard settings"), "clipboard history", "ms-settings:clipboard"),
     page(k!("Remote Desktop"), "rdp", "ms-settings:remotedesktop"),

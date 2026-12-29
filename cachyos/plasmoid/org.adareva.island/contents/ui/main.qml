@@ -610,6 +610,17 @@ PlasmoidItem {
         });
     }
 
+    function openFilm(path) {
+        expanded = false;
+        const started = Date.now();
+        const file = decodeURIComponent(String(Qt.resolvedUrl("pencere/FilmDuzenle.qml")).replace(/^file:\/\//, ""));
+        root.run("exec /usr/local/bin/adareva-sensors --ayar-penceresi " + root.sq(file) + " " + Plasmoid.configuration.port + " " + root.sq(path), (code, out, err) => {
+            if (code !== 0 && Date.now() - started < 5000) {
+                root.notify(Dil.t("Video düzenleyici açılamadı"), String(err).trim().split("\n").pop(), "dialog-warning");
+            }
+        });
+    }
+
     property var upkeep: ({asama: "bos", bitisAni: 0, bekliyor: false})
     readonly property bool upkeepRunning: ["soruyor", "calisiyor", "sayiyor"].includes(upkeep.asama)
     readonly property double upkeepLeft: upkeep.asama === "sayiyor" ? Math.max(0, upkeep.bitisAni * 1000 - now.getTime()) : 0
@@ -708,6 +719,10 @@ PlasmoidItem {
         }
         if (asked === "bakim-penceresi" || (asked === "bakim" && !hasTab("bakim"))) {
             openUpkeep("");
+            return;
+        }
+        if (asked === "disk-alani") {
+            openUpkeep(asked);
             return;
         }
         const tab = movedTab(asked);

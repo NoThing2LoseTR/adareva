@@ -1,6 +1,6 @@
 [package]
 name = "adareva"
-version = "0.0.2"
+version = "0.0.3"
 authors = ["NoThing2LoseTR"]
 description = "A living island, dock and video wallpapers for the desktop"
 license = "MIT"

@@ -13,7 +13,9 @@ Item {
     property int job: 0
     property var made: []
     property string note: ""
+    property string sizes: ""
     property string trouble: ""
+    readonly property bool doing: !!chosen && chosen.is === true
     property bool small: false
 
     readonly property bool busy: mode === "suruyor"
@@ -103,6 +105,7 @@ Item {
         chosen = null;
         made = [];
         note = "";
+        sizes = "";
         if (!v || !v.secenekler.length) {
             mode = "bos";
             lot = null;
@@ -116,6 +119,11 @@ Item {
     }
     function choose(offer) {
         if (busy || !lot) {
+            return;
+        }
+        if (offer.hedef === "kendi:edit-video") {
+            island.openFilm(lot.dosyalar[0]);
+            clear();
             return;
         }
         chosen = offer;
@@ -135,10 +143,11 @@ Item {
         step = Dil.t("Başlıyor");
         part = 0;
         note = "";
+        sizes = "";
         island.api("POST", "/api/donusturme", {dosyalar: lot.dosyalar, hedef: chosen.hedef, gerek: chosen.gerek.map(g => g.id)}, v => {
             if (!v) {
                 conv.mode = "hazir";
-                conv.trouble = Dil.t("Dönüştürme başlatılamadı");
+                conv.trouble = Dil.t("İş başlatılamadı");
                 return;
             }
             conv.job = v.no;
@@ -153,8 +162,10 @@ Item {
         if (all.length && r.durum !== "durdu") {
             made = all;
             note = r.not || "";
+            sizes = r.boylar || "";
             mode = "bitti";
-            island.notify(note === "" ? Dil.t("Dönüştürüldü") : Dil.t("Hepsi dönüştürülmedi"), madeText(), "document-export");
+            const title = doing ? (note === "" ? Dil.t("Bitti") : Dil.t("Hepsi olmadı")) : note === "" ? Dil.t("Dönüştürüldü") : Dil.t("Hepsi dönüştürülmedi");
+            island.notify(title, sizes === "" ? madeText() : madeText() + "\n" + sizes, "document-export");
             return;
         }
         if (r.durum !== "durdu" && r.eksik && r.eksik.length) {
@@ -165,7 +176,7 @@ Item {
         mode = "hazir";
         if (r.durum !== "durdu") {
             trouble = r.hata || Dil.t("Bu dosya dönüştürülemedi");
-            island.notify(Dil.t("Dönüştürülmedi"), trouble, "dialog-warning");
+            island.notify(doing ? Dil.t("Olmadı") : Dil.t("Dönüştürülmedi"), trouble, "dialog-warning");
         }
         refresh();
     }
@@ -176,6 +187,7 @@ Item {
         chosen = null;
         made = [];
         note = "";
+        sizes = "";
         mode = "hazir";
         refresh();
     }
@@ -226,7 +238,7 @@ Item {
             if (conv.mode === "soruyor" && conv.chosen) {
                 const left = conv.chosen.gerek.filter(g => !v.kurulu.includes(g.id));
                 if (left.length < conv.chosen.gerek.length) {
-                    const now = v.secenekler.find(o => o.ad === conv.chosen.ad && o.uzanti === conv.chosen.uzanti);
+                    const now = v.secenekler.find(o => o.ad === conv.chosen.ad && o.uzanti === conv.chosen.uzanti && o.is === conv.chosen.is);
                     conv.chosen = Object.assign({}, now || conv.chosen, {gerek: left});
                     if (!left.length) {
                         conv.start();

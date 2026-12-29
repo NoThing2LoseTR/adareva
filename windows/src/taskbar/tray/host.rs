@@ -1,4 +1,5 @@
 use std::cell::RefCell;
+use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, mpsc};
 use std::thread::JoinHandle;
@@ -114,12 +115,14 @@ impl TrayHost {
         let (shared, hwnd) = (self.shared.clone(), self.hwnd);
         let spawned = std::thread::Builder::new().name("tray-held".into()).spawn(move || {
             let mut finder = Finder::default();
+            let mut looked = HashSet::new();
             for wait in ADOPT_AFTER {
                 std::thread::sleep(wait);
                 if shared.stopping.load(Ordering::SeqCst) {
                     return;
                 }
                 adopt_missing(&shared, &mut finder);
+                complete_bare(&shared, &mut finder, &mut looked, true);
                 ask_silent(&shared, HWND(hwnd as *mut _));
             }
             for look in 1u32.. {
@@ -128,7 +131,9 @@ impl TrayHost {
                     return;
                 }
                 sweep_dead(&shared);
-                follow_explorer(&shared, HWND(hwnd as *mut _), &mut finder, whose_turn(look));
+                let whose = whose_turn(look);
+                follow_explorer(&shared, HWND(hwnd as *mut _), &mut finder, whose);
+                complete_bare(&shared, &mut finder, &mut looked, whose == Whose::Everyone);
             }
         });
         if let Err(e) = spawned {
@@ -267,6 +272,27 @@ fn follow_explorer(shared: &Shared, hwnd: HWND, finder: &mut Finder, whose: Whos
     }
     if adopt_from(shared, explorer, finder, whose) > 0 {
         ask_silent(shared, hwnd);
+    }
+}
+
+fn complete_bare(shared: &Shared, finder: &mut Finder, looked: &mut HashSet<TrayId>, all: bool) {
+    let bare = lock(&shared.store).bare();
+    if all {
+        looked.clear();
+    }
+    looked.retain(|id| bare.iter().any(|(b, ..)| b == id));
+    let mut given = 0;
+    for (id, uid, exe) in bare {
+        if looked.insert(id)
+            && let Some((picture, tip)) = finder.saved(id, uid, &exe)
+            && lock(&shared.store).complete(id, picture, &tip)
+        {
+            given += 1;
+        }
+    }
+    if given > 0 {
+        log::debug(&format!("tray: {given} icon(s) without a picture got the one Windows keeps"));
+        shared.tx.send(AppEvent::TrayChanged);
     }
 }
 
@@ -486,6 +512,32 @@ mod tests {
         assert_eq!(with_usable_picture(&m, false).flags, 4);
         let none = TrayMsg { icon: 0, ..m };
         assert_eq!(with_usable_picture(&none, false), none);
+    }
+
+    fn notify(host: &TrayHost, op: u32, flags: u32, icon: u32, tip: &str) -> bool {
+        use windows::Win32::UI::WindowsAndMessaging::SendMessageW;
+        let me = host.hwnd().0 as isize as u32;
+        let b = super::super::parse::tests::nid(op, 956, flags, me, 7, 0x401, icon, tip, 0, 0, 0, None);
+        let cds = COPYDATASTRUCT { dwData: DATA_ICON, cbData: b.len() as u32, lpData: b.as_ptr() as *mut _ };
+        unsafe { SendMessageW(host.hwnd(), WM_COPYDATA, Some(WPARAM(0)), Some(LPARAM(&raw const cds as isize))) }.0 != 0
+    }
+
+    #[test]
+    fn an_app_whose_picture_never_came_still_gives_it_later() {
+        let (tx, _rx) = EventSender::new(HWND::default());
+        let host = TrayHost::start(tx).expect("tray host");
+        let shown = || host.snapshot().into_iter().map(|i| (i.icon.is_some(), i.callback, i.tip)).collect::<Vec<_>>();
+        assert!(notify(&host, NIM_ADD, 7, 0, ""));
+        assert_eq!(shown(), [(false, 0x401, String::new())]);
+        assert_eq!(lock(&host.shared.store).bare().len(), 1);
+        let icon = super::super::held::tests::plain_icon([0, 0, 255, 255]);
+        let handle = icon.handle().0 as isize as u32;
+        notify(&host, NIM_ADD, 7, handle, "Games");
+        assert_eq!(shown(), [(true, 0x401, "Games".to_string())]);
+        drop(icon);
+        notify(&host, NIM_MODIFY, 2, handle, "");
+        assert!(shown()[0].0 && lock(&host.shared.store).bare().is_empty());
+        host.stop();
     }
 
     #[test]

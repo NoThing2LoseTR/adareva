@@ -116,7 +116,8 @@ pub fn ago(at: i64, now: i64) -> String {
     match days(at, now) {
         0 | 1 => ago_short(at, now),
         d @ ..60 => t!("{} gün önce", d),
-        d => t!("{} ay önce", d / 30),
+        d @ ..730 => t!("{} ay önce", d / 30),
+        d => t!("{} yıl önce", d / 365),
     }
 }
 

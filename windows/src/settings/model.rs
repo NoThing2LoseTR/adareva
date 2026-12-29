@@ -707,6 +707,17 @@ pub fn pages() -> Vec<Page> {
                         },
                     )
                     .apart(),
+                    row(
+                        k!("Keep what the PC was busy with"),
+                        k!("For the Task Manager's History; it stays on this PC"),
+                        Control::Choice {
+                            table: "taskmgr",
+                            key: "history",
+                            options: &[("off", k!("Off")), ("1 week", k!("1 week")), ("3 months", k!("3 months")), ("1 year", k!("1 year")), ("2 years", k!("2 years"))],
+                            get: |c| c.taskmgr.history.name(),
+                        },
+                    )
+                    .when(|_| !crate::store::STORE),
                 ])
                 .collect(),
         },

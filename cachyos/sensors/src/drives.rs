@@ -28,13 +28,21 @@ unsafe extern "C" {
 }
 
 pub fn space(path: &Path) -> Option<(u64, u64)> {
+    room(path).map(|(s, unit)| (s.f_blocks * unit, s.f_bavail * unit))
+}
+
+pub fn used(path: &Path) -> Option<u64> {
+    room(path).map(|(s, unit)| s.f_blocks.saturating_sub(s.f_bfree) * unit)
+}
+
+fn room(path: &Path) -> Option<(StatVfs, u64)> {
     let c = CString::new(path.as_os_str().as_encoded_bytes()).ok()?;
     let mut s = StatVfs::default();
     if unsafe { statvfs(c.as_ptr(), &mut s) } != 0 {
         return None;
     }
     let unit = if s.f_frsize > 0 { s.f_frsize } else { s.f_bsize };
-    Some((s.f_blocks * unit, s.f_bavail * unit))
+    Some((s, unit))
 }
 
 pub fn parse_mount(line: &str) -> Option<(String, String, String)> {

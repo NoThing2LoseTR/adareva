@@ -256,13 +256,8 @@ fn flatpak_unused() {
     }
 }
 
-pub fn trash_dir() -> PathBuf {
-    home().join(".local/share/Trash")
-}
-
 pub fn trash_now() -> (usize, u64) {
-    let files = trash_dir().join("files");
-    (std::fs::read_dir(&files).map_or(0, |d| d.flatten().count()), folder_size(&files))
+    crate::trash::all().iter().map(|t| t.join("files")).fold((0, 0), |(n, bytes), files| (n + std::fs::read_dir(&files).map_or(0, |d| d.flatten().count()), bytes + folder_size(&files)))
 }
 
 fn trash() {
@@ -270,8 +265,10 @@ fn trash() {
     if which("ktrash6").is_some() {
         let _ = Command::new("timeout").args(["120", "ktrash6", "--empty"]).output();
     }
-    for part in ["files", "info", "expunged"] {
-        empty(&trash_dir().join(part), None);
+    for dir in crate::trash::all() {
+        for part in ["files", "info", "expunged"] {
+            empty(&dir.join(part), None);
+        }
     }
     println!("+ {}", if n == 0 { t!("Çöp kutusu boşaltıldı (zaten boştu).").to_string() } else { t!("Çöp kutusu boşaltıldı: {} öğe, {}.", n, size(bytes)) });
 }

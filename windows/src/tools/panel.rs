@@ -7,16 +7,19 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use super::capture::{self, SHOWN};
 use super::convert::{self, Kind, Outcome};
 use super::filee::formats::Pack;
+use super::filee::run::How;
 use super::filee::{self, Step};
 use super::offers::{Lot, What};
 use super::window::{Zone, step_text};
-use super::{News, choose};
+use super::filee::tasks::EDIT;
+use super::{News, choose, edit, film};
 use crate::controls::system;
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::{percent, tr, trf};
 use crate::layout::RectF;
 use crate::panels::{Ctx, Panel, PanelId};
 use crate::popups::PopupKind;
+use crate::preview::content::size_text;
 use crate::render::image::upload_pbgra;
 use crate::search::shell::show_in_folder;
 use crate::taskbar::icons::{icon_pixels, thumbnail_pixels};
@@ -31,7 +34,7 @@ const SHOTS_PART: f32 = 0.5;
 const UNDER_HEAD: f32 = 10.0;
 const FACE_PX: i32 = 112;
 
-const GLYPH_DONE: char = '\u{E73E}';
+pub const GLYPH_DONE: char = '\u{E73E}';
 pub const GLYPH_SHOT: char = '\u{E722}';
 pub const GLYPH_TROUBLE: char = '\u{E783}';
 
@@ -67,6 +70,7 @@ pub(super) struct Face {
     pub(super) of: String,
     pub(super) bytes: u64,
     pub(super) picture: Option<ID2D1Bitmap1>,
+    pub(super) side: Option<u32>,
 }
 
 #[derive(Default)]
@@ -87,7 +91,7 @@ pub struct ToolsPanel {
     popups: Vec<PopupKind>,
 }
 
-pub(super) fn file_name(path: &str) -> String {
+pub fn file_name(path: &str) -> String {
     Path::new(path).file_name().map_or_else(|| path.to_string(), |n| n.to_string_lossy().into_owned())
 }
 
@@ -115,6 +119,7 @@ pub(super) fn made_text(made: &[String]) -> String {
 
 pub(super) fn rest_text(o: &Outcome) -> String {
     match o.failed.as_slice() {
+        [] if o.sizes.0 > 0 && !o.stopped => trf("{} before, {} now", &[&size_text(o.sizes.0), &size_text(o.sizes.1)]),
         [] if o.stopped => tr("Stopped; the rest wasn't converted").into(),
         [] => tr("Next to the original, which is unchanged").into(),
         [one] => trf("Not converted: {}", &[&file_name(one)]),
@@ -133,7 +138,11 @@ fn look(files: Vec<String>, tx: EventSender) {
                 ((0, 0), Vec::new())
             }
         };
-        tx.send(AppEvent::Tool(News::Looked { of, bytes, size, pixels }));
+        tx.send(AppEvent::Tool(News::Looked { of: of.clone(), bytes, size, pixels }));
+        if convert::kind_of(&of) == Some(Kind::Video) {
+            let side = film::side(&files);
+            tx.send(AppEvent::Tool(News::Film(film::News::Side { of, side })));
+        }
     });
 }
 
@@ -142,10 +151,13 @@ impl ToolsPanel {
         Self::default()
     }
 
-    fn learn(&mut self, lot: &Lot, tx: &EventSender) {
+    fn learn(&mut self, lot: &mut Lot, tx: &EventSender) {
         if lot.files.first() != self.face.as_ref().map(|f| &f.of) {
             self.face = None;
             look(lot.files.clone(), tx.clone());
+        } else if let Some(side) = self.face.as_ref().and_then(|f| f.side) {
+            lot.side = Some(side);
+            lot.look_again();
         }
         filee::run::ask(lot.unknown(), tx.clone());
     }
@@ -164,8 +176,8 @@ impl ToolsPanel {
         }
     }
 
-    fn take(&mut self, lot: Lot, tx: &EventSender) {
-        self.learn(&lot, tx);
+    fn take(&mut self, mut lot: Lot, tx: &EventSender) {
+        self.learn(&mut lot, tx);
         self.work = Work::Ready(lot);
         (self.window, self.scroll, self.trouble) = (true, 0.0, None);
     }
@@ -179,6 +191,13 @@ impl ToolsPanel {
             }
         };
         let packs = lot.offer(what).map(|o| o.packs.clone()).unwrap_or_default();
+        if packs.is_empty()
+            && let (What::Do(t), Some(film)) = (what, lot.files.first())
+            && t.id == EDIT
+        {
+            tx.send(AppEvent::Tool(News::Film(film::News::Open(film.clone()))));
+            return;
+        }
         self.window = true;
         if packs.is_empty() {
             self.start(lot, what, packs, tx);
@@ -197,6 +216,7 @@ impl ToolsPanel {
                 self.work = Work::Ready(lot);
                 return;
             }
+            (What::Do(t), _) => edit::start(self.jobs, files, t, packs, tx),
             (What::Filee(how), _) => filee::job::start(self.jobs, files, how, packs, tx),
         };
         self.work = Work::Running { job: self.jobs, lot, what, step: Step::Converting, part: 0.0, stop };
@@ -219,21 +239,28 @@ impl ToolsPanel {
         let Work::Running { mut lot, what, .. } = std::mem::take(&mut self.work) else { return false };
         let note = |glyph, title: &str, detail| PopupKind::Note { glyph, title: title.into(), detail };
         self.trouble = None;
+        let task = matches!(what, What::Do(_) | What::Filee(How::Task(_)));
+        let unmade = if task { tr("That didn't work") } else { tr("Not converted") };
         if !o.made.is_empty() {
-            let title = if o.failed.is_empty() { tr("Converted") } else { tr("Not all converted") };
+            let title = match (o.failed.is_empty(), task) {
+                (true, false) => tr("Converted"),
+                (true, true) => tr("Done"),
+                (false, false) => tr("Not all converted"),
+                (false, true) => tr("Not all of them worked"),
+            };
             self.popups.push(note(GLYPH_DONE, title, made_text(&o.made)));
             self.work = Work::Done { lot, out: o.clone() };
             return true;
         }
         lot.look_again();
         if !o.missing.is_empty() {
-            self.popups.push(note(GLYPH_TROUBLE, tr("Not converted"), trf("{} is needed for it", &[&o.missing[0].name])));
+            self.popups.push(note(GLYPH_TROUBLE, unmade, trf("{} is needed for it", &[&o.missing[0].name])));
             self.work = Work::Asking { lot, what, packs: o.missing.clone() };
             return true;
         }
         self.work = Work::Ready(lot);
         if !o.stopped {
-            self.popups.push(note(GLYPH_TROUBLE, tr("Not converted"), o.why.clone()));
+            self.popups.push(note(GLYPH_TROUBLE, unmade, o.why.clone()));
             self.trouble = Some(o.why.clone());
         }
         true
@@ -468,8 +495,8 @@ impl Panel for ToolsPanel {
         };
         match news {
             News::DragIn(files) => {
-                let lot = Lot::of(files).unwrap_or_default();
-                self.learn(&lot, ctx.tx);
+                let mut lot = Lot::of(files).unwrap_or_default();
+                self.learn(&mut lot, ctx.tx);
                 self.over = Some(lot);
                 true
             }
@@ -492,7 +519,7 @@ impl Panel for ToolsPanel {
             }
             News::Looked { of, bytes, size, pixels } => {
                 let picture = (!pixels.is_empty()).then(|| upload_pbgra(ctx.dev, size.0, size.1, pixels).ok()).flatten();
-                self.face = Some(Face { of: of.clone(), bytes: *bytes, picture });
+                self.face = Some(Face { of: of.clone(), bytes: *bytes, picture, side: None });
                 true
             }
             News::Shot(s) => {
@@ -508,6 +535,24 @@ impl Panel for ToolsPanel {
             }
             News::Progress { job, part, step } => self.on_progress(*job, *part, *step),
             News::Converted { job, outcome } => self.on_converted(*job, outcome),
+            News::Film(film::News::Side { of, side }) => {
+                let known = self.face.as_mut().filter(|f| f.of == *of);
+                let Some(face) = known else { return false };
+                face.side = *side;
+                let ready = if let Work::Ready(lot) = &mut self.work { Some(lot) } else { None };
+                for lot in ready.into_iter().chain(&mut self.over).filter(|l| l.files.first() == Some(of)) {
+                    lot.side = *side;
+                    lot.look_again();
+                }
+                true
+            }
+            News::Film(film::News::Open(film)) => {
+                if matches!(&self.work, Work::Running { lot, .. } if lot.files.first() == Some(film)) {
+                    self.work = Work::Empty;
+                }
+                true
+            }
+            News::Film(_) => false,
         }
     }
 
@@ -691,7 +736,7 @@ pub(crate) mod tests {
     }
 
     fn face(p: &mut Painter) -> Option<Face> {
-        Some(Face { of: crate::i18n::samples::made_up("D:\\Holiday\\Beach.png").into(), bytes: 2_516_582, picture: Some(shot::landscape(p, 112, 76, 1)) })
+        Some(Face { of: crate::i18n::samples::made_up("D:\\Holiday\\Beach.png").into(), bytes: 2_516_582, picture: Some(shot::landscape(p, 112, 76, 1)), side: None })
     }
 
     #[test]
@@ -730,6 +775,14 @@ pub(crate) mod tests {
             let extra = if name == "ready" { 220.0 } else { extra };
             shot::tab_tall(&format!("convert-{name}"), PanelId::Tools, extra, |p, area, hits| {
                 let mut t = ToolsPanel { work: work(), window: true, face: face(p), ..ToolsPanel::new() };
+                t.draw(p, area, hits);
+            });
+        }
+        for (name, over) in [("convert-film", false), ("convert-film-over", true)] {
+            shot::tab_tall(name, PanelId::Tools, 220.0, |p, area, hits| {
+                let lot = Lot { side: Some(2160), ..Lot::of(&s(&[crate::i18n::samples::made_up("D:\\Holiday\\Beach.mp4")])).unwrap() };
+                let mut t = ToolsPanel { window: true, face: face(p), ..ToolsPanel::new() };
+                if over { t.over = Some(lot) } else { t.work = Work::Ready(lot) }
                 t.draw(p, area, hits);
             });
         }

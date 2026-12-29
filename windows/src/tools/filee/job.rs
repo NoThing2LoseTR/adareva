@@ -8,9 +8,11 @@ use windows::core::HSTRING;
 
 use super::formats::{self, Pack};
 use super::run::{self, How};
+use super::tasks::Task;
 use super::{Step, engine};
 use crate::events::{AppEvent, EventSender};
-use crate::tools::News;
+use crate::tools::edit::NO_SMALLER;
+use crate::tools::{News, names};
 use crate::tools::convert::{self, Outcome, cannot, free_folder, until_free};
 use crate::{log, net};
 
@@ -68,25 +70,26 @@ fn with_pictures(mut made: Vec<PathBuf>) -> Vec<PathBuf> {
     made
 }
 
-fn settle(made: &Path, dir: &Path, ending: Option<&str>) -> io::Result<PathBuf> {
+fn settle(made: &Path, dir: &Path, ending: Option<&str>, called: Option<&str>) -> io::Result<PathBuf> {
     let name = made.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let from = HSTRING::from(made);
     let to = |to: &Path| unsafe { MoveFileExW(&from, &HSTRING::from(to), MOVE_FILE_FLAGS(0)) }.map_err(io::Error::from);
     if made.is_dir() {
-        return free_folder(dir, &name, to);
+        return free_folder(dir, called.unwrap_or(&name), to);
     }
     let (stem, own) = parted(&name, ending);
-    until_free(dir, &stem, &own, to).map(|(path, _)| path)
+    until_free(dir, called.unwrap_or(&stem), &own, to).map(|(path, _)| path)
 }
 
-fn place(source: &Path, made: &[PathBuf], dir: &Path, ending: Option<&str>) -> io::Result<PathBuf> {
+fn place(source: &Path, made: &[PathBuf], dir: &Path, ending: Option<&str>, task: Option<&Task>) -> io::Result<PathBuf> {
+    let stem = source.file_stem().unwrap_or_default().to_string_lossy();
+    let called = task.map(|t| names::stem(t, &stem));
     if let [one] = made {
-        return settle(one, dir, ending);
+        return settle(one, dir, ending, called.as_deref());
     }
-    let name = source.file_stem().unwrap_or_default().to_string_lossy();
-    let folder = free_folder(dir, &name, |p| std::fs::create_dir(p))?;
+    let folder = free_folder(dir, called.as_deref().unwrap_or(&stem), |p| std::fs::create_dir(p))?;
     for m in made {
-        settle(m, &folder, ending)?;
+        settle(m, &folder, ending, None)?;
     }
     Ok(folder)
 }
@@ -105,26 +108,18 @@ fn by_folder(files: &[String]) -> Vec<(PathBuf, Vec<String>)> {
 
 pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -> Outcome {
     let mut out = Outcome::default();
-    let lots = match how {
-        How::Recipe(_) => vec![(by_folder(files).swap_remove(0).0, files.to_vec())],
-        How::To(_) => by_folder(files),
+    let (ending, task, all) = match how {
+        How::To(f) => (Some(f.ending()), None, false),
+        How::Recipe(_) => (Some("pdf"), None, true),
+        How::Task(t) => (t.ending, Some(t), t.joins()),
     };
-    let ending = match how {
-        How::To(f) => Some(f.ending()),
-        How::Recipe(_) => Some("pdf"),
-    };
+    let lots = if all { vec![(by_folder(files).swap_remove(0).0, files.to_vec())] } else { by_folder(files) };
     let mut before = 0;
-    let failed = |out: &mut Outcome, files: &[String], why: String| {
-        if out.failed.is_empty() {
-            out.why = why;
-        }
-        out.failed.extend_from_slice(files);
-    };
     for (dir, lot) in &lots {
         let work = match Beside::new(dir) {
             Ok(w) => w,
             Err(e) => {
-                failed(&mut out, lot, cannot(NO_ROOM, e));
+                out.fail(lot, cannot(NO_ROOM, e));
                 continue;
             }
         };
@@ -137,7 +132,7 @@ pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -
                 break;
             }
             Err(why) => {
-                failed(&mut out, lot, why);
+                out.fail(lot, why);
                 continue;
             }
         };
@@ -145,7 +140,7 @@ pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -
             let made = with_pictures(f.made.iter().map(PathBuf::from).filter(|m| m.exists()).collect());
             if made.is_empty() {
                 if let Some(why) = f.why {
-                    failed(&mut out, &[f.source], crate::i18n::tr(why).into());
+                    out.fail(&[f.source], crate::i18n::tr(why).into());
                 }
                 for p in f.needs.iter().filter_map(|id| formats::pack(id)) {
                     if !out.missing.contains(&p) {
@@ -154,30 +149,51 @@ pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -
                 }
                 continue;
             }
-            match place(Path::new(&f.source), &made, dir, ending) {
+            if task.is_some_and(|t| t.smaller) {
+                let size = |p: &Path| p.metadata().map(|m| m.len()).unwrap_or(0);
+                let (was, is) = (size(Path::new(&f.source)), made.iter().map(|m| size(m)).sum::<u64>());
+                if is >= was {
+                    out.fail(&[f.source], crate::i18n::tr(NO_SMALLER).into());
+                    continue;
+                }
+                out.sizes = (out.sizes.0 + was, out.sizes.1 + is);
+            }
+            match place(Path::new(&f.source), &made, dir, ending, task) {
                 Ok(p) => out.made.push(p.to_string_lossy().into_owned()),
-                Err(e) => failed(&mut out, &[f.source], cannot(NO_ROOM, e)),
+                Err(e) => out.fail(&[f.source], cannot(NO_ROOM, e)),
             }
         }
     }
     if out.made.is_empty() && out.failed.is_empty() && !out.stopped {
-        failed(&mut out, files, crate::i18n::tr("This file couldn't be converted").into());
+        out.fail(files, crate::i18n::tr("This file couldn't be converted").into());
     }
     out
 }
 
 pub fn start(job: u64, files: Vec<String>, how: How, packs: Vec<&'static Pack>, tx: EventSender) -> Arc<AtomicBool> {
-    let stop = convert::begin();
+    run_after(job, true, packs, tx, move |stop, progress| make(&files, how, stop, progress))
+}
+
+pub fn start_with(job: u64, packs: Vec<&'static Pack>, tx: EventSender, make: impl FnOnce(&AtomicBool, &(dyn Fn(f32) + Sync)) -> Outcome + Send + 'static) -> Arc<AtomicBool> {
+    run_after(job, !packs.is_empty(), packs, tx, make)
+}
+
+fn run_after(job: u64, filee: bool, packs: Vec<&'static Pack>, tx: EventSender, make: impl FnOnce(&AtomicBool, &(dyn Fn(f32) + Sync)) -> Outcome + Send + 'static) -> Arc<AtomicBool> {
+    let stop = convert::begin(true);
     let flag = stop.clone();
     net::spawn("filee", move || {
-        let last = std::cell::Cell::new((Step::Converting, -1.0f32));
+        let last = std::sync::Mutex::new((tx.clone(), Step::Converting, -1.0f32));
         let say = |step: Step, part: f32| {
-            if step != last.get().0 || (part - last.get().1).abs() >= 0.01 {
-                last.set((step, part));
-                tx.send(AppEvent::Tool(News::Progress { job, part, step }));
+            let Ok(mut l) = last.lock() else { return };
+            if step != l.1 || (part - l.2).abs() >= 0.01 {
+                (l.1, l.2) = (step, part);
+                l.0.send(AppEvent::Tool(News::Progress { job, part, step }));
             }
         };
         let ready = || -> Result<(), String> {
+            if !filee {
+                return Ok(());
+            }
             let new = !engine::ready();
             engine::fetch(&flag, &say)?;
             for p in &packs {
@@ -191,11 +207,11 @@ pub fn start(job: u64, files: Vec<String>, how: How, packs: Vec<&'static Pack>, 
         let outcome = match ready() {
             Ok(()) => {
                 say(Step::Converting, 0.0);
-                make(&files, how, &flag, &|p| say(Step::Converting, p))
+                make(&flag, &|p| say(Step::Converting, p))
             }
-            Err(why) => Outcome { stopped: why.is_empty(), failed: files.clone(), why, ..Outcome::default() },
+            Err(why) => Outcome { stopped: why.is_empty(), why, ..Outcome::default() },
         };
-        convert::over();
+        convert::over(&flag);
         tx.send(AppEvent::Tool(News::Converted { job, outcome }));
     });
     stop
@@ -240,17 +256,25 @@ mod tests {
         let work = Beside::new(&dir).unwrap();
         std::fs::write(dir.join("a.webp"), b"old").unwrap();
         std::fs::write(work.0.join("a.webp"), b"new").unwrap();
-        let made = place(&dir.join("a.png"), &[work.0.join("a.webp")], &dir, Some("webp")).unwrap();
+        let made = place(&dir.join("a.png"), &[work.0.join("a.webp")], &dir, Some("webp"), None).unwrap();
         assert_eq!(made, dir.join("a (2).webp"));
         assert_eq!((std::fs::read(dir.join("a.webp")).unwrap(), std::fs::read(made).unwrap()), (b"old".to_vec(), b"new".to_vec()));
         for n in ["r_1.png", "r_2.png"] {
             std::fs::write(work.0.join(n), b"x").unwrap();
         }
-        let many = place(&dir.join("r.pdf"), &[work.0.join("r_1.png"), work.0.join("r_2.png")], &dir, Some("png")).unwrap();
+        let many = place(&dir.join("r.pdf"), &[work.0.join("r_1.png"), work.0.join("r_2.png")], &dir, Some("png"), None).unwrap();
         assert_eq!(many, dir.join("r"));
         assert!(many.join("r_2.png").is_file());
         std::fs::create_dir_all(work.0.join("r").join("inside")).unwrap();
-        assert_eq!(place(&dir.join("r.zip"), &[work.0.join("r")], &dir, Some("")).unwrap(), dir.join("r (2)"));
+        assert_eq!(place(&dir.join("r.zip"), &[work.0.join("r")], &dir, Some(""), None).unwrap(), dir.join("r (2)"));
+        let task = |id| super::super::tasks::by_id(id);
+        std::fs::write(work.0.join("r.pdf"), b"x").unwrap();
+        assert_eq!(place(&dir.join("r.pdf"), &[work.0.join("r.pdf")], &dir, None, task("compress-pdf")).unwrap(), dir.join("r - smaller.pdf"));
+        for n in ["r_1.pdf", "r_2.pdf"] {
+            std::fs::write(work.0.join(n), b"x").unwrap();
+        }
+        let split = place(&dir.join("r.pdf"), &[work.0.join("r_1.pdf"), work.0.join("r_2.pdf")], &dir, None, task("pdf-split")).unwrap();
+        assert!(split == dir.join("r - pages") && split.join("r_2.pdf").is_file());
         let hidden = work.0.clone();
         drop(work);
         assert!(!hidden.exists());
@@ -271,7 +295,7 @@ mod tests {
         assert_eq!(with("a.md"), ["a.md", "a_files"]);
         assert_eq!(with("a (2).md"), ["a (2).md", "a_files (2)"]);
         assert_eq!(with("b.md"), ["b.md"]);
-        let made = place(&dir.join("a.pdf"), &with_pictures(vec![work.0.join("a.md")]), &dir, Some("md")).unwrap();
+        let made = place(&dir.join("a.pdf"), &with_pictures(vec![work.0.join("a.md")]), &dir, Some("md"), None).unwrap();
         assert_eq!(made, dir.join("a"));
         assert!(made.join("a.md").is_file() && made.join("a_files").is_dir());
         drop(work);

@@ -188,6 +188,12 @@ static PACKS: &[Pack] = &[
     Pack { id: "upscayl-bin", name: "Upscayl", mb: 3 },
 ];
 
+impl Pack {
+    pub fn is_here(&self) -> bool {
+        super::engine::own_data().join("engines").join(self.id).is_dir()
+    }
+}
+
 pub fn pack(id: &str) -> Option<&'static Pack> {
     PACKS.iter().find(|p| p.id == id)
 }

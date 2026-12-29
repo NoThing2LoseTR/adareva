@@ -554,7 +554,7 @@ fn go(w: &mut Work, run: &Path, table: &[Mount], roots: &[PathBuf], threads: usi
     Done { files: tally.files.into_inner(), unread: tally.unread.into_inner(), large, found, lost: tally.lost.into_inner() }
 }
 
-fn grouped(n: u64) -> String {
+pub fn grouped(n: u64) -> String {
     let digits = n.to_string();
     let mark = if crate::dil::turkish() { '.' } else { ',' };
     let mut out = String::new();

@@ -54,6 +54,7 @@ pub enum AppEvent {
     WallpaperColours,
     DailyWallpaper,
     TaskSample(crate::taskmgr::sampler::SystemSample),
+    Past(crate::taskmgr::past::watch::Told),
     ScreenTime(crate::screentime::News),
     ClipboardChanged,
     Notifications(Vec<crate::notifications::store::NotifItem>),

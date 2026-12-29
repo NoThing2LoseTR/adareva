@@ -1,11 +1,12 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
-use windows::Win32::Foundation::{LPARAM, POINT, RECT};
+use windows::Win32::Foundation::{HWND, LPARAM, POINT, RECT};
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetForegroundWindow, GetWindowRect, KillTimer, SetTimer, WM_LBUTTONDBLCLK, WM_LBUTTONUP, WM_RBUTTONUP};
 
-use super::bar::{BarHit, TRAY_ICON, centred};
+use super::bar::{BarHit, GLYPH_APP, TRAY_ICON, centred};
 use super::buttons::OpenFlyout;
 use super::flyout::{self, Flyout, FlyoutKind, RowHit};
 use super::tray::click::{TrayClick, post_click};
@@ -14,11 +15,13 @@ use super::tray::parse::TrayId;
 use super::tray::settings::{self, IconSetting};
 use super::tray::{choice_key, in_order, is_mic_sign, on_dock, order_key, sign_page, split_icons};
 use super::tuck::{menu_against, rect_of};
-use super::{Host, TIMER_TRAY_MENU, clock, icons};
-use crate::config::BarMonitors;
-use crate::layout::RectI;
+use super::{Host, TIMER_TRAY_BLANK, TIMER_TRAY_MENU, clock, icons};
+use crate::config::{BarMonitors, Theme};
+use crate::layout::{RectF, RectI};
 use crate::log;
+use crate::render::device::RenderDevice;
 use crate::render::image::sign_bitmap;
+use crate::ui::painter::Painter;
 use crate::window::tray::wants_dark_menu;
 use crate::i18n::{percent, tr};
 
@@ -30,7 +33,35 @@ pub(super) struct TrayView {
     settings: Option<Vec<IconSetting>>,
     ids: Vec<TrayId>,
     bitmaps: HashMap<(TrayId, isize, i32, bool), Option<ID2D1Bitmap1>>,
+    blank: HashMap<TrayId, Instant>,
     swallow_up: bool,
+}
+
+#[derive(Clone)]
+pub enum TrayPic {
+    Image(ID2D1Bitmap1),
+    Waiting,
+    Plain,
+}
+
+impl TrayPic {
+    pub(super) fn draw(&self, p: &mut Painter, cell: RectF, size: f32, theme: &Theme) {
+        match self {
+            TrayPic::Image(b) => p.crisp_image(b, centred(cell, size)),
+            TrayPic::Plain => p.icon(GLYPH_APP, cell, size * 0.8, theme.subtext),
+            TrayPic::Waiting => {}
+        }
+    }
+}
+
+const BLANK_FOR: Duration = Duration::from_millis(1500);
+
+pub fn program_picture(dev: &RenderDevice, exe: &str, px: i32) -> Option<ID2D1Bitmap1> {
+    has_own_picture(exe).then(|| icons::shell_icon(dev, exe, px).ok())?
+}
+
+fn has_own_picture(exe: &str) -> bool {
+    !exe.is_empty() && !same_program(exe, "explorer.exe")
 }
 
 fn guid_of(id: TrayId) -> Option<u128> {
@@ -146,19 +177,52 @@ impl Host {
         let view = &mut self.tray_view;
         let live: HashSet<(TrayId, isize)> = all.iter().filter_map(|i| Some((i.id, i.icon.as_ref()?.handle().0 as isize))).collect();
         view.bitmaps.retain(|(id, h, ..), _| live.contains(&(*id, *h)));
+        let ids = &view.ids;
+        view.blank.retain(|id, _| ids.contains(id));
     }
 
-    fn tray_bitmap(&mut self, icon: &Icon, scale: f32) -> Option<ID2D1Bitmap1> {
-        let h = icon.icon.as_ref()?.handle();
+    fn tray_picture(&mut self, icon: &Icon, scale: f32) -> TrayPic {
         let px = icons::native_icon_px(TRAY_ICON, scale);
+        if let Some(b) = self.own_picture(icon, px) {
+            self.tray_view.blank.remove(&icon.id);
+            return TrayPic::Image(b);
+        }
+        let since = self.tray_view.blank.entry(icon.id).or_insert_with(Instant::now).elapsed();
+        if since < BLANK_FOR {
+            self.look_at_blanks(BLANK_FOR - since);
+            return TrayPic::Waiting;
+        }
+        let exe = std::slice::from_ref(&icon.exe);
+        let program = if has_own_picture(&icon.exe) { self.icons.get(&self.dev, &format!("tray:{}", icon.exe), exe, px) } else { None };
+        program.map_or(TrayPic::Plain, TrayPic::Image)
+    }
+
+    fn own_picture(&mut self, icon: &Icon, px: i32) -> Option<ID2D1Bitmap1> {
+        let h = icon.icon.as_ref()?.handle();
         let dark = wants_dark_menu(&self.theme);
         let key = (icon.id, h.0 as isize, px, dark);
         if let Some(b) = self.tray_view.bitmaps.get(&key) {
             return b.clone();
         }
-        let b = sign_bitmap(&self.dev, h, px.max(1) as u32, dark).map_err(|e| log::debug(&format!("tray icon picture failed: {e}"))).ok();
+        let b = sign_bitmap(&self.dev, h, px.max(1) as u32, dark).map_err(|e| log::debug(&format!("tray icon picture failed: {e}"))).ok()?;
         self.tray_view.bitmaps.insert(key, b.clone());
         b
+    }
+
+    fn look_at_blanks(&self, after: Duration) {
+        if let Some(b) = self.main_bar().and_then(|i| self.bars.get(i)) {
+            unsafe {
+                SetTimer(Some(b.hwnd), TIMER_TRAY_BLANK, after.as_millis() as u32 + 20, None);
+            }
+        }
+    }
+
+    pub(super) fn on_blank_timer(&mut self, hwnd: HWND) {
+        unsafe {
+            let _ = KillTimer(Some(hwnd), TIMER_TRAY_BLANK);
+        }
+        self.redraw_tray_bars();
+        self.refresh_overflow();
     }
 
     pub(super) fn main_bar(&self) -> Option<usize> {
@@ -177,13 +241,13 @@ impl Host {
         }
     }
 
-    pub(super) fn tray_scene(&mut self, i: usize) -> (Vec<Option<ID2D1Bitmap1>>, Option<bool>) {
+    pub(super) fn tray_scene(&mut self, i: usize) -> (Vec<TrayPic>, Option<bool>) {
         if !self.bar_has_tray(i) {
             return (Vec::new(), None);
         }
         let scale = self.bars[i].monitor.scale;
         let shown = self.tray_view.shown.clone();
-        let cells = shown.iter().map(|ic| self.tray_bitmap(ic, scale)).collect();
+        let cells = shown.iter().map(|ic| self.tray_picture(ic, scale)).collect();
         let open = self.flyout.as_ref().is_some_and(|f| f.flyout.kind == FlyoutKind::TrayOverflow && f.bar == i);
         (cells, (!self.tray_view.more.is_empty()).then_some(open))
     }
@@ -286,13 +350,12 @@ impl Host {
 
     fn draw_overflow(&mut self, f: &OpenFlyout) {
         let scale = f.flyout.scale();
-        let pictures: Vec<Option<ID2D1Bitmap1>> = f.tray.iter().map(|ic| self.tray_bitmap(ic, scale)).collect();
+        let pictures: Vec<TrayPic> = f.tray.iter().map(|ic| self.tray_picture(ic, scale)).collect();
+        let theme = self.theme.clone();
         let cells = flyout::overflow_cells(f.tray.len());
         let res = f.flyout.draw(&self.dev, &self.text, &self.theme, |p| {
-            for (c, bmp) in cells.iter().zip(&pictures) {
-                if let Some(bmp) = bmp {
-                    p.crisp_image(bmp, centred(*c, TRAY_ICON));
-                }
+            for (c, picture) in cells.iter().zip(&pictures) {
+                picture.draw(p, *c, TRAY_ICON, &theme);
             }
         });
         if let Err(e) = res {
@@ -474,6 +537,25 @@ fn hides_windows_mic(dock_mic: bool, own_button: bool) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_program_stands_in_for_its_icon_but_explorer_does_not() {
+        assert!(has_own_picture(r"C:\Games\Launcher.exe"));
+        assert!(!has_own_picture(r"C:\Windows\explorer.exe") && !has_own_picture(""));
+    }
+
+    #[test]
+    #[ignore = "a picture to look at"]
+    fn picture_tray_places() {
+        use crate::ui::painter::shot;
+        let theme = Theme::default();
+        shot::clear("tray-places", 160, 48, |p| {
+            let own = TrayPic::Image(shot::app_icon(p, 40, '\u{E7FC}', crate::config::Rgba(0x22, 0xC5, 0x5E, 0xFF)));
+            for (k, pic) in [own, TrayPic::Waiting, TrayPic::Plain].iter().enumerate() {
+                pic.draw(p, RectF { x: 8.0 + 48.0 * k as f32, y: 4.0, w: 40.0, h: 40.0 }, TRAY_ICON, &theme);
+            }
+        });
+    }
 
     #[test]
     fn the_speaker_tip_says_the_level_or_muted() {

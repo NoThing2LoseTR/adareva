@@ -17,6 +17,7 @@ use windows::core::{BOOL, PCWSTR, Result, w};
 use super::geometry::{self, Side};
 use super::hide::{self, Hiding, Place};
 use super::drop;
+use super::traybar::TrayPic;
 use super::layout::{BUTTON_W, Contents, DOCK_PAD, DockParts, TRAY_W, layout_dock, stretch};
 use super::lens::{GROWTH, Lens};
 use crate::config::{BarShape, Rgba, StartLogo, StatusItem, TaskbarCfg, Theme, VerticalAlign, resolved_status_order};
@@ -85,7 +86,7 @@ const GLYPH_QUICK: char = '\u{E9E9}';
 const MUTED: Rgba = Rgba(0xFF, 0x6B, 0x6B, 0xFF);
 const GLYPH_MORE: char = '\u{E712}';
 const GLYPH_SEARCH: char = '\u{E721}';
-const GLYPH_APP: char = '\u{ECAA}';
+pub(super) const GLYPH_APP: char = '\u{ECAA}';
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum BarHit {
@@ -157,7 +158,7 @@ pub struct BarScene {
     pub quick: bool,
     pub tasks: Vec<TaskCell>,
     pub bin: Option<TaskCell>,
-    pub tray: Vec<Option<ID2D1Bitmap1>>,
+    pub tray: Vec<TrayPic>,
     pub chevron: Option<bool>,
     pub desktop: bool,
     pub desktop_line: bool,
@@ -866,10 +867,8 @@ fn paint(p: &mut Painter, parts: &DockParts, body: RectF, scene: &BarScene, look
     if let (Some(cell), Some(open)) = (parts.chevron, scene.chevron) {
         p.icon(chevron_glyph(side, open), cell, CHEVRON * look.icons, theme.text);
     }
-    for (cell, bmp) in parts.tray.iter().zip(&scene.tray) {
-        if let Some(bmp) = bmp {
-            p.crisp_image(bmp, centred(*cell, TRAY_ICON * look.icons));
-        }
+    for (cell, picture) in parts.tray.iter().zip(&scene.tray) {
+        picture.draw(p, *cell, TRAY_ICON * look.icons, theme);
     }
     if let (Some(cell), Some(m)) = (parts.mic, scene.mic) {
         let (glyph, color) = mic_look(m, scene.accent, theme);
@@ -1255,7 +1254,7 @@ mod tests {
             mic: Some(Mic { muted: false, in_use: false }),
             lang: Some(super::super::lang::LangLabel { lang: "ZHO".into(), region: "CN".into() }),
             battery: Some((80, true)), net: Some(Net::Wired), net_rates: Some((1.0, 2.0)),
-            sound: Some(Sound::of(0.5, false)), quick: true, tray: vec![None], chevron: Some(false),
+            sound: Some(Sound::of(0.5, false)), quick: true, tray: vec![TrayPic::Plain], chevron: Some(false),
             desktop: true, desktop_line: true, highlight: true,
             tasks: vec![TaskCell { icon: None, large: None, running: true, active: false, flashing: false, badge: None }],
             bin: Some(TaskCell { icon: None, large: None, running: false, active: false, flashing: false, badge: None }),

@@ -3,9 +3,9 @@
 <p align="center"><a href="README.en.md"><img src="resimler/dil-en.svg" alt="Read in English" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-Kullanim-Kilavuzu.pdf"><img src="resimler/kilavuz-tr.svg" alt="Kullanım kılavuzu (PDF)" height="58"></a></p>
@@ -19,11 +19,11 @@ Rust ile yazılmış tek ve hafif bir programdır; **Windows 11** ve **CachyOS**
 <p align="center"><img src="resimler/video-tr.webp" alt="Tanıtım videosundan kesitler" width="100%"></p>
 
 <details>
-<summary><b>Tanıtım videosunun tamamını sesli izle</b> (1 dakika 20 saniye)</summary>
+<summary><b>Tanıtım videosunun tamamını sesli izle</b> (1 dakika 38 saniye)</summary>
 
-https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
+https://github.com/user-attachments/assets/b71e5b64-651c-438d-98ee-96322bda0e39
 
-<p align="center">Ses kapalı başlar; oynatıcıdaki hoparlöre basınca açılır. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (40 MB)</a></p>
+<p align="center">Ses kapalı başlar; oynatıcıdaki hoparlöre basınca açılır. <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Tanitim.mp4">Büyük boyunu indir (48 MB)</a></p>
 
 </details>
 
@@ -31,23 +31,26 @@ https://github.com/user-attachments/assets/6bd71df4-4908-40cd-8a3d-0432875b83af
 
 <p align="center"><img src="resimler/ada-tr.jpg" alt="Adanın sekmeleri: müzik, yapay zekâ yardımcılarıyla arama, hızlı denetimler, dosyalar, görev yöneticisi ve notlar" width="100%"></p>
 
+<p align="center"><img src="resimler/pencere-tr.jpg" alt="Dört pencere: görev yöneticisi, kurduğun günden beri geçmiş, video düzenleyici ve disk alanı" width="100%"></p>
+
 ## İçinde neler var
 
 | | |
 | --- | --- |
 | **Müzik** | Çalan şarkı ve sesine göre oynayan bir çizgi, yedi ayrı çizimle. Açarsan şarkının sözleri de akar. |
 | **Arama ve yapay zekâ** | Uygulama, dosya, ayar ve hesap tek kutuda; ChatGPT, Claude, Gemini ve diğerleri hemen üstünde. |
-| **Dosyalar** | Dosyayı adaya sürükle: neye çevrilebileceğini gösterir, 200'e yakın biçim, hepsi kendi bilgisayarında. Başka yere taşıyacakların için raf ve ekran görüntüsü de burada. |
+| **Dosyalar** | Dosyayı adaya sürükle: neye çevrilebileceğini ve başka ne yapılabileceğini gösterir. 200'e yakın biçim; küçült, birleştir, sayfalara böl, döndür, fotoğraftan konumunu sil. Hepsi kendi bilgisayarında olur, asıl dosya hiç değişmez. Başka yere taşıyacakların için raf ve ekran görüntüsü de burada. |
+| **Video düzenleyici** | Videonu adaya bırak: kırp, kes, döndür, sesini kaldır, 4K'dan 720p'ye boyunu seç. YouTube ve e-posta gibi yerler için hazır ayarları var. Yalnız kestiğin videonun görüntüsü bozulmaz. |
 | **Hızlı denetimler** | Ses, her uygulamanın kendi sesi, her ekranın parlaklığı, Wi-Fi, Bluetooth, gece ışığı. |
 | **Notlar, yapılacaklar, takvim** | "Yarın faturayı öde" yazınca kendisi yarına koyar. |
-| **Görev yöneticisi** | İşlemci, ekran kartı, bellek, diskler, ağ ve onları kullananlar. |
-| **Bakım** | Temizlik, onarım, güncelleme, virüs taraması ve ayarlar; ne yapılacağını sen seçersin, sonunda tek bir rapor çıkar. |
+| **Görev yöneticisi** | İşlemci, ekran kartı, bellek, diskler, ağ ve onları kullananlar. Windows'ta kendi penceresi ve **geçmişi** de var: programı kurduğun günden beri bilgisayarı ne yormuş, istediğin güne dönüp bakarsın. |
+| **Bakım** | Temizlik, onarım, güncelleme, virüs taraması ve ayarlar; ne yapılacağını sen seçersin, sonunda tek bir rapor çıkar. **Disk alanı** diskini neyin doldurduğunu gösterir: en büyük dosya en üstte, yanında klasörlerin haritası. |
 | **Ekran süresi, pano, bildirimler, hava durumu, sayaç, uygulamalar** | Her biri bir sekme; istemediğini kapatır, kalanı istediğin sıraya koyarsın. |
 | **Video duvar kâğıtları** | Her ekrana ayrı video. Oyun ya da büyütülmüş pencere varken ve dizüstü pildeyken kendiliğinden durur. |
 | **Görev çubuğu** | Pencerelerin için ayrı bir ada ya da alıştığın görev çubuğu: seçim senin. |
 | **Telefonda sensör ekranı** | Aşağıda. |
 
-**[Kullanım kılavuzu (PDF)](kilavuz/Adareva-Kullanim-Kilavuzu.pdf):** kurmaktan sensör paneline kadar her şey tek belgede, 48 resimli sayfa. Nereye basacağını oklarla gösterir.
+**[Kullanım kılavuzu (PDF)](kilavuz/Adareva-Kullanim-Kilavuzu.pdf):** kurmaktan sensör paneline kadar her şey tek belgede, 52 resimli sayfa. Nereye basacağını oklarla gösterir.
 
 CachyOS'ta KDE Plasma 6'nın içinde çalışır: ada, görev çubuğu ve video duvar kâğıdı kendi masaüstünde durur; Adareva'yı kaldırınca eski panellerin geri gelir.
 
@@ -71,13 +74,13 @@ Windows'ta yük, saat, güç, ekran kartı, bellek ve NVMe disklerin sıcaklığ
 
 **Windows 11** (Windows 10'un 2004 ve sonrasında da çalışır; camı daha sade olur, başka uygulamaların bildirimleri görünmez)
 
-1. [Zip dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip), aç ve içindeki `Adareva-Setup`'ı çalıştır.
+1. [Zip dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip), aç ve içindeki `Adareva-Setup`'ı çalıştır.
 2. Windows **"Windows kişisel bilgisayarınızı korudu"** diyebilir: program henüz ücretli bir sertifikayla imzalı değil. **Ek bilgi → Yine de çalıştır** ile açılır.
 3. Bir kez yönetici izni ister; yalnız başka uygulamaların bildirimlerini adada gösterebilmek içindir. Hayır dersen de gerisi çalışır.
 
 **CachyOS** (KDE Plasma 6 kullanan Arch'ta da çalışması beklenir)
 
-1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz) ve bir klasöre çıkar.
+1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz) ve bir klasöre çıkar.
 2. O klasörde boş bir yere sağ tıkla, **Burada Uçbirim Aç** de ve `bash kur.sh` yaz. Ne yapacağını söyler, yalnız şifreni sorar. Bugünkü panellerin saklanır; kaldırırsan geri gelir (`bash /usr/local/share/adareva/kaldir.sh`).
 
 İlk açılışta **dört kısa adım** gelir: dil, hangi parçaları istediğin, görünüşü ve tuşlar. Ayarlardan istediğin zaman yeniden açılır.
@@ -100,7 +103,7 @@ Telefon sayfası sen açana kadar kapalıdır. Notların, panon ve ayarların bi
 
 ## Diller
 
-- **Windows:** Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, Rusça, Çince, Japonca, Korece, Vietnamca, Hintçe, İbranice.
+- **Windows:** Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Portekizce, Rusça, Basitleştirilmiş ve Geleneksel Çince, Japonca, Korece, Vietnamca, Hintçe, İbranice.
 - **CachyOS:** Türkçe ve İngilizce.
 
 Kendiliğinden sisteminin dilini alır, ayarlardan değişir. Telefon ekranı ve Bakım'ın sonunda çıkan rapor Türkçe ya da İngilizcedir.

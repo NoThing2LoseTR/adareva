@@ -254,6 +254,7 @@ fn local_page(lang: Lang, query: &str) -> Option<&'static str> {
         (Lang::He, "גודל גופן") => Some("Text size"),
         (Lang::He, "אזור זמן") => Some("Date and time"),
         (Lang::Tr, "kılavuz" | "kilavuz" | "rehber" | "yardım" | "yardim" | "nasıl yapılır") => Some("User guide"),
+        (Lang::Tr, "büyük dosyalar" | "en büyük dosyalar" | "disk doldu" | "yer aç" | "depolama alanı") => Some("Disk space"),
         (Lang::De, "hilfe" | "handbuch" | "anleitung") => Some("User guide"),
         (Lang::Es, "ayuda" | "manual" | "guía") => Some("User guide"),
         (Lang::Fr, "aide" | "mode d’emploi" | "mode d'emploi" | "guide") => Some("User guide"),
@@ -465,6 +466,17 @@ mod tests {
     fn a_path_splits_into_name_and_folder() {
         assert_eq!(split_path("C:\\a\\b.txt"), ("b.txt", "C:\\a"));
         assert_eq!(split_path("b.txt"), ("b.txt", ""));
+    }
+
+    #[test]
+    fn what_fills_the_disks_is_found_too() {
+        let first = |q, lang| rank_in(&[], &[], q, lang)[0].target.clone();
+        for q in ["disk", "büyük dosyalar", "Yer aç"] {
+            assert_eq!(first(q, Lang::Tr), Target::Page(pages::DISK), "{q}");
+        }
+        for q in ["disk space", "disk", "largest files"] {
+            assert_eq!(first(q, Lang::En), Target::Page(pages::DISK), "{q}");
+        }
     }
 
     #[test]

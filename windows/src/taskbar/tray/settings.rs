@@ -72,12 +72,12 @@ pub fn read_look(key: &str) -> (String, Option<Vec<u8>>) {
 }
 
 pub fn is_promoted(s: Option<&[IconSetting]>, guid: Option<u128>, uid: u32, exe: &str) -> bool {
-    let Some(s) = s else {
-        return true;
-    };
+    s.is_none_or(|s| setting_of(s, guid, uid, exe).is_some_and(|x| x.promoted))
+}
+
+pub fn setting_of<'a>(s: &'a [IconSetting], guid: Option<u128>, uid: u32, exe: &str) -> Option<&'a IconSetting> {
     let by_guid = guid.and_then(|g| s.iter().find(|x| x.guid == Some(g)));
-    let by_exe = || s.iter().find(|x| x.exe.eq_ignore_ascii_case(exe) && x.uid.is_none_or(|u| u == uid));
-    by_guid.or_else(by_exe).is_some_and(|x| x.promoted)
+    by_guid.or_else(|| s.iter().find(|x| x.exe.eq_ignore_ascii_case(exe) && x.uid.is_none_or(|u| u == uid)))
 }
 
 pub fn guid_from_text(s: &str) -> Option<u128> {

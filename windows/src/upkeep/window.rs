@@ -19,6 +19,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{HSTRING, Interface, PCWSTR, Result, w};
 
+use super::disk::page::{self, Disk};
 use super::facts::{self, Facts, Now};
 use super::history::Last;
 use super::mend::{self, What};
@@ -56,12 +57,16 @@ const WHEEL_STEP: f32 = 60.0;
 const BOX: f32 = 20.0;
 const NAV_TOP: f32 = 104.0;
 const NAV_STEP: f32 = 39.0;
-const NAV_GAP: f32 = 4.0;
+fn nav_gap(step: f32) -> f32 {
+    if step < 25.0 { 2.0 } else { 4.0 }
+}
 const NAV_OTHER: f32 = 42.0;
 const REMIND_H: f32 = 62.0;
 
+const NAV_LINES: f32 = Preset::ALL.len() as f32 + 4.0;
+
 fn nav_step(h: f32) -> f32 {
-    ((h - NAV_TOP - NAV_OTHER - REMIND_H - 1.0) / 9.0).min(NAV_STEP)
+    ((h - NAV_TOP - NAV_OTHER - REMIND_H - 1.0) / NAV_LINES).min(NAV_STEP)
 }
 
 const INK: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
@@ -108,6 +113,7 @@ const HVCI: &str = k!("Memory integrity");
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Page {
     Work,
+    Disk,
     Tools,
     Undo,
 }
@@ -131,6 +137,7 @@ enum Hit {
     NoRestart,
     Tool(usize),
     Remind(bool),
+    Disk(page::Hit),
 }
 
 struct Win {
@@ -144,6 +151,7 @@ struct Win {
     view: View,
     hits: Vec<(RectF, Hit)>,
     finger: Option<((f32, f32), f32, bool)>,
+    sliding: bool,
     tracking: bool,
     scale: f32,
     accent: Rgba,
@@ -151,6 +159,7 @@ struct Win {
 
 struct View {
     page: Page,
+    disk: Disk,
     chosen: Vec<&'static str>,
     groups: [Group; 6],
     end: End,
@@ -193,6 +202,23 @@ pub fn open(dev: &RenderDevice, preset: Option<Preset>, cfg: &Config, tx: &Event
         }
     }
     raise(hwnd);
+}
+
+pub fn open_disk(dev: &RenderDevice, cfg: &Config, tx: &EventSender) {
+    open(dev, None, cfg, tx);
+    if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
+        w.show_disk();
+        w.redraw();
+    }
+}
+
+pub fn refresh_disk() {
+    if let Some(w) = state(HWND(OPEN.get() as *mut _)) {
+        w.view.disk.hear();
+        if w.view.page == Page::Disk {
+            w.redraw();
+        }
+    }
 }
 
 pub fn refresh() {
@@ -299,7 +325,7 @@ impl Win {
         let content = c.CreateSpriteVisual()?;
         target.SetRoot(&content)?;
         let surface = dev.create_surface(1.0, 1.0)?;
-        Ok(Win { hwnd, _target: target, content, surface, dev, tx, text: TextCache::default(), view: View::new(), hits: Vec::new(), finger: None, tracking: false, scale, accent })
+        Ok(Win { hwnd, _target: target, content, surface, dev, tx, text: TextCache::default(), view: View::new(), hits: Vec::new(), finger: None, sliding: false, tracking: false, scale, accent })
     }
 
     fn handle(&mut self, msg: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
@@ -356,6 +382,18 @@ impl Win {
                     }
                 }
             }
+            WM_MOUSEMOVE if self.sliding => {
+                self.view.ptr.at = Some(self.dip(lparam));
+                self.slide();
+            }
+            WM_LBUTTONUP if self.sliding => {
+                self.sliding = false;
+                unsafe {
+                    let _ = ReleaseCapture();
+                }
+                self.view.ptr.down = false;
+                self.redraw();
+            }
             WM_LBUTTONUP if self.finger.is_some() => {
                 let finger = self.finger.take();
                 unsafe {
@@ -367,7 +405,7 @@ impl Win {
                     _ => self.redraw(),
                 }
             }
-            WM_CAPTURECHANGED => self.finger = None,
+            WM_CAPTURECHANGED => (self.finger, self.sliding) = (None, false),
             WM_MOUSEMOVE => self.on_hover(self.dip(lparam)),
             WM_LBUTTONUP => {
                 if self.view.ptr.down {
@@ -468,6 +506,19 @@ impl Win {
         self.hits = hits;
     }
 
+    fn show_disk(&mut self) {
+        (self.view.page, self.view.scroll, self.view.to_first) = (Page::Disk, 0.0, false);
+        self.view.disk.enter(&self.tx);
+    }
+
+    fn slide(&mut self) {
+        let v = &mut self.view;
+        if let Some((_, y)) = v.ptr.at {
+            v.scroll = v.disk.slid(y, v.all.get(), v.size.1 - BAR_H);
+        }
+        self.redraw();
+    }
+
     fn on_down(&mut self, at: (f32, f32)) {
         let Some(hit) = self.under(Some(at)).map(|i| self.hits[i].1.clone()) else { return };
         let v = &mut self.view;
@@ -478,6 +529,31 @@ impl Win {
                     run::dismiss();
                     v.hear();
                     v.take(p);
+                }
+            }
+            Hit::Page(Page::Disk) => self.show_disk(),
+            Hit::Disk(page::Hit::Slide) => {
+                self.sliding = v.ptr.down;
+                if self.sliding {
+                    unsafe {
+                        SetCapture(self.hwnd);
+                    }
+                }
+                v.ptr.at = Some(at);
+                self.slide();
+            }
+            Hit::Disk(page::Hit::Apps) => shell_open("ms-settings:appsfeatures", ""),
+            Hit::Disk(page::Hit::Job(id)) => {
+                v.page = Page::Work;
+                if !v.run.active() {
+                    run::dismiss();
+                    v.hear();
+                    v.take_job(id);
+                }
+            }
+            Hit::Disk(hit) => {
+                if v.disk.press(hit, &self.tx) {
+                    v.scroll = 0.0;
                 }
             }
             Hit::Page(p) => (v.page, v.scroll, v.to_first) = (p, 0.0, false),
@@ -571,7 +647,7 @@ pub fn lines(p: &Painter, s: &str, w: f32, st: &TextStyle) -> (Option<IDWriteTex
 
 impl View {
     fn new() -> View {
-        let mut v = View { page: Page::Work, chosen: Vec::new(), groups: Group::ALL, end: End::On, facts: facts::now(), last: history::last(), remind: true, run: run::now(), deleted: gone::now().len(), scroll: 0.0, all: Cell::new(0.0), to_first: false, first_at: Cell::new(0.0), ptr: Pointer::default(), size: (0.0, 0.0), sure: false, copied: 0, now: chrono::Local::now().timestamp() };
+        let mut v = View { page: Page::Work, disk: Disk::default(), chosen: Vec::new(), groups: Group::ALL, end: End::On, facts: facts::now(), last: history::last(), remind: true, run: run::now(), deleted: gone::now().len(), scroll: 0.0, all: Cell::new(0.0), to_first: false, first_at: Cell::new(0.0), ptr: Pointer::default(), size: (0.0, 0.0), sure: false, copied: 0, now: chrono::Local::now().timestamp() };
         v.take(Preset::Full);
         v
     }
@@ -591,6 +667,13 @@ impl View {
         self.chosen = JOBS.iter().filter(|j| p.has(j)).map(|j| j.id).collect();
         self.groups = Group::ALL;
         self.groups.sort_by_key(|g| !JOBS.iter().any(|j| j.group == *g && p.has(j)));
+        (self.scroll, self.to_first) = (0.0, true);
+    }
+
+    fn take_job(&mut self, id: &'static str) {
+        self.chosen = vec![id];
+        self.groups = Group::ALL;
+        self.groups.sort_by_key(|g| !JOBS.iter().any(|j| j.group == *g && j.id == id));
         (self.scroll, self.to_first) = (0.0, true);
     }
 
@@ -637,7 +720,7 @@ impl View {
     }
 
     fn clamp_scroll(&mut self) -> bool {
-        let view = self.size.1 - TOP - self.bar_h();
+        let view = if self.page == Page::Disk { self.disk.room(self.size.1 - BAR_H) } else { self.size.1 - TOP - self.bar_h() };
         let want = if self.to_first && self.page == Page::Work && self.choosing() { self.first_at.get() } else { self.scroll };
         let to = want.clamp(0.0, (self.all.get() - view).max(0.0));
         std::mem::replace(&mut self.scroll, to) != to
@@ -656,6 +739,13 @@ impl View {
             Page::Work => self.draw_run(p, area, hits),
             Page::Tools => self.draw_tools(p, area, hits),
             Page::Undo => self.draw_undo(p, area, hits),
+            Page::Disk => {
+                let bar = self.bar(p, area);
+                let mut own = Vec::new();
+                let frame = page::Frame { ptr: &self.ptr, scroll: self.scroll, now: self.now, size: self.size, bar };
+                self.all.set(self.disk.draw(p, area, &frame, &mut own));
+                hits.extend(own.into_iter().map(|(r, h)| (r, Hit::Disk(h))));
+            }
         }
     }
 
@@ -674,7 +764,7 @@ impl View {
         p.text(tr("Ready choices"), RectF { x: 22.0, y: y - 25.0, w: 190.0, h: 16.0 }, &small);
         let right = TextStyle { size: 11.5, color: faint(0x82), align: Align::Right, ..TextStyle::default() };
         p.text(tr("Last done"), RectF { x: 120.0, y: y - 25.0, w: SIDEBAR_W - 140.0, h: 16.0 }, &right);
-        let item = |y: f32| RectF { x: 8.0, y, w: SIDEBAR_W - 16.0, h: step - NAV_GAP };
+        let item = |y: f32| RectF { x: 8.0, y, w: SIDEBAR_W - 16.0, h: step - nav_gap(step) };
         let on = if self.choosing() { self.preset() } else { Preset::ALL.into_iter().find(|p| p.slug() == self.run.progress.ad) }.filter(|_| self.page == Page::Work);
         for preset in Preset::ALL {
             let r = item(y);
@@ -690,7 +780,7 @@ impl View {
         }
         y += NAV_OTHER;
         p.text(tr("Other"), RectF { x: 22.0, y: y - 25.0, w: 190.0, h: 16.0 }, &small);
-        for (page, glyph, name) in [(Page::Tools, '\u{EC7A}', tr("Tools")), (Page::Undo, '\u{E7A7}', tr("Put settings back"))] {
+        for (page, glyph, name) in [(Page::Disk, '\u{EDA2}', tr("Disk space")), (Page::Tools, '\u{EC7A}', tr("Tools")), (Page::Undo, '\u{E7A7}', tr("Put settings back"))] {
             let r = item(y);
             nav_item(p, r, self.ptr.look(r), self.page == page, WHITE, glyph, name, 0.0);
             hits.push((r, Hit::Page(page)));
@@ -1317,6 +1407,7 @@ mod tests {
     #[test]
     #[ignore = "draws pictures"]
     fn picture_upkeep_window() {
+        crate::ui::painter::shot::speak();
         let mut v = view(Run::default());
         let hits = drawn("upkeep-choose", &mut v);
         assert!(hits.iter().any(|(_, h)| *h == Hit::Start));
@@ -1390,6 +1481,85 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "draws pictures"]
+    fn picture_upkeep_disk() {
+        crate::ui::painter::shot::speak();
+        let now = chrono::Local::now().timestamp();
+        let at = |over: bool| {
+            let mut v = view(Run::default());
+            v.page = Page::Disk;
+            v.now = now;
+            v.disk = page::samples::disk(page::samples::tree(now), over, now);
+            v
+        };
+        let mut v = at(true);
+        let hits = drawn("disk-files", &mut v);
+        assert!(hits.iter().filter(|(_, h)| matches!(h, Hit::Disk(page::Hit::Pick(_)))).count() > 9);
+        v.disk.choose("yedek-2026-12.img");
+        drawn("disk-file", &mut v);
+        v.disk.sure();
+        drawn("disk-file-sure", &mut v);
+        v.scroll = 9000.0;
+        v.disk.choose("sunum.pptx");
+        drawn("disk-files-end", &mut v);
+        v.scroll = 0.0;
+        v.disk.go("C:/Users/ada/AppData").choose("ext4.vhdx");
+        drawn("disk-appdata", &mut v);
+        v.disk.go("").view(true);
+        drawn("disk-folders", &mut v);
+        v.disk.go("C:");
+        let hits = drawn("disk-folders-c", &mut v);
+        assert!(hits.iter().filter(|(_, h)| matches!(h, Hit::Disk(page::Hit::Enter(_)))).count() > 9);
+        v.disk.go("C:/Users/ada/AppData/Local/Browser/User Data/Default/Cache");
+        drawn("disk-folders-deep", &mut v);
+        v.size = (MIN_W, MIN_H - 44.0);
+        drawn("disk-narrow-deep", &mut v);
+        v.disk.go("D:/SteamLibrary");
+        drawn("disk-narrow-game", &mut v);
+        v.disk.go("").view(false).choose("sunum.pptx");
+        drawn("disk-narrow", &mut v);
+        v.size = (MIN_W, 566.0 - 32.0 - 44.0);
+        drawn("disk-low", &mut v);
+        v.size = (MIN_W, MIN_H - 44.0);
+        v.disk.binned(118 << 30).go("");
+        let hits = drawn("disk-narrow-binned", &mut v);
+        assert!(hits.iter().any(|(_, h)| matches!(h, Hit::Disk(page::Hit::Job("cop")))));
+        drawn("disk-looking", &mut at(false));
+        v = at(false);
+        v.disk = page::samples::disk(crate::upkeep::disk::tree::Tree::new(), false, now);
+        drawn("disk-begun", &mut v);
+        v = at(true);
+        v.size = (1500.0, 1000.0);
+        v.disk.view(true);
+        drawn("disk-wide", &mut v);
+    }
+
+    #[test]
+    #[ignore = "draws pictures"]
+    fn picture_upkeep_words_of_the_disk() {
+        crate::ui::painter::shot::speak();
+        let now = chrono::Local::now().timestamp();
+        let mut v = view(Run::default());
+        (v.page, v.now, v.size) = (Page::Disk, now, (MIN_W, MIN_H - 44.0));
+        let lang = crate::i18n::current().code();
+        for over in [true, false] {
+            v.disk = page::samples::disk(page::samples::tree(now), over, now);
+            for file in ["film-01.mkv", "sunum.pptx", "data_3", "ext4.vhdx", "pagefile.sys", "engine.dll", "veri.pak", "kurulum.tmp"] {
+                v.disk.choose(file);
+                drawn(&format!("words-{lang}-{file}"), &mut v);
+            }
+            v.disk.choose("film-01.mkv").sure();
+            drawn(&format!("words-{lang}-sure"), &mut v);
+            v.disk.view(true);
+            for dir in ["", "C:", "C:/Users/ada/Videos", "D:/SteamLibrary", "D:/Yedekler", "C:/Program Files", "C:/Program Files/WindowsApps/Player"] {
+                v.disk.go(&if lang == "en" { dir.replace("Yedekler", "Backups") } else { dir.into() });
+                drawn(&format!("words-{lang}-dir{}", dir.len()), &mut v);
+            }
+            v.disk.view(false);
+        }
+    }
+
+    #[test]
     fn a_preset_ticks_its_jobs_and_a_change_makes_it_the_users_own() {
         let mut v = view(Run::default());
         assert_eq!(v.preset(), Some(Preset::Full));
@@ -1416,8 +1586,8 @@ mod tests {
         assert_eq!(nav_step(START_H - 44.0), NAV_STEP);
         for h in [MIN_H - 44.0, 490.0, 420.0] {
             let step = nav_step(h);
-            assert!(step - NAV_GAP >= 19.0, "{h}: {step}");
-            assert!(NAV_TOP + 9.0 * step - NAV_GAP + NAV_OTHER <= h - REMIND_H, "{h}: {step}");
+            assert!(step - nav_gap(step) >= 19.0, "{h}: {step}");
+            assert!(NAV_TOP + NAV_LINES * step - nav_gap(step) + NAV_OTHER <= h - REMIND_H, "{h}: {step}");
         }
     }
 

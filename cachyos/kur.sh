@@ -67,7 +67,7 @@ trap 'die "Kurulum yarıda kaldı (satır $LINENO). Yukarıdaki iletiye bakın; 
 command -v pacman >/dev/null || die "Bu kurulum CachyOS / Arch içindir (pacman bulunamadı)." "This setup is for CachyOS / Arch (pacman wasn't found)."
 plasma=$(plasmashell --version 2>/dev/null | awk '{print $2}') || true
 [[ ${plasma%%.*} == 6 ]] || die "KDE Plasma 6 bulunamadı (plasmashell sürümü: ${plasma:-yok})." "KDE Plasma 6 wasn't found (version of plasmashell: ${plasma:-none})."
-for f in bin/adareva-sensors kok.sh geri.sh dil.sh paketler.sh kde/adareva-duzen.js kde/adareva-paneller.js kde/adareva-ayarlari.desktop kde/adareva.ayarlar.qml.desktop kde/adareva-bakim.desktop kde/adareva-kilavuz.desktop kde/adareva.bakim.qml.desktop kde/adareva.yenilikler.qml.desktop plasmoid/org.adareva.island/metadata.json duvar-kagidi/org.adareva.video/metadata.json systemd/adareva-sensors.service systemd/adareva-power.service kaldir.sh; do
+for f in bin/adareva-sensors kok.sh geri.sh dil.sh paketler.sh kde/adareva-duzen.js kde/adareva-paneller.js kde/adareva-ayarlari.desktop kde/adareva.ayarlar.qml.desktop kde/adareva-bakim.desktop kde/adareva-disk.desktop kde/adareva-kilavuz.desktop kde/adareva.bakim.qml.desktop kde/adareva.yenilikler.qml.desktop kde/adareva.film.qml.desktop plasmoid/org.adareva.island/metadata.json duvar-kagidi/org.adareva.video/metadata.json systemd/adareva-sensors.service systemd/adareva-power.service kaldir.sh; do
     [[ -e $here/$f ]] || die "Paket eksik: $f. Arşivi yeniden açıp klasörün içinden çalıştırın." "The package lacks $f. Unpack the archive again and run this from its folder."
 done
 
@@ -171,7 +171,7 @@ adareva_bin=/usr/local/bin/adareva-sensors
 
 share="${XDG_DATA_HOME:-$HOME/.local/share}"
 benim=("$share/plasma/plasmoids/org.adareva.island" "$share/plasma/wallpapers/$W" "$conf/systemd/user/adareva-sensors.service"
-    "$share/applications/"adareva{-ayarlari,-bakim,-kilavuz,.ayarlar.qml,.bakim.qml,.yenilikler.qml}.desktop "$share/icons/hicolor/"{scalable,16x16,22x22,24x24}/apps/adareva.svg)
+    "$share/applications/"adareva{-ayarlari,-bakim,-disk,-kilavuz,.ayarlar.qml,.bakim.qml,.yenilikler.qml,.film.qml}.desktop "$share/icons/hicolor/"{scalable,16x16,22x22,24x24}/apps/adareva.svg)
 benimkini_sakla() {
     local f var=()
     for f in "${benim[@]}"; do
@@ -384,6 +384,7 @@ if [[ $mode == full ]]; then
     apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
     install -Dm644 "$here/kde/adareva-ayarlari.desktop" "$apps/adareva-ayarlari.desktop"
     install -Dm644 "$here/kde/adareva-bakim.desktop" "$apps/adareva-bakim.desktop"
+    install -Dm644 "$here/kde/adareva-disk.desktop" "$apps/adareva-disk.desktop"
     install -Dm644 "$here/kde/adareva-kilavuz.desktop" "$apps/adareva-kilavuz.desktop"
     if [[ -f $here/kde/adareva.svg ]]; then
         icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
@@ -393,6 +394,7 @@ if [[ $mode == full ]]; then
     install -Dm644 "$here/kde/adareva.ayarlar.qml.desktop" "$apps/adareva.ayarlar.qml.desktop"
     install -Dm644 "$here/kde/adareva.bakim.qml.desktop" "$apps/adareva.bakim.qml.desktop"
     install -Dm644 "$here/kde/adareva.yenilikler.qml.desktop" "$apps/adareva.yenilikler.qml.desktop"
+    install -Dm644 "$here/kde/adareva.film.qml.desktop" "$apps/adareva.film.qml.desktop"
     ok "Uygulama menüsüne \"Adareva Ayarları\" ve \"Adareva Bakım\" eklendi" "\"Adareva Settings\" and \"Adareva Maintenance\" are in the app menu now"
 
     if ! $update; then

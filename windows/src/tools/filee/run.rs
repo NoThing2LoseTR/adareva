@@ -18,6 +18,7 @@ use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
 use super::super::libre::Job;
 use super::formats::{Format, Pack};
+use super::tasks::Task;
 use super::{engine, formats};
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::tr;
@@ -202,6 +203,7 @@ pub struct File {
 pub enum How {
     To(&'static Format),
     Recipe(&'static str),
+    Task(&'static Task),
 }
 
 const LINE: usize = 24_000;
@@ -229,6 +231,7 @@ fn arguments(files: &[String], how: How, out: &Path) -> Vec<OsString> {
     match how {
         How::To(f) => a.extend(words(&["--to", f.id])),
         How::Recipe(id) => a.extend(words(&["--preset", id])),
+        How::Task(t) => a.extend(words(&["--preset", t.recipe()])),
     }
     a.push("--output".into());
     a.push(out.into());
@@ -266,6 +269,8 @@ fn trouble(key: &str) -> &'static str {
     }
     match key {
         "error.empty_file" => k!("That file is empty"),
+        "error.no_black_bars" => k!("There are no black bars in it"),
+        "error.no_transparency" => k!("There is nothing see-through in it"),
         "error.no_audio" => k!("There is no sound in that file"),
         "error.no_route" | "error.unsupported_source" => k!("This file can't be made into that format"),
         "error.pdf_no_tables" | "error.document_no_tables" => k!("There are no tables in that file"),
@@ -294,7 +299,8 @@ pub fn convert(files: &[String], how: How, out: &Path, stop: &AtomicBool, part: 
 }
 
 fn convert_with(program: &Path, data: &Path, files: &[String], how: How, out: &Path, stop: &AtomicBool, part: &dyn Fn(f32)) -> Result<Vec<File>, String> {
-    let lots = if matches!(how, How::Recipe(_)) { vec![files] } else { lots(files) };
+    let all = matches!(how, How::Recipe(_)) || matches!(how, How::Task(t) if t.joins());
+    let lots = if all { vec![files] } else { lots(files) };
     let mut all = Vec::new();
     for lot in &lots {
         let before = all.len();

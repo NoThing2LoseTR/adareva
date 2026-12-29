@@ -23,6 +23,9 @@ Item {
 
     function read() {
         island.api("GET", "/api/bakim", null, (v, status) => {
+            if (!page) {
+                return;
+            }
             page.reached = status > 0;
             if (!v) {
                 return;
@@ -193,8 +196,12 @@ Item {
                     Line {
                         id: fact
                         required property var modelData
-                        active: modelData.dosya !== ""
+                        active: modelData.dosya !== "" || !!modelData.sayfa
                         onPicked: {
+                            if (modelData.sayfa) {
+                                page.island.openUpkeep(modelData.sayfa);
+                                return;
+                            }
                             Qt.openUrlExternally(page.island.fileUrl(modelData.dosya));
                             page.island.expanded = false;
                         }
@@ -204,9 +211,34 @@ Item {
                             opacity: 0.65
                             font.pixelSize: page.small
                         }
+                        Item {
+                            id: rest
+                            visible: fact.modelData.serit !== undefined && fact.modelData.serit.length > 0
+                            Layout.fillWidth: true
+                            implicitHeight: 5
+                            Rectangle {
+                                id: strip
+                                anchors.right: parent.right
+                                width: Math.min(parent.width, Kirigami.Units.gridUnit * 5)
+                                height: 5
+                                radius: 2.5
+                                color: Qt.rgba(page.ink.r, page.ink.g, page.ink.b, 0.14)
+                                Row {
+                                    Repeater {
+                                        model: fact.modelData.serit || []
+                                        Rectangle {
+                                            required property var modelData
+                                            width: strip.width * modelData.oran
+                                            height: strip.height
+                                            color: modelData.renk
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         PlasmaComponents.Label {
                             textFormat: Text.PlainText
-                            Layout.fillWidth: true
+                            Layout.fillWidth: !rest.visible
                             horizontalAlignment: Text.AlignRight
                             text: fact.modelData.deger
                             color: fact.modelData.dikkat ? page.amber : page.ink

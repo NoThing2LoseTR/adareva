@@ -54,6 +54,52 @@ function streams(text) {
     return out;
 }
 
+function words(s) {
+    return String(s || "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w !== "" && w !== "bin" && w !== "wrapped");
+}
+
+function playerStreams(output, who) {
+    const at = String(output).lastIndexOf("\n---");
+    const list = json(at < 0 ? output : output.slice(0, at));
+    if (!Array.isArray(list)) {
+        return null;
+    }
+    const parent = {};
+    for (const line of (at < 0 ? "" : output.slice(at + 4)).split("\n")) {
+        const [pid, up] = line.trim().split(/\s+/);
+        if (up) {
+            parent[pid] = up;
+        }
+    }
+    const pids = (who.pids || []).filter(p => p > 1).map(String);
+    const under = pid => {
+        for (let p = String(pid || ""), n = 0; p && p !== "1" && n < 32; p = parent[p], n++) {
+            if (pids.includes(p)) {
+                return true;
+            }
+        }
+        return false;
+    };
+    const props = s => (s && s.properties) || {};
+    const sounds = list.filter(s => s && props(s)["media.role"] !== "event");
+    let own = sounds.filter(s => under(props(s)["application.process.id"]));
+    if (!own.length) {
+        const names = (who.adlar || []).map(words).filter(w => w.length);
+        own = sounds.filter(s => {
+            const its = words(props(s)["application.process.binary"] || props(s)["application.name"]).join("");
+            return its.length > 2 && names.some(w => w.includes(its) || w.join("") === its);
+        });
+    }
+    const track = String(who.parca || "").trim().toLowerCase();
+    const named = track.length > 2 ? own.filter(s => String(props(s)["media.name"] || "").toLowerCase().includes(track)) : [];
+    const heard = who.caliyor ? own.filter(s => s.corked !== true) : [];
+    own = named.length ? named : heard.length ? heard : own;
+    if (!own.length) {
+        return null;
+    }
+    return {nolar: own.map(s => s.index), ses: Math.max(...own.map(s => level(s.volume))), sessiz: own.every(s => !!s.mute)};
+}
+
 function bluetooth(text) {
     const v = json(text);
     const objects = v && Array.isArray(v.data) ? v.data[0] : null;

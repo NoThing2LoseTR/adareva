@@ -12,6 +12,7 @@ use crate::taskbar::icons::{opens, shell_icon};
 use crate::taskbar::pins;
 use crate::ui::brand::{Brand, Brands};
 use crate::ui::hit::{Action, HitRegion};
+use crate::ui::line_icon::LineIcon;
 use crate::ui::painter::{Painter, TextStyle};
 
 const DISC_R: f32 = 73.0;
@@ -27,16 +28,16 @@ const PILL_PAD: f32 = 11.0;
 const PILL_ICON: f32 = 16.0;
 const PILL_GAP: f32 = 8.0;
 const PILL_ALPHA: u8 = 0x1C;
-const PILLS: usize = 3;
 const ICON_PX: i32 = 32;
 const GLYPH_APP: char = '\u{E8D6}';
 
-const APPS: [(&str, &str); 4] = [
+const APPS: [(&str, &str); 3] = [
     ("Spotify", r"shell:AppsFolder\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"),
     ("Spotify", r"shell:AppsFolder\Spotify"),
-    ("Apple Music", r"shell:AppsFolder\AppleInc.AppleMusicWin_nzyj5cx40ttqa!App"),
     ("Media Player", r"shell:AppsFolder\Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic"),
 ];
+const APPLE_MUSIC: (&str, &str) = ("Apple Music", r"shell:AppsFolder\AppleInc.AppleMusicWin_nzyj5cx40ttqa!App");
+const APPLE_MUSIC_STORE: &str = "ms-windows-store://pdp/?ProductId=9PFHDD62MXS1";
 const YOUTUBE_MUSIC: &str = "https://music.youtube.com/";
 const YOUTUBE: &str = "https://www.youtube.com/";
 const SITES: [(&str, &str); 2] = [("YouTube Music", YOUTUBE_MUSIC), ("YouTube", YOUTUBE)];
@@ -75,7 +76,11 @@ fn same_program(entry: &str, player: &str) -> bool {
 fn choose(there: impl Fn(&str) -> bool, player: &str, pinned: &[String]) -> Vec<(String, String)> {
     let followed = player_target(player, pinned, &there).map(|t| (app_name(player), t));
     let app = followed.or_else(|| APPS.into_iter().find(|(_, t)| there(t)).map(|(n, t)| (n.to_string(), t.to_string())));
-    app.into_iter().chain(SITES.iter().map(|(n, t)| (n.to_string(), t.to_string()))).take(PILLS).collect()
+    let (name, installed) = APPLE_MUSIC;
+    let apple = (name, if there(installed) { installed } else { APPLE_MUSIC_STORE });
+    let others = [apple].into_iter().filter(|(_, t)| app.as_ref().is_none_or(|(_, a)| !a.eq_ignore_ascii_case(t))).chain(SITES);
+    let others = others.map(|(n, t)| (n.to_string(), t.to_string())).collect::<Vec<_>>();
+    app.into_iter().chain(others).collect()
 }
 
 const SPOTIFY: &str = "Spotify.exe";
@@ -119,8 +124,8 @@ pub fn places(dev: &RenderDevice, player: &str, pinned: &[String], icons_only: b
     choose(opens, player, &known)
         .into_iter()
         .map(|(name, target)| Place {
-            icon: if logo(&target).is_some() { None } else { shell_icon(dev, &target, ICON_PX).ok() },
-            name: (!icons_only).then_some(name),
+            icon: if logo(&target).is_some() || target == APPLE_MUSIC_STORE { None } else { shell_icon(dev, &target, ICON_PX).ok() },
+            name: (!icons_only || target == APPLE_MUSIC_STORE).then_some(name),
             target,
         })
         .collect()
@@ -193,28 +198,44 @@ fn draw_arm(p: &mut Painter, x: f32, cy: f32) {
     p.stroke(&[Vector2 { x: x - 5.0, y: bottom + 14.0 }, Vector2 { x: x - 8.5, y: bottom + 24.0 }], 6.0, metal);
 }
 
-fn draw_pills(p: &mut Painter, r: RectF, places: &[Place], brands: &mut Brands, hits: &mut Vec<HitRegion>) {
-    let theme = p.theme.clone();
-    let st = TextStyle { size: 12.5, weight: 600, color: theme.text, ..TextStyle::default() };
-    let mut x = r.x;
-    for (i, place) in places.iter().enumerate() {
-        let label = place.name.as_deref().map(|n| (n, p.text_width(n, &st).ceil() + 1.0));
-        let pill = RectF { x, y: r.y, w: PILL_PAD * 2.0 + PILL_ICON + label.map_or(0.0, |(_, w)| w + 7.0), h: PILL_H };
-        if pill.x + pill.w > r.x + r.w {
-            break;
+fn name_style(p: &Painter) -> TextStyle {
+    TextStyle { size: 12.5, weight: 600, color: p.theme.text, ..TextStyle::default() }
+}
+
+fn pill_boxes(p: &Painter, w: f32, places: &[Place]) -> Vec<RectF> {
+    let st = name_style(p);
+    let (mut x, mut y) = (0.0, 0.0);
+    let mut out = Vec::with_capacity(places.len());
+    for place in places {
+        let name = place.name.as_deref().map_or(0.0, |n| p.text_width(n, &st).ceil() + 8.0);
+        let pill = PILL_PAD * 2.0 + PILL_ICON + name;
+        if x > 0.0 && x + pill > w {
+            (x, y) = (0.0, y + PILL_H + PILL_GAP);
         }
+        out.push(RectF { x, y, w: pill, h: PILL_H });
+        x += pill + PILL_GAP;
+    }
+    out
+}
+
+fn draw_pills(p: &mut Painter, (x, y): (f32, f32), boxes: &[RectF], places: &[Place], brands: &mut Brands, hits: &mut Vec<HitRegion>) {
+    let theme = p.theme.clone();
+    let st = name_style(p);
+    for (i, (place, b)) in places.iter().zip(boxes).enumerate() {
+        let pill = RectF { x: x + b.x, y: y + b.y, ..*b };
         p.round_rect(pill, PILL_H / 2.0, Rgba(theme.text.0, theme.text.1, theme.text.2, PILL_ALPHA));
-        let icon = RectF { x: x + PILL_PAD, y: r.y + (PILL_H - PILL_ICON) / 2.0, w: PILL_ICON, h: PILL_ICON };
+        let icon = RectF { x: pill.x + PILL_PAD, y: pill.y + (PILL_H - PILL_ICON) / 2.0, w: PILL_ICON, h: PILL_ICON };
         match (&place.icon, logo(&place.target)) {
             (Some(bmp), _) => p.scaled_image(bmp, icon),
             (None, Some(b)) => brands.draw(p, b, icon),
+            (None, None) if place.target == APPLE_MUSIC_STORE => p.line_icon(LineIcon::Download, icon, 15.0, theme.subtext),
             (None, None) => p.icon(GLYPH_APP, icon, 13.0, theme.subtext),
         }
-        if let Some((name, w)) = label {
-            p.text(name, RectF { x: icon.x + PILL_ICON + 7.0, w, ..pill }, &st);
+        if let Some(name) = &place.name {
+            let at = icon.x + PILL_ICON + 7.0;
+            p.text(name, RectF { x: at, w: pill.x + pill.w - PILL_PAD - at, ..pill }, &st);
         }
         hits.push(HitRegion { rect: pill, action: Action::Listen(i), drag: false });
-        x += pill.w + PILL_GAP;
     }
 }
 
@@ -225,11 +246,13 @@ pub fn draw(p: &mut Painter, area: RectF, last: Option<&Last>, places: &[Place],
     draw_arm(p, cx + ARM_X, cy);
     let x = cx + ARM_X + TEXT_GAP;
     let text = RectF { x, y: cy, w: area.x + area.w - x, h: 0.0 };
+    let boxes = pill_boxes(p, text.w, places);
+    let cy = cy - boxes.last().map_or(0.0, |b| b.y / 2.0);
     let title = TextStyle { size: 20.0, weight: 700, color: theme.text, ..TextStyle::default() };
     p.text(tr("Nothing playing"), RectF { y: cy - 52.0, h: 28.0, ..text }, &title);
     let sub = TextStyle { size: 12.5, color: theme.subtext, ..TextStyle::default() };
     p.text(&second_line(last), RectF { y: cy - 23.0, h: 18.0, ..text }, &sub);
-    draw_pills(p, RectF { y: cy + 13.0, h: PILL_H, ..text }, places, brands, hits);
+    draw_pills(p, (x, cy + 13.0), &boxes, places, brands, hits);
 }
 
 #[cfg(test)]
@@ -239,17 +262,30 @@ mod tests {
     #[test]
     fn one_installed_app_then_websites() {
         let names = |there: fn(&str) -> bool, player: &str| choose(there, player, &[]).into_iter().map(|p| p.0).collect::<Vec<_>>();
-        assert_eq!(names(|_| true, ""), ["Spotify", "YouTube Music", "YouTube"]);
-        assert_eq!(names(|t| t.contains("Zune"), ""), ["Media Player", "YouTube Music", "YouTube"]);
-        assert_eq!(names(|_| false, ""), ["YouTube Music", "YouTube"]);
+        assert_eq!(names(|_| true, ""), ["Spotify", "Apple Music", "YouTube Music", "YouTube"]);
+        assert_eq!(names(|t| t.contains("Zune"), ""), ["Media Player", "Apple Music", "YouTube Music", "YouTube"]);
+        assert_eq!(names(|_| false, ""), ["Apple Music", "YouTube Music", "YouTube"]);
+    }
+
+    #[test]
+    fn apple_music_opens_or_is_fetched_from_the_store() {
+        let apple = |there: fn(&str) -> bool, player: &str| {
+            let all: Vec<_> = choose(there, player, &[]).into_iter().filter(|p| p.0 == "Apple Music").map(|p| p.1).collect();
+            assert_eq!(all.len(), 1, "{all:?}");
+            all[0].clone()
+        };
+        let id = "AppleInc.AppleMusicWin_nzyj5cx40ttqa!App";
+        assert_eq!(apple(|_| true, ""), format!("{APPS_FOLDER}{id}"));
+        assert_eq!(apple(|_| true, id), format!("{APPS_FOLDER}{id}"), "followed: once, and first");
+        assert_eq!(apple(|t| !t.contains("AppleMusic"), ""), APPLE_MUSIC_STORE);
     }
 
     #[test]
     fn the_followed_player_takes_the_app_slot() {
         let names = |there: fn(&str) -> bool, player: &str| choose(there, player, &[]).into_iter().map(|p| p.0).collect::<Vec<_>>();
         let zune = "Microsoft.ZuneMusic_8wekyb3d8bbwe!Microsoft.ZuneMusic";
-        assert_eq!(names(|_| true, zune), ["Media Player", "YouTube Music", "YouTube"]);
-        assert_eq!(names(|t| t.contains("Zune"), "Gone.App!X"), ["Media Player", "YouTube Music", "YouTube"]);
+        assert_eq!(names(|_| true, zune), ["Media Player", "Apple Music", "YouTube Music", "YouTube"]);
+        assert_eq!(names(|t| t.contains("Zune"), "Gone.App!X"), ["Media Player", "Apple Music", "YouTube Music", "YouTube"]);
     }
 
     #[test]
@@ -257,9 +293,9 @@ mod tests {
         let exe = r"C:\Apps\ytm-rs\ytm-rs.exe".to_string();
         let pin = [exe.clone()];
         let names: Vec<String> = choose(|t| t == exe, "ytm-rs.exe", &pin).into_iter().map(|p| p.0).collect();
-        assert_eq!(names, ["Ytm-rs", "YouTube Music", "YouTube"]);
+        assert_eq!(names, ["Ytm-rs", "Apple Music", "YouTube Music", "YouTube"]);
         let first = choose(|t| t == exe, "ytm-rs.exe", &[]).into_iter().next().map(|p| p.0);
-        assert_eq!(first.as_deref(), Some("YouTube Music"));
+        assert_eq!(first.as_deref(), Some("Apple Music"));
     }
 
     #[test]
@@ -293,7 +329,8 @@ mod tests {
         ];
         let mut hits = Vec::new();
         crate::ui::painter::shot::take("music-pills", 528, PILL_H as u32, |p| {
-            draw_pills(p, RectF { x: 0.0, y: 0.0, w: 528.0, h: PILL_H }, &places, &mut Brands::default(), &mut hits)
+            let boxes = pill_boxes(p, 528.0, &places);
+            draw_pills(p, (0.0, 0.0), &boxes, &places, &mut Brands::default(), &mut hits)
         });
         assert_eq!(hits[1].rect.w, PILL_PAD * 2.0 + PILL_ICON);
         assert!(hits[0].rect.w > hits[1].rect.w);
@@ -301,9 +338,13 @@ mod tests {
 
     #[test]
     fn every_place_can_be_clicked() {
-        let places: Vec<Place> = choose(|_| true, "", &[]).into_iter().map(|(name, target)| Place { name: Some(name), target, icon: None }).collect();
+        let places: Vec<Place> = choose(|t| t.contains("Spotify"), "", &[]).into_iter().map(|(name, target)| Place { name: Some(name), target, icon: None }).collect();
         let mut hits = Vec::new();
         crate::ui::painter::shot::take("music-empty", 528, 202, |p| draw(p, RectF { x: 0.0, y: 0.0, w: 528.0, h: 202.0 }, None, &places, &mut Brands::default(), &mut hits));
-        assert_eq!(hits.iter().map(|h| h.action.clone()).collect::<Vec<_>>(), [Action::Listen(0), Action::Listen(1), Action::Listen(2)]);
+        assert_eq!(hits.iter().map(|h| h.action.clone()).collect::<Vec<_>>(), [Action::Listen(0), Action::Listen(1), Action::Listen(2), Action::Listen(3)]);
+        for (i, a) in hits.iter().enumerate() {
+            assert!(a.rect.x + a.rect.w <= 528.0 && a.rect.y + a.rect.h <= 202.0, "{:?}", a.rect);
+            assert!(hits[i + 1..].iter().all(|b| a.rect.x + a.rect.w <= b.rect.x || a.rect.y + a.rect.h <= b.rect.y));
+        }
     }
 }

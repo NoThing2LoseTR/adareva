@@ -41,6 +41,17 @@ struct SpiHead {
 const _: () = assert!(std::mem::offset_of!(SpiHead, image_name) == 56);
 const _: () = assert!(std::mem::offset_of!(SpiHead, unique_process_id) == 80);
 
+const THREADS_AT: usize = 0x100;
+const THREAD: usize = 0x50;
+const DISK: usize = 0x30;
+
+fn disk_bytes(entry: &[u8], threads: u32, name_at: usize) -> Option<u64> {
+    let at = THREADS_AT + threads as usize * THREAD;
+    let block = entry.get(at..at + DISK).filter(|_| name_at >= at + DISK)?;
+    let count = |i: usize| u64::from_ne_bytes(block[i..i + 8].try_into().unwrap());
+    Some(count(0).saturating_add(count(8)))
+}
+
 #[derive(Default)]
 pub struct ProcReader {
     buf: Vec<u64>,
@@ -64,7 +75,7 @@ impl ProcReader {
             if st.is_err() {
                 return Vec::new();
             }
-            return unsafe { parse_spi(self.buf.as_ptr().cast(), bytes as usize) };
+            return unsafe { parse_spi(self.buf.as_ptr().cast(), if needed == 0 { bytes } else { needed.min(bytes) } as usize) };
         }
     }
 }
@@ -86,7 +97,11 @@ unsafe fn parse_spi(base: *const u8, len: usize) -> Vec<ProcRaw> {
                 let s = unsafe { std::slice::from_raw_parts(name.Buffer.0, name.Length as usize / 2) };
                 String::from_utf16_lossy(s)
             };
+            let end = if e.next_entry_offset == 0 { len } else { (off + e.next_entry_offset as usize).min(len) };
+            let name_at = (name.Buffer.0 as usize).saturating_sub(base as usize + off);
+            let disk = disk_bytes(unsafe { std::slice::from_raw_parts(base.add(off), end - off) }, e.number_of_threads, name_at);
             out.push(ProcRaw {
+                disk,
                 id: ProcId { pid, create_time: e.create_time as u64 },
                 image,
                 cpu_100ns: (e.kernel_time + e.user_time) as u64,
@@ -356,6 +371,14 @@ pub fn needs_admin(pid: u32) -> bool {
 }
 
 pub fn file_description(path: &str) -> Option<String> {
+    file_says(path, "FileDescription")
+}
+
+pub fn file_maker(path: &str) -> Option<String> {
+    file_says(path, "CompanyName")
+}
+
+fn file_says(path: &str, what: &str) -> Option<String> {
     let p = HSTRING::from(path);
     let size = unsafe { GetFileVersionInfoSizeW(&p, None) };
     if size == 0 {
@@ -374,7 +397,7 @@ pub fn file_description(path: &str) -> Option<String> {
     } else {
         "040904b0".to_string()
     };
-    let sub = HSTRING::from(format!("\\StringFileInfo\\{lang}\\FileDescription"));
+    let sub = HSTRING::from(format!("\\StringFileInfo\\{lang}\\{what}"));
     if !unsafe { VerQueryValueW(block, &sub, &mut ptr, &mut len) }.as_bool() || len == 0 {
         return None;
     }
@@ -416,6 +439,27 @@ impl Names {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_disks_bytes_are_read_only_where_they_are() {
+        let threads = 3;
+        let at = THREADS_AT + threads * THREAD;
+        let mut entry = vec![0u8; at + DISK + 200];
+        entry[at..at + 8].copy_from_slice(&5000u64.to_ne_bytes());
+        entry[at + 8..at + 16].copy_from_slice(&70u64.to_ne_bytes());
+        assert_eq!(disk_bytes(&entry, 3, at + DISK + 100), Some(5070));
+        assert_eq!(disk_bytes(&entry, 3, at), None);
+        assert_eq!(disk_bytes(&entry, 40, at + DISK + 100), None);
+    }
+
+    #[test]
+    fn this_very_program_is_among_the_processes() {
+        let me = std::process::id();
+        let all = ProcReader::default().read();
+        let mine = all.iter().find(|p| p.id.pid == me).expect("we run");
+        assert!(mine.private_ws > 0 || cfg!(target_env = "gnu"), "Wine gives no working set");
+        assert!(!mine.image.is_empty());
+    }
 
     #[test]
     fn a_path_of_windows_core_gets_its_drive_letter() {

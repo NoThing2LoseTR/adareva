@@ -3,23 +3,29 @@
 0 min
 1 event
 1 item, {}
+1 week
 1 year
 1–4 h, depending on how full the disks are
 2 weeks
 2 years
 3 months
 7 days
+720p, 64 MB at most
+A cache: the program makes it anew when it needs it.
 A disk shared with Linux may be damaged while it is on
 A few GB
+A file for each page
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.
 A graphics card for each game, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.
 A new device is asked for a code. It then stands here and on the island.
 A new device sees the sensor screen
 A note before events
+A program's data: its settings and what it saved may go with it.
 A restart is needed
 A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.
 A thin strip at the end of the dock
+A whole disk. Press a folder to look into it.
 AI
 AI apps on this PC, a website, or any program
 About this PC
@@ -39,6 +45,7 @@ Adareva isn't in that folder any more
 Adareva needs Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.
 Adareva {} didn't work here. The version before it is back.
+Adareva {} is ready
 Adareva {} is running
 Adareva's controls on the island, or Windows' quick settings
 Adareva's own dock
@@ -49,6 +56,7 @@ Add a time, like 6pm or tomorrow
 Add an app
 Add your own
 Addresses
+Administrator
 Ads and suggestions
 Ads, suggestions and telemetry off
 Advertising ID
@@ -60,9 +68,12 @@ Airplane mode
 All
 All apps
 All day
+All disks
 All files
+All in one ZIP
 All off
 All set
+All the smaller files together: {}
 All up to date
 All {}
 Allow USB debugging on the phone's screen
@@ -87,9 +98,11 @@ Apps, Windows settings and your files, by name
 Archives
 Area
 As Windows ({})
+As it fits
 As it is
 As it was before
 As the panel shows them. An empty field keeps the name that was found.
+Asleep
 Assistants
 Auto
 Automatic
@@ -103,7 +116,9 @@ Behaviour
 Best performance when plugged in
 Better restart first
 Between the floating island and the screen's edge
+Bigger than it is: it fills the screen but gets no sharper.
 Black
+Black and white
 Blue screen dumps
 Blue screen dumps on
 Bluetooth
@@ -122,6 +137,7 @@ Browser caches
 Browser cookies
 Built-in screen
 Busy
+Busy for
 By USB or Wi-Fi, laid out by itself for what this PC has
 Calendar
 Call it off, stay on
@@ -141,12 +157,15 @@ Checking the link…
 Checks the file system; you can use the PC meanwhile
 Choose a file
 Choose a video
+Choose an app
 Choose files
 Choose one only if you have that problem
+Choose that job
 Choose the parts
 Choosing the values the panel shows…
 Chosen jobs
 City
+Clean up a scan
 Clean-up
 Cleaning, repairs, settings and a virus scan, chosen in a window
 Clear
@@ -160,6 +179,7 @@ Clears temporary files by itself once a month
 Click
 Click one to show or hide it in Search
 Click to add
+Click to put it in place
 Clicking an item also pastes it where you were typing
 Clipboard
 Clipboard history
@@ -212,11 +232,14 @@ Counts an app's new notifications on its icon
 Cover
 Cover and title
 Crash analysis
+Crop
+Crop upright (9:16)
 Ctrl+Print Screen
 Ctrl+Shift+S
 Ctrl+Shift+Space
 Ctrl+Space
 Cut
+Cut off black bars
 DLSS Frame Generation needs it; takes a restart
 DNS and icon caches
 Daily
@@ -225,12 +248,15 @@ Data folder
 Data usage
 Date and time
 Date on the island's clock
+Day
 Day and month
 Default apps
 Delete all
 Delete it?
 Delete settings and history too
+Delete the history
 Deletes old versions that are no longer needed; frees space
+Desktop
 Desktop PCs only
 Device Manager
 Devices on Wi-Fi
@@ -240,21 +266,28 @@ Disk
 Disk Cleanup
 Disk Management
 Disk check (CHKDSK)
+Disk space
+Disk {}
 Disks
 Disks, temperatures, memory, drivers, startup programs; a newer BIOS is only told of
 Display
 Do not disturb
+Do something else
 Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.
 Dock
 Documents
+Doesn't answer
 Done
 Done: {}
 Down and up beside the icon, every second
 Download and convert
+Download and go on
+Downloads
 Drag all
 Drag files over the island to keep them here, then drag them out anywhere
 Drag it onto the island and pick a format
 Drag over an area, or click a window  ·  Enter takes everything  ·  Esc
+Drag the picture's edges and corners.
 Drive optimisation
 Drive {}
 Driver updates
@@ -266,13 +299,17 @@ Dumps are turned on, so that the cause of a crash can be found afterwards
 Duplicate
 Dynamic Island and dock
 E-books
+E-mail
 Each app's volume is in Adareva's Quick Controls
 Each gives a code once that only this PC shows. All of them can only look.
 Earlier reports
+Edit video
+Efficiency mode
 Empty
 Empty Recycle Bin
 Empty pill
 End
+End here
 End task
 Energy saver
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
@@ -283,17 +320,20 @@ Every part of Adareva with pictures and arrows. It opens as a PDF
 Every screen
 Export
 Extend
+Extensions
 Fans
 Fast Startup
 Fast Startup is turned off
 Fast Startup off
 Fetched from LRCLIB using only the song title and artist
 Fetches damaged parts of Windows anew from the internet
+File
 File shelf
 Files
 Files left over from installed updates
 Files that can be converted
 Files to convert
+Files: {}
 Find an app
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
 Finish
@@ -310,11 +350,17 @@ Folder
 Folder with 1 item
 Folder with 10,000 items or more
 Folder with {} items
+Folders
 Follow mouse
 Fonts
+For Discord
+For WhatsApp
+For YouTube
+For e-mail
 For one device, {} more
 For print jobs that are stuck
 For sites that don't open and icons that look wrong
+For the Task Manager's History; it stays on this PC
 For the weather in the Widgets tab
 For {} on Wi-Fi
 Force end
@@ -323,6 +369,7 @@ Found 1 event in {} ✓
 Found by itself, now and whenever something changes
 Found {} events in {} ✓
 Four short steps. Everything here can be changed later in Settings.
+Free
 Frequent
 From the section you switch "Daily" on for in the Wallpapers tab
 From the top
@@ -349,10 +396,14 @@ Ghibli
 GitHub asks you to sign in; an account is free. Don't write anything private: everyone can read it.
 GitHub couldn't be asked
 Glass
+Go on measuring
+Goes in once you are away for {} minutes. Click: now
 Google Calendar, Outlook or Todoist, by their secret link
 Google's adb tool is needed for a phone on USB
+Graphics
 Graphics card
 Graphics card, at most
+Graphics helper
 Graphics settings
 Graphite
 Group Policy
@@ -375,6 +426,7 @@ HWiNFO sends {} of the {} values chosen for the panel. After an update of HWiNFO
 HWiNFO starts again; waiting for its values…
 HWiNFO's page
 Had been turned off
+Half the size
 Hang from the edge like the notch, or float above it
 Hanging
 Hanging joins the top edge like a laptop notch
@@ -385,13 +437,18 @@ Health report
 Heartbeat
 Heat warning
 Heavy rain
+Helpers
 Hidden
 Hidden (password). Click to copy it again.
 Hidden on screen and encrypted for your Windows account
 Hides
 Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.
+High
+Highest: {}
+History
 Hold it and drag it where you want it
 Hold it down and drag
+Hold the figures
 Hopping dots
 Hover
 How everything is done, step by step
@@ -423,8 +480,10 @@ If you downloaded a newer one, open that file instead.
 Images
 In Explorer and on the desktop; arrow keys go on, Space or Esc closes
 In a phone's browser at home, with a code. Windows may ask to let Adareva through.
+In all
 In the browser
 In the island's Wallpapers tab, one for each screen
+In this folder
 In use
 In {} days
 Install
@@ -442,14 +501,24 @@ Installing. Windows asks for your permission for notifications…
 Installing…
 Installing… Windows may ask for permission.
 Internet check
+Into the Recycle Bin
 Island
 Island in the music's colour
+It belongs to a game, which won't work without it.
+It belongs to a program and goes when that is uninstalled.
+It belongs to a program, which may stop working without it.
+It can be deleted once the scan is done.
 It couldn't be put in that folder: {}
 It couldn't be saved
 It couldn't be started: {}
 It didn't work out. HWiNFO is set as it was before; the guide shows how to do it by hand.
+It doesn't close by itself
+It doesn't get any smaller
+It has only just begun
+It is being put into the Recycle Bin…
 It is completed by a restart.
 It is downloaded once ({} MB); after that it is there.
+It is in OneDrive: deleted here, it is gone on your other devices too.
 It is in Search already.
 It is in {}
 It is on the Apps tab now
@@ -464,20 +533,25 @@ It was installed, but isn't found. Restart Adareva.
 Items to keep
 Its converter is inside Adareva: drag files onto the island
 Its level; a click opens the volume, the wheel over it turns it
+Its own ({})
 Its port is taken. Looking for a free one…
 Its settings and history are gone too.
 Its settings are kept for the next time.
 Jobs: {} · {}
+Join into one
 Just before that
 Keep on the shelf
 Keep password copies
 Keep screen time
 Keep the apps you use most here
+Keep what the PC was busy with
 Keep what you copy
 Kept in the Files tab
+Kept: {} - {} ({})
 Keyboard language
 Language
 Language and region
+Last changed
 Last done
 Last full maintenance: {}
 Last job: {}
@@ -512,19 +586,28 @@ Lock and permission screens
 Lock screen
 Lock the screen
 Lock when it ends
+Look closer
 Looking at what this PC measures. It takes a minute…
 Looking for apps on this PC…
 Looking outside…
+Looking through the disks: {} · Files: {}
 Looking…
 Looking… Windows may ask for your location first
 Looks for what may be behind blue screens, freezes and games that crash
 Looks once a day, and puts it in place when nobody is at the PC
+Low
 Lower shows more of what is behind the island and the dock
 Lyrics and colours while something plays
 Lyrics on closed island
+Made as sharp as fits.
+Made by
 Magnifier
 Main screen
 Maintenance
+Maintenance has a job that clears this place the right way.
+Make a video of them
+Make its text searchable
+Make smaller
 Maximised windows fill the whole screen, and the dock lies over them
 Measuring…
 Memory
@@ -544,6 +627,7 @@ Microsoft Store cache
 Middle-click closes an app
 Minimal
 Minutes before it starts
+Mirror
 Mirror Windows notifications in the island
 Mobile hotspot
 Mobile hotspot isn't available on this connection
@@ -570,6 +654,7 @@ Muted
 Muted apps
 My own choice
 NPU
+Name
 Names and order
 Narrator
 Nature
@@ -600,6 +685,7 @@ No app has an icon there now.
 No app matches
 No cookies to delete
 No dock here
+No file larger than 1 MB here
 No job is chosen
 No lyrics for this track
 No matches
@@ -610,6 +696,7 @@ No output device
 No paired devices
 No phone. Turn on USB debugging on it and plug it in
 No place by that name
+No preview for this video; it can still be made.
 No problems
 No screenshot
 No setting is saved that the maintenance changed
@@ -621,6 +708,8 @@ None. Use the bell-off button on a notification to mute its app.
 None. Use the button on a clipboard item to skip its app.
 Normal
 Not all converted
+Not all of it could be deleted
+Not all of them worked
 Not at all
 Not available
 Not connected
@@ -636,12 +725,18 @@ Not set up
 Not supported on this Windows build
 Not there now
 Notch
+Noted since {}
 Notes
 Notes & tasks
 Nothing came out of that file
 Nothing copied yet
 Nothing counted here yet
+Nothing did
+Nothing has been changed yet.
+Nothing is noted
+Nothing is noted now
 Nothing is sent before you send it yourself.
+Nothing noted
 Nothing on this day
 Nothing playing
 Nothing to do
@@ -671,14 +766,17 @@ Office took too long
 Old update components
 Older days go at the next start or the next day
 On
+On average
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
 On the left, under “Settings for my calendars”, pick a calendar.
 On, with background recording
 On: {}
 One PDF
+One long picture
 One moment
 One-click maintenance
+Only an administrator may end it
 Only its clock stays
 Only looks, changes nothing
 Only open apps
@@ -692,15 +790,19 @@ Open Outlook's shared calendar settings with the button below.
 Open Outlook: Settings (the gear), Calendar, Shared calendars. Not there? Then in the browser.
 Open Todoist's integration settings with the button below.
 Open after hovering
+Open apps
 Open config file
 Open corners
 Open data folder
+Open for
 Open height
+Open in a window
 Open island
 Open island key
 Open network
 Open ones are closed, updated and opened again; save your work first
 Open the Maintenance window
+Open the folder
 Open the panel
 Open the report
 Open the window
@@ -716,6 +818,7 @@ Opens with a click; drop files on it to delete them
 Optimisations for windowed games
 Optimisations for windowed games on
 Or copy a website's link or a program's path, then press Paste link.
+Or do this
 Other
 Other files
 Other formats
@@ -725,6 +828,7 @@ Over USB
 Over Wi-Fi
 Over its red limit ({} °C) for a minute
 PC screen only
+Pages
 Paired
 Partly cloudy
 Passwords, history and open tabs stay; a browser that is open is skipped
@@ -767,11 +871,16 @@ Power plan
 Power plans
 Power supply
 Press Enter to save
+Press a file to see what can be done with it.
+Press a folder to look into it.
 Preview files with Space
 Print Screen
 Printers
 Printers and scanners
+Priority
 Privacy and security
+Process {}
+Processes
 Processor
 Processor, at most
 Processor: {} now, {} on average
@@ -784,6 +893,7 @@ Project
 Project page
 Put back
 Put settings back
+Put the sound back
 Puts the PC to sleep
 Putting settings back
 QR code
@@ -795,6 +905,7 @@ Quick settings button
 Quietly; a program may close for a moment while it is updated
 Quit
 Rain
+Reading the video…
 Ready choices
 Ready to paste; each one is saved in your Screenshots folder too
 Rebuild the search index
@@ -811,6 +922,10 @@ Remote Desktop
 Remove
 Remove Adareva
 Remove Adareva from this PC?
+Remove its details
+Remove location info
+Remove the background
+Remove the sound
 Remove {}
 Removed: {}.
 Removing. Windows may ask for your permission…
@@ -826,6 +941,7 @@ Reset Windows Update
 Reset the network settings
 Reset the shader cache
 Resets it if the Store doesn't open; then the Store opens
+Resolution
 Rest the pointer on the island at the top of the screen to open it. It starts with Windows; that and everything else is in its Settings.
 Restart
 Restart if needed
@@ -837,19 +953,25 @@ Right
 Right-click menus and submenus open at once; they look the same
 Right-click the island, then Settings
 Rose
+Rotate and sound
+Running in the background
 Runs, but sends nothing
 Same as Windows
 Same as before
+Save
 Save your open files, or call it off below.
 Save your open files, or call it off.
 Saved as {}
 Saved just now
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
+Saved: {}
 Say Yes when Windows asks
+Scan again
 Scanned today
 Scanned yesterday
 Scanned {} days ago
+Scanned: {}
 Screen
 Screen layout
 Screen time
@@ -871,6 +993,7 @@ See what others reported
 Select all
 Sends its readings
 Sensor screen
+Sent to the Recycle Bin: {}. Emptying it frees the room.
 Set HWiNFO up
 Set up
 Setting up
@@ -880,11 +1003,14 @@ Settings error
 Settings › Sensor screen › Set HWiNFO up
 Settings, notes, tasks and reminders in one file
 Shape
+Share of all the work; memory on average, disk in all
 Show Windows taskbar
 Show Windows' taskbar
 Show desktop
 Show hidden icons
+Show in its folder
 Show it
+Show its file
 Show notch
 Show notifications
 Show the current line on the closed island while playing
@@ -906,6 +1032,7 @@ Sign-ins, settings and games stay; what is open is skipped
 Signs you out of every site; you have to sign in again
 Size
 Sleep
+Smaller files
 Snow
 So that the cause of a crash can be found afterwards
 Solid when closed
@@ -914,12 +1041,14 @@ Some changes need a restart.
 Some files are still in use: {}
 Something doesn't work? A form on the project's page takes it
 Something else
+Something in it belongs to Windows, so it isn't deleted as a whole.
 Something unexpected went wrong
 Sound
 Sound devices
 Sound on the dock
 Sound output
 Sound wave
+Source quality
 Space
 Space between an island dock and the screen edge
 Speakers
@@ -927,6 +1056,8 @@ Start
 Start HWiNFO
 Start at the top and add below, or centred along the side
 Start button
+Start exactly where I chose
+Start here
 Start on the dock
 Start settings
 Start with Windows
@@ -935,6 +1066,7 @@ Startup and where the island shows
 Startup apps
 Stay on
 Stays
+Stays on this PC
 Step by step, for sound, network, printer and other problems
 Sticky keys
 Sticky keys aren't available
@@ -947,6 +1079,7 @@ Storage Sense on
 Subtitles
 Sunset
 Switch on what you want. The rest stays out of the way.
+Switched off
 Synced lyrics
 System
 System Restore
@@ -978,6 +1111,8 @@ That file can't be read
 That file has a password
 That file has no name
 That file is empty
+That film is smaller than {} MB as it is
+That film is too long to fit into {} MB
 That folder can't be written to
 That isn't a calendar link: copy the link first, then press Paste link.
 That kind of file can't be converted
@@ -985,11 +1120,14 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
 The AI apps on this PC are all in the AI tab.
+The PC is on for {}
+The PC needs it: it can't be ended
 The PC restarts in {}
 The PC shuts down in {}
 The PC went off, or the maintenance was ended from outside.
 The PC went off, or the maintenance was ended from outside. Last job: {}. You can start it again; what was done stays done.
 The Windows logo in your accent colour, or in Windows' blue
+The app itself
 The app's folder couldn't be moved, so nothing changed. Close what is open in it and try again: {}
 The backup couldn't be restored. Nothing was changed.
 The backup couldn't be saved.
@@ -1003,6 +1141,7 @@ The dock sits in the middle of this edge
 The file couldn't be opened. Was it moved or deleted?
 The first time, the converter is downloaded once: {} MB
 The fix didn't start
+The folder itself has to stay; what is in it can be deleted.
 The form opens with this and the program's latest records.
 The graphics card is very hot: {} °C
 The island
@@ -1031,6 +1170,8 @@ The offline scan is under Scan options
 The old values are kept; one button puts them back
 The one playing
 The panel opens with no code to type.
+The picture is taken over as it is: lossless and quick.
+The picture is written anew, with no difference you can see.
 The picture service didn't answer
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.
 The previous Windows (Windows.old)
@@ -1045,6 +1186,7 @@ The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
 The video can't be read
 The video couldn't be saved
+The video is fine already, send it as it is.
 The weather service didn't answer
 The window couldn't be opened.
 Their copies stay out of the history
@@ -1052,6 +1194,8 @@ Theme
 Theme, shape and size of the island
 Themes
 Themes without an accent of their own use it, and follow when it changes
+There are games in it, which won't work without it.
+There are no black bars in it
 There are no tables in that file
 There is no room for the converter
 There is no room for the pictures
@@ -1059,6 +1203,7 @@ There is no room to work in
 There is no sound in that file
 There is no update
 There is no wallpaper of your own to go back to
+There is nothing see-through in it
 There was no full maintenance yet
 These never pop up
 They appear here once something reads them.
@@ -1077,8 +1222,11 @@ This file isn't whole ({} names)
 This is Adareva {}
 This is no Adareva backup, or it is damaged.
 This is the newest
+This moment
 This needs Microsoft Office or LibreOffice
 This replaces your settings, notes, tasks and reminders.
+This video can go to YouTube just as it is
+This video is already like that
 Thunderstorm
 Ticked ones stay on the dock, the others go under ^
 Time for a full maintenance
@@ -1087,25 +1235,34 @@ Time's up
 Timer
 To a wireless screen
 To drag out again anywhere
+To stay lossless, it starts at {}.
 Today
 Today {} to {}
 Today's
 Todo
 Tomorrow
+Too long to fit in {} MB: choose a part of it.
 Tools
 Top
 Touchpad
 Town or city
 Tray icons
+Trim empty edges
 Troubleshoot
 Troubleshooting
 Try again
 Try another word, or another tab
 Turn auto-hide off
 Turn auto-hide on
+Turn into
+Turn it on
+Turn left
 Turn on Adareva's taskbar to choose them here.
 Turn on location for desktop apps to see networks
+Turn right
 Turns update services back on that were turned off, and sets the clock
+Twice the size
+Two pages a sheet
 Type your town to see it here
 Typing
 Ultimate Performance power plan
@@ -1116,13 +1273,13 @@ Unpacking the archive
 Unpacking the converter
 Unpin from taskbar
 Unread badges
+Unsaved work in it may be lost
 Until {}
 Untitled window
 Up to 8 calendars can be followed.
 Update
 Update by itself
 Update programs (winget)
-Update ready
 Updated
 Updated. Here is what changed:
 Updates
@@ -1130,6 +1287,7 @@ Updates and security
 Updates: {}
 Use Adareva's taskbar
 User guide
+Users
 VPN
 Values the maintenance changed that go back to how they were: {}. Cleared files don't come back
 Version
@@ -1138,6 +1296,7 @@ Version {}. It is on this PC already
 Version {}. On this PC: {}
 Version {}. This PC has a newer one: {}
 Video
+Video editor
 Video wallpapers
 Video wallpapers can't be shown on this PC
 Video wallpapers can't be shown on this desktop
@@ -1164,25 +1323,34 @@ Weather
 Web results in Start
 Web results in Start's search too; Xbox and Game Pass aren't affected
 Website
+Week
 Weekday
 Welcome to Adareva
+What couldn't be looked into: {}
 What drops down from the island
 What fills the disk, Storage Sense
 What goes along
 What goes back
 What is in it is deleted for good
 What it takes
+What stood out
+What the PC is busy with is noted from now on. The first minutes show here soon.
 What the closed island shows
+What took the most
 What will be done is written under each. Windows asks for an administrator's permission once.
 What you copy, kept for later
 What's new
 Whatever you start shows up here
 When a network connects or disconnects
+When it is on, you can go back and see what the PC was busy with, and which apps it was.
 When nothing is playing
 When several apps have music, the island shows this one
 When the dock hides
 When the processor or the graphics card stays over its red limit for a minute
+When you delete it, it goes into the Recycle Bin.
+Where
 Where Adareva goes
+Where it goes
 Where the bars are full and the light changes. Grey numbers were found by itself and hold while a field is empty. No program can read the power supply's: it stands on its label.
 Where the island is. On every screen, it opens on the one you point at.
 Where things are kept, and the version
@@ -1234,6 +1402,7 @@ Windows didn't change the mobile hotspot
 Windows didn't take the certificate
 Windows didn't take the picture
 Windows didn't turn {} on
+Windows doesn't let it be changed
 Windows features
 Windows go under the dock
 Windows has no support for this file's format
@@ -1248,9 +1417,12 @@ Windows settings
 Windows starts it when the PC is idle: each screen's video, with the clock on top
 Windows tool
 Windows troubleshooters
+Windows uses it, so it isn't deleted from here.
+Windows' Task Manager
 Windows' disk
 Windows' folder wasn't found
 Windows' notification settings
+Windows' own
 Windows' own repair tools
 Windows' own tool; leaves the Downloads folder alone
 Windows' picture support is missing
@@ -1262,6 +1434,7 @@ Without it the panel shows what Windows tells. It adds the processor's temperatu
 Without it you can't go back to the earlier version of Windows
 Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
+Without sound
 Without the mouse or the keyboard
 Working on it…
 Write something down…
@@ -1269,29 +1442,58 @@ Write the report
 W{}
 Year
 Yellow light from
+Yes, into the Recycle Bin
 Yes, restart now
 Yesterday
+You can close the window; you'll be told when it's done.
 You can close this window and the maintenance goes on. The island's Maintenance tab shows how it is.
+You can take it back out of the Recycle Bin.
 You're all caught up
 Your calendars
 Your info
 Your name, the PC's name, network addresses and the names of your files are left out.
+Your video is ready
 Your {} minute timer
 Yours
+all
 at most {} min
+best quality
+black and white
+clean
+crop, trim, rotate
+cropped
+edited
+email
 ffmpeg couldn't make the video smaller
+half size
+iPhone ringtone
+joined
+long
 min
+mirrored
 needs one more download
+no background
 no room for it on the panel
+no sound
 none
 not on this PC yet
 now
+pages
 permission wasn't given
+searchable
+shortened
 since {}
+smaller
 suggestions
 telemetry
+the picture stays as good
+the way YouTube asks for it
 there is no app to update
 took {}
+trimmed
+turned
+twice the size
+two a sheet
 under 1 min
 up to {} W
 web results
@@ -1301,9 +1503,12 @@ winget couldn't install it ({}). Is there an internet connection?
 {} GB/s
 {} KB/s
 {} MB
+{} MB at most
 {} MB/s
 {} PDFs
+{} TB
 {} a day
+{} before, {} now
 {} bytes
 {} couldn't be downloaded. Check the internet connection and try again.
 {} couldn't be removed; it can be removed in Windows Settings, under Installed apps.
@@ -1341,12 +1546,14 @@ winget couldn't install it ({}). Is there an internet connection?
 {} spreadsheets
 {} values come from HWiNFO, chosen by Adareva. It starts with Windows by itself.
 {} videos
+{} years ago
 {} — {} windows
 {}% less
 {}% more
 {}, and 1–4 h for the virus scan
 {}, feels like {}
-{}: Settings › Data & about
+{}, last minute
+{}: {} free
 {}; the last one was broken off
 {}d
 {}h

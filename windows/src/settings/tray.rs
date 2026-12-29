@@ -14,7 +14,7 @@ use crate::render::device::RenderDevice;
 use crate::render::image::sign_bitmap;
 use crate::taskbar::pins::{expand_known_folder, known_folder};
 use crate::taskbar::tray::{chosen, on_dock};
-use crate::taskbar::{TrayChoice, tray_choices};
+use crate::taskbar::{TrayChoice, program_picture, tray_choices};
 use crate::ui::painter::Painter;
 
 pub struct TrayApp {
@@ -114,7 +114,10 @@ pub fn look(list: &mut Vec<TrayApp>, dev: &RenderDevice, scale: f32, dark: bool,
     let px = (widgets::PICTURE * scale).round().max(1.0) as u32;
     *list = new
         .into_iter()
-        .map(|(a, c)| TrayApp { picture: c.picture.and_then(|i| sign_bitmap(dev, i.handle(), px, dark).ok()), ..a })
+        .map(|(a, c)| {
+            let own = c.picture.and_then(|i| sign_bitmap(dev, i.handle(), px, dark).ok().flatten());
+            TrayApp { picture: own.or_else(|| program_picture(dev, &c.exe, px as i32)), ..a }
+        })
         .collect();
     true
 }

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva: Video editor
+Name[tr]=Adareva: Video düzenleyici
+Comment=KDE knows the video editor's window by this file (its name and icon)
+Comment[tr]=Video düzenleyicinin penceresini KDE bu dosyayla tanır (adı ve simgesi)
+Exec=/usr/local/bin/adareva-sensors --ada dosyalar
+Icon=video-x-generic
+Terminal=false
+NoDisplay=true

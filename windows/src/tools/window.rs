@@ -1,5 +1,6 @@
 use super::filee::Step;
 use super::filee::formats::{Family, Pack};
+use super::names;
 use super::offers::{Lot, Offer, What};
 use super::panel::{ToolAction, ToolsPanel, Work, called, file_name, fitted, made_text, rest_text};
 use crate::i18n::{percent, tr, trf};
@@ -14,6 +15,7 @@ use crate::ui::painter::{Align, Painter, TextStyle};
 const HEAD_H: f32 = 44.0;
 const TILE_H: f32 = 44.0;
 const TILE_LEAST: f32 = 96.0;
+const TASK_LEAST: f32 = 132.0;
 const TILE_MOST: f32 = 60.0;
 const KEEP_PART: f32 = 0.27;
 const KEEP_LEAST: f32 = 128.0;
@@ -77,6 +79,36 @@ fn tile(p: &mut Painter, r: RectF, label: &str, ending: Option<&str>, fetched: b
     }
 }
 
+fn task_tile(p: &mut Painter, r: RectF, o: &Offer, lit: bool) {
+    const PIC: f32 = 18.0;
+    let Some(t) = o.task else { return tile(p, r, &o.label, o.ending, !o.packs.is_empty(), lit) };
+    let theme = p.theme.clone();
+    p.round_rect(r, kit::ROW_R, if lit { fade(theme.accent, 0x4A) } else { fade(theme.text, kit::CARD_FILL) });
+    if lit {
+        p.round_rect_stroke(r, kit::ROW_R, 1.5, theme.accent);
+    }
+    p.line_icon(names::icon(t), RectF { x: r.x + 9.0, w: PIC, ..r }, PIC, theme.accent);
+    let x = r.x + 9.0 + PIC + 8.0;
+    let words = RectF { x, w: r.x + r.w - 7.0 - x, ..r };
+    let mid = r.y + r.h / 2.0;
+    let st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
+    let note = names::note(t);
+    let arrow = if note.is_some() && !o.packs.is_empty() { 9.0 } else { 0.0 };
+    let small = kit::fitting(p, &o.label, st, words.w - arrow, 10.5);
+    if let Some(note) = note {
+        p.text(&o.label, RectF { y: mid - 16.0, h: 18.0, w: words.w - arrow, ..words }, &small);
+        p.text(&note, RectF { y: mid + 2.0, h: 13.0, ..words }, &TextStyle { size: 10.5, weight: 400, color: theme.subtext, ..st });
+    } else if p.text_width(&o.label, &small) <= words.w {
+        p.text(&o.label, words, &small);
+    } else {
+        let two = TextStyle { size: 11.0, ellipsis: false, ..st };
+        p.text(&o.label, RectF { y: mid - 15.0, h: 30.0, ..words }, &two);
+    }
+    if !o.packs.is_empty() {
+        p.line_icon(LineIcon::Download, RectF { x: r.x + r.w - 16.0, y: r.y + 3.0, w: 13.0, h: 13.0 }, 11.0, theme.subtext);
+    }
+}
+
 impl ToolsPanel {
     fn draw_files(&self, p: &mut Painter, r: RectF, lot: &Lot) {
         let theme = p.theme.clone();
@@ -124,17 +156,30 @@ impl ToolsPanel {
             let room = RectF { y, h: left.y + left.h - y, ..left };
             let (across, w) = grid(room.w, TILE_LEAST);
             let rows = (((room.h + GAP) / (TILE_H + GAP)) as usize).max(1);
-            let shown: Vec<&Offer> = lot.offers.iter().filter(|o| o.wanted).take(across * rows - 1).collect();
-            let used = (shown.len() + 1).div_ceil(across).max(1) as f32;
-            let h = ((room.h + GAP) / used - GAP).clamp(TILE_H, TILE_MOST);
+            let (beside, task_w) = grid(room.w, TASK_LEAST);
+            let for_tasks = match rows {
+                0..=1 => 0,
+                2..=3 => 1,
+                _ => 2,
+            };
+            let tasks: Vec<&Offer> = lot.offers.iter().filter(|o| o.wanted && o.task.is_some()).take(beside * for_tasks).collect();
+            let task_rows = tasks.len().div_ceil(beside);
+            let shown: Vec<&Offer> = lot.offers.iter().filter(|o| o.wanted && o.task.is_none()).take(across * (rows - task_rows) - 1).collect();
+            let format_rows = (shown.len() + 1).div_ceil(across).max(1);
+            let h = ((room.h + GAP) / (format_rows + task_rows) as f32 - GAP).clamp(TILE_H, TILE_MOST);
+            let below = RectF { y: room.y + format_rows as f32 * (h + GAP), ..room };
             self.zones.extend(shown.iter().enumerate().map(|(i, o)| (cell(i, across, w, h, room), Zone::Into(o.what))));
             self.zones.push((cell(shown.len(), across, w, h, room), Zone::All));
+            self.zones.extend(tasks.iter().enumerate().map(|(i, o)| (cell(i, beside, task_w, h, below), Zone::Into(o.what))));
             let at = self.zone();
             for (i, o) in shown.iter().enumerate() {
                 tile(p, cell(i, across, w, h, room), &o.label, o.ending, !o.packs.is_empty(), at == Zone::Into(o.what));
             }
             let all = cell(shown.len(), across, w, h, room);
             tile(p, all, &trf("All {}", &[&lot.offers.len()]), None, false, at == Zone::All);
+            for (i, o) in tasks.iter().enumerate() {
+                task_tile(p, cell(i, beside, task_w, h, below), o, at == Zone::Into(o.what));
+            }
         }
         let on = self.zone() == Zone::Keep || lot.offers.is_empty();
         p.round_rect(keep, kit::CARD_R, if on { fade(theme.accent, 0x2E) } else { fade(theme.text, kit::CARD_FILL) });
@@ -213,23 +258,40 @@ impl ToolsPanel {
         p.push_clip(view);
         let mut y = view.y - self.scroll;
         let (across, w) = grid(view.w, TILE_LEAST);
-        let usual: Vec<&Offer> = lot.offers.iter().filter(|o| o.wanted).collect();
-        if !usual.is_empty() {
-            for (i, o) in usual.iter().enumerate() {
-                let c = cell(i, across, w, TILE_H, RectF { y, ..view });
-                tile(p, c, &o.label, o.ending, !o.packs.is_empty(), false);
+        let (beside, task_w) = grid(view.w, TASK_LEAST);
+        let (tasks, formats): (Vec<&Offer>, Vec<&Offer>) = lot.offers.iter().partition(|o| o.task.is_some());
+        let heading = |p: &mut Painter, y: &mut f32, words: &str| {
+            kit::caption(p, RectF { y: *y, h: CAPTION_H, ..view }, words);
+            *y += CAPTION_H + 7.0;
+        };
+        let usual = |all: &[&'_ Offer]| all.iter().filter(|o| o.wanted).count();
+        for (all, least, w, words) in [(&formats, across, w, tr("Turn into")), (&tasks, beside, task_w, tr("Or do this"))] {
+            let n = usual(all);
+            if n == 0 {
+                continue;
+            }
+            if !tasks.is_empty() {
+                heading(p, &mut y, words);
+            }
+            for (i, o) in all.iter().filter(|o| o.wanted).enumerate() {
+                let c = cell(i, least, w, TILE_H, RectF { y, ..view });
+                task_tile(p, c, o, false);
                 p.light_as(c, kit::ROW_R);
                 hits.push(HitRegion { rect: c, action: Action::Tool(ToolAction::Convert(o.what)), drag: false });
             }
-            y += usual.len().div_ceil(across) as f32 * (TILE_H + GAP) + 6.0;
+            y += n.div_ceil(least) as f32 * (TILE_H + GAP) + 6.0;
         }
-        for family in Family::ALL {
-            let these: Vec<(&Offer, String)> = lot.offers.iter().filter(|o| !o.wanted && o.family == family).map(|o| (o, o.whole())).collect();
+        let headings = std::iter::once((None, &tasks)).chain(Family::ALL.into_iter().map(|f| (Some(f), &formats)));
+        for (family, all) in headings {
+            let these: Vec<(&Offer, String)> = all.iter().filter(|o| !o.wanted && family.is_none_or(|f| o.family == f)).map(|o| (*o, o.whole())).collect();
             if these.is_empty() {
                 continue;
             }
-            kit::caption(p, RectF { y, h: CAPTION_H, ..view }, family.name());
-            y += CAPTION_H + 7.0;
+            match family {
+                Some(f) => heading(p, &mut y, f.name()),
+                None if usual(all) == 0 => heading(p, &mut y, tr("Or do this")),
+                None => {}
+            }
             let widths: Vec<f32> = these.iter().map(|(o, label)| kit::chip_w(p, !o.packs.is_empty(), label)).collect();
             let places = kit::flow(&widths, view.w, CHIP_GAP);
             for (((o, label), w), (x, row)) in these.iter().zip(&widths).zip(&places) {
@@ -287,11 +349,12 @@ fn draw_asking(p: &mut Painter, r: RectF, offer: Option<&Offer>, packs: &[&'stat
     let names: Vec<&str> = packs.iter().map(|k| k.name).collect();
     let mb: u32 = packs.iter().map(|k| k.mb).sum();
     let what = offer.map(|o| o.label.clone()).unwrap_or_default();
+    let task = offer.is_some_and(|o| o.task.is_some());
     let title = trf("{} needs {}", &[&what, &names.join(" + ")]);
     let y = middle(p, r, Some(LineIcon::Download), &title, &trf("It is downloaded once ({} MB); after that it is there.", &[&mb]), 14.0 + BUTTON_H);
     let all = [
-        (Some(LineIcon::Download), tr("Download and convert"), Action::Tool(ToolAction::Fetch)),
-        (None, tr("Something else"), Action::Tool(ToolAction::Again)),
+        (Some(LineIcon::Download), if task { tr("Download and go on") } else { tr("Download and convert") }, Action::Tool(ToolAction::Fetch)),
+        (None, if task { tr("Do something else") } else { tr("Something else") }, Action::Tool(ToolAction::Again)),
     ];
     buttons(p, RectF { y: y + 14.0, ..r }, &all, hits);
 }
@@ -299,6 +362,7 @@ fn draw_asking(p: &mut Painter, r: RectF, offer: Option<&Offer>, packs: &[&'stat
 pub(super) fn step_text(step: Step, offer: Option<&Offer>) -> String {
     match step {
         Step::Converting if offer.is_some_and(Offer::unpacks) => tr("Unpacking the archive").into(),
+        Step::Converting if offer.is_some_and(|o| o.task.is_some()) => offer.map(|o| o.label.clone()).unwrap_or_default(),
         Step::Converting => trf("Converting: {}", &[&offer.map(Offer::whole).unwrap_or_default()]),
         Step::Getting("Filee", mb) => trf("Getting the converter, only this once ({} MB)", &[&mb]),
         Step::Getting(name, mb) => trf("Getting {}, only this once ({} MB)", &[&name, &mb]),

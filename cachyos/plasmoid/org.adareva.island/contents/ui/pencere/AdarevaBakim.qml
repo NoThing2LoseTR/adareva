@@ -74,19 +74,28 @@ QQC2.ApplicationWindow {
             if (v.pencere.one !== fronts) {
                 const first = fronts < 0;
                 fronts = v.pencere.one;
-                if (v.pencere.hazir || first) {
-                    view = "isler";
-                    take(v.pencere.hazir || "tam-bakim");
+                const page = v.pencere.hazir === "disk-alani";
+                if (page) {
+                    view = "disk";
+                }
+                if ((v.pencere.hazir && !page) || first) {
+                    if (!page) {
+                        view = "isler";
+                    }
+                    take(page ? "tam-bakim" : v.pencere.hazir || "tam-bakim");
                 }
                 front(first);
             }
         });
     }
+    function warn(text) {
+        trouble.text = text;
+        trouble.visible = text !== "";
+    }
     function tell(what, body) {
         api("POST", "/api/bakim/" + what, body || {}, (v, status, said) => {
             if (!v && said && said.hata) {
-                trouble.text = said.hata;
-                trouble.visible = true;
+                warn(said.hata);
             }
             read();
         });
@@ -196,6 +205,17 @@ QQC2.ApplicationWindow {
         lastPreset = id;
         arrange();
         scroll.contentItem.contentY = 0;
+        toFirst = true;
+        Qt.callLater(place);
+    }
+    function takeJob(id) {
+        const c = {};
+        c[id] = true;
+        chosen = c;
+        if (!busy && !choosing) {
+            tell("tamam");
+        }
+        view = "isler";
         toFirst = true;
         Qt.callLater(place);
     }
@@ -528,6 +548,12 @@ QQC2.ApplicationWindow {
                     text: Dil.t("Diğer")
                 }
                 Nav {
+                    text: Dil.t("Disk alanı")
+                    glyph: "disk"
+                    highlighted: win.view === "disk"
+                    onClicked: win.view = "disk"
+                }
+                Nav {
                     text: Dil.t("Araçlar")
                     glyph: "canta"
                     highlighted: win.view === "araclar"
@@ -600,7 +626,17 @@ QQC2.ApplicationWindow {
                 type: Kirigami.MessageType.Warning
             }
 
+            DiskAlani {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.margins: Kirigami.Units.gridUnit * 1.2
+                Layout.bottomMargin: Kirigami.Units.largeSpacing
+                visible: win.view === "disk"
+                win: win
+            }
+
             Title {
+                visible: win.view !== "disk"
                 Layout.margins: Kirigami.Units.gridUnit * 1.2
                 Layout.bottomMargin: Kirigami.Units.largeSpacing
                 readonly property var k: (win.v && win.v.kosu) || ({})
@@ -652,6 +688,7 @@ QQC2.ApplicationWindow {
 
             QQC2.ScrollView {
                 id: scroll
+                visible: win.view !== "disk"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 contentWidth: availableWidth

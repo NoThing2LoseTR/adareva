@@ -1,5 +1,6 @@
 use crate::i18n::{decimal, tr, trf};
 
+pub mod disk;
 pub mod facts;
 pub mod gone;
 pub mod guard;
@@ -17,6 +18,7 @@ pub enum News {
     Run,
     Counting,
     Due,
+    Disk,
     Ended { title: String, detail: String, trouble: bool },
 }
 

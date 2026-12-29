@@ -11,9 +11,12 @@ mod brand;
 mod config;
 mod convert;
 mod dil;
+mod disk;
 mod drives;
 mod duvar;
+mod edit;
 mod filee;
+mod film;
 mod gpu;
 mod guests;
 mod heat;
@@ -24,7 +27,9 @@ mod jobs;
 mod kayit;
 mod kisayol;
 mod linux;
+mod marks;
 mod media;
+mod names;
 mod news;
 mod offers;
 mod okuma;
@@ -341,6 +346,7 @@ fn main() {
         Some("--durum") => state_for_installer(),
         Some("--ayarlar") => open_window("ayarlar", t!("Adareva Ayarları")),
         Some("--bakim") => open_window("bakim-penceresi", t!("Adareva Bakım")),
+        Some("--disk-alani") => open_window(bakim::kos::DISK, t!("Disk alanı")),
         Some("--kilavuz") => open_guide(),
         Some("--rehber") => open_window("rehber", t!("İlk adımlar")),
         Some("--yenilikler") => {
@@ -354,8 +360,7 @@ fn main() {
         Some("--ada") => ask_island(args.get(2)),
         Some("--kayitlar") => print_records(),
         Some("--ayar-penceresi") => {
-            let guide = args.get(4).is_some_and(|a| a == "rehber");
-            let why = pencere::run(args.get(2).map_or("", String::as_str), args.get(3).map_or("8642", String::as_str), guide);
+            let why = pencere::run(args.get(2).map_or("", String::as_str), args.get(3).map_or("8642", String::as_str), args.get(4).map(String::as_str));
             eprintln!("{}", t!("Pencere açılamadı: {}", why));
             std::process::exit(1);
         }

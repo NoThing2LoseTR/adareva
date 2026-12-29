@@ -57,7 +57,52 @@ pub fn target(s: &EndState) -> Option<&str> {
     }
 }
 
-fn open_same(id: ProcId, access: windows::Win32::System::Threading::PROCESS_ACCESS_RIGHTS) -> Option<HANDLE> {
+#[derive(Debug)]
+pub struct Ending {
+    pub state: EndState,
+    procs: Vec<ProcId>,
+}
+
+impl Default for Ending {
+    fn default() -> Self {
+        Ending { state: EndState::Idle, procs: Vec::new() }
+    }
+}
+
+impl Ending {
+    pub fn ask(&mut self, key: &str, procs: Vec<ProcId>) {
+        self.procs = procs;
+        self.go(EndEvent::Request(key.into()), 0);
+    }
+
+    pub fn confirm(&mut self, now: u64) {
+        self.go(EndEvent::Confirm, now);
+        if polite_close(&self.procs) == 0 {
+            self.go(EndEvent::Tick, now + FORCE_AFTER_MS);
+        }
+    }
+
+    pub fn force(&mut self, now: u64) {
+        force_end(&self.procs);
+        self.go(EndEvent::Force, now);
+    }
+
+    pub fn cancel(&mut self) {
+        self.go(EndEvent::Cancel, 0);
+    }
+
+    pub fn tick(&mut self, now: u64) -> bool {
+        let gone = matches!(self.state, EndState::Closing { .. } | EndState::OfferForce { .. }) && !any_alive(&self.procs);
+        self.go(if gone { EndEvent::AllExited } else { EndEvent::Tick }, now);
+        gone
+    }
+
+    fn go(&mut self, ev: EndEvent, now: u64) {
+        self.state = end_step(&self.state, ev, now);
+    }
+}
+
+pub(super) fn open_same(id: ProcId, access: windows::Win32::System::Threading::PROCESS_ACCESS_RIGHTS) -> Option<HANDLE> {
     let h = unsafe { OpenProcess(access | PROCESS_QUERY_LIMITED_INFORMATION, false, id.pid) }.ok()?;
     let (mut created, mut a, mut b, mut c) = Default::default();
     let same = unsafe { GetProcessTimes(h, &mut created, &mut a, &mut b, &mut c) }.is_ok()

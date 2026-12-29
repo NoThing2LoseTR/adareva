@@ -4,7 +4,7 @@ mod net;
 mod ontop;
 pub mod badges;
 pub mod bar;
-mod bin;
+pub(crate) mod bin;
 mod buttons;
 pub mod clock;
 mod drag;
@@ -88,6 +88,7 @@ const LANG_WATCH_MS: u32 = 300;
 const NET_MS: u32 = 1000;
 const TIMER_NET_LIVE: usize = 16;
 const TIMER_TRAY_MENU: usize = 17;
+const TIMER_TRAY_BLANK: usize = 20;
 const TIMER_RAISE: usize = 18;
 const TIMER_BIN: usize = 19;
 const RAISE_MS: u32 = 700;
@@ -392,7 +393,7 @@ pub fn enabled() -> bool {
 }
 
 pub use ontop::is_topmost;
-pub use traybar::{TrayChoice, same_program};
+pub use traybar::{TrayChoice, program_picture, same_program};
 
 pub fn tray_apps() -> traybar::TrayApps {
     let all = HOST.with(|h| h.try_borrow().ok().and_then(|h| h.as_ref()?.tray.as_ref().map(tray::host::TrayHost::snapshot)));
@@ -1251,6 +1252,7 @@ impl Host {
                 self.keep_ordinary();
                 self.bars.iter_mut().for_each(Bar::raise);
             }
+            WM_TIMER if wp.0 == TIMER_TRAY_BLANK => self.on_blank_timer(hwnd),
             WM_TIMER if wp.0 == TIMER_EXPLORER => self.on_explorer_timer(hwnd),
             WM_TIMER if wp.0 == TIMER_DEAD => self.on_dead_timer(hwnd),
             WM_TIMER if wp.0 == TIMER_LANG_WATCH => {
@@ -1530,7 +1532,7 @@ mod tests {
 
     #[test]
     fn the_dock_timers_never_share_an_id() {
-        let ids = [TIMER_CLOCK, TIMER_FADE, TIMER_EXPLORER, TIMER_LENS, TIMER_LOOK, TIMER_SPACE, TIMER_DEAD, TIMER_LANG, TIMER_NET, TIMER_LANG_WATCH, TIMER_NET_LIVE, TIMER_TRAY_MENU, TIMER_RAISE, TIMER_BIN, peekbar::TIMER_PEEK, peekbar::TIMER_AIM, tuck::TIMER_EDGE, tuck::TIMER_AWAY];
+        let ids = [TIMER_CLOCK, TIMER_FADE, TIMER_EXPLORER, TIMER_LENS, TIMER_LOOK, TIMER_SPACE, TIMER_DEAD, TIMER_LANG, TIMER_NET, TIMER_LANG_WATCH, TIMER_NET_LIVE, TIMER_TRAY_MENU, TIMER_TRAY_BLANK, TIMER_RAISE, TIMER_BIN, peekbar::TIMER_PEEK, peekbar::TIMER_AIM, tuck::TIMER_EDGE, tuck::TIMER_AWAY];
         let mut seen = std::collections::HashSet::new();
         assert!(ids.iter().all(|i| seen.insert(*i)), "{ids:?}");
         assert!(LANG_WATCH_MS <= 300);

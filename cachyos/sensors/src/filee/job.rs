@@ -6,13 +6,17 @@ use std::time::Duration;
 
 use super::formats::{Get, Pack};
 use super::run::{self, How};
+use super::tasks::Task;
 use super::{engine, formats};
 use crate::dil;
 use crate::tn;
 use crate::t;
 use crate::convert::writable_dir;
+use crate::edit::NO_SMALLER;
 use crate::jobs::Progress;
 use crate::media;
+use crate::names;
+use crate::offers::size_text;
 
 const AFTER_START: Duration = Duration::from_secs(20);
 const FAILED: &str = tn!("Bu dosya dönüştürülemedi");
@@ -67,11 +71,15 @@ fn parted(name: &str, ending: Option<&str>) -> (String, String) {
 
 static NAMING: Mutex<()> = Mutex::new(());
 
-fn settle(made: &Path, dir: &Path, ending: Option<&str>) -> io::Result<PathBuf> {
-    let _one = NAMING.lock().unwrap_or_else(|e| e.into_inner());
+fn settle(made: &Path, dir: &Path, ending: Option<&str>, called: Option<&str>) -> io::Result<PathBuf> {
     let name = made.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let (stem, own) = if made.is_dir() { (name, String::new()) } else { parted(&name, ending) };
-    let to = free(dir, &stem, &own);
+    named_free(made, dir, called.unwrap_or(&stem), &own)
+}
+
+pub fn named_free(made: &Path, dir: &Path, stem: &str, ending: &str) -> io::Result<PathBuf> {
+    let _one = NAMING.lock().unwrap_or_else(|e| e.into_inner());
+    let to = free(dir, stem, ending);
     std::fs::rename(made, &to)?;
     Ok(to)
 }
@@ -100,11 +108,13 @@ fn with_pictures(mut made: Vec<PathBuf>) -> Vec<PathBuf> {
     made
 }
 
-fn place(source: &Path, made: &[PathBuf], dir: &Path, ending: Option<&str>) -> io::Result<PathBuf> {
+fn place(source: &Path, made: &[PathBuf], dir: &Path, ending: Option<&str>, task: Option<&Task>) -> io::Result<PathBuf> {
+    let own = source.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+    let called = task.map(|t| names::stem(t, &own));
     if let [one] = made {
-        return settle(one, dir, ending);
+        return settle(one, dir, ending, called.as_deref());
     }
-    let name = source.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+    let name = called.unwrap_or(own);
     let folder = {
         let _one = NAMING.lock().unwrap_or_else(|e| e.into_inner());
         let folder = free(dir, &name, "");
@@ -112,7 +122,7 @@ fn place(source: &Path, made: &[PathBuf], dir: &Path, ending: Option<&str>) -> i
         folder
     };
     for m in made {
-        settle(m, &folder, ending)?;
+        settle(m, &folder, ending, None)?;
     }
     Ok(folder)
 }
@@ -138,32 +148,59 @@ fn named(files: &[PathBuf]) -> String {
     }
 }
 
-pub fn make(program: &Path, files: &[PathBuf], how: How, progress: &Progress) -> Result<Vec<String>, String> {
-    let lots = match how {
-        How::Recipe(_) => vec![(by_folder(files).swap_remove(0).0, files.to_vec())],
-        How::To(_) => by_folder(files),
-    };
-    let ending = match how {
-        How::To(f) => Some(f.ending()),
-        How::Recipe(_) => Some("pdf"),
-    };
-    let scratch = Folder::scratch().map_err(|e| format!("{}: {e}", dil::word(NO_ROOM)))?;
-    let mut made: Vec<String> = Vec::new();
-    let mut failed: Vec<PathBuf> = Vec::new();
-    let mut why = String::new();
-    let mut fail = |files: &[PathBuf], because: String| {
-        if failed.is_empty() {
-            why = because;
+#[derive(Debug, Default)]
+pub struct Outcome {
+    pub made: Vec<String>,
+    pub failed: Vec<PathBuf>,
+    pub why: String,
+    pub sizes: (u64, u64),
+}
+
+impl Outcome {
+    pub fn fail(&mut self, files: &[PathBuf], why: String) {
+        if self.failed.is_empty() {
+            self.why = why;
         }
-        failed.extend_from_slice(files);
+        self.failed.extend_from_slice(files);
+    }
+
+    pub fn told(self, progress: &Progress) -> Result<Vec<String>, String> {
+        match (self.made.is_empty(), self.failed.as_slice()) {
+            (true, []) => Err(dil::word(FAILED).into()),
+            (true, [_]) => Err(self.why),
+            (true, many) => Err(format!("{}: {}", self.why, named(many))),
+            (false, failed) => {
+                if !failed.is_empty() {
+                    progress.note(&t!("Dönüştürülmedi: {}", named(failed)));
+                } else if self.sizes.0 > 0 {
+                    progress.sizes(&t!("Önce {}, şimdi {}", size_text(self.sizes.0), size_text(self.sizes.1)));
+                }
+                Ok(self.made)
+            }
+        }
+    }
+}
+
+pub fn make(program: &Path, files: &[PathBuf], how: How, progress: &Progress) -> Result<Vec<String>, String> {
+    made_of(program, files, how, progress)?.told(progress)
+}
+
+pub fn made_of(program: &Path, files: &[PathBuf], how: How, progress: &Progress) -> Result<Outcome, String> {
+    let (ending, task, all) = match how {
+        How::To(f) => (Some(f.ending()), None, false),
+        How::Recipe(_) => (Some("pdf"), None, true),
+        How::Task(t) => (t.ending, Some(t), t.joins()),
     };
+    let lots = if all { vec![(by_folder(files).swap_remove(0).0, files.to_vec())] } else { by_folder(files) };
+    let scratch = Folder::scratch().map_err(|e| format!("{}: {e}", dil::word(NO_ROOM)))?;
+    let mut out = Outcome::default();
     let mut before = 0;
     for (dir, lot) in &lots {
         let dir = &writable_dir(dir);
         let work = match Folder::beside(dir) {
             Ok(w) => w,
             Err(e) => {
-                fail(lot, format!("{}: {e}", dil::word(NO_ROOM)));
+                out.fail(lot, format!("{}: {e}", dil::word(NO_ROOM)));
                 continue;
             }
         };
@@ -173,7 +210,7 @@ pub fn make(program: &Path, files: &[PathBuf], how: How, progress: &Progress) ->
             Ok(d) => d,
             Err(e) if progress.stopped() => return Err(e),
             Err(e) => {
-                fail(lot, e);
+                out.fail(lot, e);
                 continue;
             }
         };
@@ -181,27 +218,27 @@ pub fn make(program: &Path, files: &[PathBuf], how: How, progress: &Progress) ->
             let new = with_pictures(f.made.into_iter().filter(|m| m.exists()).collect());
             if new.is_empty() {
                 if let Some(because) = f.why {
-                    fail(&[f.source], because.to_string());
+                    out.fail(&[f.source], because.to_string());
                 }
                 f.needs.iter().for_each(|id| progress.miss(id));
                 continue;
             }
-            match place(&f.source, &new, dir, ending) {
-                Ok(p) => made.push(p.to_string_lossy().into_owned()),
-                Err(e) => fail(&[f.source], format!("{}: {e}", dil::word(NO_ROOM))),
+            if task.is_some_and(|t| t.smaller) {
+                let size = |p: &Path| p.metadata().map(|m| m.len()).unwrap_or(0);
+                let (was, is) = (size(&f.source), new.iter().map(|m| size(m)).sum::<u64>());
+                if is >= was {
+                    out.fail(&[f.source], dil::word(NO_SMALLER).into());
+                    continue;
+                }
+                out.sizes = (out.sizes.0 + was, out.sizes.1 + is);
+            }
+            match place(&f.source, &new, dir, ending, task) {
+                Ok(p) => out.made.push(p.to_string_lossy().into_owned()),
+                Err(e) => out.fail(&[f.source], format!("{}: {e}", dil::word(NO_ROOM))),
             }
         }
     }
-    match (made.is_empty(), failed.is_empty()) {
-        (true, true) => Err(FAILED.into()),
-        (true, false) if failed.len() == 1 => Err(why),
-        (true, false) => Err(format!("{why}: {}", named(&failed))),
-        (false, true) => Ok(made),
-        (false, false) => {
-            progress.note(&t!("Dönüştürülmedi: {}", named(&failed)));
-            Ok(made)
-        }
-    }
+    Ok(out)
 }
 
 pub fn prepare(packs: &[&'static Pack], progress: &Progress) -> Result<(), String> {
@@ -386,7 +423,7 @@ echo ']}}'
         let work = Folder::beside(&d).unwrap();
         std::fs::create_dir_all(work.0.join("yedek.v2/içi")).unwrap();
         std::fs::create_dir(d.join("yedek.v2")).unwrap();
-        assert_eq!(place(&d.join("yedek.v2.zip"), &[work.0.join("yedek.v2")], &d, Some("")).unwrap(), d.join("yedek.v2 (2)"));
+        assert_eq!(place(&d.join("yedek.v2.zip"), &[work.0.join("yedek.v2")], &d, Some(""), None).unwrap(), d.join("yedek.v2 (2)"));
         assert!(d.join("yedek.v2 (2)/içi").is_dir());
         drop(work);
         assert_eq!(left(&d), ["yedek.v2", "yedek.v2 (2)"]);

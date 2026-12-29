@@ -40,6 +40,10 @@ impl<I: Clone> TrayStore<I> {
                 self.icons[i] = TrayIcon { version: 0, ..updated(self.icons[i].clone(), m, icon) };
                 (true, true)
             }
+            (NIM_ADD, Some(i)) if self.icons[i].icon.is_none() && icon.is_some() => {
+                self.icons[i] = updated(self.icons[i].clone(), m, icon);
+                (false, true)
+            }
             (NIM_MODIFY, Some(i)) => {
                 self.icons[i] = updated(self.icons[i].clone(), m, icon);
                 (true, true)
@@ -73,6 +77,19 @@ impl<I: Clone> TrayStore<I> {
 
     pub fn take_missed(&mut self, m: &TrayMsg, icon: Option<I>, exe: &str) -> bool {
         m.op == NIM_MODIFY && m.guid.is_none() && self.adopt(updated(blank(m, exe), m, icon))
+    }
+
+    pub fn bare(&self) -> Vec<(TrayId, u32, String)> {
+        self.icons.iter().filter(|t| t.icon.is_none() && !t.hidden).map(|t| (t.id, t.uid, t.exe.clone())).collect()
+    }
+
+    pub fn complete(&mut self, id: TrayId, picture: I, tip: &str) -> bool {
+        let Some(t) = self.icons.iter_mut().find(|t| t.id == id && t.icon.is_none()) else { return false };
+        t.icon = Some(picture);
+        if t.tip.is_empty() {
+            t.tip = tip.to_string();
+        }
+        true
     }
 
     pub fn silent(&self) -> Vec<TrayId> {
@@ -150,6 +167,32 @@ mod tests {
         assert_eq!(s.apply(&tip_only, Some(8), "y.exe"), (true, true));
         let t = &s.icons()[0];
         assert_eq!((t.tip.as_str(), t.callback, t.icon, t.exe.as_str()), ("second", 0x401, Some(3), "x.exe"));
+    }
+
+    #[test]
+    fn an_icon_that_came_without_its_picture_gets_one() {
+        let mut s: TrayStore<u8> = TrayStore::default();
+        let add = parse_tray(&nid(0, 956, 1 | 2 | 4, 1, 7, 0x401, 0, "", 0, 0, 0, None)).unwrap();
+        s.apply(&add, None, "game.exe");
+        assert_eq!(s.bare(), vec![(TrayId::Window(1, 7), 7, "game.exe".to_string())]);
+        assert!(s.complete(TrayId::Window(1, 7), 5, "Games"));
+        let t = &s.icons()[0];
+        assert_eq!((t.icon, t.tip.as_str(), t.callback), (Some(5), "Games", 0x401));
+        assert!(s.bare().is_empty() && !s.complete(TrayId::Window(1, 7), 6, "x"), "what it has stays");
+        let mut s: TrayStore<u8> = TrayStore::default();
+        s.apply(&parse_tray(&nid(0, 956, 8, 1, 1, 0, 0, "", 1, 1, 0, None)).unwrap(), None, "x.exe");
+        assert!(s.bare().is_empty());
+    }
+
+    #[test]
+    fn an_app_that_adds_its_icon_again_gives_a_missing_picture() {
+        let mut s: TrayStore<u8> = TrayStore::default();
+        let add = parse_tray(&nid(0, 956, 1 | 2 | 4, 1, 1, 0x401, 9, "a", 0, 0, 0, None)).unwrap();
+        s.apply(&add, None, "x.exe");
+        assert_eq!(s.apply(&add, Some(9), "x.exe"), (false, true), "refused as Windows does, but not in vain");
+        assert_eq!(s.icons()[0].icon, Some(9));
+        assert_eq!(s.apply(&add, Some(4), "x.exe"), (false, false));
+        assert_eq!((s.icons().len(), s.icons()[0].icon), (1, Some(9)));
     }
 
     #[test]

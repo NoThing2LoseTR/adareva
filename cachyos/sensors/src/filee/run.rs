@@ -8,16 +8,18 @@ use std::time::Duration;
 use serde_json::{Value, json};
 
 use super::formats::{Format, Pack};
+use super::tasks::Task;
 use super::{engine, formats};
+use crate::dil;
 use crate::tn;
 use crate::t;
 use crate::jobs::{self, Progress};
 
 const FAILED: &str = tn!("Bu dosya dönüştürülemedi");
 
-fn cannot(what: &str, e: impl std::fmt::Display) -> String {
+fn cannot(what: &'static str, e: impl std::fmt::Display) -> String {
     crate::log(&format!("filee: {what}: {e}"));
-    what.to_string()
+    dil::word(what).to_string()
 }
 
 fn cli(program: &Path, args: Vec<OsString>, scratch: Option<&Path>) -> Command {
@@ -193,6 +195,7 @@ pub struct Became {
 pub enum How {
     To(&'static Format),
     Recipe(&'static str),
+    Task(&'static Task),
 }
 
 fn arguments(files: &[PathBuf], how: How, out: &Path) -> Vec<OsString> {
@@ -201,6 +204,7 @@ fn arguments(files: &[PathBuf], how: How, out: &Path) -> Vec<OsString> {
     match how {
         How::To(f) => a.extend(words(&["--to", f.id])),
         How::Recipe(id) => a.extend(words(&["--preset", id])),
+        How::Task(t) => a.extend(words(&["--preset", t.recipe()])),
     }
     a.extend([OsString::from("--output"), out.into(), "--json".into()]);
     a
@@ -236,11 +240,13 @@ fn trouble(key: &str) -> &'static str {
     }
     match key {
         "error.empty_file" => t!("Bu dosya boş"),
+        "error.no_black_bars" => t!("Bu videoda siyah şerit yok"),
+        "error.no_transparency" => t!("Bu resimde boş kenar yok"),
         "error.no_audio" => t!("Bu dosyada ses yok"),
         "error.no_route" | "error.unsupported_source" => t!("Bu dosya o biçime çevrilemiyor"),
         "error.pdf_no_tables" | "error.document_no_tables" => t!("Bu dosyada tablo yok"),
         k if k.contains("not_enough_space") => t!("Diskte yer yok"),
-        _ => FAILED,
+        _ => dil::word(FAILED),
     }
 }
 

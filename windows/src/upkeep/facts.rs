@@ -371,7 +371,7 @@ fn laptop() -> bool {
     unsafe { GetSystemPowerStatus(&mut s) }.is_ok() && s.BatteryFlag & 128 == 0 && s.BatteryFlag != 255
 }
 
-fn space(dir: &Path) -> Option<(u64, u64)> {
+pub(super) fn space(dir: &Path) -> Option<(u64, u64)> {
     let (mut free, mut all) = (0u64, 0u64);
     unsafe { GetDiskFreeSpaceExW(&HSTRING::from(dir), None, Some(&mut all), Some(&mut free)) }.ok()?;
     Some((free, all))

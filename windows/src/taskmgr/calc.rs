@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use super::apps::{Kind, Part};
 use crate::config::SortBy;
 use crate::i18n::fold;
 
@@ -15,9 +16,10 @@ pub struct ProcRaw {
     pub image: String,
     pub cpu_100ns: u64,
     pub private_ws: u64,
+    pub disk: Option<u64>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct AppRow {
     pub key: String,
     pub display: String,
@@ -27,6 +29,11 @@ pub struct AppRow {
     pub mem: u64,
     pub protected: bool,
     pub admin: bool,
+    pub gpu: Option<f32>,
+    pub disk: Option<u64>,
+    pub kind: Kind,
+    pub hung: bool,
+    pub parts: Vec<Part>,
 }
 
 pub fn cpu_percent(prev: u64, cur: u64, elapsed_100ns: u64, cpus: u32) -> f32 {
@@ -48,12 +55,7 @@ pub fn group(prev: &HashMap<ProcId, u64>, cur: &[ProcRaw], elapsed_100ns: u64, c
         let row = by_key.entry(key.clone()).or_insert_with(|| AppRow {
             display: display_fallback(&p.image),
             key,
-            exe_path: None,
-            procs: Vec::new(),
-            cpu: 0.0,
-            mem: 0,
-            protected: false,
-            admin: false,
+            ..AppRow::default()
         });
         row.procs.push(p.id);
         row.cpu = (row.cpu + cpu).min(100.0);
@@ -103,6 +105,7 @@ pub fn top_n(mut rows: Vec<AppRow>, sort: SortBy, n: usize) -> Vec<AppRow> {
         let primary = match sort {
             SortBy::Cpu => b.cpu.total_cmp(&a.cpu),
             SortBy::Memory => std::cmp::Ordering::Equal,
+            SortBy::Gpu => b.gpu.unwrap_or(0.0).total_cmp(&a.gpu.unwrap_or(0.0)),
         };
         primary.then(b.mem.cmp(&a.mem)).then_with(|| a.key.cmp(&b.key))
     });
@@ -164,7 +167,7 @@ pub fn luid_busy(instances: &[(String, f64)], luid_low: u32) -> bool {
     })
 }
 
-fn adapter(name: &str) -> Option<(u32, u32)> {
+pub(super) fn adapter(name: &str) -> Option<(u32, u32)> {
     let hex = |s: &str| {
         let digits = s.strip_prefix("0x").or_else(|| s.strip_prefix("0X"))?;
         u32::from_str_radix(digits, 16).ok()
@@ -178,7 +181,7 @@ mod tests {
     use super::*;
 
     fn raw(pid: u32, ct: u64, image: &str, cpu: u64, mem: u64) -> ProcRaw {
-        ProcRaw { id: ProcId { pid, create_time: ct }, image: image.into(), cpu_100ns: cpu, private_ws: mem }
+        ProcRaw { id: ProcId { pid, create_time: ct }, image: image.into(), cpu_100ns: cpu, private_ws: mem, disk: None }
     }
 
     #[test]
@@ -239,12 +242,9 @@ mod tests {
         AppRow {
             key: key.into(),
             display: key.into(),
-            exe_path: None,
-            procs: vec![],
             cpu,
             mem,
-            protected: false,
-            admin: false,
+            ..AppRow::default()
         }
     }
 

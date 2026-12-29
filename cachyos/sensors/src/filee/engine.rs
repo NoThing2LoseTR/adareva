@@ -10,8 +10,8 @@ use crate::jobs::{self, Progress};
 use crate::media;
 
 pub const VERSION: &str = super::table::FROM;
-const SHA256: &str = "1f0c014056cef1d7b5adef68702d5f0446db94dbc8d421fbd280df9fb1fe0e6f";
-const SIZE: u64 = 143_400_131;
+const SHA256: &str = "9dd25a7445410beafb3291fba0f78d6dbe6a2928bb8ad8e5896aef557c83861c";
+const SIZE: u64 = 143_473_904;
 pub const MB: u32 = 143;
 
 const PROGRAM: &str = "filee-cli";

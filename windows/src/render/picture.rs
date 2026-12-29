@@ -4,7 +4,7 @@ use windows::Win32::Foundation::GENERIC_READ;
 use windows::Win32::Graphics::Imaging::{
     CLSID_WICImagingFactory, GUID_ContainerFormatBmp, GUID_ContainerFormatJpeg, GUID_ContainerFormatPng, GUID_ContainerFormatTiff,
     GUID_WICPixelFormat24bppBGR, GUID_WICPixelFormat32bppBGRA, GUID_WICPixelFormat32bppPBGRA, WICBitmapEncoderNoCache, IWICBitmapFrameDecode, IWICBitmapSource, IWICImagingFactory, WICBitmapCacheOnLoad,
-    WICBitmapDitherTypeNone, WICBitmapInterpolationModeFant, WICBitmapPaletteTypeMedianCut, WICBitmapTransformFlipHorizontal, WICBitmapTransformFlipVertical,
+    WICBitmapDitherTypeNone, WICBitmapInterpolationModeCubic, WICBitmapInterpolationModeFant, WICBitmapPaletteTypeMedianCut, WICBitmapTransformFlipHorizontal, WICBitmapTransformFlipVertical,
     WICBitmapTransformOptions, WICBitmapTransformRotate0, WICBitmapTransformRotate90, WICBitmapTransformRotate180, WICBitmapTransformRotate270,
     WICDecodeMetadataCacheOnDemand,
 };
@@ -106,11 +106,27 @@ impl Format {
 
 const JPEG_QUALITY: f32 = 0.92;
 
+pub fn resized(wic: &IWICImagingFactory, from: (u32, u32), px: &[u8], to: (u32, u32)) -> Result<Vec<u8>> {
+    unsafe {
+        let all = wic.CreateBitmapFromMemory(from.0, from.1, &GUID_WICPixelFormat32bppPBGRA, from.0 * 4, px)?;
+        let scaler = wic.CreateBitmapScaler()?;
+        let how = if to.0 > from.0 { WICBitmapInterpolationModeCubic } else { WICBitmapInterpolationModeFant };
+        scaler.Initialize(&all, to.0, to.1, how)?;
+        let mut out = vec![0u8; to.0 as usize * to.1 as usize * 4];
+        scaler.CopyPixels(std::ptr::null(), to.0 * 4, &mut out)?;
+        Ok(out)
+    }
+}
+
 fn on_white(px: &[u8]) -> Vec<u8> {
     px.chunks_exact(4).flat_map(|p| [0, 1, 2].map(|i| p[i].saturating_add(255 - p[3]))).collect()
 }
 
 pub fn encode(wic: &IWICImagingFactory, w: u32, h: u32, px: &[u8], to: Format) -> Result<Vec<u8>> {
+    encode_at(wic, w, h, px, to, JPEG_QUALITY)
+}
+
+pub fn encode_at(wic: &IWICImagingFactory, w: u32, h: u32, px: &[u8], to: Format, quality: f32) -> Result<Vec<u8>> {
     unsafe {
         let solid = !to.see_through() || px.chunks_exact(4).all(|p| p[3] == 0xFF);
         let source: IWICBitmapSource = if solid {
@@ -129,8 +145,8 @@ pub fn encode(wic: &IWICImagingFactory, w: u32, h: u32, px: &[u8], to: Format) -
         let page = page.ok_or_else(windows::core::Error::empty)?;
         if let (Format::Jpeg, Some(o)) = (to, &options) {
             let mut name: Vec<u16> = w!("ImageQuality").as_wide().iter().copied().chain([0]).collect();
-            let quality = PROPBAG2 { pstrName: PWSTR(name.as_mut_ptr()), ..Default::default() };
-            o.Write(1, &quality, &VARIANT::from(JPEG_QUALITY))?;
+            let about = PROPBAG2 { pstrName: PWSTR(name.as_mut_ptr()), ..Default::default() };
+            o.Write(1, &about, &VARIANT::from(quality))?;
         }
         page.Initialize(options.as_ref())?;
         page.SetSize(w, h)?;
