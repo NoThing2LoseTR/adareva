@@ -76,7 +76,7 @@ QQC2.ApplicationWindow {
     function take(values) {
         for (const k in values) {
             const now = JSON.stringify(values[k]);
-            if (config[k] === undefined || now === known[k]) {
+            if (config[k] === undefined || now === known[k] || k in pending) {
                 continue;
             }
             known[k] = now;

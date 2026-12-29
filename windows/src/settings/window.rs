@@ -86,6 +86,7 @@ const MK_LBUTTON: usize = 0x0001;
 
 thread_local! {
     static OPEN: Cell<isize> = const { Cell::new(0) };
+    static GUIDE: Cell<bool> = const { Cell::new(false) };
     static BUSY: Cell<bool> = const { Cell::new(false) };
     static LATER: RefCell<VecDeque<(u32, WPARAM, LPARAM)>> = const { RefCell::new(VecDeque::new()) };
     static DOOMED: Cell<*mut Win> = const { Cell::new(std::ptr::null_mut()) };
@@ -230,6 +231,11 @@ pub fn is_open() -> bool {
     OPEN.get() != 0
 }
 
+pub fn at_work() -> bool {
+    let fetches = [Helper::Hwinfo, Helper::Adb, Helper::Ffmpeg].into_iter().any(|h| helpers::state(h) == Getting::Now);
+    GUIDE.get() || fetches || matches!(arrange::state(), arrange::State::Now(_)) || backup::state() == backup::State::Choosing
+}
+
 pub fn refresh() {
     tell(WM_REDRAW_NOW);
 }
@@ -341,6 +347,7 @@ extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM)
             }
         }
         OPEN.with(|o| o.set(0));
+        GUIDE.set(false);
         return unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) };
     }
     if msg == WM_GETMINMAXINFO {
@@ -1146,6 +1153,7 @@ impl Win {
 
     fn retitle(&self) {
         unsafe {
+            GUIDE.set(self.view.guide);
             let _ = SetWindowTextW(self.hwnd, &HSTRING::from(tr(if self.view.guide { k!("Welcome to Adareva") } else { k!("Adareva Settings") })));
         }
     }
@@ -2045,6 +2053,16 @@ fn under(hits: &[(RectF, Hit)], at: Option<(f32, f32)>) -> Option<RectF> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_what_would_be_broken_off_holds_an_update_back() {
+        OPEN.set(1);
+        assert!(is_open() && !at_work(), "merely left open");
+        GUIDE.set(true);
+        assert!(at_work());
+        GUIDE.set(false);
+        OPEN.set(0);
+    }
 
     const W: f32 = START_W;
     const H: f32 = START_H - 32.0;

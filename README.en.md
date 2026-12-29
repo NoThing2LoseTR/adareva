@@ -3,9 +3,9 @@
 <p align="center"><a href="https://github.com/NoThing2LoseTR/adareva"><img src="resimler/dil-tr.svg" alt="Türkçe oku" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.1.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.1.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
@@ -71,13 +71,13 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.1.zip), open it and run `Adareva-Setup`.
+1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.2.zip), open it and run `Adareva-Setup`.
 2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
 3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
 
 **CachyOS** (Arch with KDE Plasma 6 should do too)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.1.tar.gz) and unpack it.
+1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.2.tar.gz) and unpack it.
 2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
 
 The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.

@@ -14,12 +14,15 @@ struct State {
     front: u64,
     known: u64,
     waiting: usize,
+    fresh: Vec<(String, Value, Instant)>,
 }
 
-static STATE: Mutex<State> = Mutex::new(State { no: 0, settings: Value::Null, version: String::new(), front: 0, known: 0, waiting: 0 });
+static STATE: Mutex<State> = Mutex::new(State { no: 0, settings: Value::Null, version: String::new(), front: 0, known: 0, waiting: 0, fresh: Vec::new() });
 static NEWS: Condvar = Condvar::new();
 
 const ANSWERS: Duration = Duration::from_millis(1200);
+
+const HEARD: Duration = Duration::from_secs(2);
 
 fn lock() -> std::sync::MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
@@ -47,8 +50,12 @@ pub fn open(settings: Map<String, Value>, version: &str) -> bool {
     true
 }
 
-pub fn update(settings: Map<String, Value>) {
+pub fn update(mut settings: Map<String, Value>) {
     let mut s = lock();
+    s.fresh.retain(|(key, value, at)| at.elapsed() < HEARD && settings.get(key) != Some(value));
+    for (key, value, _) in &s.fresh {
+        settings.insert(key.clone(), value.clone());
+    }
     let settings = Value::Object(settings);
     if s.waiting > 0 && s.settings != settings {
         s.settings = settings;
@@ -59,7 +66,10 @@ pub fn update(settings: Map<String, Value>) {
 
 pub fn write(changes: Map<String, Value>) {
     for (key, value) in &changes {
-        lock().settings[key] = value.clone();
+        let mut s = lock();
+        s.settings[key] = value.clone();
+        s.fresh.retain(|(k, ..)| k != key);
+        s.fresh.push((key.clone(), value.clone(), Instant::now()));
     }
     ada::post_settings(changes);
 }
@@ -135,5 +145,17 @@ mod tests {
         assert!(begun.elapsed() < Duration::from_secs(1));
         update(map(json!({"kartBoyutu": 1})));
         assert_eq!(wait_json(None, Duration::ZERO)["ayarlar"]["kartBoyutu"], 130);
+        let heard = |news: Value| {
+            let no = wait_json(None, Duration::ZERO)["no"].as_u64().unwrap();
+            let window = std::thread::spawn(move || wait_json(Some(no), Duration::from_millis(400)));
+            std::thread::sleep(Duration::from_millis(80));
+            update(map(news));
+            window.join().unwrap()["ayarlar"].clone()
+        };
+        write(map(json!({"adaSekli": "yuzen"})));
+        write(map(json!({"adaSekli": "asili"})));
+        assert_eq!(heard(json!({"adaSekli": "yuzen", "kartBoyutu": 110})), json!({"adaSekli": "asili", "kartBoyutu": 110}));
+        assert_eq!(heard(json!({"adaSekli": "asili", "kartBoyutu": 110}))["adaSekli"], "asili");
+        assert_eq!(heard(json!({"adaSekli": "yuzen", "kartBoyutu": 110}))["adaSekli"], "yuzen");
     }
 }

@@ -138,6 +138,8 @@ fn run() -> Result<()> {
 
         let first = !config::config_path().exists();
 
+        update::look_back(first);
+
         if backup::finish() {
             i18n::apply(&app::load_startup_config().0.general.language);
         }

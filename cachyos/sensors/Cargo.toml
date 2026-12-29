@@ -1,6 +1,6 @@
 [package]
 name = "adareva-sensors"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 description = "Adareva's phone sensor panel for Linux (CachyOS): the same panel page, fed from Linux's own sensors"
 license = "MIT"

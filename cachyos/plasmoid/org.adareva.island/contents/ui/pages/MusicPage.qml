@@ -361,16 +361,21 @@ Item {
                             font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.68)
                         }
                     }
+                    property bool known: false
                     HoverHandler {
                         id: wayOver
                         cursorShape: Qt.PointingHandCursor
+                        onHoveredChanged: way.known = false
                     }
                     TapHandler {
                         id: wayTap
-                        onTapped: Plasmoid.configuration.muzikCizgisi = Cizgi.sonraki(seek.kind)
+                        onTapped: {
+                            way.known = true;
+                            Plasmoid.configuration.muzikCizgisi = Cizgi.sonraki(seek.kind);
+                        }
                     }
                     QQC2.ToolTip.text: Ui.Dil.t("Çizginin çizimini değiştir")
-                    QQC2.ToolTip.visible: wayOver.hovered
+                    QQC2.ToolTip.visible: wayOver.hovered && !known
                     QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                 }
                 PlasmaComponents.Label {

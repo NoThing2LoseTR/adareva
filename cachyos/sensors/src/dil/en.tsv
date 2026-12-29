@@ -213,6 +213,9 @@ telefon takılı ama konuşulamıyor, bağlantısı yenileniyor	the phone is plu
 telefonun bilgisayara yolu kapanmıştı, yeniden açıldı	the phone's way to the PC had closed; it was opened again
 telefon cevap vermiyordu, bağlantısı yenilendi	the phone didn't answer; its connection was renewed
 telefondaki sayfa susmuştu (tarayıcısı takılmış olabilir), yeniden açıldı	the page on the phone had fallen silent (its browser may have got stuck) and was opened anew
+telefonun ekranı boş kalmıştı, sayfa yeniden açıldı	the phone's screen had stayed empty: the page was opened anew
+telefonun ekranı boş, sayfa ise çalışıyor	the phone's screen is empty though the page runs
+telefonun ekranı kendiliğinden düzeldi	the phone's screen came back by itself
   telefonun yazdığı: {}	  the phone's note: {}
   telefondan: {}	  from the phone: {}
 ekran kendiliğinden yandı, yine kapatıldı	the screen lit up by itself and was turned off again

@@ -562,7 +562,7 @@ fn loud_width(p: &Painter, label: &str) -> f32 {
     p.text_width(label, &TextStyle { size: 13.0, weight: 600, ..TextStyle::default() }).ceil() + 36.0
 }
 
-fn lines(p: &Painter, s: &str, w: f32, st: &TextStyle) -> (Option<IDWriteTextLayout>, f32) {
+pub fn lines(p: &Painter, s: &str, w: f32, st: &TextStyle) -> (Option<IDWriteTextLayout>, f32) {
     let l = p.lines(s, w, st);
     let mut m = DWRITE_TEXT_METRICS::default();
     let h = l.as_ref().filter(|l| unsafe { l.GetMetrics(&mut m) }.is_ok()).map_or(0.0, |_| m.height);

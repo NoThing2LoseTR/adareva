@@ -584,6 +584,7 @@ Network speed always shown	Всегда показывать скорость с
 Never	Никогда
 Never done	Ещё ни разу
 Never scanned in full	Полной проверки ещё не было
+New	Новое
 New note	Новая заметка
 New notifications drop down from the island	Новые уведомления выпадают из острова
 New notifications from your apps show up here	Здесь появляются новые уведомления от приложений
@@ -1123,6 +1124,7 @@ Update by itself	Обновлять автоматически
 Update programs (winget)	Обновить программы (winget)
 Update ready	Обновление готово
 Updated	Обновлено
+Updated. Here is what changed:	Обновлено. Вот что изменилось:
 Updates	Обновления
 Updates and security	Обновления и безопасность
 Updates: {}	Обновления: {}
@@ -1173,6 +1175,7 @@ What it takes	Сколько он занимает
 What the closed island shows	Что показывает закрытый остров
 What will be done is written under each. Windows asks for an administrator's permission once.	Под каждой написано, что будет сделано. Windows один раз спросит разрешение администратора.
 What you copy, kept for later	Скопированное, сохраненное на потом
+What's new	Что нового
 Whatever you start shows up here	Здесь появится все, что вы запустите
 When a network connects or disconnects	Когда сеть подключается или отключается
 When nothing is playing	Когда ничего не играет

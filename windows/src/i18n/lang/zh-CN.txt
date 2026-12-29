@@ -584,6 +584,7 @@ Network speed always shown	始终显示网速
 Never	从不
 Never done	从未
 Never scanned in full	从未完全扫描
+New	新增
 New note	新建笔记
 New notifications drop down from the island	新通知会从灵动岛下拉显示
 New notifications from your apps show up here	应用的新通知会显示在这里
@@ -1123,6 +1124,7 @@ Update by itself	自动更新
 Update programs (winget)	更新程序 (winget)
 Update ready	更新已就绪
 Updated	已更新
+Updated. Here is what changed:	已更新。变更内容：
 Updates	更新
 Updates and security	更新和安全
 Updates: {}	更新：{}
@@ -1173,6 +1175,7 @@ What it takes	占用情况
 What the closed island shows	灵动岛收起时显示的内容
 What will be done is written under each. Windows asks for an administrator's permission once.	每一项下面写明了要做什么。Windows 会请求一次管理员许可。
 What you copy, kept for later	保留你复制的内容，供以后使用
+What's new	新功能
 Whatever you start shows up here	你启动的任何程序都会显示在这里
 When a network connects or disconnects	网络连接或断开时
 When nothing is playing	未播放时

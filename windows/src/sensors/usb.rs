@@ -27,6 +27,8 @@ const TAP_AGAIN: Duration = Duration::from_secs(15);
 const TAPS: u32 = 3;
 const LOST: Duration = Duration::from_secs(30);
 const REVIVE_AGAIN: Duration = Duration::from_secs(600);
+const SCREEN: Duration = Duration::from_secs(60);
+const SCREEN_AGAIN: Duration = Duration::from_secs(180);
 const LOOK_MOST: Duration = Duration::from_secs(120);
 const DEAF: u32 = 2;
 const OFFLINE: Duration = Duration::from_secs(15);
@@ -183,6 +185,7 @@ struct Phone {
     deaf: u32,
     taps: (u32, Instant),
     revived: Option<Instant>,
+    empty: u32,
 }
 
 pub struct Usb {
@@ -224,7 +227,7 @@ pub fn start(port: u16) -> Usb {
     if let Ok(mut t) = TELL.lock() {
         *t = Some(tell.clone());
     }
-    let watch = Watch { port, tell: tell.clone(), adb: true, here: Vec::new(), phones: Vec::new(), later: HashMap::new(), count: 0, beat: Instant::now(), check: (Instant::now(), BEAT), shake: None };
+    let watch = Watch { port, tell: tell.clone(), adb: true, here: Vec::new(), phones: Vec::new(), later: HashMap::new(), count: 0, beat: Instant::now(), check: (Instant::now(), BEAT), screen: Instant::now() + SCREEN, shake: None };
     let flag = stop.clone();
     let watch = spawn("sensor-usb", move || watch.run(&flag, &words));
     let (flag, to, line) = (stop.clone(), tell.clone(), asking.clone());
@@ -342,6 +345,7 @@ struct Watch {
     count: u64,
     beat: Instant,
     check: (Instant, Duration),
+    screen: Instant,
     shake: Option<(Instant, Duration)>,
 }
 
@@ -363,6 +367,7 @@ impl Watch {
                 self.open_pages();
                 self.tap();
                 self.mend();
+                self.see();
             }
             if let Ok(mut lines) = LINES.lock() {
                 *lines = self.phones.iter().filter_map(|p| Some((p.no, p.line.try_clone().ok()?))).collect();
@@ -416,11 +421,28 @@ impl Watch {
                 } else if said == "yeni" {
                     phone.renew = true;
                 } else if said == "yenilendi" {
-                    note(either("telefondaki sayfa susmuştu (tarayıcısı takılmış olabilir), yeniden açıldı", "the page on the phone had fallen silent (its browser may have got stuck) and was opened anew"));
+                    if phone.empty > 0 {
+                        note(either("telefonun ekranı boş kalmıştı, sayfa yeniden açıldı", "the phone's screen had stayed empty: the page was opened anew"));
+                    } else {
+                        note(either("telefondaki sayfa susmuştu (tarayıcısı takılmış olabilir), yeniden açıldı", "the page on the phone had fallen silent (its browser may have got stuck) and was opened anew"));
+                    }
+                    phone.empty = 0;
                     phone.revived = Some(Instant::now());
                     phone.taps.0 = 0;
                     if let Ok(mut last) = ON_CABLE.lock() {
                         *last = None;
+                    }
+                } else if said == "bos" {
+                    phone.empty += 1;
+                    if phone.empty == 1 {
+                        note(either("telefonun ekranı boş, sayfa ise çalışıyor", "the phone's screen is empty though the page runs"));
+                        self.screen = Instant::now();
+                    } else if phone.revived.is_none_or(|at| at.elapsed() >= SCREEN_AGAIN) {
+                        let _ = phone.line.write_all(format!("yenile http://localhost:{}/?hafif=1\n", self.port).as_bytes());
+                    }
+                } else if said == "dolu" {
+                    if std::mem::take(&mut phone.empty) > 0 {
+                        note(either("telefonun ekranı kendiliğinden düzeldi", "the phone's screen came back by itself"));
                     }
                 } else if said == "uyandi" {
                     log::debug("phone: its screen was dark, woken");
@@ -465,7 +487,7 @@ impl Watch {
         self.count += 1;
         let (no, from, tell) = (self.count, line.try_clone()?, self.tell.clone());
         std::thread::Builder::new().name("sensor-phone".into()).spawn(move || listen(no, from, &tell))?;
-        Ok(Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None })
+        Ok(Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None, empty: 0 })
     }
 
     fn greet(&mut self) {
@@ -533,7 +555,7 @@ impl Watch {
                     if let Some(silent) = silent.filter(|_| phone.revived.is_none_or(|at| at.elapsed() >= REVIVE_AGAIN)) {
                         dying = true;
                         if silent >= LOST {
-                            let _ = phone.line.write_all(format!("yenile http://localhost:{port}/\n").as_bytes());
+                            let _ = phone.line.write_all(format!("yenile http://localhost:{port}/?hafif=1\n").as_bytes());
                         }
                     }
                 }
@@ -562,6 +584,20 @@ impl Watch {
         self.check = (Instant::now() + wait, wait);
     }
 
+    fn see(&mut self) {
+        let now = Instant::now();
+        if now < self.screen || now + BEAT - Duration::from_secs(1) > self.beat {
+            return;
+        }
+        let last = ON_CABLE.lock().ok().and_then(|l| *l);
+        let [phone] = &mut self.phones[..] else { return };
+        let runs = phone.page && phone.ready.as_ref().and_then(|(_, since)| without_a_word(last, *since)).is_some_and(|silent| silent < SILENT);
+        if runs {
+            self.screen = now + SCREEN;
+            let _ = phone.line.write_all(b"bak\n");
+        }
+    }
+
     fn state(&self) -> State {
         let showing: Vec<String> = self.phones.iter().filter_map(|p| p.ready.as_ref().map(|(model, _)| model.clone())).collect();
         if !showing.is_empty() {
@@ -581,7 +617,7 @@ mod tests {
     use super::*;
 
     fn watch() -> Watch {
-        Watch { port: 8642, tell: channel().0, adb: true, here: Vec::new(), phones: Vec::new(), later: HashMap::new(), count: 0, beat: Instant::now(), check: (Instant::now(), BEAT), shake: None }
+        Watch { port: 8642, tell: channel().0, adb: true, here: Vec::new(), phones: Vec::new(), later: HashMap::new(), count: 0, beat: Instant::now(), check: (Instant::now(), BEAT), screen: Instant::now(), shake: None }
     }
 
     fn list(of: &[(&str, &str)]) -> Word {
@@ -593,7 +629,7 @@ mod tests {
         let line = TcpStream::connect(l.local_addr().unwrap()).unwrap();
         let far = l.accept().unwrap().0;
         far.set_read_timeout(Some(Duration::from_secs(2))).unwrap();
-        (Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None }, far)
+        (Phone { no, serial: serial.into(), line, ready: None, page: false, renew: false, deaf: 0, taps: (0, Instant::now()), revived: None, empty: 0 }, far)
     }
 
     #[test]
@@ -607,7 +643,7 @@ mod tests {
             s.replace(english, turkish)
         });
         assert!(other.contains("yine kapatıldı") && other.len() < 4000, "in Turkish as well: {}", other.len());
-        for word in ["karardi", "hazir ", "yeni", "uyandi", "yenilendi", "gunluk ", "sayfa*)", "yenile*)", "-)", "-t $quiet"] {
+        for word in ["karardi", "hazir ", "yeni", "uyandi", "yenilendi", "gunluk ", "bos", "dolu", "bak)", "sayfa*)", "yenile*)", "-)", "-t $quiet"] {
             assert!(s.contains(word), "{word}");
         }
         assert!(!s.contains("stayon"), "nothing keeps the screen on without us");
@@ -675,6 +711,32 @@ mod tests {
         w.phones[0].taps.0 = TAPS;
         w.hear(Word::Said(1, "yenilendi".into()));
         assert!(w.phones[0].revived.is_some() && w.phones[0].taps.0 == 0);
+    }
+
+    #[test]
+    fn an_empty_screen_is_looked_at_twice_and_the_page_opened_anew() {
+        let mut w = watch();
+        let (p, mut far) = phone(1, "a");
+        w.phones.push(p);
+        let heard = |far: &mut TcpStream, what: &str| {
+            let mut said = vec![0; what.len()];
+            far.read_exact(&mut said).unwrap();
+            assert_eq!(String::from_utf8_lossy(&said), what);
+        };
+        w.screen = Instant::now() + SCREEN;
+        w.hear(Word::Said(1, "bos".into()));
+        assert!(w.phones[0].empty == 1 && w.screen <= Instant::now(), "it may only be changing pages: looked at again soon");
+        w.hear(Word::Said(1, "dolu".into()));
+        assert_eq!(w.phones[0].empty, 0);
+        w.hear(Word::Said(1, "bos".into()));
+        w.hear(Word::Said(1, "bos".into()));
+        heard(&mut far, "yenile http://localhost:8642/?hafif=1\n");
+        w.hear(Word::Said(1, "yenilendi".into()));
+        assert!(w.phones[0].empty == 0 && w.phones[0].revived.is_some());
+        w.hear(Word::Said(1, "bos".into()));
+        w.hear(Word::Said(1, "bos".into()));
+        w.phones[0].line.write_all(b"+\n").unwrap();
+        heard(&mut far, "+\n");
     }
 
     #[test]

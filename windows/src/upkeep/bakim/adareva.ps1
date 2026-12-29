@@ -352,6 +352,40 @@ function AdarevaSinir {
     return $Tarih
 }
 
+function AdarevaPlanAdi {
+    $m = [regex]::Match(((& powercfg.exe /getactivescheme) -join ' ').Trim(), '[0-9a-fA-F]{12}\s*\((.+)\)')
+    if ($m.Success) { return $m.Groups[1].Value }
+    $kok = 'HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\PowerSchemes'
+    $plan = AktifPlan
+    if (-not $plan) { $plan = ([string](RegOku $kok 'ActivePowerScheme')).ToLowerInvariant() }
+    if (-not $plan) { return 'okunamadı' }
+    $bilinen = @{
+        '381b4222-f694-41f0-9685-ff5bb260df2e' = 'Dengeli'
+        '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c' = 'Yüksek performans'
+        'a1841308-3541-4fab-bc81-f71556f20b4a' = 'Güç tasarrufu'
+        'e9a42b02-d5df-448d-aa00-03f14749eb61' = 'Nihai performans'
+    }
+    if ($bilinen.ContainsKey($plan)) { return $bilinen[$plan] }
+    $ad = ([string](RegOku "$kok\$plan" 'FriendlyName') -replace '^@[^,]*,[^,]*,', '').Trim()
+    if ($ad -and -not $ad.StartsWith('@')) { return $ad }
+    return $plan
+}
+
+function AdarevaTekKart {
+    param($Kartlar)
+    $gorulen = @{}
+    foreach ($k in @($Kartlar)) {
+        $ad = ([string]$k.InterfaceDescription).Trim()
+        if (-not $gorulen.ContainsKey($ad)) { $gorulen[$ad] = $true; $k }
+    }
+}
+
+function AdarevaBaslangicYeri {
+    param([string]$Yer)
+    if ($Yer -match '^(HKLM|HKEY_LOCAL_MACHINE|Common Startup)') { return 'bütün kullanıcılar' }
+    return 'bu kullanıcı'
+}
+
 function AdarevaTekil {
     param($Raporlar, [datetime]$Sinir)
     $hepsi = [System.Collections.Generic.List[object]]::new()
@@ -825,7 +859,8 @@ function AdarevaBolumler {
     $hepsi = [System.Collections.Generic.List[object]]::new()
     $hepsi.Add(@('SAĞLIK RAPORU', (AdarevaOku (Join-Path $Klasor 'saglik-raporu.txt'))))
     $hepsi.Add(@('ÇÖKME ANALİZİ', (AdarevaOku (Join-Path $Klasor 'cokme-analizi.txt'))))
-    $hepsi.Add(@('SİSTEM DOSYALARI (SFC)', (AdarevaOku (Join-Path $Klasor 'sfc-ayrintilar.txt'))))
+    $sfc = @((AdarevaOku (Join-Path $Klasor 'sfc-ayrintilar.txt')) -split "`r?`n" | Where-Object { $_ -notmatch '\[SR\] (Verifying \d+ components?|Beginning Verify and Repair transaction|Verify complete|Repairing 0 components|Repair complete)\s*$' })
+    $hepsi.Add(@('SİSTEM DOSYALARI (SFC)', ($sfc -join "`r`n").Trim()))
     foreach ($g in @(@('WINDOWS GÖRÜNTÜSÜ (DISM): HATA VE UYARILAR', 'dism-onarim.log'), @('ESKİ BİLEŞENLER (DISM): HATA VE UYARILAR', 'dism-bilesen-temizligi.log'))) {
         $satirlar = @((AdarevaOku (Join-Path $Klasor $g[1])) -split "`r?`n" | Where-Object { $_ -match ', (Error|Warning) ' })
         $hepsi.Add(@($g[0], (@($satirlar | Select-Object -Last 60) -join "`r`n")))

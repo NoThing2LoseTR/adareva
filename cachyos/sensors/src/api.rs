@@ -485,6 +485,11 @@ pub fn handle(r: &Request) -> Reply {
         }
         ("POST", "/api/bakim/pencere") => json_reply(json!({"acik": bakim::kos::call_window(body.get("hazir").and_then(Value::as_str).unwrap_or(""))})),
         ("GET", "/api/guncelleme") => json_reply(guncelle::json()),
+        ("GET", "/api/yenilikler") => json_reply(guncelle::news_json()),
+        ("POST", "/api/yenilikler") => {
+            guncelle::news_told();
+            json_reply(json!({"tamam": true}))
+        }
         ("POST", "/api/guncelleme") => guncelle::ask(body.get("is").and_then(Value::as_str).unwrap_or("")).map_or_else(|e| problem("400 Bad Request", &e), |_| json_reply(json!({"tamam": true}))),
         ("POST", "/api/guncelleme/ayar") => {
             let mut c = config::load();

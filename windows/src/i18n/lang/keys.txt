@@ -584,6 +584,7 @@ Network speed always shown
 Never
 Never done
 Never scanned in full
+New
 New note
 New notifications drop down from the island
 New notifications from your apps show up here
@@ -1123,6 +1124,7 @@ Update by itself
 Update programs (winget)
 Update ready
 Updated
+Updated. Here is what changed:
 Updates
 Updates and security
 Updates: {}
@@ -1173,6 +1175,7 @@ What it takes
 What the closed island shows
 What will be done is written under each. Windows asks for an administrator's permission once.
 What you copy, kept for later
+What's new
 Whatever you start shows up here
 When a network connects or disconnects
 When nothing is playing

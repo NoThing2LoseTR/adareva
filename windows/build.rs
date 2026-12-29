@@ -1,6 +1,7 @@
 fn main() {
     pack_languages();
     pack_upkeep();
+    news();
     println!("cargo:rustc-env=ADAREVA_VERSION={}", version());
     println!("cargo:rerun-if-changed=res/app.rc");
     println!("cargo:rerun-if-changed=res/app.manifest");
@@ -14,6 +15,19 @@ fn main() {
     embed_resource::compile(rc, embed_resource::NONE)
         .manifest_required()
         .expect("failed to compile res/app.rc");
+}
+
+fn news() {
+    let places = [
+        "../SURUMLER.md",
+    ];
+    let found = places.iter().find(|p| std::path::Path::new(p).is_file());
+    if let Some(file) = found {
+        println!("cargo:rerun-if-changed={file}");
+    }
+    let text = found.map(|p| std::fs::read_to_string(p).expect("the releases")).unwrap_or_default();
+    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR"));
+    std::fs::write(out.join("news.md"), text).expect("the news");
 }
 
 fn version() -> String {

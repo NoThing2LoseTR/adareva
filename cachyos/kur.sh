@@ -67,7 +67,7 @@ trap 'die "Kurulum yarıda kaldı (satır $LINENO). Yukarıdaki iletiye bakın; 
 command -v pacman >/dev/null || die "Bu kurulum CachyOS / Arch içindir (pacman bulunamadı)." "This setup is for CachyOS / Arch (pacman wasn't found)."
 plasma=$(plasmashell --version 2>/dev/null | awk '{print $2}') || true
 [[ ${plasma%%.*} == 6 ]] || die "KDE Plasma 6 bulunamadı (plasmashell sürümü: ${plasma:-yok})." "KDE Plasma 6 wasn't found (version of plasmashell: ${plasma:-none})."
-for f in bin/adareva-sensors kok.sh geri.sh dil.sh paketler.sh kde/adareva-duzen.js kde/adareva-paneller.js kde/adareva-ayarlari.desktop kde/adareva.ayarlar.qml.desktop kde/adareva-bakim.desktop kde/adareva-kilavuz.desktop kde/adareva.bakim.qml.desktop plasmoid/org.adareva.island/metadata.json duvar-kagidi/org.adareva.video/metadata.json systemd/adareva-sensors.service systemd/adareva-power.service kaldir.sh; do
+for f in bin/adareva-sensors kok.sh geri.sh dil.sh paketler.sh kde/adareva-duzen.js kde/adareva-paneller.js kde/adareva-ayarlari.desktop kde/adareva.ayarlar.qml.desktop kde/adareva-bakim.desktop kde/adareva-kilavuz.desktop kde/adareva.bakim.qml.desktop kde/adareva.yenilikler.qml.desktop plasmoid/org.adareva.island/metadata.json duvar-kagidi/org.adareva.video/metadata.json systemd/adareva-sensors.service systemd/adareva-power.service kaldir.sh; do
     [[ -e $here/$f ]] || die "Paket eksik: $f. Arşivi yeniden açıp klasörün içinden çalıştırın." "The package lacks $f. Unpack the archive again and run this from its folder."
 done
 
@@ -171,7 +171,7 @@ adareva_bin=/usr/local/bin/adareva-sensors
 
 share="${XDG_DATA_HOME:-$HOME/.local/share}"
 benim=("$share/plasma/plasmoids/org.adareva.island" "$share/plasma/wallpapers/$W" "$conf/systemd/user/adareva-sensors.service"
-    "$share/applications/"adareva{-ayarlari,-bakim,-kilavuz,.ayarlar.qml,.bakim.qml}.desktop "$share/icons/hicolor/"{scalable,16x16,22x22,24x24}/apps/adareva.svg)
+    "$share/applications/"adareva{-ayarlari,-bakim,-kilavuz,.ayarlar.qml,.bakim.qml,.yenilikler.qml}.desktop "$share/icons/hicolor/"{scalable,16x16,22x22,24x24}/apps/adareva.svg)
 benimkini_sakla() {
     local f var=()
     for f in "${benim[@]}"; do
@@ -392,6 +392,7 @@ if [[ $mode == full ]]; then
     fi
     install -Dm644 "$here/kde/adareva.ayarlar.qml.desktop" "$apps/adareva.ayarlar.qml.desktop"
     install -Dm644 "$here/kde/adareva.bakim.qml.desktop" "$apps/adareva.bakim.qml.desktop"
+    install -Dm644 "$here/kde/adareva.yenilikler.qml.desktop" "$apps/adareva.yenilikler.qml.desktop"
     ok "Uygulama menüsüne \"Adareva Ayarları\" ve \"Adareva Bakım\" eklendi" "\"Adareva Settings\" and \"Adareva Maintenance\" are in the app menu now"
 
     if ! $update; then
@@ -698,6 +699,14 @@ if $update; then
     rm -f -- "$data/onceki.tar" "$data/guncelleme-yarim.txt" "$data/guncelleme-olmadi.txt"
 fi
 sonuc tamam "${yeni:-$(d "yeni sürüm" "the new version")}"
+if [[ $mode == full && -n $yeni ]]; then
+    haber=$data/yenilikler-soylendi.txt
+    if [[ ! -s $haber ]]; then
+        mkdir -p "$data"
+        if [[ -z $kurulu || $eskisi == 0 ]]; then printf '%s\n' "$yeni" >"$haber"; else printf '%s\n' "$kurulu" >"$haber"; fi
+    fi
+    if $in_kde; then "$adareva_bin" --yenilikler >/dev/null 2>&1 || true; fi
+fi
 p=$(port)
 ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i = 1; i < NF; i++) if ($i == "src") {print $(i + 1); exit}}') || true
 printf '\n%s%s%s%s\n' "$bold" "$(d "Bitti." "Done.")" "$off" "${yeni:+ $(d "Adareva $yeni kurulu." "Adareva $yeni is installed.")}"

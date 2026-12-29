@@ -584,6 +584,7 @@ Network speed always shown	네트워크 속도 항상 표시
 Never	표시 안 함
 Never done	한 적 없음
 Never scanned in full	전체 검사를 한 적 없음
+New	새로 추가됨
 New note	새 메모
 New notifications drop down from the island	새 알림이 아일랜드에서 내려옵니다
 New notifications from your apps show up here	앱의 새 알림이 여기에 표시됩니다
@@ -1123,6 +1124,7 @@ Update by itself	자동 업데이트
 Update programs (winget)	프로그램 업데이트(winget)
 Update ready	업데이트 준비됨
 Updated	업데이트됨
+Updated. Here is what changed:	업데이트되었습니다. 바뀐 점:
 Updates	업데이트
 Updates and security	업데이트 및 보안
 Updates: {}	업데이트: {}
@@ -1173,6 +1175,7 @@ What it takes	사용량
 What the closed island shows	닫힌 아일랜드에 표시할 내용
 What will be done is written under each. Windows asks for an administrator's permission once.	할 일은 각 항목 아래에 적혀 있습니다. Windows가 관리자 권한을 한 번 묻습니다.
 What you copy, kept for later	복사한 항목을 나중을 위해 보관
+What's new	새로운 기능
 Whatever you start shows up here	재생하는 음악이 여기에 표시됩니다
 When a network connects or disconnects	네트워크가 연결되거나 끊길 때
 When nothing is playing	재생 중이 아닐 때

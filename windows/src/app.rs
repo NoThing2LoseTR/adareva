@@ -643,11 +643,16 @@ impl App {
         }
         app.apply_autostart();
         app.look_at_wallpaper(false);
+        let news = update::news();
         match update::finish(hwnd) {
+            Some(update::Finished::New) if !news.is_empty() => {}
             Some(update::Finished::New) => app.note(GLYPH_UPDATE, tr("Updated"), &trf("This is Adareva {}", &[&env!("ADAREVA_VERSION")])),
             Some(update::Finished::Not(_)) => app.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
             Some(update::Finished::Back(version)) => app.push_popup(PopupKind::Error(trf("Adareva {} didn't work here. The version before it is back.", &[&version]))),
             None => {}
+        }
+        if !news.is_empty() {
+            update::window::open(&app.dev, news, app.cfg.current.active_theme().accent);
         }
         Ok(app)
     }
@@ -2262,7 +2267,7 @@ impl App {
     fn on_quiet_update(&mut self) {
         let shown = matches!(self.presence_beneath_saver(), Presence::Normal | Presence::Slim);
         let counting = self.panels.iter().any(|p| p.countdown().is_some());
-        if shown && !counting && !tools::convert::busy() && !crate::upkeep::run::now().active() && !crate::settings::window::is_open() {
+        if shown && !counting && !tools::convert::busy() && !crate::upkeep::run::now().active() && !crate::settings::window::at_work() {
             self.install_update();
         }
     }
@@ -2439,6 +2444,7 @@ impl App {
                 } else {
                     self.open_settings();
                 }
+                update::window::front();
                 Some(LRESULT(0))
             }
             WM_APP_ANIM_DONE => {

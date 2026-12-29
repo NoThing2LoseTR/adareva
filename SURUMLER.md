@@ -1,5 +1,25 @@
 # Sürümler · Releases
 
+## 0.0.2
+
+**TR**
+- Güncellemeden sonra küçük bir pencere, yeni sürümle nelerin geldiğini ve neyin düzeltildiğini söyler.
+- Zayıf Android telefonda panel hafifler: göstergeler kaymaz, değerler doğrudan yazılır.
+- Düzeltildi: Ayarlar penceresi açık kalınca, kimse yokken gelen güncelleme kurulmuyordu (Windows).
+- Düzeltildi: Kablodaki telefonun ekranı boş kalıyordu. Program artık bunu fark edip paneli yeniden açar.
+- Düzeltildi: Bakım raporu güç planını "?" yazıyor, aynı ağ kartını birkaç kez sayıyor ve yüzlerce gereksiz satırla uzuyordu (Windows).
+- Düzeltildi: Oyun yokken telefon paneli, öndeki tarayıcının kare hızını oyununki gibi gösteriyordu (Windows).
+- Düzeltildi: İki ekranda, art arda değiştirilen bir ayar (müzik çizgisinin çizimi gibi) eski hâline dönüyordu (CachyOS).
+
+**EN**
+- After an update a small window says what the new version brings and what it mends.
+- On a weak Android phone the panel gets lighter: the gauges don't glide, the values are simply written.
+- Fixed: An update that came while nobody was there didn't go in when the settings window had been left open (Windows).
+- Fixed: The screen of a phone on the cable could stay empty. The program now notices and opens the panel anew.
+- Fixed: The maintenance report wrote the power plan as "?", counted one network card several times and ran on for hundreds of needless lines (Windows).
+- Fixed: With no game running, the phone panel showed the frame rate of the browser in front as if it were a game's (Windows).
+- Fixed: With two screens, a setting changed several times in a row (how the music line is drawn, for one) went back to what it was (CachyOS).
+
 ## 0.0.1
 
 **TR**

@@ -584,6 +584,7 @@ Network speed always shown	Débit réseau toujours affiché
 Never	Jamais
 Never done	Jamais
 Never scanned in full	Jamais analysé en entier
+New	Nouveau
 New note	Nouvelle note
 New notifications drop down from the island	Les nouvelles notifications descendent de l'îlot
 New notifications from your apps show up here	Les nouvelles notifications de vos applications s'affichent ici
@@ -1123,6 +1124,7 @@ Update by itself	Mettre à jour automatiquement
 Update programs (winget)	Mettre à jour les programmes (winget)
 Update ready	Mise à jour prête
 Updated	Mis à jour
+Updated. Here is what changed:	Mis à jour. Voici ce qui change :
 Updates	Mises à jour
 Updates and security	Mises à jour et sécurité
 Updates: {}	Mises à jour : {}
@@ -1173,6 +1175,7 @@ What it takes	Ce qu'il consomme
 What the closed island shows	Ce qu'affiche l'îlot fermé
 What will be done is written under each. Windows asks for an administrator's permission once.	Ce qui sera fait est écrit sous chacune. Windows demande une fois l'autorisation d'un administrateur.
 What you copy, kept for later	Ce que vous copiez, gardé pour plus tard
+What's new	Nouveautés
 Whatever you start shows up here	Tout ce que vous lancez apparaît ici
 When a network connects or disconnects	Quand un réseau se connecte ou se déconnecte
 When nothing is playing	Quand rien n'est en lecture

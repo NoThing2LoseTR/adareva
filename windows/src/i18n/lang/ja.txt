@@ -584,6 +584,7 @@ Network speed always shown	ネットワーク速度を常に表示
 Never	表示しない
 Never done	まだなし
 Never scanned in full	フル スキャンはまだありません
+New	新しいもの
 New note	新しいメモ
 New notifications drop down from the island	新しい通知がアイランドから表示されます
 New notifications from your apps show up here	アプリからの新しい通知がここに表示されます
@@ -1123,6 +1124,7 @@ Update by itself	自動で更新
 Update programs (winget)	プログラムを更新 (winget)
 Update ready	更新の準備ができました
 Updated	更新しました
+Updated. Here is what changed:	更新しました。変更点:
 Updates	更新
 Updates and security	更新とセキュリティ
 Updates: {}	更新: {}
@@ -1173,6 +1175,7 @@ What it takes	使用量
 What the closed island shows	閉じたアイランドに表示するもの
 What will be done is written under each. Windows asks for an administrator's permission once.	行う内容はそれぞれの下に書いてあります。Windows が一度だけ管理者の許可を求めます。
 What you copy, kept for later	コピーした内容を後で使えるよう保持
+What's new	新着情報
 Whatever you start shows up here	起動したものがここに表示されます
 When a network connects or disconnects	ネットワークの接続時と切断時
 When nothing is playing	何も再生していないとき

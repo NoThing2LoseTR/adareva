@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva: What's new
+Name[tr]=Adareva: Yenilikler
+Comment=KDE knows the window after an update by this file (its name and icon)
+Comment[tr]=Güncellemeden sonraki pencereyi KDE bu dosyayla tanır (adı ve simgesi)
+Exec=/usr/local/bin/adareva-sensors --yenilikler
+Icon=system-software-update
+Terminal=false
+NoDisplay=true

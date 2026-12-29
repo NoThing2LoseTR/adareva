@@ -584,6 +584,7 @@ Network speed always shown	מהירות הרשת מוצגת תמיד
 Never	אף פעם
 Never done	אף פעם
 Never scanned in full	מעולם לא נסרק במלואו
+New	חדש
 New note	פתק חדש
 New notifications drop down from the island	הודעות חדשות יורדות מהאי
 New notifications from your apps show up here	הודעות חדשות מהיישומים שלך יופיעו כאן
@@ -1123,6 +1124,7 @@ Update by itself	עדכון אוטומטי
 Update programs (winget)	עדכן תוכניות (winget)
 Update ready	העדכון מוכן
 Updated	עודכן
+Updated. Here is what changed:	עודכן. הנה מה שהשתנה:
 Updates	עדכונים
 Updates and security	עדכונים ואבטחה
 Updates: {}	עדכונים: {}
@@ -1173,6 +1175,7 @@ What it takes	כמה הוא צורך
 What the closed island shows	מה האי הסגור מציג
 What will be done is written under each. Windows asks for an administrator's permission once.	מה שייעשה כתוב מתחת לכל אחת. Windows מבקש פעם אחת הרשאת מנהל.
 What you copy, kept for later	מה שאתה מעתיק, שמור לאחר כך
+What's new	מה חדש
 Whatever you start shows up here	כל מה שתפעיל יופיע כאן
 When a network connects or disconnects	כשרשת מתחברת או מתנתקת
 When nothing is playing	כששום דבר לא מתנגן

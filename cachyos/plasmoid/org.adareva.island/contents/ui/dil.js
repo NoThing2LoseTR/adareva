@@ -638,5 +638,9 @@ var EN = {
     "Başkaları ne bildirmiş": "See what others reported",
     "Sensör ekranı kodu": "Code for the sensor screen",
     "Sensör ekranını yeni bir cihaz görüyor": "A new device sees the sensor screen",
-    "%1. Ayarlar → Telefon paneli sayfasından silebilirsiniz.": "%1. You can remove it in Settings → Phone panel."
+    "%1. Ayarlar → Telefon paneli sayfasından silebilirsiniz.": "%1. You can remove it in Settings → Phone panel.",
+    "Yenilikler": "What's new",
+    "Adareva %1": "Adareva %1",
+    "Güncellendi. Bu sürümle değişenler:": "Updated. Here is what changed:",
+    "Yeni gelenler": "New"
 };

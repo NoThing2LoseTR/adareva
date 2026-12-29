@@ -25,6 +25,7 @@ mod kayit;
 mod kisayol;
 mod linux;
 mod media;
+mod news;
 mod offers;
 mod okuma;
 mod paket;
@@ -342,6 +343,9 @@ fn main() {
         Some("--bakim") => open_window("bakim-penceresi", t!("Adareva Bakım")),
         Some("--kilavuz") => open_guide(),
         Some("--rehber") => open_window("rehber", t!("İlk adımlar")),
+        Some("--yenilikler") => {
+            let _ = ask_service("POST", "/api/ada", &serde_json::json!({"sekme": "yenilikler", "ekran": ""}));
+        }
         Some(bakim::isci::WORKER) => std::process::exit(bakim::isci::main(&args[2..])),
         Some(bakim::kisi::PERSONAL) => std::process::exit(bakim::kisi::main(&args[2..])),
         Some("--video-hazirla") => prepare_for_installer(&args[2..]),

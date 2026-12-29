@@ -40,6 +40,7 @@ PlasmoidItem {
 
     readonly property var sharedKeys: Ayarlar.ortak
     property string sharedSnapshot: ""
+    property string sharedNews: ""
     function sharedSettings() {
         return JSON.stringify(Ayarlar.topla(Plasmoid.configuration));
     }
@@ -56,18 +57,30 @@ PlasmoidItem {
         interval: 500
         onTriggered: {
             const now = root.sharedSettings();
+            const sum = String(Qt.md5(now));
+            const news = String(Plasmoid.configuration.ortakHaber || "");
+            if (news !== root.sharedNews) {
+                root.sharedNews = news;
+                const theirs = news.split(" ")[1];
+                if (!theirs || theirs === sum) {
+                    root.sharedSnapshot = now;
+                }
+            }
             if (now === root.sharedSnapshot) {
                 return;
             }
             root.sharedSnapshot = now;
             root.api("POST", "/api/ayar-penceresi/guncel", {ayarlar: root.allSettings()}, null);
-            root.plasmaScript("var ayar = " + now + "; var ben = " + Plasmoid.id + "; var n = 0; var ps = panels(); for (var i = 0; i < ps.length; i++) { var ws = ps[i].widgets('org.adareva.island'); for (var j = 0; j < ws.length; j++) { if (ws[j].id == ben) { continue; } ws[j].currentConfigGroup = ['General']; for (var k in ayar) { ws[j].writeConfig(k, ayar[k]); } n++; } } print(n);", null);
+            root.plasmaScript("var ayar = " + now + "; var ben = " + Plasmoid.id + "; var n = 0; var ps = panels(); for (var i = 0; i < ps.length; i++) { var ws = ps[i].widgets('org.adareva.island'); for (var j = 0; j < ws.length; j++) { if (ws[j].id == ben) { continue; } ws[j].currentConfigGroup = ['General']; for (var k in ayar) { ws[j].writeConfig(k, ayar[k]); } ws[j].writeConfig('ortakHaber', '" + Date.now() + " " + sum + "'); n++; } } print(n);", null);
         }
     }
 
     function allSettings() {
         const out = {};
         for (const k of Plasmoid.configuration.keys()) {
+            if (k === "ortakHaber") {
+                continue;
+            }
             const v = Plasmoid.configuration[k];
             out[k] = v !== null && typeof v === "object" ? Array.from(v) : v;
         }
@@ -95,7 +108,7 @@ PlasmoidItem {
     }
     function keepSettings(values) {
         for (const k in values) {
-            if (k in Plasmoid.configuration && k !== "yanEkran") {
+            if (k in Plasmoid.configuration && k !== "yanEkran" && k !== "ortakHaber") {
                 Plasmoid.configuration[k] = values[k];
             }
         }
@@ -133,6 +146,7 @@ PlasmoidItem {
             Plasmoid.configuration.sekmeSurumu = 5;
         }
         sharedSnapshot = sharedSettings();
+        sharedNews = String(Plasmoid.configuration.ortakHaber || "");
     }
     readonly property var movedTabs: ({araclar: "dosyalar", donustur: "dosyalar", raf: "dosyalar", yz: "ara", yapilacaklar: "notlar"})
     function movedTab(id) {
@@ -587,6 +601,15 @@ PlasmoidItem {
         }
     }
 
+    function openNews() {
+        api("GET", "/api/yenilikler", null, v => {
+            if (v && v.surumler && v.surumler.length) {
+                const file = decodeURIComponent(String(Qt.resolvedUrl("pencere/AdarevaYenilikler.qml")).replace(/^file:\/\//, ""));
+                root.run("exec /usr/local/bin/adareva-sensors --ayar-penceresi " + root.sq(file) + " " + Plasmoid.configuration.port, null);
+            }
+        });
+    }
+
     property var upkeep: ({asama: "bos", bitisAni: 0, bekliyor: false})
     readonly property bool upkeepRunning: ["soruyor", "calisiyor", "sayiyor"].includes(upkeep.asama)
     readonly property double upkeepLeft: upkeep.asama === "sayiyor" ? Math.max(0, upkeep.bitisAni * 1000 - now.getTime()) : 0
@@ -677,6 +700,10 @@ PlasmoidItem {
         }
         if (asked === "ayarlar" || asked === "rehber") {
             openSettings(asked === "rehber");
+            return;
+        }
+        if (asked === "yenilikler") {
+            openNews();
             return;
         }
         if (asked === "bakim-penceresi" || (asked === "bakim" && !hasTab("bakim"))) {
@@ -779,6 +806,9 @@ PlasmoidItem {
     function helloServer(done) {
         api("GET", "/api/oturum", null, v => {
             if (v && v.jeton) {
+                if (root.token === "" && !root.sideScreen) {
+                    root.openNews();
+                }
                 root.token = v.jeton;
                 root.speak(v.dil);
             }

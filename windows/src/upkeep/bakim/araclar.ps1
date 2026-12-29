@@ -2424,6 +2424,7 @@ function RaporDonanim {
     $kartlar = @(Get-NetAdapter -Physical -ErrorAction SilentlyContinue |
         Where-Object { [string]$_.InterfaceDescription -notmatch 'Bluetooth' } |
         Sort-Object -Property @{ Expression = { [string]$_.Status -ne 'Up' } }, InterfaceDescription)
+    $kartlar = @(AdarevaTekKart $kartlar)
     $agYazi = @()
     foreach ($k in @($kartlar | Select-Object -First 4)) {
         $bagli = ([string]$k.Status -eq 'Up')
@@ -2716,9 +2717,7 @@ function RaporOyunAyarlari {
     param($r)
     $r.Add('')
     $r.Add('OYUN AYARLARI')
-    $planMetni = (& powercfg.exe /getactivescheme) -join ' '
-    $planAdi = '?'
-    if ($planMetni -match '\(([^)]+)\)\s*$') { $planAdi = $Matches[1] }
+    $planAdi = AdarevaPlanAdi
     $oyunModu = RegOku 'HKCU:\Software\Microsoft\GameBar' 'AutoGameModeEnabled'
     $arkaKayit = RegOku 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' 'HistoricalCaptureEnabled'
     $hags = RegOku 'HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers' 'HwSchMode'
@@ -2885,9 +2884,7 @@ function SaglikRaporu {
         }
     }
 
-    $planMetni = (& powercfg.exe /getactivescheme) -join ' '
-    $planAdi = '?'
-    if ($planMetni -match '\(([^)]+)\)\s*$') { $planAdi = $Matches[1] }
+    $planAdi = AdarevaPlanAdi
     $hiber = (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power' -Name HiberbootEnabled -ErrorAction SilentlyContinue).HiberbootEnabled
     $r.Add(('  Güç planı       : {0}' -f $planAdi))
     $r.Add(('  Hızlı Başlangıç : {0}' -f $(if ($hiber -eq 0) { 'kapalı' } else { 'açık' })))
@@ -2945,7 +2942,7 @@ function SaglikRaporu {
         $sayac = $null
         try { $sayac = $disk | Get-StorageReliabilityCounter -ErrorAction Stop } catch {}
         if ($sayac) {
-            if ($null -ne $sayac.Wear) { $ekler.Add(('aşınma %{0}' -f $sayac.Wear)) }
+            if ($tur -eq 'SSD' -and $null -ne $sayac.Wear) { $ekler.Add(('aşınma %{0}' -f $sayac.Wear)) }
             if ($sayac.Temperature -gt 0) { $ekler.Add(('{0} °C' -f $sayac.Temperature)) }
             if ($sayac.PowerOnHours -gt 0) { $ekler.Add(('{0} saat çalışmış' -f $sayac.PowerOnHours)) }
             if ($sayac.ReadErrorsUncorrected -gt 0) { $ekler.Add(('{0} düzeltilemeyen okuma hatası' -f $sayac.ReadErrorsUncorrected)) }
@@ -3013,7 +3010,7 @@ function SaglikRaporu {
         $acilisOlayi = Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = 100 } -MaxEvents 1 -ErrorAction Stop
         $xml = [xml]$acilisOlayi.ToXml()
         $ms = ($xml.Event.EventData.Data | Where-Object { $_.Name -eq 'BootTime' }).'#text'
-        if ($ms) { $acilisSn = [int][math]::Round([double]$ms / 1000); $acilisTarihi = $acilisOlayi.TimeCreated }
+        if ($ms -and $acilisOlayi.TimeCreated -ge $hafta) { $acilisSn = [int][math]::Round([double]$ms / 1000); $acilisTarihi = $acilisOlayi.TimeCreated }
     } catch {}
 
     $r.Add('')
@@ -3048,7 +3045,7 @@ function SaglikRaporu {
     $baslangic = @(BaslangicProgramlari)
     $r.Add('')
     $r.Add(('AÇILIŞTA ÇALIŞAN PROGRAMLAR ({0})' -f $baslangic.Count))
-    foreach ($b in $baslangic) { $r.Add(('  - {0}  [{1}]' -f $b.Caption, $b.Location)) }
+    foreach ($b in $baslangic) { $r.Add(('  - {0}  [{1}]' -f $b.Caption, (AdarevaBaslangicYeri $b.Location))) }
     if ($baslangic.Count -ge 10) {
         Oner ("Açılışta {0} program çalışıyor. Gerekmeyenleri Ayarlar > Uygulamalar > Başlangıç'tan kapatmak açılışı hızlandırır (Bakım penceresinde Araçlar > Başlangıç uygulamaları)." -f $baslangic.Count)
     }

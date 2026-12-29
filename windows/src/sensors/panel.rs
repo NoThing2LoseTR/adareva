@@ -108,6 +108,11 @@ pub const RULES: &[Rule] = &[
     rule("whea", ("Donanım hataları (WHEA)", "Hardware errors (WHEA)"), "WHEA", &["WHEA"], &["Toplam Hata", "Total Errors"], ANY, Conv::Same, ("Windows Hardware Errors (WHEA) › Toplam Hata", "Windows Hardware Errors (WHEA) › Total Errors")),
 ];
 
+fn watched(sensor: &str) -> bool {
+    let exe = sensor.trim_end().strip_suffix(']').and_then(|s| s.rsplit_once('['));
+    exe.is_some_and(|(_, exe)| crate::window::foreground::is_video_app(exe.trim()))
+}
+
 pub fn label_is(label: &str, pattern: &str) -> bool {
     let l = label.trim().to_lowercase();
     let p = pattern.to_lowercase();
@@ -198,7 +203,7 @@ pub fn ticked<'a>(entries: &'a [Entry], rule: &Rule) -> Vec<&'a Entry> {
 fn find<'a>(entries: &'a [Entry], rule: &Rule, leave_aside: bool) -> Vec<&'a Entry> {
     let usable = |e: &Entry| {
         let s = e.sensor.to_lowercase();
-        !leave_aside || !rule.avoid.iter().any(|a| s.contains(&a.to_lowercase()))
+        !leave_aside || rule.avoid.is_empty() || !(watched(&s) || rule.avoid.iter().any(|a| s.contains(&a.to_lowercase())))
     };
     let own_name = rule.own.to_lowercase();
     let own: Vec<&Entry> = entries.iter().filter(|e| e.label.trim().to_lowercase() == own_name && usable(e)).collect();

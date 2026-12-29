@@ -256,9 +256,16 @@ fn the_desktops_frame_rate_isnt_a_games() {
     for of in ["dwm.exe", "explorer.exe", "adareva.exe"] {
         assert!(made(&fps(of), &this()).get("fps").is_none(), "{of} is the desktop");
     }
-    assert_eq!(made(&fps("game.exe"), &this())["fps"], json!({ "rate": 151.4, "time": 6.6 }));
-    let (_, rows) = build(&fps("dwm.exe"), &this(), &HashSet::new(), "ok", &|_| None);
-    assert_eq!(rows.iter().filter(|r| r.waits).count(), 2, "ticked: they wait for a game");
+    for of in ["zen.exe", "Chrome.exe", "msedge.exe", "firefox.exe", "vlc.exe"] {
+        assert!(made(&fps(of), &this()).get("fps").is_none(), "{of} is a browser or a player");
+    }
+    for of in ["game.exe", "SquadGame.exe", "zen.exe.exe", "browsergame.exe"] {
+        assert_eq!(made(&fps(of), &this())["fps"], json!({ "rate": 151.4, "time": 6.6 }), "{of}");
+    }
+    for of in ["dwm.exe", "zen.exe"] {
+        let (_, rows) = build(&fps(of), &this(), &HashSet::new(), "ok", &|_| None);
+        assert_eq!(rows.iter().filter(|r| r.waits).count(), 2, "ticked: they wait for a game");
+    }
 }
 
 #[test]

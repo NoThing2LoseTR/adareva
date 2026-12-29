@@ -584,6 +584,7 @@ Network speed always shown	Luôn hiện tốc độ mạng
 Never	Không bao giờ
 Never done	Chưa bao giờ
 Never scanned in full	Chưa từng quét toàn bộ
+New	Mới
 New note	Ghi chú mới
 New notifications drop down from the island	Thông báo mới trượt xuống từ island
 New notifications from your apps show up here	Thông báo mới từ ứng dụng của bạn sẽ hiện ở đây
@@ -1123,6 +1124,7 @@ Update by itself	Tự động cập nhật
 Update programs (winget)	Cập nhật chương trình (winget)
 Update ready	Bản cập nhật đã sẵn sàng
 Updated	Đã cập nhật
+Updated. Here is what changed:	Đã cập nhật. Những thay đổi:
 Updates	Cập nhật
 Updates and security	Cập nhật và bảo mật
 Updates: {}	Cập nhật: {}
@@ -1173,6 +1175,7 @@ What it takes	Mức sử dụng
 What the closed island shows	Những gì island hiển thị khi đóng
 What will be done is written under each. Windows asks for an administrator's permission once.	Việc sẽ làm được ghi dưới từng mục. Windows hỏi quyền quản trị viên một lần.
 What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
+What's new	Có gì mới
 Whatever you start shows up here	Bất cứ thứ gì bạn khởi chạy sẽ hiện ở đây
 When a network connects or disconnects	Khi mạng được kết nối hoặc ngắt kết nối
 When nothing is playing	Khi không phát gì

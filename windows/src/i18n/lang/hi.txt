@@ -584,6 +584,7 @@ Network speed always shown	नेटवर्क स्पीड हमेशा
 Never	कभी नहीं
 Never done	कभी नहीं
 Never scanned in full	कभी पूरा स्कैन नहीं हुआ
+New	नया
 New note	नया नोट
 New notifications drop down from the island	नई सूचनाएँ आइलैंड से नीचे आती हैं
 New notifications from your apps show up here	आपके ऐप्स की नई सूचनाएँ यहाँ दिखती हैं
@@ -1123,6 +1124,7 @@ Update by itself	अपने आप अपडेट करें
 Update programs (winget)	प्रोग्राम अपडेट करें (winget)
 Update ready	अपडेट तैयार है
 Updated	अपडेट हो गया
+Updated. Here is what changed:	अपडेट हो गया। ये बदलाव हुए:
 Updates	अपडेट
 Updates and security	अपडेट और सुरक्षा
 Updates: {}	अपडेट: {}
@@ -1173,6 +1175,7 @@ What it takes	यह कितना लेता है
 What the closed island shows	बंद आइलैंड क्या दिखाता है
 What will be done is written under each. Windows asks for an administrator's permission once.	क्या होगा, हर एक के नीचे लिखा है। Windows एक बार एडमिनिस्ट्रेटर की अनुमति माँगता है।
 What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
+What's new	नया क्या है
 Whatever you start shows up here	आप जो भी चलाएँगे, वह यहाँ दिखेगा
 When a network connects or disconnects	जब कोई नेटवर्क कनेक्ट या डिस्कनेक्ट हो
 When nothing is playing	जब कुछ नहीं चल रहा हो

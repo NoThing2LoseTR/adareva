@@ -584,6 +584,7 @@ Network speed always shown	Ağ hızını her zaman göster
 Never	Hiçbir zaman
 Never done	Hiç yapılmadı
 Never scanned in full	Hiç tam tarama yapılmamış
+New	Yeni gelenler
 New note	Yeni not
 New notifications drop down from the island	Yeni bildirimler adadan aşağı açılır
 New notifications from your apps show up here	Uygulamalarınızdan gelen yeni bildirimler burada görünür
@@ -1123,6 +1124,7 @@ Update by itself	Kendiliğinden güncelle
 Update programs (winget)	Programları güncelle (winget)
 Update ready	Güncelleme hazır
 Updated	Güncellendi
+Updated. Here is what changed:	Güncellendi. Bu sürümle değişenler:
 Updates	Güncellemeler
 Updates and security	Güncelleme ve güvenlik
 Updates: {}	{} güncelleme
@@ -1173,6 +1175,7 @@ What it takes	Ne kadar yer tutuyor
 What the closed island shows	Küçük adanın gösterdiği
 What will be done is written under each. Windows asks for an administrator's permission once.	Ne yapılacağı her birinin altında yazıyor. Windows bir kez yönetici izni sorar.
 What you copy, kept for later	Kopyaladıklarınız, sonrası için saklanır
+What's new	Yenilikler
 Whatever you start shows up here	Başlattığınız her şey burada görünür
 When a network connects or disconnects	Bir ağa bağlanıldığında veya bağlantı kesildiğinde
 When nothing is playing	Hiçbir şey çalmıyorken

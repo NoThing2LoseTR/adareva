@@ -125,7 +125,7 @@ if (ADAREVA.layout) {
         var sideOne = topPanel(s, 32, false, "yan-ada").addWidget("org.adareva.island");
         sideOne.currentConfigGroup = ["General"];
         for (var sk in islandConfig || {}) {
-            if (sk !== "sonSekme") {
+            if (sk !== "sonSekme" && sk !== "ortakHaber") {
                 sideOne.writeConfig(sk, islandConfig[sk]);
             }
         }

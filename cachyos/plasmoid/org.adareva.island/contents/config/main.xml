@@ -57,6 +57,10 @@
       <label>This island is on a side screen: same card and settings as the main island; only the main island counts screen time</label>
       <default>false</default>
     </entry>
+    <entry name="ortakHaber" type="String">
+      <label>Written along with the settings that come from another screen's island: when, and their checksum; the island doesn't send those back</label>
+      <default></default>
+    </entry>
     <entry name="adaTarih" type="Bool">
       <label>Show the date next to the time on the island</label>
       <default>true</default>

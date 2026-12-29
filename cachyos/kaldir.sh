@@ -71,7 +71,7 @@ else
     ok "Paneller, duvar kağıdı ve kilit ekranı Adareva'dan önceki gibi" "Panels, wallpaper and lock screen are as before Adareva"
 fi
 
-rm -f -- "${XDG_DATA_HOME:-$HOME/.local/share}/applications/"adareva{-ayarlari,.ayarlar.qml,-bakim,-kilavuz,.bakim.qml}.desktop \
+rm -f -- "${XDG_DATA_HOME:-$HOME/.local/share}/applications/"adareva{-ayarlari,.ayarlar.qml,-bakim,-kilavuz,.bakim.qml,.yenilikler.qml}.desktop \
     "${XDG_DATA_HOME:-$HOME/.local/share}/applications/"adareva-dosya-*.desktop \
     "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/"{scalable,16x16,22x22,24x24}/apps/adareva.svg
 pkgs="${XDG_DATA_HOME:-$HOME/.local/share}/plasma"

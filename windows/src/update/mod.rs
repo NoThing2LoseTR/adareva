@@ -1,4 +1,6 @@
 pub mod feed;
+pub mod news;
+pub mod window;
 mod zip;
 
 use std::cell::RefCell;
@@ -56,6 +58,7 @@ thread_local! {
     static THREAD: RefCell<Option<(bool, Sender<()>)>> = const { RefCell::new(None) };
     static TO_APP: RefCell<Option<EventSender>> = const { RefCell::new(None) };
     static STATUS: RefCell<Status> = const { RefCell::new(Status::Unknown) };
+    static WAS: RefCell<Option<String>> = const { RefCell::new(None) };
 }
 
 pub fn page_to_read() -> Option<String> {
@@ -237,6 +240,41 @@ pub fn install() -> Result<(), String> {
     Ok(())
 }
 
+fn told_file(data: &Path) -> PathBuf {
+    data.join("news-told.txt")
+}
+
+fn untold(data: &Path, first: bool) -> Option<String> {
+    let now = env!("ADAREVA_VERSION");
+    let line = |f: PathBuf| std::fs::read_to_string(f).ok().map(|t| t.lines().next().unwrap_or_default().trim().to_string());
+    let (seen, went) = (line(told_file(data)), went(data));
+    let was = match &seen {
+        Some(v) => v.clone(),
+        None if went == Some(Finished::New) => line(trial_file(data)).unwrap_or_default(),
+        None if went.is_none() && !first => String::new(),
+        None => now.into(),
+    };
+    let news = was.is_empty() || feed::compare(&was, now) == Some(std::cmp::Ordering::Less);
+    if !was.is_empty() && (!news || seen.is_none()) {
+        let _ = std::fs::create_dir_all(data);
+        let _ = std::fs::write(told_file(data), if news { &was } else { now });
+    }
+    news.then_some(was)
+}
+
+pub fn look_back(first: bool) {
+    WAS.set(untold(&data_dir(), first));
+}
+
+pub fn news() -> Vec<news::News> {
+    WAS.with_borrow(|w| w.as_deref().map(|was| news::since(was, env!("ADAREVA_VERSION"), crate::i18n::is_turkish(), feed::compare)).unwrap_or_default())
+}
+
+pub fn told() {
+    WAS.set(None);
+    let _ = std::fs::write(told_file(&data_dir()), env!("ADAREVA_VERSION"));
+}
+
 #[derive(Debug, PartialEq)]
 pub enum Finished {
     New,
@@ -342,6 +380,31 @@ fn tidy(keep: bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_news_are_told_until_the_window_is_closed() {
+        let data = std::env::temp_dir().join(format!("adareva-news-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data);
+        let now = env!("ADAREVA_VERSION");
+        let told = || std::fs::read_to_string(told_file(&data)).ok();
+        assert_eq!((untold(&data, true), told().as_deref()), (None, Some(now)), "the very first start");
+        assert_eq!(untold(&data, false), None, "the next one");
+        std::fs::remove_file(told_file(&data)).unwrap();
+        std::fs::create_dir_all(data.join("update")).unwrap();
+        std::fs::write(trial_file(&data), format!("0.0\n{now}\n")).unwrap();
+        assert_eq!((untold(&data, false).as_deref(), told().as_deref()), (Some("0.0"), Some("0.0")));
+        std::fs::remove_file(trial_file(&data)).unwrap();
+        assert_eq!(untold(&data, false).as_deref(), Some("0.0"));
+        std::fs::write(told_file(&data), now).unwrap();
+        assert_eq!(untold(&data, false), None, "closed");
+        std::fs::remove_file(told_file(&data)).unwrap();
+        assert_eq!((untold(&data, false).as_deref(), told()), (Some(""), None));
+        std::fs::write(trial_file(&data), format!("{now}\n9.9\n{BACK}\n")).unwrap();
+        assert_eq!(untold(&data, false), None);
+        std::fs::write(told_file(&data), "99.0").unwrap();
+        assert_eq!((untold(&data, false), told().as_deref()), (None, Some(now)));
+        std::fs::remove_dir_all(&data).unwrap();
+    }
 
     #[test]
     fn a_fetched_update_stays_without_a_network() {

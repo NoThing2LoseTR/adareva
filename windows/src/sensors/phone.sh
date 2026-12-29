@@ -101,7 +101,16 @@ do
   sayfa*) page "${x#sayfa }" ;;
   yenile*)
     u=${x#yenile }
-    look && [ $a -gt 15000 ] && page "$u" && echo yenilendi
+    look && [ $a -gt 15000 ] && input keyevent KEYCODE_HOME && sleep 1 && page "$u" && echo yenilendi
+    ;;
+  bak)
+    if look && [ $a -gt 15000 ]; then
+      z=$(($(screencap -p | wc -c)))
+      x=$(wm size)
+      x=${x##*: }
+      y=$((${x%x*} * ${x#*x}))
+      [ $z -lt 1000 ] || if [ $((z * 25)) -lt $y ]; then echo bos; else echo dolu; fi
+    fi
     ;;
   dokun)
     x=$(wm size)

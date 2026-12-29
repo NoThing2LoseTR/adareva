@@ -26,6 +26,12 @@ pub fn open(hwnd: HWND, size: (f32, f32), scale: f32) {
     let _ = unsafe { SetWindowPos(hwnd, None, r.left, r.top, r.width(), r.height(), SWP_NOZORDER | SWP_NOACTIVATE) };
 }
 
+pub fn middle(hwnd: HWND, size: (i32, i32)) {
+    let Some(room) = room(hwnd) else { return };
+    let r = within((room.left + (room.width() - size.0) / 2, room.top + (room.height() - size.1) / 2), size, room);
+    let _ = unsafe { SetWindowPos(hwnd, None, r.left, r.top, r.width(), r.height(), SWP_NOZORDER | SWP_NOACTIVATE) };
+}
+
 pub fn least(hwnd: HWND, size: (f32, f32), scale: f32) -> (i32, i32) {
     let (w, h) = pixels(size, scale);
     room(hwnd).map_or((w, h), |r| (w.min(r.width()), h.min(r.height())))

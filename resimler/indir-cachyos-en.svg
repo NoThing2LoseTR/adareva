@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="292" height="64" viewBox="0 0 292 64" role="img" aria-label="CachyOS · KDE Download version 0.0.1 for">
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="64" viewBox="0 0 292 64" role="img" aria-label="CachyOS · KDE Download version 0.0.2 for">
 <defs><linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#118d8a"/><stop offset="1" stop-color="#0b4f6b"/></linearGradient></defs>
 <rect x="1" y="1" width="290" height="62" rx="16" fill="url(#z)"/><rect x="1.5" y="1.5" width="289" height="61" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".22"/>
 <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 17v20M27.500 29.500 36 38l8.500-8.500M23 47h26"/></g>
-<g fill="#fff" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif"><text x="68" y="27" font-size="13" opacity=".82">Download version 0.0.1 for</text><text x="68" y="48" font-size="19" font-weight="700">CachyOS · KDE</text></g></svg>
+<g fill="#fff" font-family="'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif"><text x="68" y="27" font-size="13" opacity=".82">Download version 0.0.2 for</text><text x="68" y="48" font-size="19" font-weight="700">CachyOS · KDE</text></g></svg>

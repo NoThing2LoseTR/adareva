@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 
 use crate::config;
 use crate::jobs::{self, Progress};
-use crate::{anahtar, brand, dil, guests, log, media, t, tn};
+use crate::{anahtar, brand, dil, guests, log, media, news, t, tn};
 
 fn trying() -> bool {
     std::env::var_os("ADAREVA_FEED").is_some()
@@ -140,6 +140,34 @@ fn failed_file() -> PathBuf {
 
 fn half_file() -> PathBuf {
     media::data_dir().join("guncelleme-yarim.txt")
+}
+
+fn news_file(data: &Path) -> PathBuf {
+    data.join("yenilikler-soylendi.txt")
+}
+
+fn untold(data: &Path) -> Option<String> {
+    let now = env!("ADAREVA_VERSION");
+    let was = std::fs::read_to_string(news_file(data)).ok()?.trim().to_string();
+    if was == now || data.join("guncelleme-yarim.txt").exists() {
+        return None;
+    }
+    if compare(&was, now) == Some(Ordering::Less) {
+        return Some(was);
+    }
+    let _ = std::fs::write(news_file(data), now);
+    None
+}
+
+pub fn news_json() -> Value {
+    let now = env!("ADAREVA_VERSION");
+    let all = untold(&media::data_dir()).map(|was| news::since(&was, now, dil::turkish(), compare)).unwrap_or_default();
+    let all: Vec<Value> = all.into_iter().map(|n| json!({"surum": n.version, "yeni": n.new, "duzelen": n.fixed})).collect();
+    json!({"surum": now, "dil": dil::code(), "surumler": all})
+}
+
+pub fn news_told() {
+    let _ = std::fs::write(news_file(&media::data_dir()), env!("ADAREVA_VERSION"));
 }
 
 fn installing() -> bool {
@@ -347,6 +375,26 @@ mod tests {
     use super::*;
 
     const PAGE: &str = "https://example.org/app";
+
+    #[test]
+    fn the_news_are_told_until_the_window_is_closed() {
+        let data = std::env::temp_dir().join(format!("adareva-news-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&data);
+        std::fs::create_dir_all(&data).unwrap();
+        let now = env!("ADAREVA_VERSION");
+        assert_eq!(untold(&data), None, "the installer hasn't written anything");
+        std::fs::write(news_file(&data), "0.0\n").unwrap();
+        assert_eq!(untold(&data).as_deref(), Some("0.0"));
+        std::fs::write(data.join("guncelleme-yarim.txt"), "0.0\n").unwrap();
+        assert_eq!(untold(&data), None);
+        std::fs::remove_file(data.join("guncelleme-yarim.txt")).unwrap();
+        assert_eq!(untold(&data).as_deref(), Some("0.0"), "nobody has looked yet");
+        std::fs::write(news_file(&data), now).unwrap();
+        assert_eq!(untold(&data), None, "closed");
+        std::fs::write(news_file(&data), "99.0\n").unwrap();
+        assert_eq!((untold(&data), std::fs::read_to_string(news_file(&data)).unwrap().as_str()), (None, now));
+        std::fs::remove_dir_all(&data).unwrap();
+    }
 
     fn release(version: &str) -> Value {
         json!({"version": version, "url": format!("{PAGE}/releases/download/v{version}/App.tar.gz"), "size": 1000, "sha256": "ab".repeat(32), "notes": {"en": ["Faster"], "tr": ["Daha hızlı", "satır\nsonu"]}})

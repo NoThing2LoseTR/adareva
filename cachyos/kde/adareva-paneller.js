@@ -129,7 +129,7 @@ if (!island) {
         report.push(say("ana ekranda görev çubuğu bulunamadı", "no taskbar was found on the main screen"));
     }
 
-    var SKIP = ["yanEkran", "sonSekme", "dockYukseklik", "dockGorunum", "dockTepsi", "yanDock", "dockEkranlar"];
+    var SKIP = ["yanEkran", "ortakHaber", "sonSekme", "dockYukseklik", "dockGorunum", "dockTepsi", "yanDock", "dockEkranlar"];
     var mainKeys = island.configKeys || [];
     var mainConfig = {};
     for (var mk = 0; mk < mainKeys.length; mk++) {
@@ -138,8 +138,17 @@ if (!island) {
         }
     }
 
+    function keep(w, key, value) {
+        if (String(w.readConfig(key)) === String(value)) {
+            return false;
+        }
+        w.writeConfig(key, value);
+        return true;
+    }
+
     var sideIslands = 0;
     var islands = [island];
+    var changed = [false];
     for (var e = 0; e < screenCount; e++) {
         if (e === main) {
             continue;
@@ -166,10 +175,11 @@ if (!island) {
         var mine = top.widgets(ISLAND);
         var sideOne = mine.length ? mine[0] : top.addWidget(ISLAND);
         sideOne.currentConfigGroup = ["General"];
-        sideOne.writeConfig("yanEkran", true);
+        var other = keep(sideOne, "yanEkran", true);
         for (var key in mainConfig) {
-            sideOne.writeConfig(key, mainConfig[key]);
+            other = keep(sideOne, key, mainConfig[key]) || other;
         }
+        changed.push(other);
         islands.push(sideOne);
         top.floating = false;
         top.height = 32;
@@ -184,11 +194,13 @@ if (!island) {
     }
     for (var is = 0; is < islands.length; is++) {
         islands[is].currentConfigGroup = ["General"];
-        islands[is].writeConfig("dockYukseklik", height);
-        islands[is].writeConfig("dockGorunum", look);
-        islands[is].writeConfig("dockTepsi", tray);
-        islands[is].writeConfig("yanDock", side);
-        islands[is].writeConfig("dockEkranlar", each);
+        var docks = {dockYukseklik: height, dockGorunum: look, dockTepsi: tray, yanDock: side, dockEkranlar: each};
+        for (var dk in docks) {
+            changed[is] = keep(islands[is], dk, docks[dk]) || changed[is];
+        }
+        if (is > 0 && changed[is]) {
+            islands[is].writeConfig("ortakHaber", String(Date.now()));
+        }
         islands[is].currentConfigGroup = [];
     }
 
