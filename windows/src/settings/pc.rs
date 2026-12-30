@@ -35,6 +35,7 @@ pub enum PcHit {
 pub enum Entry {
     Name(String),
     Number(Number),
+    Search,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -96,6 +97,7 @@ impl Number {
 const LIGHT: [u32; 2] = [70, 85];
 const NAME_MOST: usize = 40;
 const NUMBER_MOST: usize = 5;
+const SEARCH_MOST: usize = 80;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Step {
@@ -135,6 +137,7 @@ impl Typing {
         match self.entry {
             Entry::Name(_) => !c.is_control() && left < NAME_MOST,
             Entry::Number(_) => c.is_ascii_digit() && left < NUMBER_MOST,
+            Entry::Search => !c.is_control() && left < SEARCH_MOST,
         }
     }
 
@@ -194,6 +197,7 @@ pub fn text_of(entry: &Entry, seen: &Overview, cfg: &PcCfg) -> String {
     match entry {
         Entry::Name(of) => seen.things.iter().find(|t| t.of == *of).map(|t| t.own.clone()).unwrap_or_default(),
         Entry::Number(n) => Some(n.set(cfg)).filter(|v| *v > 0).map(|v| v.to_string()).unwrap_or_default(),
+        Entry::Search => String::new(),
     }
 }
 
@@ -224,6 +228,7 @@ pub fn change(entry: &Entry, typed: &str, seen: &Overview, cfg: &PcCfg) -> Optio
             };
             Some((key, v.to_string()))
         }
+        Entry::Search => None,
     }
 }
 
@@ -458,6 +463,7 @@ pub fn field_top(entry: &Entry, seen: &Overview, w: f32) -> f32 {
     match entry {
         Entry::Name(of) => lines(seen).0.iter().find(|(_, l)| matches!(l, Line::Thing(t, ..) if t.of == *of)).map_or(0.0, |(y, _)| *y),
         Entry::Number(n) => number_place(Number::ALL.iter().position(|x| x == n).unwrap_or(0), w).1 + LABEL_STEP,
+        Entry::Search => 0.0,
     }
 }
 
@@ -569,7 +575,10 @@ pub fn draw_numbers(p: &mut Painter, ptr: &Pointer, r: RectF, seen: &Overview, c
 }
 
 fn draw_field(p: &mut Painter, ptr: &Pointer, r: RectF, text: &str, hint: &str, typing: Option<&Typing>) {
-    let inner = RectF { x: r.x + 10.0, w: r.w - 20.0, ..r };
+    draw_field_in(p, ptr, r, RectF { x: r.x + 10.0, w: r.w - 20.0, ..r }, text, hint, typing);
+}
+
+pub fn draw_field_in(p: &mut Painter, ptr: &Pointer, r: RectF, inner: RectF, text: &str, hint: &str, typing: Option<&Typing>) {
     let st = TextStyle { size: 13.0, color: ink(), ..TextStyle::default() };
     let Some(t) = typing else {
         p.round_rect(r, R_CONTROL, widgets::lit(0x0F, ptr.look(r)));
@@ -578,7 +587,7 @@ fn draw_field(p: &mut Painter, ptr: &Pointer, r: RectF, text: &str, hint: &str, 
         p.text(said, inner, &TextStyle { color, ..st });
         return;
     };
-    p.round_rect(r, R_CONTROL, crate::config::Rgba(0x1A, 0x1A, 0x1A, 0xE0));
+    p.round_rect(r, R_CONTROL, if widgets::is_light() { crate::config::Rgba(0xFF, 0xFF, 0xFF, 0xF0) } else { crate::config::Rgba(0x1A, 0x1A, 0x1A, 0xE0) });
     p.round_rect_stroke(r, R_CONTROL, 1.5, p.theme.accent);
     let now = t.text.as_str();
     let to = |p: &Painter, at: usize| if at == 0 { 0.0 } else { width(p, &now[..at], &st) };

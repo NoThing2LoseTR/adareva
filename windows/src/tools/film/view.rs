@@ -4,15 +4,20 @@ use std::path::PathBuf;
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 use windows::Win32::Graphics::DirectWrite::DWRITE_TEXT_METRICS;
 
-use super::Coming;
+use super::{Coming, Format, Keeps};
 use super::crop::{self, Part, SHAPES, moment};
+use super::into::{self, As};
 use super::plan::{ALL_OF_IT, Goal, Own, SIDES, Wish, side_name};
 use super::sight::STRIP;
+use super::window::Kinds;
 use crate::config::Rgba;
 use crate::i18n::{percent, tr, trf};
 use crate::layout::RectF;
 use crate::preview::content::size_text;
 use crate::settings::widgets::{self, Look, Pointer, WHITE, faint, lit};
+use crate::tools::filee::Step;
+use crate::tools::filee::packs::{self, Pack};
+use crate::tools::window::step_text;
 use crate::ui::kit;
 use crate::ui::line_icon::LineIcon;
 use crate::ui::painter::{Align, Painter, TextStyle};
@@ -47,6 +52,7 @@ pub enum Hit {
     Mirror,
     Sound,
     Exact,
+    Into(&'static Format),
     Reset,
     Save,
     Stop,
@@ -84,13 +90,15 @@ pub struct View {
     pub goal: Goal,
     pub side: Option<u32>,
     pub exact: bool,
+    pub kinds: Kinds,
+    pub into: Option<&'static Format>,
     pub coming: Option<Coming>,
     pub at: f64,
     pub playing: bool,
     pub blind: bool,
     pub frame: Option<ID2D1Bitmap1>,
     pub strip: [Option<ID2D1Bitmap1>; STRIP],
-    pub job: Option<f32>,
+    pub job: Option<(Step, f32)>,
     pub made: Option<(PathBuf, (u64, u64))>,
     pub failed: Option<String>,
     pub scroll: f32,
@@ -124,6 +132,8 @@ impl View {
             goal: Goal::Source,
             side: None,
             exact: false,
+            kinds: Kinds::default(),
+            into: None,
             coming: None,
             at: 0.0,
             playing: false,
@@ -173,7 +183,16 @@ impl View {
     }
 
     pub fn touched(&self) -> bool {
-        self.wish() != Wish { exact: self.exact, ..Wish::default() }
+        self.wish() != Wish { exact: self.exact, ..Wish::default() } || self.into.is_some()
+    }
+
+    pub fn save_as(&self) -> Option<As> {
+        self.into.map(|format| As { format, at: self.at })
+    }
+
+    fn needs(&self) -> &[&'static Pack] {
+        let need = |f: &Format| self.kinds.need.iter().find(|(of, _)| *of == f);
+        self.into.and_then(need).map_or(&[], |(_, packs)| packs)
     }
 
     pub fn seen(&self) -> (u32, u32) {
@@ -201,6 +220,17 @@ impl View {
     pub fn set_goal(&mut self, goal: Goal) {
         self.goal = goal;
         self.side = self.side.filter(|s| self.allowed(*s));
+        if goal != Goal::Source {
+            self.into = None;
+        }
+        self.changed();
+    }
+
+    pub fn set_into(&mut self, f: &'static Format) {
+        self.into = (f.id != "mp4").then_some(f);
+        if self.into.is_some() {
+            self.goal = Goal::Source;
+        }
         self.changed();
     }
 
@@ -251,7 +281,7 @@ impl View {
 
     pub fn reset(&mut self) {
         (self.turn, self.mirror, self.part, self.shape) = (0, false, ALL_OF_IT, 0);
-        (self.silent, self.goal, self.side, self.exact) = (false, Goal::Source, None, false);
+        (self.silent, self.goal, self.side, self.exact, self.into) = (false, Goal::Source, None, false, None);
         (self.from, self.to) = (0.0, self.seconds());
         self.changed();
     }
@@ -638,7 +668,22 @@ impl View {
             p.text(words, place, &st);
             hits.push((b, hit));
         }
-        self.tall.set(y + 82.0 + PAD + self.scroll);
+        y += 82.0;
+
+        if self.kinds.all.iter().any(|(_, these)| these.len() > 1) {
+            y += 18.0;
+            head(p, &mut y, tr("File type"));
+            for (family, these) in &self.kinds.all {
+                p.text(family.name(), RectF { y, h: 16.0, ..r }, &TextStyle { ellipsis: true, ..small });
+                y += 21.0;
+                let on = |f: &Format| self.into.map_or("mp4", |i| i.id) == f.id;
+                let chips = these.iter().map(|f| (f.label(), on(f), true, Hit::Into(f))).collect();
+                self.draw_chips(p, r, &mut y, chips, hits);
+                y += 12.0;
+            }
+            y -= 12.0;
+        }
+        self.tall.set(y + PAD + self.scroll);
     }
 
     fn cell(&self, p: &mut Painter, r: RectF, radius: f32, on: bool, open: bool) {
@@ -675,13 +720,21 @@ impl View {
         };
         let c = self.coming.as_ref();
         let earlier = c.filter(|c| c.copy && self.cut() && (c.span.0 - self.from).abs() > 0.05).map(|c| c.span.0);
+        let keeps = self.into.map(into::keeps);
         if let Some(c) = c.filter(|c| !c.long) {
             let about = match (c.bytes, self.goal.mb()) {
                 (Some(b), _) => format!("  \u{00B7}  \u{2248} {}", size_text(b)),
                 (None, Some(mb)) => format!("  \u{00B7}  {}", trf("{} MB at most", &[&mb])),
                 _ => String::new(),
             };
-            let words = format!("{} \u{00D7} {}  \u{00B7}  {}{about}", c.size.0, c.size.1, moment(c.span.1 - c.span.0));
+            let (size, long) = (format!("{} \u{00D7} {}", c.size.0, c.size.1), moment(c.span.1 - c.span.0));
+            let words = match keeps {
+                None | Some(Keeps::Film) => format!("{size}  \u{00B7}  {long}{about}"),
+                Some(Keeps::Still) => size,
+                Some(Keeps::Sound | Keeps::Moving) => long,
+                Some(Keeps::Words) => String::new(),
+            };
+            let words = self.into.map(|f| f.name.to_string()).into_iter().chain((!words.is_empty()).then_some(words)).collect::<Vec<_>>().join("  \u{00B7}  ");
             line(p, &words, &TextStyle { size: 14.0, weight: 600, color: WHITE, ellipsis: false, ..TextStyle::default() });
         }
         let idle = self.job.is_none() && self.made.is_none();
@@ -692,7 +745,16 @@ impl View {
         } else if let (true, Some(why)) = (idle, &self.failed) {
             line(p, why, &TextStyle { color: TROUBLE, ..small });
         } else if let (true, Some(c)) = (idle, c) {
+            let other = match keeps {
+                None => None,
+                Some(Keeps::Film) => (!c.there && !c.copy).then(|| tr("The picture is written anew for this type.")),
+                Some(Keeps::Sound) => Some(tr("Only the sound is saved, without the picture.")),
+                Some(Keeps::Moving) => Some(tr("A moving picture without sound. It is made smaller, as such files get big.")),
+                Some(Keeps::Still) => Some(tr("One picture is saved: the one you see now.")),
+                Some(Keeps::Words) => Some(tr("The subtitles inside the video are saved.")),
+            };
             let words = match (self.goal, self.goal.mb()) {
+                _ if other.is_some() => other.unwrap_or_default().into(),
                 (_, Some(mb)) if c.long => trf("Too long to fit in {} MB: choose a part of it.", &[&mb]),
                 (Goal::Source, _) if c.there => tr("Nothing has been changed yet.").into(),
                 _ if c.there => tr("The video is fine already, send it as it is.").into(),
@@ -701,11 +763,14 @@ impl View {
                 _ => tr("The picture is written anew, with no difference you can see.").into(),
             };
             line(p, &words, &small);
+            if let packs @ [_, ..] = self.needs() {
+                line(p, &trf("{} is downloaded first, only this once ({} MB).", &[&packs::names(packs), &packs::mb(packs)]), &TextStyle { color: WHITE, ..small });
+            }
             if let Some(at) = earlier {
                 line(p, &trf("To stay lossless, it starts at {}.", &[&moment(at)]), &small);
             }
         }
-        if idle && self.cut() && self.from > 0.0 && (earlier.is_some() || self.exact) {
+        if idle && matches!(keeps, None | Some(Keeps::Film)) && self.cut() && self.from > 0.0 && (earlier.is_some() || self.exact) {
             let b = RectF { y, h: 26.0, ..r };
             if show {
                 let words = RectF { w: b.w - 52.0, ..b };
@@ -727,7 +792,10 @@ impl View {
             }
             y += BUTTON_H + 10.0;
         }
-        if let Some(part) = self.job {
+        if let Some((step, part)) = self.job {
+            if step != Step::Converting {
+                y += words_at(p, &step_text(step, None), RectF { y, ..r }, &TextStyle { color: WHITE, ..small }, show) + 6.0;
+            }
             if show {
                 let accent = p.theme.accent;
                 p.progress(RectF { y: y + 6.0, h: 6.0, w: r.w - 52.0, ..r }, part, accent);
@@ -748,7 +816,8 @@ impl View {
                 let b = RectF { y, w, h: BUTTON_H, ..r };
                 self.button_or_not(p, b, tr("Reset"), self.touched(), false, Hit::Reset, hits);
                 let b = RectF { x: r.x + w + 8.0, y, w: r.w - w - 8.0, h: BUTTON_H };
-                self.button_or_not(p, b, tr("Save"), self.can_save(), true, Hit::Save, hits);
+                let words = if self.needs().is_empty() { tr("Save") } else { tr("Download and save") };
+                self.button_or_not(p, b, words, self.can_save(), true, Hit::Save, hits);
             }
         }
         y + BUTTON_H - from

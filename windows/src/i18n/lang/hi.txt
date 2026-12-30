@@ -18,6 +18,7 @@ A file for each page	हर पेज की अलग फ़ाइल
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	वीडियो का एक फ़्रेम, क्योंकि Windows वहाँ वीडियो नहीं चलाता। इसे बंद करने पर आपकी अपनी तस्वीरें लौट आती हैं।
 A graphics card for each game, Auto HDR	हर गेम के लिए ग्राफ़िक्स कार्ड, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	रखरखाव चल रहा है। रद्द करने पर यह चलता रहेगा; पूरा होने पर पुनः प्रारंभ कर सकते हैं।
+A moving picture without sound. It is made smaller, as such files get big.	बिना आवाज़ का चलता चित्र। इसे छोटा किया जाता है, क्योंकि ऐसी फ़ाइलें बड़ी हो जाती हैं।
 A new device is asked for a code. It then stands here and on the island.	नए डिवाइस से कोड माँगा जाता है। तब कोड यहाँ और आइलैंड पर दिखता है।
 A new device sees the sensor screen	एक नया डिवाइस सेंसर स्क्रीन देख रहा है
 A note before events	इवेंट से पहले रिमाइंडर
@@ -37,13 +38,15 @@ Adareva Settings	Adareva सेटिंग्स
 Adareva Setup	Adareva सेटअप
 Adareva can fix one of them	इनमें से एक को Adareva ठीक कर सकता है
 Adareva can fix {} of them	इनमें से {} को Adareva ठीक कर सकता है
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva कन्वर्टर को बैकग्राउंड में डाउनलोड कर रहा है, सिर्फ़ इस बार ({} MB)।
+Adareva converts files too: drag them onto the island	Adareva भी फ़ाइलें बदलता है: उन्हें आइलैंड पर खींचें
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	ज़रूरत पड़ने पर Adareva अपना कन्वर्टर डाउनलोड करता है, या उसकी सेटिंग्स में अतिरिक्त पैकेज से।
 Adareva is removed	Adareva हटा दिया गया
 Adareva is still in use: {}	Adareva अभी भी उपयोग में है: {}
 Adareva is still running and couldn't be closed: {}	Adareva अभी भी चल रहा है और बंद नहीं हो सका: {}
 Adareva isn't in that folder any more	Adareva अब उस फ़ोल्डर में नहीं है
 Adareva needs Windows 11.	Adareva के लिए Windows 11 चाहिए।
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva यहाँ आपके वीडियो वॉलपेपर चलाता है। उन्हें आइलैंड पर, वॉलपेपर › वीडियो में चुनें; बाकी Adareva की सेटिंग्स › सामान्य में है।
+Adareva works without these	Adareva इनके बिना भी चलता है
 Adareva {} didn't work here. The version before it is back.	Adareva {} इस PC पर नहीं चला। पिछला संस्करण वापस आ गया है।
 Adareva {} is ready	Adareva {} तैयार है
 Adareva {} is running	Adareva {} चल रहा है
@@ -78,6 +81,7 @@ All up to date	सब अद्यतित
 All {}	सभी {}
 Allow USB debugging on the phone's screen	फ़ोन की स्क्रीन पर USB डीबगिंग की अनुमति दें
 Allow it in Windows Settings › Privacy & security › Notifications	इसे Windows सेटिंग्स › गोपनीयता और सुरक्षा › सूचनाएँ में अनुमति दें
+Already on this PC	इस PC पर पहले से है
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	हमेशा
@@ -280,8 +284,11 @@ Doesn't answer	जवाब नहीं दे रहा
 Done	हो गया
 Done: {}	हो गए: {}
 Down and up beside the icon, every second	आइकन के पास डाउनलोड और अपलोड, हर सेकंड
+Download	डाउनलोड
 Download and convert	डाउनलोड करके कन्वर्ट करें
 Download and go on	डाउनलोड करके आगे बढ़ें
+Download and save	डाउनलोड करके सहेजें
+Downloading… ({} MB)	डाउनलोड हो रहा है… ({} MB)
 Downloads	डाउनलोड
 Drag all	सभी खींचें
 Drag files over the island to keep them here, then drag them out anywhere	फ़ाइलें यहाँ रखने के लिए उन्हें आइलैंड पर खींचें, फिर कहीं भी बाहर खींच लें
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	डं
 Duplicate	डुप्लिकेट
 Dynamic Island and dock	डायनामिक आइलैंड और डॉक
 E-books	ई-बुक
+E-books for Kindle	Kindle के लिए ई-बुक
 E-mail	ईमेल
+EPS,PostScript,print file	EPS,PostScript,प्रिंट फ़ाइल
 Each app's volume is in Adareva's Quick Controls	हर ऐप की आवाज़ Adareva के त्वरित नियंत्रण में है
 Each gives a code once that only this PC shows. All of them can only look.	हर डिवाइस एक बार वह कोड देता है जो केवल यह PC दिखाता है। सभी केवल देख सकते हैं।
 Earlier reports	पुरानी रिपोर्ट
@@ -312,6 +321,7 @@ End	समाप्त करें
 End here	यहाँ खत्म
 End task	कार्य समाप्त करें
 Energy saver	ऊर्जा बचतकर्ता
+Enlarge	बड़ा करें
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter: खोलें  ·  Ctrl+Enter: फ़ोल्डर दिखाएँ  ·  Esc: बंद करें
 Environment variables	एनवायरनमेंट वैरिएबल
 Equaliser	इक्वलाइज़र
@@ -321,6 +331,7 @@ Every screen	हर स्क्रीन
 Export	निर्यात करें
 Extend	विस्तारित करें
 Extensions	एक्सटेंशन
+Extra packages	अतिरिक्त पैकेज
 Fans	पंखे
 Fast Startup	तेज़ स्टार्टअप
 Fast Startup is turned off	तेज़ स्टार्टअप बंद होता है
@@ -328,12 +339,15 @@ Fast Startup off	तेज़ स्टार्टअप बंद
 Fetched from LRCLIB using only the song title and artist	केवल गाने के शीर्षक और कलाकार से LRCLIB से लाए गए
 Fetches damaged parts of Windows anew from the internet	Windows के ख़राब हिस्से इंटरनेट से फिर लाता है
 File	फ़ाइल
+File converter	फ़ाइल बदलने वाला
 File shelf	फ़ाइल शेल्फ़
+File type	फ़ाइल का प्रकार
 Files	फ़ाइलें
 Files left over from installed updates	इंस्टॉल हुए अपडेट से बची फ़ाइलें
 Files that can be converted	कन्वर्ट होने वाली फ़ाइलें
 Files to convert	कन्वर्ट करने वाली फ़ाइलें
 Files: {}	फ़ाइलें: {}
+Find a setting	सेटिंग खोजें
 Find an app	ऐप ढूँढें
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	“Calendar Subscription URL” (या किसी प्रोजेक्ट का “Project calendar feed”) ढूँढें।
 Finish	पूरा करें
@@ -361,8 +375,11 @@ For one device, {} more	एक डिवाइस के लिए, {} बाक
 For print jobs that are stuck	अटके हुए प्रिंट कामों के लिए
 For sites that don't open and icons that look wrong	न खुलने वाली साइटों और ग़लत दिखते आइकन के लिए
 For the Task Manager's History; it stays on this PC	टास्क मैनेजर के इतिहास के लिए; इसी PC पर रहता है
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	लेखकों और प्रोग्रामरों के फ़ॉर्मैट के लिए: LaTeX, RST, Org, AsciiDoc आदि, और Word फ़ाइल से PowerPoint बनाने के लिए। PDF, Word और सादे टेक्स्ट को इसकी ज़रूरत नहीं।
 For the weather in the Widgets tab	विजेट टैब में मौसम के लिए
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	वीडियो और संगीत के लिए: वीडियो एडिटर, क्रॉप और काटना, YouTube या WhatsApp के लिए ज़्यादा साफ़ वीडियो, दूसरे वीडियो और आवाज़ फ़ॉर्मैट, और HEIC तस्वीरें। यह वे वीडियो भी पढ़ता है जो Windows नहीं पढ़ सकता, ताकि वे वॉलपेपर बन सकें।
 For {} on Wi-Fi	Wi-Fi पर {} के लिए
+For “{}”	“{}” के लिए
 Force end	ज़बरदस्ती बंद करें
 Forest	वन
 Found 1 event in {} ✓	{} में 1 इवेंट मिला ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	कुल
 In the browser	ब्राउज़र में
 In the island's Wallpapers tab, one for each screen	आइलैंड के वॉलपेपर टैब में, हर स्क्रीन के लिए एक
+In the user guide	उपयोग गाइड में
 In this folder	इसी फ़ोल्डर में
 In use	उपयोग में
 In {} days	{} दिन में
@@ -494,6 +512,7 @@ Install and set up HWiNFO	HWiNFO इंस्टॉल और सेट कर�
 Install anyway	फिर भी इंस्टॉल करें
 Install update	अपडेट इंस्टॉल करें
 Installed apps	इंस्टॉल किए गए ऐप्स
+Installed, {} MB on the drive	इंस्टॉल है, ड्राइव पर {} MB
 Installed. Looking for the phone…	इंस्टॉल हो गया। फ़ोन खोजा जा रहा है…
 Installing FFmpeg…	FFmpeg इंस्टॉल हो रहा है…
 Installing, then removing the others. Windows may ask for your permission…	इंस्टॉल हो रहा है, फिर बाकी हटाए जाएँगे। Windows आपकी अनुमति माँग सकता है…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	मौजूदा क�
 It took too long	इसमें बहुत समय लगा
 It was installed, but isn't found. Restart Adareva.	इंस्टॉल हो गया, पर मिल नहीं रहा। Adareva को पुनः प्रारंभ करें।
 Items to keep	रखे जाने वाले आइटम
-Its converter is inside Adareva: drag files onto the island	इसका कन्वर्टर Adareva के अंदर है: फ़ाइलें आइलैंड पर खींचें
 Its level; a click opens the volume, the wheel over it turns it	आवाज़ का स्तर दिखाता है; क्लिक से वॉल्यूम खुलता है, ऊपर व्हील घुमाने से बदलता है
 Its own ({})	अपना ({})
 Its port is taken. Looking for a free one…	पोर्ट उपयोग में है। खाली पोर्ट खोजा जा रहा है…
@@ -549,6 +567,8 @@ Keep what you copy	कॉपी की गई चीज़ें रखें
 Kept in the Files tab	फ़ाइलें टैब में रखा गया
 Kept: {} - {} ({})	रहेगा: {} - {} ({})
 Keyboard language	कीबोर्ड भाषा
+Kindle,e-book,MOBI,AZW3	Kindle,ई-बुक,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,Word से PowerPoint
 Language	भाषा
 Language and region	भाषा और क्षेत्र
 Last changed	पिछला बदलाव
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	रखरखाव �
 Make a video of them	वीडियो बनाएँ
 Make its text searchable	टेक्स्ट खोजने लायक बनाएँ
 Make smaller	छोटा करें
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	स्कैन की गई PDF को खोजने लायक बनाता है, और जो सबटाइटल केवल तस्वीरें हैं (DVD, SUP) उन्हें लिखता है। तुर्की और अंग्रेज़ी पढ़ता है।
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Kindle और दूसरे रीडर के लिए किताबें बनाता है: MOBI, AZW3, LIT और अन्य। इन्हें पढ़ना और EPUB या PDF बनाना इसके बिना भी होता है।
 Maximised windows fill the whole screen, and the dock lies over them	अधिकतम विंडो पूरी स्क्रीन भरती हैं और डॉक उनके ऊपर रहता है
 Measuring…	मापा जा रहा है…
 Memory	मेमोरी
@@ -732,6 +754,7 @@ Nothing came out of that file	रूपांतरण से कोई फ़�
 Nothing copied yet	अभी तक कुछ कॉपी नहीं किया गया
 Nothing counted here yet	अभी तक स्क्रीन टाइम दर्ज नहीं हुआ है
 Nothing did	कुछ भी अलग नहीं दिखा
+Nothing found	कुछ नहीं मिला
 Nothing has been changed yet.	अभी कुछ बदला नहीं है।
 Nothing is noted	कुछ भी नोट नहीं हो रहा
 Nothing is noted now	अभी कुछ नोट नहीं हो रहा
@@ -749,6 +772,7 @@ Notifications need your permission	सूचनाओं के लिए आप
 Notifications: not set up yet: see the Notifications tab	सूचनाएँ: अभी सेट अप नहीं: सूचनाएँ टैब देखें
 Notifications: set up	सूचनाएँ: सेट अप हैं
 Now	अभी
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,स्कैन की PDF,तस्वीर का टेक्स्ट,DVD सबटाइटल
 OK	ठीक है
 Ocean	समुद्र
 Of the time on the small island	छोटे आइलैंड पर समय का
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	बंद: Windows कुंजी से
 Off: they wait for the charger, and the battery lasts longer	बंद: वीडियो चार्जर लगने तक रुके रहते हैं, और बैटरी ज़्यादा चलती है
 Office couldn't be started	Office प्रारंभ नहीं हो सका
 Office couldn't convert that file	Office वह फ़ाइल कन्वर्ट नहीं कर सका
+Office documents	Office दस्तावेज़
 Office took too long	Office ने बहुत समय लिया
 Old update components	पुराने अपडेट घटक
 Older days go at the next start or the next day	इससे पुराने दिन अगली शुरुआत या अगले दिन हट जाते हैं
@@ -775,6 +800,7 @@ On: {}	चालू: {}
 One PDF	एक PDF
 One long picture	एक लंबी तस्वीर
 One moment	एक क्षण
+One picture is saved: the one you see now.	एक चित्र सहेजा जाता है: जो अभी दिख रहा है।
 One-click maintenance	एक क्लिक में रखरखाव
 Only an administrator may end it	इसे केवल एडमिनिस्ट्रेटर बंद कर सकता है
 Only its clock stays	केवल घड़ी रहे
@@ -782,6 +808,7 @@ Only looks, changes nothing	केवल देखता है, कुछ न�
 Only open apps	केवल खुले ऐप
 Only read: Adareva never changes your calendar.	केवल पढ़ता है: Adareva आपका कैलेंडर कभी नहीं बदलता।
 Only that screen's	केवल उस स्क्रीन के
+Only the sound is saved, without the picture.	सिर्फ़ आवाज़ सहेजी जाती है, चित्र नहीं।
 Opacity	अपारदर्शिता
 Open	खोलें
 Open Adareva when you sign in	साइन इन करने पर Adareva खोलें
@@ -812,11 +839,14 @@ Open {}	{} खोलें
 Open, so skipped: {}	खुले हैं, इसलिए छोड़े गए: {}
 Opens Windows' own pages	Windows के अपने पेज खोलता है
 Opens Windows' search	Windows खोज खोलता है
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	छापेख़ाने और ड्रॉइंग प्रोग्राम की फ़ाइलें खोलता और बनाता है: EPS और PS। PDF को इसकी ज़रूरत नहीं।
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	पुरानी और दूसरी Office फ़ाइलें खोलता है: DOC, PPT, ODT, ODP और RTF। Word, Excel और PowerPoint फ़ाइलें PDF या तस्वीर बनते समय अपना रूप बेहतर रखती हैं। जहाँ Microsoft Office है, वहाँ ज़रूरत नहीं।
 Opens or closes the island from any app	किसी भी ऐप से आइलैंड को खोलता या बंद करता है
 Opens the Search tab from any app	किसी भी ऐप से खोज टैब खोलता है
 Opens with a click; drop files on it to delete them	एक क्लिक से खुलता है; फ़ाइलें हटाने के लिए उन्हें इस पर छोड़ें
 Optimisations for windowed games	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन
 Optimisations for windowed games on	विंडो वाले गेम के लिए ऑप्टिमाइज़ेशन चालू
+Optional: nothing here is downloaded unless you want it	वैकल्पिक: आपकी मर्ज़ी के बिना यहाँ से कुछ डाउनलोड नहीं होता
 Or copy a website's link or a program's path, then press Paste link.	या किसी वेबसाइट का लिंक या किसी प्रोग्राम का पाथ कॉपी करें, फिर लिंक पेस्ट करें दबाएँ।
 Or do this	या यह करें
 Other	अन्य
@@ -828,6 +858,7 @@ Over USB	USB से
 Over Wi-Fi	Wi-Fi से
 Over its red limit ({} °C) for a minute	एक मिनट से लाल सीमा ({} °C) से ऊपर
 PC screen only	केवल PC स्क्रीन
+Page {}	पृष्ठ {}
 Pages	पेज
 Paired	युग्मित
 Partly cloudy	आंशिक बादल
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	किसी फ़ाइल प�
 Press a folder to look into it.	अंदर देखने के लिए किसी फ़ोल्डर पर दबाएँ।
 Preview files with Space	Space से फ़ाइलों का पूर्वावलोकन
 Print Screen	Print Screen
+Print files (EPS, PS)	प्रिंट फ़ाइलें (EPS, PS)
 Printers	प्रिंटर
 Printers and scanners	प्रिंटर और स्कैनर
 Priority	प्राथमिकता
@@ -904,7 +936,9 @@ Quick settings	त्वरित सेटिंग्स
 Quick settings button	त्वरित सेटिंग्स बटन
 Quietly; a program may close for a moment while it is updated	चुपचाप; अपडेट के दौरान कोई प्रोग्राम थोड़ी देर बंद हो सकता है
 Quit	बाहर निकलें
+RAM,memory use,processor use,slow	RAM,मेमोरी का उपयोग,प्रोसेसर का उपयोग,धीमा
 Rain	बारिश
+Reading text in pictures	तस्वीर का टेक्स्ट पढ़ना
 Reading the video…	वीडियो पढ़ा जा रहा है…
 Ready choices	तैयार विकल्प
 Ready to paste; each one is saved in your Screenshots folder too	पेस्ट के लिए तैयार; हर एक आपके Screenshots फ़ोल्डर में भी सहेजा जाता है
@@ -915,6 +949,7 @@ Recovery	पुनर्प्राप्ति
 Recycle Bin	रीसायकल बिन
 Red light from	लाल रोशनी यहाँ से
 Refresh rate	रिफ़्रेश दर
+Release notes	अपडेट नोट
 Reliability history	विश्वसनीयता इतिहास
 Remind me monthly	हर महीने याद दिलाएँ
 Reminder	रिमाइंडर
@@ -929,6 +964,7 @@ Remove the sound	आवाज़ हटाएँ
 Remove {}	{} हटाएँ
 Removed: {}.	हटाया गया: {}।
 Removing. Windows may ask for your permission…	हटाया जा रहा है। Windows आपकी अनुमति माँग सकता है…
+Removing…	हटाया जा रहा है…
 Repair	मरम्मत
 Repair disk errors at the next start	अगले स्टार्ट पर डिस्क त्रुटियाँ ठीक करें
 Repairs it if the same error keeps coming back; else leaves it alone	वही त्रुटि बार-बार आए तो ठीक करता है; नहीं तो छोड़ देता है
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	अपनी खुली फ़ा�
 Save your open files, or call it off.	अपनी खुली फ़ाइलें सहेजें, या रद्द करें।
 Saved as {}	{} के रूप में सहेजा गया
 Saved just now	अभी सहेजा गया
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	सहेजे गए वेब पेज, ई-मेल और Markdown फ़ाइलें ऐसी PDF बनती हैं जो ब्राउज़र जैसी दिखती है। इसके बिना भी बनती हैं, पर सादी।
 Saved {} ago	{} पहले सहेजा गया
 Saved. Anyone who has the file can read the notes in it.	सहेजा गया। जिसके पास यह फ़ाइल है, वह इसके नोट्स पढ़ सकता है।
 Saved: {}	सेव हुआ: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	बैकअप पुन�
 The backup couldn't be saved.	बैकअप सहेजा नहीं जा सका।
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	बटन केवल वही चुनता है जो पैनल दिखाता है, इसलिए HWiNFO उससे ज़्यादा नहीं भेजता। पहले जैसा भी किया जा सकता है।
 The clipboard has no link or program path.	क्लिपबोर्ड में कोई लिंक या प्रोग्राम पाथ नहीं है।
-The converter couldn't be downloaded. Check the internet connection and try again.	कन्वर्टर डाउनलोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।
-The converter couldn't be unpacked	कन्वर्टर को अनपैक नहीं किया जा सका
 The crash logs are read, and likely causes told	क्रैश लॉग पढ़े जाते हैं और संभावित कारण बताए जाते हैं
 The disk is checked again, and its repair planned for the next start	डिस्क फिर जाँची जाती है और मरम्मत अगले स्टार्ट के लिए तय होती है
 The dock sits in the middle of this edge	डॉक इस किनारे के बीच में रहता है
+The download didn't work. Check the internet connection and try again.	डाउनलोड नहीं हुआ। इंटरनेट कनेक्शन देखें और फिर कोशिश करें।
 The file couldn't be opened. Was it moved or deleted?	फ़ाइल नहीं खुल सकी। क्या उसे हटाया या कहीं और ले जाया गया?
-The first time, the converter is downloaded once: {} MB	पहली बार कन्वर्टर एक बार डाउनलोड होता है: {} MB
 The fix didn't start	सुधार शुरू नहीं हुआ
 The folder itself has to stay; what is in it can be deleted.	फ़ोल्डर खुद रहना चाहिए; उसके अंदर की चीज़ें मिटाई जा सकती हैं।
 The form opens with this and the program's latest records.	फ़ॉर्म इसके और प्रोग्राम के नवीनतम रिकॉर्ड के साथ खुलता है।
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	पुराने मान 
 The one playing	सक्रिय प्लेयर
 The panel opens with no code to type.	पैनल बिना कोड टाइप किए खुलता है।
 The picture is taken over as it is: lossless and quick.	तस्वीर ज्यों की त्यों ली जाती है: बिना नुकसान, जल्दी।
+The picture is written anew for this type.	इस प्रकार के लिए चित्र फिर से लिखा जाता है।
 The picture is written anew, with no difference you can see.	तस्वीर दोबारा लिखी जाती है, फ़र्क दिखता नहीं।
 The picture service didn't answer	चित्र सेवा ने जवाब नहीं दिया
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	स्क्रीन के ऊपर की पिल। इस पर पॉइंट करें: संगीत, कैलेंडर, नोट्स, खोज और बहुत कुछ।
@@ -1182,6 +1218,7 @@ The saving one	किफ़ायती वाला
 The shelf is full	शेल्फ़ भर गया है
 The small island, as it rests at the top of the screen while music plays	छोटा आइलैंड, जो संगीत बजते समय स्क्रीन के ऊपर रहता है
 The strong one	तेज़ वाला
+The subtitles inside the video are saved.	वीडियो के अंदर के उपशीर्षक सहेजे जाते हैं।
 The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
 The update is being fetched again	अपडेट फिर से लाया जा रहा है
 The video can't be read	वीडियो पढ़ा नहीं जा सकता
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	जि�
 There are games in it, which won't work without it.	इसमें गेम हैं: इसके बिना वे नहीं चलेंगे।
 There are no black bars in it	इसमें काली पट्टियाँ नहीं हैं
 There are no tables in that file	उस फ़ाइल में कोई तालिका नहीं है
-There is no room for the converter	कन्वर्टर के लिए जगह नहीं है
+There is no room for the download	डाउनलोड के लिए जगह नहीं है
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
 There is no sound in that file	उस फ़ाइल में कोई आवाज़ नहीं है
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	इसमें कुछ भी पारद
 There was no full maintenance yet	अभी तक पूरा रखरखाव नहीं हुआ
 These never pop up	इन ऐप्स की सूचनाएँ आइलैंड पर पॉप अप नहीं होंगी
 They appear here once something reads them.	जैसे ही कुछ इन्हें पढ़ता है, ये यहाँ दिखते हैं।
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	ये फ़ाइलों को दूसरे फ़ॉर्मैट में बदलने के लिए हैं। जब किसी काम को इनमें से कोई चाहिए, तो पहले आपसे पूछा जाता है और वह एक बार डाउनलोड होता है। यहाँ आप इन्हें पहले से ले सकते हैं या हटा सकते हैं। Adareva के अपडेट इन्हें वैसा ही छोड़ते हैं।
 They aren't told again unless they happen again.	दोबारा न हों तो फिर नहीं बताए जाते।
 They begin below	नीचे से शुरू हों
 Thin line	पतली लाइन
@@ -1252,6 +1290,7 @@ Troubleshoot	समस्या निवारण
 Troubleshooting	समस्या निवारण
 Try again	फिर से प्रयास करें
 Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
+Try another word. The user guide shows how everything is done.	कोई और शब्द आज़माएँ। उपयोग गाइड दिखाती है कि सब कुछ कैसे होता है।
 Turn auto-hide off	स्वतः छिपाना बंद करें
 Turn auto-hide on	स्वतः छिपाना चालू करें
 Turn into	इसमें बदलें
@@ -1260,6 +1299,7 @@ Turn left	बाएँ घुमाएँ
 Turn on Adareva's taskbar to choose them here.	इन्हें यहाँ चुनने के लिए Adareva का टास्कबार चालू करें।
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turn right	दाएँ घुमाएँ
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	तस्वीरों, PDF, Word फ़ाइलों, आर्काइव और कई दूसरी फ़ाइलों को सैकड़ों फ़ॉर्मैट में बदलता है, और आइलैंड पर दिए ज़्यादातर काम करता है: जोड़ना, बाँटना, एक ZIP, बैकग्राउंड हटाना। इसके बिना Adareva केवल वही बनाता है जो Windows बना सकता है, जैसे JPG, PNG, PDF, MP4 और MP3। FFmpeg को छोड़कर नीचे के सभी पैकेज इसी से काम करते हैं और इसे साथ लाते हैं।
 Turns update services back on that were turned off, and sets the clock	बंद की गई अपडेट सेवाएँ फिर चालू करता है और घड़ी मिलाता है
 Twice the size	दोगुना आकार
 Two pages a sheet	एक शीट पर दो पेज
@@ -1271,6 +1311,7 @@ Unknown title	अज्ञात शीर्षक
 Unpack	अनपैक करें
 Unpacking the archive	आर्काइव अनपैक हो रहा है
 Unpacking the converter	कन्वर्टर तैयार हो रहा है
+Unpacking…	खोला जा रहा है…
 Unpin from taskbar	टास्कबार से अनपिन करें
 Unread badges	अपठित बैज
 Unsaved work in it may be lost	इसमें बिना सेव किया काम खो सकता है
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	संस्करण {}. यह इस PC 
 Version {}. On this PC: {}	संस्करण {}. इस PC पर: {}
 Version {}. This PC has a newer one: {}	संस्करण {}. इस PC पर इससे नया है: {}
 Video	वीडियो
+Video and sound	वीडियो और आवाज़
 Video editor	वीडियो एडिटर
 Video wallpapers	वीडियो वॉलपेपर
 Video wallpapers can't be shown on this PC	इस PC पर वीडियो वॉलपेपर नहीं दिखाए जा सकते
@@ -1314,12 +1356,14 @@ Volume mixer	वॉल्यूम मिक्सर
 Volume with the wheel	व्हील से वॉल्यूम
 Volume, Wi-Fi and more in one click	वॉल्यूम, Wi-Fi और बहुत कुछ एक क्लिक में
 Wait for this one first	पहले इसके पूरा होने की प्रतीक्षा करें
+Waiting for its turn	अपनी बारी का इंतज़ार
 Wallpaper	वॉलपेपर
 Wallpapers	वॉलपेपर
 Warnings	चेतावनियाँ
 Warnings: {}	चेतावनियाँ: {}
 Wavy line	लहराती रेखा
 Weather	मौसम
+Web pages as a PDF	वेब पेज PDF के रूप में
 Web results in Start	स्टार्ट में वेब परिणाम
 Web results in Start's search too; Xbox and Game Pass aren't affected	स्टार्ट की खोज के वेब परिणाम भी; Xbox और Game Pass पर असर नहीं
 Website	वेबसाइट
@@ -1328,6 +1372,7 @@ Weekday	वार
 Welcome to Adareva	Adareva में आपका स्वागत है
 What couldn't be looked into: {}	जिसे देखा नहीं जा सका: {}
 What drops down from the island	आइलैंड से क्या नीचे आता है
+What each version added and mended, the newest first	हर संस्करण में क्या जुड़ा और क्या ठीक हुआ, सबसे नया पहले
 What fills the disk, Storage Sense	डिस्क किससे भरी है, स्टोरेज सेंस
 What goes along	साथ क्या जाता है
 What goes back	क्या वापस होगा
@@ -1337,6 +1382,7 @@ What stood out	जो अलग दिखा
 What the PC is busy with is noted from now on. The first minutes show here soon.	अब से नोट होगा कि PC किसमें व्यस्त है। पहले कुछ मिनट जल्द ही यहाँ दिखेंगे।
 What the closed island shows	बंद आइलैंड क्या दिखाता है
 What took the most	किसने सबसे ज़्यादा लिया
+What was downloaded couldn't be unpacked	जो डाउनलोड हुआ वह खोला नहीं जा सका
 What will be done is written under each. Windows asks for an administrator's permission once.	क्या होगा, हर एक के नीचे लिखा है। Windows एक बार एडमिनिस्ट्रेटर की अनुमति माँगता है।
 What you copy, kept for later	आप जो कॉपी करते हैं, वह बाद के लिए रखा जाता है
 What's new	नया क्या है
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	माउस या कीबोर्ड क�
 Working on it…	काम चल रहा है…
 Write something down…	कुछ लिखें…
 Write the report	रिपोर्ट लिखें
+Writing formats	लेखन फ़ॉर्मैट
 W{}	सप्ताह {}
 Year	साल
 Yellow light from	पीली रोशनी यहाँ से
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	आपका वीडियो तैयार है
 Your {} minute timer	आपका {} मिनट का टाइमर
 Yours	आपका
+add a calendar,events	कैलेंडर जोड़ें,इवेंट
 all	सब
 at most {} min	अधिकतम {} मिनट
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	अपने आप छिपाएँ,टास्कबार गायब हो जाता है,टास्कबार हमेशा दिखे,हमेशा दिखाएँ
+automatic update,new version	अपने आप अपडेट,नया संस्करण
+autostart,open at startup,when the PC starts	अपने आप शुरू,स्टार्टअप पर खोलें,पीसी चालू होने पर
+background picture	बैकग्राउंड की तस्वीर
 best quality	सबसे अच्छी क्वालिटी
+bigger clock,larger text	बड़ी घड़ी,बड़ा टेक्स्ट
 black and white	ब्लैक एंड व्हाइट
+bug,error,crash,records	बग,त्रुटि,क्रैश,रिकॉर्ड
+cable	केबल
+change the language	भाषा बदलें
+check for updates,what is new	अपडेट जाँचें,नया क्या है
 clean	साफ़
+closes too quickly	बहुत जल्दी बंद होता है
+colour,dark mode,light mode,black,white	रंग,डार्क मोड,लाइट मोड,काला,सफ़ेद
+copied text,copy and paste	कॉपी किया टेक्स्ट,कॉपी और पेस्ट
+covers the tabs,in the way,browser tabs	टैब ढक जाते हैं,बीच में आता है,ब्राउज़र टैब
 crop, trim, rotate	क्रॉप, ट्रिम, घुमाएँ
 cropped	क्रॉप किया
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	डॉक,डॉक बंद करें,Windows का टास्कबार वापस लाएँ,दो टास्कबार
 edited	एडिट किया
 email	ईमेल
+equalizer,sound wave,visualizer	इक्वलाइज़र,ध्वनि तरंग,विज़ुअलाइज़र
+export,import,move to a new PC,reset Windows	एक्सपोर्ट,इम्पोर्ट,नए पीसी पर ले जाएँ,Windows रीसेट
 ffmpeg couldn't make the video smaller	ffmpeg वीडियो को छोटा नहीं कर सका
+file converter,convert files,change the format	फ़ाइल बदलना,कन्वर्टर,फ़ॉर्मैट बदलना
+gpu,integrated graphics,battery life	gpu,इंटीग्रेटेड ग्राफ़िक्स,बैटरी लाइफ़
 half size	आधा आकार
+help,manual,how to use	मदद,मैनुअल,कैसे इस्तेमाल करें
+hidden icons,system tray,notification area	छिपे आइकन,सिस्टम ट्रे,सूचना क्षेत्र
+hide in games,while watching a film	गेम में छिपाएँ,फ़िल्म देखते समय
+hide the island,make the island disappear,clock at the top	आइलैंड छिपाएँ,आइलैंड गायब करें,ऊपर की घड़ी
+how long an app was used	ऐप कितनी देर इस्तेमाल हुआ
 iPhone ringtone	iPhone रिंगटोन
+icon by the clock,hide the icon	घड़ी के पास का आइकन,आइकन छिपाएँ
+icons grow,magnify,animation	आइकन बड़े होते हैं,आवर्धक,एनिमेशन
+internet speed,download speed	इंटरनेट की गति,डाउनलोड की गति
 joined	जुड़ा हुआ
+live wallpaper,moving background,animated desktop	लाइव वॉलपेपर,चलता बैकग्राउंड,एनिमेटेड डेस्कटॉप
 long	लंबा
 min	मिनट
 mirrored	मिरर
+move the taskbar,position	टास्कबार खिसकाएँ,जगह
 needs one more download	एक और डाउनलोड चाहिए
 no background	बिना बैकग्राउंड
 no room for it on the panel	पैनल पर इसके लिए जगह नहीं
 no sound	बिना आवाज़
 none	कोई नहीं
 not on this PC yet	अभी इस PC पर नहीं
+notch,floating island	नॉच,तैरता आइलैंड
+notifications appear twice,two notifications	सूचनाएँ दो बार आती हैं,दोहरी सूचनाएँ
 now	अभी
+open a DOC file,ODT,Office documents	DOC फ़ाइल खोलना,ODT,Office दस्तावेज़
+opens by itself,opens by mistake,with a click	अपने आप खुलता है,गलती से खुलता है,क्लिक से
+opens too quickly,delay	बहुत जल्दी खुलता है,देरी
 pages	पेज
 permission wasn't given	अनुमति नहीं दी गई
+phone panel,temperatures on the phone,tablet	फ़ोन पैनल,फ़ोन पर तापमान,टैबलेट
+picture on the lock screen	लॉक स्क्रीन की तस्वीर
+print screen,snipping tool,capture the screen,shortcut	प्रिंट स्क्रीन,स्निपिंग टूल,स्क्रीन कैप्चर,शॉर्टकट
+screensaver,when the PC is idle	स्क्रीनसेवर,जब पीसी खाली हो
 searchable	खोजने लायक
+second monitor,two screens,other monitor	दूसरा मॉनिटर,दो स्क्रीन,दूसरी स्क्रीन
+shortcut,hotkey	शॉर्टकट,हॉटकी
 shortened	छोटा किया
 since {}	{} से
 smaller	छोटा
+smaller island,larger island,size of the island	छोटा आइलैंड,बड़ा आइलैंड,आइलैंड का आकार
+smaller taskbar,larger taskbar,height	छोटा टास्कबार,बड़ा टास्कबार,ऊँचाई
+song words,karaoke	गाने के बोल,कराओके
 suggestions	सुझाव
+task manager history,what slowed the PC down	टास्क मैनेजर का इतिहास,पीसी को किसने धीमा किया
 telemetry	टेलीमेट्री
+temperature,overheating,hot	तापमान,ज़्यादा गरम,गरम
 the picture stays as good	तस्वीर वैसी ही अच्छी रहती है
 the way YouTube asks for it	जैसा YouTube सुझाता है
 there is no app to update	अपडेट करने के लिए कोई ऐप नहीं
 took {}	{} लगे
+transparent,see-through,glass	पारदर्शी,आर-पार,काँच
+trash,deleted files	कचरा,हटाई गई फ़ाइलें
 trimmed	कटा हुआ
+turn notifications off,messages	सूचनाएँ बंद करें,संदेश
 turned	घुमाया हुआ
 twice the size	दोगुना
 two a sheet	एक शीट पर दो
 under 1 min	1 मिनट से कम
 up to {} W	{} W तक
+video editor,videos won't open,codec	वीडियो एडिटर,वीडियो नहीं खुलता,कोडेक
+web page as a PDF,Markdown,e-mail as a PDF	वेब पेज PDF,Markdown,ई-मेल PDF
 web results	वेब परिणाम
+what's new,what changed,update notes,versions	नया क्या है,क्या बदला,अपडेट नोट,संस्करण
 winget couldn't install it ({}). Is there an internet connection?	winget इसे इंस्टॉल नहीं कर सका ({})। क्या इंटरनेट कनेक्शन है?
 {} GB	{} GB
 {} GB memory	{} GB मेमोरी
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} KB/s	{} KB/s
 {} MB	{} MB
 {} MB at most	ज़्यादा से ज़्यादा {} MB
+{} MB to download, {} MB on the drive	{} MB डाउनलोड, ड्राइव पर {} MB
 {} MB/s	{} MB/s
 {} PDFs	{} PDF
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} events	{} इवेंट
 {} files	{} फ़ाइलें
 {} files saved	{} फ़ाइलें सहेजी गईं
+{} fixed	{} ठीक किए
 {} free	{} खाली
 {} freed	{} ख़ाली हुए
 {} h	{} घं.
 {} h {} min	{} घं. {} मिनट
+{} is being used right now. Try again in a moment.	{} अभी इस्तेमाल हो रहा है। थोड़ी देर में फिर कोशिश करें।
 {} is done	{} पूरा हुआ
+{} is downloaded first, only this once ({} MB).	पहले {} डाउनलोड होगा, केवल इस बार ({} MB)।
 {} is needed for it	इसके लिए {} चाहिए
 {} is out of range	{} रेंज से बाहर है
 {} is ready	{} तैयार है
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} months ago	{} महीने पहले
 {} more, scroll here	{} और, यहाँ स्क्रॉल करें
 {} needs {}	{} के लिए {} चाहिए
+{} new	{} नए
 {} of {}	{} / {}
 {} of {} GB	{1} GB का {0}
 {} pictures	{} चित्र

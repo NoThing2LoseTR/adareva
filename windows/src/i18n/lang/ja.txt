@@ -18,6 +18,7 @@ A file for each page	ページごとに分割
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows はここで動画を再生しないため、動画の 1 コマを表示します。オフにすると元の画像に戻ります。
 A graphics card for each game, Auto HDR	ゲームごとのグラフィックス カード、Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	メンテナンスの実行中です。キャンセルするとこのまま続きます。終わったら再起動できます。
+A moving picture without sound. It is made smaller, as such files get big.	音のない動く画像です。大きなファイルになりやすいため、縮小されます。
 A new device is asked for a code. It then stands here and on the island.	新しいデバイスにはコードを尋ねます。コードはこことアイランドに表示されます。
 A new device sees the sensor screen	新しいデバイスがセンサー画面を見ています
 A note before events	予定の前に通知
@@ -37,13 +38,15 @@ Adareva Settings	Adareva の設定
 Adareva Setup	Adareva セットアップ
 Adareva can fix one of them	そのうち 1 件は Adareva が直せます
 Adareva can fix {} of them	そのうち {} 件は Adareva が直せます
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva がバックグラウンドでコンバーターをダウンロードしています。今回だけです ({} MB)。
+Adareva converts files too: drag them onto the island	Adareva でもファイルを変換できます：アイランドにドラッグしてください
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva は必要になったときに自分の変換ソフトをダウンロードします。設定の「追加パッケージ」からも入れられます。
 Adareva is removed	Adareva を削除しました
 Adareva is still in use: {}	Adareva はまだ使用中です：{}
 Adareva is still running and couldn't be closed: {}	Adareva はまだ実行中で、閉じられませんでした：{}
 Adareva isn't in that folder any more	Adareva はそのフォルダーにありません
 Adareva needs Windows 11.	Adareva には Windows 11 が必要です。
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva はここで動画の壁紙を再生します。動画はアイランドの 壁紙 › 動画 で選び、その他は Adareva の 設定 › 全般 にあります。
+Adareva works without these	Adareva はこれらがなくても動きます
 Adareva {} didn't work here. The version before it is back.	Adareva {} はこの PC で動作しなかったため、前のバージョンに戻しました。
 Adareva {} is ready	Adareva {} の準備ができました
 Adareva {} is running	Adareva {} は実行中です
@@ -78,6 +81,7 @@ All up to date	すべて最新です
 All {}	すべて ({})
 Allow USB debugging on the phone's screen	スマートフォンの画面で USB デバッグを許可してください
 Allow it in Windows Settings › Privacy & security › Notifications	Windows の設定 › プライバシーとセキュリティ › 通知 で許可してください
+Already on this PC	この PC にすでにあります
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	常に
@@ -280,8 +284,11 @@ Doesn't answer	応答なし
 Done	完了
 Done: {}	完了: {}
 Down and up beside the icon, every second	アイコンの横に下りと上りを毎秒表示
+Download	ダウンロード
 Download and convert	ダウンロードして変換
 Download and go on	ダウンロードして続ける
+Download and save	ダウンロードして保存
+Downloading… ({} MB)	ダウンロード中…（{} MB）
 Downloads	ダウンロード
 Drag all	すべてドラッグ
 Drag files over the island to keep them here, then drag them out anywhere	ファイルをアイランドにドラッグするとここに置けます。あとでどこへでもドラッグして取り出せます
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	クラ
 Duplicate	複製
 Dynamic Island and dock	Dynamic Island とドック
 E-books	電子書籍
+E-books for Kindle	Kindle 用の電子書籍
 E-mail	メール
+EPS,PostScript,print file	EPS,PostScript,印刷用ファイル
 Each app's volume is in Adareva's Quick Controls	アプリごとの音量は Adareva のクイック コントロールにあります
 Each gives a code once that only this PC shows. All of them can only look.	この PC だけに表示されるコードを、それぞれ一度入力します。どれも見るだけです。
 Earlier reports	以前のレポート
@@ -312,6 +321,7 @@ End	終了
 End here	ここで終了
 End task	タスクの終了
 Energy saver	省エネ機能
+Enlarge	大きくする
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter で開く  ·  Ctrl+Enter でフォルダーを表示  ·  Esc で閉じる
 Environment variables	環境変数
 Equaliser	イコライザー
@@ -321,6 +331,7 @@ Every screen	すべての画面
 Export	エクスポート
 Extend	拡張
 Extensions	拡張機能
+Extra packages	追加パッケージ
 Fans	ファン
 Fast Startup	高速スタートアップ
 Fast Startup is turned off	高速スタートアップをオフにします
@@ -328,12 +339,15 @@ Fast Startup off	高速スタートアップをオフ
 Fetched from LRCLIB using only the song title and artist	曲名とアーティスト名だけで LRCLIB から取得
 Fetches damaged parts of Windows anew from the internet	壊れた Windows の部品をインターネットから取り直します
 File	ファイル
+File converter	ファイル変換
 File shelf	ファイル シェルフ
+File type	ファイルの種類
 Files	ファイル
 Files left over from installed updates	インストール済みの更新が残したファイル
 Files that can be converted	変換できるファイル
 Files to convert	変換するファイル
 Files: {}	ファイル: {}
+Find a setting	設定を検索
 Find an app	アプリを検索
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	「カレンダー購読 URL」（またはプロジェクトの「プロジェクト カレンダー フィード」）を探します。
 Finish	完了
@@ -361,8 +375,11 @@ For one device, {} more	1 台用、残り {}
 For print jobs that are stuck	止まった印刷ジョブのため
 For sites that don't open and icons that look wrong	開かないサイトや表示のおかしいアイコンのため
 For the Task Manager's History; it stays on this PC	タスク マネージャーの履歴用。この PC の外には出ません
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	執筆者やプログラマーの形式（LaTeX、RST、Org、AsciiDoc など）と、Word ファイルから PowerPoint を作るために使います。PDF、Word、プレーンテキストには不要です。
 For the weather in the Widgets tab	ウィジェット タブの天気用
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	動画と音楽のために：動画エディター、切り抜きとカット、YouTube や WhatsApp 向けのよりきれいな動画、ほかの動画・音声形式、HEIC 画像。Windows が読めない動画も読むので、壁紙にできます。
 For {} on Wi-Fi	Wi-Fi の {} 用
+For “{}”	「{}」の検索結果
 Force end	強制終了
 Forest	フォレスト
 Found 1 event in {} ✓	{} で 1 件の予定が見つかりました ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	合計
 In the browser	ブラウザーで開く
 In the island's Wallpapers tab, one for each screen	アイランドの「壁紙」タブで、画面ごとに設定できます
+In the user guide	使い方ガイド
 In this folder	このフォルダー内
 In use	使用中
 In {} days	{} 日後
@@ -494,6 +512,7 @@ Install and set up HWiNFO	HWiNFO をインストールして設定
 Install anyway	それでもインストール
 Install update	更新をインストール
 Installed apps	インストールされているアプリ
+Installed, {} MB on the drive	インストール済み、ドライブで {} MB
 Installed. Looking for the phone…	インストールしました。スマートフォンを探しています…
 Installing FFmpeg…	FFmpeg をインストール中…
 Installing, then removing the others. Windows may ask for your permission…	インストール後、他のアプリを削除します。Windows から許可を求められる場合があります…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	今の作業が終わ�
 It took too long	時間がかかりすぎました
 It was installed, but isn't found. Restart Adareva.	インストールされましたが、見つかりません。Adareva を再起動してください。
 Items to keep	保持する項目数
-Its converter is inside Adareva: drag files onto the island	変換機能は Adareva に入っています。ファイルをアイランドへドラッグ
 Its level; a click opens the volume, the wheel over it turns it	音量を表示。クリックで音量を開き、上でホイールを回すと変わります
 Its own ({})	元のまま ({})
 Its port is taken. Looking for a free one…	ポートが使用中です。空いているポートを探しています…
@@ -549,6 +567,8 @@ Keep what you copy	コピーした内容を保持
 Kept in the Files tab	ファイル タブに保存しました
 Kept: {} - {} ({})	残る部分: {} - {} ({})
 Keyboard language	キーボードの言語
+Kindle,e-book,MOBI,AZW3	Kindle,電子書籍,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,Word から PowerPoint
 Language	言語
 Language and region	言語と地域
 Last changed	最終変更
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	メンテナンス�
 Make a video of them	動画にする
 Make its text searchable	文字を検索可能に
 Make smaller	サイズを小さく
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	スキャンした PDF を検索できるようにし、画像だけの字幕（DVD、SUP）を文字にします。トルコ語と英語を読みます。
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Kindle などの読書端末向けの本（MOBI、AZW3、LIT など）を作ります。読み込みと、EPUB や PDF の作成はなくてもできます。
 Maximised windows fill the whole screen, and the dock lies over them	最大化したウィンドウが画面全体に広がり、ドックはその上に重なります
 Measuring…	測定中…
 Memory	メモリ
@@ -732,6 +754,7 @@ Nothing came out of that file	変換後のファイルが生成されません�
 Nothing copied yet	まだ何もコピーしていません
 Nothing counted here yet	スクリーン タイムはまだ記録されていません
 Nothing did	特にありません
+Nothing found	見つかりませんでした
 Nothing has been changed yet.	まだ何も変更されていません。
 Nothing is noted	記録していません
 Nothing is noted now	現在は記録していません
@@ -749,6 +772,7 @@ Notifications need your permission	通知には許可が必要です
 Notifications: not set up yet: see the Notifications tab	通知：未設定です。通知タブを確認してください
 Notifications: set up	通知：設定済み
 Now	現在
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,スキャンした PDF,画像の文字,DVD の字幕
 OK	OK
 Ocean	オーシャン
 Of the time on the small island	小さいアイランドの時刻の大きさ
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	オフ: Windows キーでスタートは�
 Off: they wait for the charger, and the battery lasts longer	オフ：充電器をつなぐまで止まり、バッテリーが長持ちします
 Office couldn't be started	Office を起動できませんでした
 Office couldn't convert that file	Office でそのファイルを変換できませんでした
+Office documents	Office 文書
 Office took too long	Office の処理に時間がかかりすぎました
 Old update components	古い更新コンポーネント
 Older days go at the next start or the next day	それより古い日は、次の起動時か翌日に削除されます
@@ -775,6 +800,7 @@ On: {}	オン: {}
 One PDF	1 つの PDF
 One long picture	1 枚の長い画像
 One moment	お待ちください
+One picture is saved: the one you see now.	今見えている1枚の画像を保存します。
 One-click maintenance	ワンクリック メンテナンス
 Only an administrator may end it	終了できるのは管理者だけです
 Only its clock stays	時計だけ残す
@@ -782,6 +808,7 @@ Only looks, changes nothing	見るだけで、何も変えません
 Only open apps	開いているアプリのみ
 Only read: Adareva never changes your calendar.	読み取りのみ：Adareva がカレンダーを変更することはありません。
 Only that screen's	その画面のアプリのみ
+Only the sound is saved, without the picture.	音声だけを保存します（映像なし）。
 Opacity	不透明度
 Open	開く
 Open Adareva when you sign in	サインイン時に Adareva を開く
@@ -812,11 +839,14 @@ Open {}	{} を開く
 Open, so skipped: {}	開いているため対象外: {}
 Opens Windows' own pages	Windows のページを開きます
 Opens Windows' search	Windows の検索を開きます
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	印刷所や描画ソフトが使うファイル（EPS、PS）を開き、作ります。PDF には不要です。
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	古い Office ファイルやほかの形式（DOC、PPT、ODT、ODP、RTF）を開きます。Word、Excel、PowerPoint のファイルは、PDF や画像にしたとき見た目がよりよく保たれます。Microsoft Office が入っていれば不要です。
 Opens or closes the island from any app	どのアプリからでもアイランドを開閉します
 Opens the Search tab from any app	どのアプリからでも検索タブを開きます
 Opens with a click; drop files on it to delete them	クリックで開きます。ファイルをドロップすると削除できます
 Optimisations for windowed games	ウィンドウ ゲームの最適化
 Optimisations for windowed games on	ウィンドウ ゲームの最適化をオン
+Optional: nothing here is downloaded unless you want it	任意です：望まないかぎり何もダウンロードされません
 Or copy a website's link or a program's path, then press Paste link.	または Web サイトのリンクかプログラムのパスをコピーして「リンクを貼り付け」を押してください。
 Or do this	または次の操作
 Other	その他
@@ -828,6 +858,7 @@ Over USB	USB で
 Over Wi-Fi	Wi-Fi で
 Over its red limit ({} °C) for a minute	1 分間、赤の上限 ({} °C) を超えています
 PC screen only	PC 画面のみ
+Page {}	{}ページ
 Pages	ページ
 Paired	ペアリング済み
 Partly cloudy	晴れ時々くもり
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	ファイルを押すと、でき�
 Press a folder to look into it.	フォルダーを押すと中を見られます。
 Preview files with Space	Space でファイルをプレビュー
 Print Screen	Print Screen
+Print files (EPS, PS)	印刷用ファイル（EPS、PS）
 Printers	プリンター
 Printers and scanners	プリンターとスキャナー
 Priority	優先度
@@ -904,7 +936,9 @@ Quick settings	クイック設定
 Quick settings button	クイック設定ボタン
 Quietly; a program may close for a moment while it is updated	静かに行います。更新中にプログラムが少し閉じることがあります
 Quit	終了
+RAM,memory use,processor use,slow	RAM,メモリ使用量,CPU使用率,重い
 Rain	雨
+Reading text in pictures	画像の文字を読む
 Reading the video…	動画を読み込み中…
 Ready choices	用意された選択
 Ready to paste; each one is saved in your Screenshots folder too	すぐに貼り付け可能。スクリーンショット フォルダーにも保存されます
@@ -915,6 +949,7 @@ Recovery	回復
 Recycle Bin	ごみ箱
 Red light from	赤色になる値
 Refresh rate	リフレッシュ レート
+Release notes	更新内容
 Reliability history	信頼性履歴
 Remind me monthly	毎月知らせる
 Reminder	リマインダー
@@ -929,6 +964,7 @@ Remove the sound	音声を消す
 Remove {}	{} を削除
 Removed: {}.	削除しました: {}。
 Removing. Windows may ask for your permission…	削除しています。Windows から許可を求められる場合があります…
+Removing…	削除中…
 Repair	修復
 Repair disk errors at the next start	次の起動時にディスクのエラーを修復
 Repairs it if the same error keeps coming back; else leaves it alone	同じエラーが続くときだけ修復し、なければ触れません
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	開いているファイルを保存
 Save your open files, or call it off.	開いているファイルを保存するか、取りやめてください。
 Saved as {}	{} として保存しました
 Saved just now	たった今保存しました
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	保存したウェブページ、メール、Markdown ファイルが、ブラウザーで見るのと同じ見た目の PDF になります。なくても PDF にできますが、簡素になります。
 Saved {} ago	{}前に保存しました
 Saved. Anyone who has the file can read the notes in it.	保存しました。このファイルを持っている人は中のメモを読めます。
 Saved: {}	保存しました: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	バックアップを復�
 The backup couldn't be saved.	バックアップを保存できませんでした。
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	このボタンはパネルに表示する値だけにチェックを付けるので、HWiNFO はそれ以上送りません。元の状態にも戻せます。
 The clipboard has no link or program path.	クリップボードにリンクやプログラムのパスがありません。
-The converter couldn't be downloaded. Check the internet connection and try again.	コンバーターをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。
-The converter couldn't be unpacked	コンバーターを展開できませんでした
 The crash logs are read, and likely causes told	クラッシュの記録を読み、考えられる原因を知らせます
 The disk is checked again, and its repair planned for the next start	ディスクをもう一度確認し、修復を次の起動時に予定します
 The dock sits in the middle of this edge	ドックはこの端の中央に配置されます
+The download didn't work. Check the internet connection and try again.	ダウンロードできませんでした。インターネット接続を確かめて、もう一度お試しください。
 The file couldn't be opened. Was it moved or deleted?	ファイルを開けませんでした。移動または削除されていませんか?
-The first time, the converter is downloaded once: {} MB	初回のみコンバーターをダウンロードします: {} MB
 The fix didn't start	修正を開始できませんでした
 The folder itself has to stay; what is in it can be deleted.	フォルダー自体は残す必要があります。中身は削除できます。
 The form opens with this and the program's latest records.	フォームはこの内容とプログラムの最新の記録が入った状態で開きます。
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	元の値は保存され、�
 The one playing	再生中のアプリ
 The panel opens with no code to type.	コードを入力せずにパネルが開きます。
 The picture is taken over as it is: lossless and quick.	映像はそのまま使います: 劣化なしで高速。
+The picture is written anew for this type.	この種類に合わせて映像を書き直します。
 The picture is written anew, with no difference you can see.	映像を書き直しますが、見た目の違いはありません。
 The picture service didn't answer	画像サービスから応答がありません
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	画面上部のカプセルです。ポイントすると音楽、カレンダー、メモ、検索などが開きます。
@@ -1182,6 +1218,7 @@ The saving one	省電力のほう
 The shelf is full	シェルフがいっぱいです
 The small island, as it rests at the top of the screen while music plays	音楽の再生中に画面の上部にある小さいアイランド
 The strong one	高性能なほう
+The subtitles inside the video are saved.	動画に含まれる字幕を保存します。
 The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
 The update is being fetched again	更新を再取得しています
 The video can't be read	動画を読み込めません
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	独自�
 There are games in it, which won't work without it.	中にゲームがあります。削除するとそれらは動きません。
 There are no black bars in it	黒帯はありません
 There are no tables in that file	そのファイルに表はありません
-There is no room for the converter	コンバーターを保存する空き容量がありません
+There is no room for the download	ダウンロードする空き容量がありません
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	一時フォルダーを作成できませんでした
 There is no sound in that file	そのファイルに音声はありません
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	透明な部分がありません
 There was no full maintenance yet	フル メンテナンスはまだありません
 These never pop up	これらのアプリの通知はアイランドにポップアップしません
 They appear here once something reads them.	何かが値を読み取ると、ここに表示されます。
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	ファイルをほかの形式に変換するためのものです。必要になったときは先に確認し、一度だけダウンロードします。ここで前もって入れたり、削除したりできます。Adareva を更新してもそのまま残ります。
 They aren't told again unless they happen again.	また起きないかぎり、もう知らせません。
 They begin below	下から始める
 Thin line	細い線
@@ -1252,6 +1290,7 @@ Troubleshoot	トラブルシューティング
 Troubleshooting	トラブルシューティング
 Try again	再試行
 Try another word, or another tab	別の言葉か、別のタブで試してください
+Try another word. The user guide shows how everything is done.	別の言葉で試してください。使い方ガイドで操作方法をすべて確認できます。
 Turn auto-hide off	自動的に隠すをオフ
 Turn auto-hide on	自動的に隠すをオン
 Turn into	変換先
@@ -1260,6 +1299,7 @@ Turn left	左に回転
 Turn on Adareva's taskbar to choose them here.	ここで選ぶには Adareva のタスクバーをオンにしてください。
 Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
 Turn right	右に回転
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	画像、PDF、Word ファイル、書庫などを数百の形式に変換し、アイランドに並ぶ作業のほとんど（結合、分割、1 つの ZIP、背景の削除）も行います。これがないと、Adareva が作れるのは JPG、PNG、PDF、MP4、MP3 など Windows にできるものだけです。FFmpeg 以外の下のパッケージはすべてこれを通して動き、一緒に入ります。
 Turns update services back on that were turned off, and sets the clock	オフにされた更新サービスをオンに戻し、時計を合わせます
 Twice the size	2 倍の大きさ
 Two pages a sheet	1 枚に 2 ページ
@@ -1271,6 +1311,7 @@ Unknown title	不明なタイトル
 Unpack	展開
 Unpacking the archive	アーカイブを展開中
 Unpacking the converter	コンバーターを準備中
+Unpacking…	展開中…
 Unpin from taskbar	タスクバーからピン留めを外す
 Unread badges	未読バッジ
 Unsaved work in it may be lost	保存していない作業は失われることがあります
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	バージョン {}。この PC にはすで
 Version {}. On this PC: {}	バージョン {}。この PC には {}
 Version {}. This PC has a newer one: {}	バージョン {}。この PC にはより新しい {} があります
 Video	動画
+Video and sound	動画と音声
 Video editor	動画エディター
 Video wallpapers	動画の壁紙
 Video wallpapers can't be shown on this PC	この PC では動画の壁紙を表示できません
@@ -1314,12 +1356,14 @@ Volume mixer	音量ミキサー
 Volume with the wheel	ホイールで音量調節
 Volume, Wi-Fi and more in one click	音量、Wi-Fi などをワンクリックで
 Wait for this one first	この処理が終わるまでお待ちください
+Waiting for its turn	順番待ち
 Wallpaper	壁紙
 Wallpapers	壁紙
 Warnings	警告
 Warnings: {}	警告: {}
 Wavy line	波線
 Weather	天気
+Web pages as a PDF	ウェブページを PDF に
 Web results in Start	スタートの Web 検索結果
 Web results in Start's search too; Xbox and Game Pass aren't affected	スタートの検索の Web 結果も。Xbox と Game Pass には影響しません
 Website	Web サイト
@@ -1328,6 +1372,7 @@ Weekday	曜日
 Welcome to Adareva	Adareva へようこそ
 What couldn't be looked into: {}	確認できなかった分: {}
 What drops down from the island	アイランドから表示するもの
+What each version added and mended, the newest first	各バージョンの追加と修正。新しいものから
 What fills the disk, Storage Sense	ディスクを占めているもの、ストレージ センサー
 What goes along	添えられる内容
 What goes back	元に戻るもの
@@ -1337,6 +1382,7 @@ What stood out	目立ったとき
 What the PC is busy with is noted from now on. The first minutes show here soon.	これから PC の動作を記録します。最初の数分がまもなくここに表示されます。
 What the closed island shows	閉じたアイランドに表示するもの
 What took the most	最も使ったアプリ
+What was downloaded couldn't be unpacked	ダウンロードしたものを展開できませんでした
 What will be done is written under each. Windows asks for an administrator's permission once.	行う内容はそれぞれの下に書いてあります。Windows が一度だけ管理者の許可を求めます。
 What you copy, kept for later	コピーした内容を後で使えるよう保持
 What's new	新着情報
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	マウスとキーボードを使わない時�
 Working on it…	処理中…
 Write something down…	何か書き留めましょう…
 Write the report	報告を書く
+Writing formats	執筆用の形式
 W{}	第 {} 週
 Year	年
 Yellow light from	黄色になる値
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	動画ができました
 Your {} minute timer	{} 分のタイマー
 Yours	自分の
+add a calendar,events	カレンダーを追加,予定
 all	すべて
 at most {} min	最大 {} 分
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	自動的に隠す,タスクバーが消える,タスクバーを常に表示,常に表示
+automatic update,new version	自動更新,新しいバージョン
+autostart,open at startup,when the PC starts	自動起動,スタートアップで開く,PCの起動時
+background picture	背景画像
 best quality	最高画質
+bigger clock,larger text	時計を大きく,文字を大きく
 black and white	白黒
+bug,error,crash,records	バグ,エラー,落ちる,記録
+cable	ケーブル
+change the language	言語を変更,日本語にする
+check for updates,what is new	更新を確認,新機能
 clean	クリーン
+closes too quickly	閉じるのが早すぎる
+colour,dark mode,light mode,black,white	色,ダークモード,ライトモード,黒,白
+copied text,copy and paste	コピーした文字,コピーと貼り付け
+covers the tabs,in the way,browser tabs	タブが隠れる,邪魔,ブラウザーのタブ
 crop, trim, rotate	切り抜き、カット、回転
 cropped	切り抜き
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	ドック,ドックをオフにする,Windowsのタスクバーに戻す,タスクバーが二つ
 edited	編集済み
 email	メール
+equalizer,sound wave,visualizer	イコライザー,音の波形,ビジュアライザー
+export,import,move to a new PC,reset Windows	エクスポート,インポート,新しいPCに移す,Windowsの初期化
 ffmpeg couldn't make the video smaller	ffmpeg は動画を小さくできませんでした
+file converter,convert files,change the format	ファイル変換,コンバーター,形式を変える
+gpu,integrated graphics,battery life	GPU,内蔵グラフィックス,バッテリーの持ち
 half size	半分
+help,manual,how to use	ヘルプ,マニュアル,使い方
+hidden icons,system tray,notification area	隠れているアイコン,システムトレイ,通知領域
+hide in games,while watching a film	ゲーム中は隠す,映画を見ているとき
+hide the island,make the island disappear,clock at the top	アイランドを隠す,アイランドを消す,上の時計
+how long an app was used	アプリの使用時間
 iPhone ringtone	iPhone の着信音
+icon by the clock,hide the icon	時計の横のアイコン,アイコンを隠す
+icons grow,magnify,animation	アイコンが大きくなる,拡大,アニメーション
+internet speed,download speed	インターネット速度,ダウンロード速度
 joined	結合
+live wallpaper,moving background,animated desktop	ライブ壁紙,動く背景,動くデスクトップ
 long	縦長
 min	分
 mirrored	反転
+move the taskbar,position	タスクバーを移動,位置
 needs one more download	追加のダウンロードが必要
 no background	背景なし
 no room for it on the panel	パネルに入る場所がありません
 no sound	音声なし
 none	なし
 not on this PC yet	この PC にはまだありません
+notch,floating island	ノッチ,浮かぶアイランド
+notifications appear twice,two notifications	通知が二回出る,二重の通知
 now	今
+open a DOC file,ODT,Office documents	DOC を開く,ODT,Office 文書
+opens by itself,opens by mistake,with a click	勝手に開く,間違って開く,クリックで開く
+opens too quickly,delay	開くのが早すぎる,遅延
 pages	ページ
 permission wasn't given	許可されませんでした
+phone panel,temperatures on the phone,tablet	スマホのパネル,スマホで温度,タブレット
+picture on the lock screen	ロック画面の画像
+print screen,snipping tool,capture the screen,shortcut	プリントスクリーン,切り取りツール,画面キャプチャ,スクショ
+screensaver,when the PC is idle	スクリーンセーバー,PCを使っていないとき
 searchable	検索可能
+second monitor,two screens,other monitor	2台目のモニター,デュアルディスプレイ,別の画面
+shortcut,hotkey	ショートカット,ホットキー
 shortened	カット済み
 since {}	{} から
 smaller	縮小
+smaller island,larger island,size of the island	アイランドを小さく,アイランドを大きく,アイランドのサイズ
+smaller taskbar,larger taskbar,height	タスクバーを小さく,タスクバーを大きく,高さ
+song words,karaoke	曲の歌詞,カラオケ
 suggestions	おすすめ
+task manager history,what slowed the PC down	タスクマネージャーの履歴,PCが重い原因
 telemetry	テレメトリ
+temperature,overheating,hot	温度,過熱,熱い
 the picture stays as good	画質はそのまま
 the way YouTube asks for it	YouTube の推奨どおり
 there is no app to update	更新するアプリがありません
 took {}	所要 {}
+transparent,see-through,glass	透明,半透明,ガラス
+trash,deleted files	ゴミ箱,削除したファイル
 trimmed	切り抜き
+turn notifications off,messages	通知をオフ,メッセージ
 turned	回転
 twice the size	2倍
 two a sheet	2ページずつ
 under 1 min	1 分未満
 up to {} W	最大 {} W
+video editor,videos won't open,codec	動画エディター,動画が開かない,コーデック
+web page as a PDF,Markdown,e-mail as a PDF	ウェブページを PDF に,Markdown,メールを PDF に
 web results	Web 検索結果
+what's new,what changed,update notes,versions	新機能,何が変わった,更新履歴,バージョン
 winget couldn't install it ({}). Is there an internet connection?	winget でインストールできませんでした ({})。インターネットに接続していますか？
 {} GB	{} GB
 {} GB memory	メモリ {} GB
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} KB/s	{} KB/秒
 {} MB	{} MB
 {} MB at most	最大 {} MB
+{} MB to download, {} MB on the drive	ダウンロード {} MB、ドライブで {} MB
 {} MB/s	{} MB/秒
 {} PDFs	{} 個の PDF
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} events	{} 件の予定
 {} files	{} 個のファイル
 {} files saved	{} 個のファイルを保存しました
+{} fixed	修正 {}
 {} free	空き {}
 {} freed	{} の空きが増えました
 {} h	{} 時間
 {} h {} min	{} 時間 {} 分
+{} is being used right now. Try again in a moment.	{} は使用中です。少ししてからもう一度お試しください。
 {} is done	{}が終わりました
+{} is downloaded first, only this once ({} MB).	先に {} をダウンロードします。今回だけです（{} MB）。
 {} is needed for it	これには {} が必要です
 {} is out of range	{} は範囲外です
 {} is ready	{} の準備ができました
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} months ago	{} か月前
 {} more, scroll here	あと {} 件、ここでスクロール
 {} needs {}	{} には {} が必要です
+{} new	新機能 {}
 {} of {}	{} / {}
 {} of {} GB	{1} GB の {0}
 {} pictures	{} 枚の画像

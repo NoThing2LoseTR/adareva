@@ -7,9 +7,10 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use super::formats::{Format, Pack};
+use super::formats::Format;
+use super::packs::{self, Pack};
 use super::tasks::Task;
-use super::{engine, formats};
+use super::{engine, formats, says};
 use crate::dil;
 use crate::tn;
 use crate::t;
@@ -82,7 +83,7 @@ fn read_known(text: &str) -> Option<Known> {
 
 fn answers() -> MutexGuard<'static, Option<Known>> {
     let mut all = KNOWN.lock().unwrap_or_else(|e| e.into_inner());
-    let here = formats::here();
+    let here = packs::here().join("+");
     if all.is_none() {
         *all = std::fs::read_to_string(answers_file()).ok().as_deref().and_then(read_known);
     }
@@ -92,8 +93,15 @@ fn answers() -> MutexGuard<'static, Option<Known>> {
     all
 }
 
-pub fn known(from: &Format) -> Option<Answer> {
+fn said(from: &Format) -> Option<Answer> {
+    if !engine::ready() {
+        return None;
+    }
     answers().as_ref().and_then(|k| k.answers.get(from.id).cloned())
+}
+
+pub fn known(from: &Format) -> Option<Answer> {
+    said(from).or_else(|| says::of(from.id))
 }
 
 fn learn(id: &str, a: Answer) {
@@ -108,7 +116,7 @@ fn learn(id: &str, a: Answer) {
     }
 }
 
-fn forget() {
+pub(super) fn forget() {
     *KNOWN.lock().unwrap_or_else(|e| e.into_inner()) = None;
     let _ = std::fs::remove_file(answers_file());
 }
@@ -129,7 +137,7 @@ pub fn ask(about: &[&'static Format]) {
         return;
     }
     let new: Vec<&'static Format> = {
-        let unknown: Vec<_> = about.iter().copied().filter(|f| known(f).is_none()).collect();
+        let unknown: Vec<_> = about.iter().copied().filter(|f| said(f).is_none()).collect();
         let mut on = asking();
         let new: Vec<_> = unknown.into_iter().filter(|f| !on.contains(&f.id)).collect();
         on.extend(new.iter().map(|f| f.id));
@@ -161,7 +169,7 @@ pub fn ask_usual() {
 }
 
 pub fn get_pack(pack: &Pack, mb: u32, progress: &Progress) -> Result<(), String> {
-    progress.say(&t!("{} indiriliyor, yalnız bu seferlik ({} MB)", pack.name, mb));
+    progress.say(&super::kit::getting_text(pack.name, mb));
     let cmd = cli(&engine::program(), words(&["engines", "install", pack.id, "--json"]), None);
     let said = jobs::run_lines(cmd, progress, Duration::from_secs(3 * 3600), &mut |l| {
         if let Some(p) = fraction(l) {
@@ -170,7 +178,6 @@ pub fn get_pack(pack: &Pack, mb: u32, progress: &Progress) -> Result<(), String>
     })?;
     let v: Value = serde_json::from_str(&said.out).unwrap_or_default();
     if matches!(v["state"].as_str(), Some("installed" | "skipped")) {
-        forget();
         return Ok(());
     }
     let why = v["error"].as_str().unwrap_or(&said.errors).to_string();
@@ -277,11 +284,6 @@ pub fn convert(program: &Path, files: &[PathBuf], how: How, out: &Path, scratch:
         let error = serde_json::from_str::<Value>(&said.out).ok().and_then(|v| v["error"].as_str().map(String::from));
         cannot(FAILED, error.unwrap_or(said.errors))
     })
-}
-
-pub fn version() -> Result<String, String> {
-    let said = jobs::run_lines(cli(&engine::program(), words(&["version"]), None), &Progress::quiet(), Duration::from_secs(60), &mut |_| {})?;
-    if said.ok { Ok(said.out.trim().to_string()) } else { Err(said.errors) }
 }
 
 #[cfg(test)]

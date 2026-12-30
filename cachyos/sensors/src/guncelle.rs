@@ -162,8 +162,16 @@ fn untold(data: &Path) -> Option<String> {
 pub fn news_json() -> Value {
     let now = env!("ADAREVA_VERSION");
     let all = untold(&media::data_dir()).map(|was| news::since(&was, now, dil::turkish(), compare)).unwrap_or_default();
-    let all: Vec<Value> = all.into_iter().map(|n| json!({"surum": n.version, "yeni": n.new, "duzelen": n.fixed})).collect();
-    json!({"surum": now, "dil": dil::code(), "surumler": all})
+    json!({"surum": now, "dil": dil::code(), "surumler": told(all)})
+}
+
+pub fn notes_json() -> Value {
+    let now = env!("ADAREVA_VERSION");
+    json!({"surum": now, "surumler": told(news::all(now, dil::turkish(), compare))})
+}
+
+fn told(all: Vec<news::News>) -> Vec<Value> {
+    all.into_iter().map(|n| json!({"surum": n.version, "yeni": n.new, "duzelen": n.fixed})).collect()
 }
 
 pub fn news_told() {

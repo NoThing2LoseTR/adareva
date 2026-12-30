@@ -32,7 +32,7 @@ Adareva'nın CachyOS (KDE Plasma 6) sürümü. Türkçe ve İngilizce çalışı
    bash kur.sh
    ```
 
-3. sudo şifrenizi yazın. Kurulum başka bir şey sormaz: eksik paketleri kurar, dosya dönüştürücüyü yalnız ilk seferde indirir (143 MB). Duvar kağıdınıza dokunulmaz.
+3. sudo şifrenizi yazın. Kurulum başka bir şey sormaz: eksik paketleri kurar. Duvar kağıdınıza dokunulmaz.
 
 İlk kurulumdan sonra **ilk adımlar** penceresi açılır: dil, parçalar (telefon paneli, video duvar kağıdı), görünüş ve ilk denenecek birkaç şey. Adareva Ayarları → Yedek ve durum sayfasından yeniden açabilirsiniz.
 
@@ -72,9 +72,9 @@ Dosyayı (ya da klasörü) adanın üstüne sürükleyin: kart açılır, dosyan
 - Yeni dosya eskisinin yanına kaydedilir; eski dosya olduğu gibi kalır, var olan bir dosyanın üstüne yazılmaz ("ad (2)" olur). O klasöre yazılamıyorsa İndirilenler'e gider.
 - Dosyalar sekmesindeki **Dosya seç…** ile de olur. İş sürerken kart kapanabilir; bitince bildirim gelir.
 
-Bildik biçimleri bilgisayardaki programlar çevirir (FFmpeg, ImageMagick, Poppler, kuruluysa LibreOffice). Kalanını [Filee](https://github.com/KnifeLemon/Filee) yapar (KnifeLemon, MIT lisansı): kurulum onu bir kez kendi sayfasından indirir (143 MB, diskte 310 MB), yayımlanan denetim koduyla (SHA-256) karşılaştırır ve `~/.local/share/adareva/filee` klasöründe tutar. Yalnız komut satırı kullanılır; penceresi, menüleri ve kısayolları kurulmaz.
+Bildik biçimleri bilgisayardaki programlar çevirir (FFmpeg, ImageMagick, Poppler, kuruluysa LibreOffice). Kalanını [Filee](https://github.com/KnifeLemon/Filee) yapar (KnifeLemon, MIT lisansı): isteğe bağlıdır, siz isteyince bir kez iner (61 MB) ve `~/.local/share/adareva/filee` klasöründe durur. Yalnız komut satırı kullanılır; penceresi, menüleri ve kısayolları kurulmaz.
 
-Üzerinde küçük bir ok olan biçimler bir program daha ister; önce sorulur. Pandoc ve calibre'yi Filee kendisi indirir. LibreOffice, Ghostscript ve Tesseract CachyOS'un paketlerinden kurulur: "Kur" düğmesi bir terminal açar, parolanız orada sorulur.
+Üzerinde küçük bir ok olan biçimler bir program ister; önce sorulur. Hepsi **Ayarlar → Ek paketler** sayfasında durur: ne işe yaradıkları, boyları, indirme ve kaldırma düğmeleri. Hiçbiri kendiliğinden inmez. FFmpeg, LibreOffice, Tesseract ve Ghostscript CachyOS'un paketlerinden kurulur, parolanız sorulur.
 
 Her şey bu bilgisayarda olur, dosyalarınız hiçbir yere gönderilmez. Parolalı dosyalar çevrilemez.
 
@@ -175,7 +175,7 @@ Bir şey çalışmıyorsa **Adareva Ayarları → Yedek ve durum → Sorun bildi
 - **Adanın Sistem sekmesinde "Sensör sunucusu yanıt vermiyor":** Adareva'nın servisi çalışmıyordur, yukarıdaki ilk maddeye bakın.
 - **Duvar kağıdı açılışta siyah:** yukarıdaki "Video duvar kağıtları neden kopyalanıyor?" bölümüne bakın.
 - **Ada üzerine gelince açılmıyor:** kartın hemen kapanıp kapanmadığını görmek için `journalctl --user -b | grep adareva-ada` çıktısına bakın; tıklayınca açılma her zaman çalışır.
-- **Dönüştürme olmuyor:** Konsole'da `adareva-sensors --donusturucu` yazın; dönüştürücüyü (yoksa) indirir, küçük bir resimle dener ve sorun varsa nedenini yazar. Ayrıntı: `journalctl --user -u adareva-sensors | grep filee`.
+- **Dönüştürme olmuyor:** Ayarlar → Ek paketler'de Filee'yi kaldırıp yeniden indirin; olmazsa nedeni satırında yazar. Ayrıntı: `journalctl --user -u adareva-sensors | grep filee`.
 - **Paketler inmiyor ("depo için sunucu ayarlanmamış"):** Bakım penceresinde Sorun giderme → **Paket depolarını onar**. `bash kur.sh` da kurmadan önce onarır.
 - **Bakım başlamıyor ya da yarıda kalıyor:** `journalctl -u adareva-bakim -n 50`; yarıda kalan bakımın günlüğü `/var/log/adareva-bakim` klasöründeki tarihli klasörde `gunluk.txt` (sonraki bakımda o da rapor olur).
 - **Bir sekme "açılamadı" diyor ya da ayarlar açılmıyor:** `systemctl --user restart adareva-sensors plasma-plasmashell`. Düzelmezse yukarıdaki gibi bildirin.
@@ -188,6 +188,6 @@ Bir şey çalışmıyorsa **Adareva Ayarları → Yedek ve durum → Sorun bildi
 ## Lisanslar
 
 - Adareva: MIT (`LICENSE`).
-- Dönüştürücü: [Filee](https://github.com/KnifeLemon/Filee), MIT, Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors (`lisanslar/Filee.txt`). Programın kendisi pakette yoktur; kurulum kendi sayfasından indirir.
+- Dönüştürücü: [Filee](https://github.com/KnifeLemon/Filee), MIT, Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors (`lisanslar/Filee.txt`). İsteğe bağlı ek pakettir, bu pakette yoktur; istenince iner, Pandoc (GPL) da öyle.
 - Sunucunun içindeki Rust kütüphaneleri: `lisanslar/rust-kutuphaneleri.txt`.
 - Paneldeki yazı tipleri (Inter, Saira): SIL Open Font License (`lisanslar/`).

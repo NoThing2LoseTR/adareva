@@ -1,5 +1,6 @@
 mod crop;
 mod ffmpeg;
+pub mod into;
 pub mod plan;
 mod sight;
 mod sound;
@@ -15,9 +16,15 @@ use serde_json::Value;
 
 use super::convert::{NO_ROOM, Unfinished, cannot, ending_of};
 use super::edit::No;
+use super::filee::formats::{self, Format};
+use super::filee::packs::Pack;
+use super::filee::{Step, job};
+use super::filee::run::{self, How};
+use super::offers::{self, Lot, What};
 use super::{media, names};
 use crate::i18n::{tr, trf};
 use crate::log;
+use into::{As, First, Keeps};
 use plan::{CARDS, Coder, Goal, Own, Wish};
 
 const UNREADABLE: &str = k!("The video can't be read");
@@ -119,6 +126,78 @@ pub fn make(file: &Path, wish: &Wish, stop: &AtomicBool, progress: &(dyn Fn(f32)
     Ok((made, (own.bytes, is)))
 }
 
+fn offered(file: &Path) -> Vec<(&'static Format, Vec<&'static Pack>)> {
+    let Some(lot) = Lot::of(&[file.to_string_lossy().into_owned()]) else { return Vec::new() };
+    let format = |what: What| match what {
+        What::Own(to) => offers::format_of(to),
+        What::Filee(How::To(f)) => Some(f),
+        _ => None,
+    };
+    lot.offers.iter().filter(|o| o.task.is_none()).filter_map(|o| Some((format(o.what)?, o.packs.clone()))).collect()
+}
+
+pub fn kinds(file: &Path, own: &Own) -> window::Kinds {
+    let Some(mp4) = formats::by_id("mp4") else { return window::Kinds::default() };
+    let mut offered = offered(file);
+    let all: Vec<&'static Format> = offered.iter().map(|(f, _)| *f).collect();
+    offered.retain(|(f, packs)| *f != mp4 && !packs.is_empty());
+    window::Kinds { all: into::list(own, formats::of(&file.to_string_lossy()), mp4, &all), need: offered }
+}
+
+fn learn(file: &Path, gone: &AtomicBool, tx: crate::events::EventSender) -> bool {
+    let Some(f) = formats::of(&file.to_string_lossy()).filter(|f| run::to_ask(f)) else { return false };
+    run::ask(vec![f], tx);
+    for _ in 0..100 {
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        if !run::to_ask(f) {
+            return true;
+        }
+        if gone.load(Ordering::Relaxed) {
+            break;
+        }
+    }
+    false
+}
+
+fn make_into(file: &Path, wish: &Wish, to: As, stop: &AtomicBool, say: &(dyn Fn(Step, f32) + Sync)) -> Result<(PathBuf, (u64, u64)), No> {
+    let own = own(file)?;
+    let f = to.format;
+    let wish = into::counts(&own, wish, f);
+    if into::is_there(&own, &wish, formats::of(&file.to_string_lossy()), f) {
+        return Err(No::Pointless(tr("This video is already like that").into()));
+    }
+    let dir = file.parent().ok_or_else(|| No::Cannot(tr("That file has no name").into()))?;
+    let stem = stem(file, &own, &wish);
+    let packs = offered(file).into_iter().find(|(o, _)| *o == f).map(|(_, p)| p).unwrap_or_default();
+    let first = |work: &Path, part: &dyn Fn(f32)| -> Result<PathBuf, String> {
+        let (program, _) = ffmpeg::programs().ok_or_else(|| trf("{} is needed for it", &[&"FFmpeg"]))?;
+        let named = |ending: &str| work.join(format!("{stem}.{ending}"));
+        let from = file.to_string_lossy();
+        let (new, args) = match into::first(&own, wish.clone(), f) {
+            First::Itself => return Ok(file.to_path_buf()),
+            First::Film(wish) => {
+                let new = named("mp4");
+                write(&program, file, &own, &done(file, &own, &wish), &new, stop, part)?;
+                return Ok(new);
+            }
+            First::Sound(wish) => (named("flac"), into::sound_args(&own, &wish, &from, &named("flac").to_string_lossy())),
+            First::Picture(wish) => (named("png"), into::picture_args(&own, &wish, to.at, &from, &named("png").to_string_lossy())),
+        };
+        ffmpeg::run(&program, &args, wish.seconds(&own), stop, part).map_err(|e| if stop.load(Ordering::Relaxed) { String::new() } else { cannot(k!("This file couldn't be converted"), e) })?;
+        Ok(new)
+    };
+    let made = job::of_film(f, &packs, dir, stop, say, first)?;
+    let is = made.metadata().map(|m| m.len()).unwrap_or(0);
+    Ok((made, (own.bytes, is)))
+}
+
+pub fn save(file: &Path, wish: &Wish, to: Option<As>, stop: &AtomicBool, say: &(dyn Fn(Step, f32) + Sync)) -> Result<(PathBuf, (u64, u64)), No> {
+    match to {
+        Some(to) => make_into(file, wish, to, stop, say),
+        None => make(file, wish, stop, &|p| say(Step::Converting, p)),
+    }
+}
+
 fn write(program: &Path, file: &Path, own: &Own, wish: &Wish, new: &Path, stop: &AtomicBool, progress: &dyn Fn(f32)) -> Result<(), String> {
     let seconds = wish.seconds(own);
     let notes = ffmpeg::Notes::new();
@@ -185,6 +264,21 @@ pub fn coming(file: &Path, own: &Own, wish: &Wish) -> Coming {
         span: will.span(own),
         there: is_there(file, own, wish),
         long: !copy && n.is_none(),
+        bytes: copy.then(|| will.taken_over(own) as u64),
+    }
+}
+
+pub fn coming_into(file: &Path, own: &Own, wish: &Wish, to: Option<&'static Format>) -> Coming {
+    let Some(f) = to else { return coming(file, own, wish) };
+    let wish = into::counts(own, wish, f);
+    let copy = into::copies(own, &wish, f);
+    let will = if copy { done(file, own, &wish) } else { wish.clone() };
+    Coming {
+        size: will.size(own),
+        copy,
+        span: will.span(own),
+        there: into::is_there(own, &wish, formats::of(&file.to_string_lossy()), f),
+        long: false,
         bytes: copy.then(|| will.taken_over(own) as u64),
     }
 }

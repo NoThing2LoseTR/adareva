@@ -1,9 +1,12 @@
 pub mod apps;
 pub mod calendars;
 pub mod edit;
+pub mod extra;
+pub mod find;
 pub mod guide;
 pub mod lines;
 pub mod model;
+pub mod notes;
 pub mod pc;
 pub mod qr;
 pub mod report;

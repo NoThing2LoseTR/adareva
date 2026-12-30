@@ -6,7 +6,7 @@ use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
 
 use super::capture::{self, SHOWN};
 use super::convert::{self, Kind, Outcome};
-use super::filee::formats::Pack;
+use super::filee::packs::Pack;
 use super::filee::run::How;
 use super::filee::{self, Step};
 use super::offers::{Lot, What};
@@ -211,7 +211,7 @@ impl ToolsPanel {
         self.trouble = None;
         let (files, tx) = (lot.files.clone(), tx.clone());
         let stop = match (what, convert::together(&lot.files)) {
-            (What::Own(to), Some((kind, _))) => convert::start(self.jobs, files, kind, to, tx),
+            (What::Own(to), Some((kind, _))) => filee::job::start_with(self.jobs, packs, tx, move |stop, progress| convert::convert(&files, kind, to, stop, progress)),
             (What::Own(_), None) => {
                 self.work = Work::Ready(lot);
                 return;
@@ -329,13 +329,22 @@ impl ToolsPanel {
         let trouble = self.trouble.as_deref();
         match &self.work {
             Work::Running { lot, what, step, part, .. } => {
-                corner(p, r, LineIcon::Screen, 15.0, ToolAction::Small(false), hits);
+                hits.push(HitRegion { rect: r, action: Action::Tool(ToolAction::Small(false)), drag: false });
+                corner(p, r, LineIcon::Up, 17.0, ToolAction::Small(false), hits);
                 p.text(&called(&lot.files), line(0.0), &name);
-                let how_far = format!("{}  \u{00B7}  {}", step_text(*step, lot.offer(*what)), percent((part * 100.0) as u32));
-                p.text(trouble.unwrap_or(&how_far), line(20.0), &soft);
+                let how_far = percent((part * 100.0) as u32);
+                let number = trouble.map_or(p.text_width(&how_far, &soft) + 2.0, |_| 0.0);
+                p.text(trouble.unwrap_or(&step_text(*step, lot.offer(*what))), RectF { w: inner.w - number - if number > 0.0 { 8.0 } else { 0.0 }, ..line(20.0) }, &soft);
+                if number > 0.0 {
+                    p.text(&how_far, RectF { x: inner.x + inner.w - number, w: number, ..line(20.0) }, &TextStyle { align: Align::Right, ..soft });
+                }
                 p.progress(RectF { y: inner.y + 50.0, h: 6.0, ..inner }, *part, theme.accent);
-                let label = tr("Cancel");
-                button(p, RectF { w: kit::button_w(p, false, label).max(86.0).min(foot.w), ..foot }, None, label, ToolAction::Cancel, hits);
+                let (cancel, large) = (tr("Cancel"), tr("Enlarge"));
+                let most = (foot.w - GAP) / 2.0;
+                let (a, b) = (kit::button_w(p, false, cancel).max(86.0), kit::button_w(p, true, large).max(86.0));
+                let (a, b) = if a + GAP + b > foot.w { (most, most) } else { (a, b) };
+                button(p, RectF { w: a, ..foot }, None, cancel, ToolAction::Cancel, hits);
+                button(p, RectF { x: foot.x + a + GAP, w: b, ..foot }, Some(LineIcon::Up), large, ToolAction::Small(false), hits);
             }
             Work::Done { out, .. } => {
                 corner(p, r, LineIcon::Close, 15.0, ToolAction::Clear, hits);
@@ -583,6 +592,7 @@ impl Panel for ToolsPanel {
 
 #[cfg(test)]
 pub(crate) mod tests {
+    use super::super::filee::packs::{self, tests::THERE};
     use super::*;
     use crate::tools::convert::To;
     use crate::tools::filee::formats;
@@ -617,6 +627,22 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_small_job_can_be_made_large_again() {
+        let mut t = ToolsPanel { window: false, ..running() };
+        let mut hits = Vec::new();
+        shot::take("tools-small", 217, 150, |p| t.draw_convert(p, RectF { x: 0.0, y: 0.0, w: 217.0, h: 150.0 }, &mut hits));
+        let at = |x, y| match crate::ui::hit::hit_test(&hits, x, y).map(|h| &h.action) {
+            Some(Action::Tool(a)) => a.clone(),
+            other => panic!("{other:?}"),
+        };
+        assert_eq!((at(100.0, 60.0), at(200.0, 14.0), at(120.0, 125.0)), (ToolAction::Small(false), ToolAction::Small(false), ToolAction::Small(false)));
+        assert_eq!(at(30.0, 125.0), ToolAction::Cancel);
+        assert!(!t.is_open());
+        t.window = true;
+        assert!(t.is_open());
+    }
+
+    #[test]
     fn a_finished_job_shows_its_file_and_an_old_one_changes_nothing() {
         let mut t = running();
         assert!(!t.on_progress(3, 0.9, Step::Converting) && t.on_progress(4, 0.5, Step::Unpacking));
@@ -640,12 +666,13 @@ pub(crate) mod tests {
     #[test]
     fn what_is_missing_is_asked_for_before_it_is_fetched() {
         let (mut t, tx) = (ToolsPanel::new(), quiet());
-        t.take_files(&s(&["D:\\a.mkv"]), &tx);
-        let webm = What::Filee(How::To(formats::by_id("webm").unwrap()));
-        t.convert(webm, &tx);
-        assert!(matches!(&t.work, Work::Asking { packs, what, .. } if packs[0].id == "ffmpeg" && *what == webm));
+        filee::run::teach("azw4", filee::run::Answer { now: s(&["pdf"]), later: vec![("mobi".into(), s(&["calibre"]))] });
+        t.take_files(&s(&["D:\\a.azw4"]), &tx);
+        let mobi = What::Filee(How::To(formats::by_id("mobi").unwrap()));
+        t.convert(mobi, &tx);
+        assert!(matches!(&t.work, Work::Asking { packs, what, .. } if packs.iter().map(|p| p.id).eq(["filee", "calibre"]) && *what == mobi));
         let mut t = running();
-        t.on_converted(4, &Outcome { failed: s(&["D:\\a.wav"]), missing: vec![formats::pack("ffmpeg").unwrap()], ..Default::default() });
+        t.on_converted(4, &Outcome { failed: s(&["D:\\a.wav"]), missing: vec![packs::by_id("libreoffice").unwrap()], ..Default::default() });
         assert!(matches!(&t.work, Work::Asking { packs, .. } if packs.len() == 1));
     }
 
@@ -726,6 +753,7 @@ pub(crate) mod tests {
             later: vec![("heic".into(), s(&["ffmpeg"])), ("mp4".into(), s(&["ffmpeg"])), ("eps".into(), s(&["ghostscript"]))],
         };
         crate::tools::filee::run::teach("png", answer);
+        THERE.set(&["filee"]);
         Lot::of(&s(&[crate::i18n::samples::made_up("D:\\Holiday\\Beach.png")])).unwrap()
     }
 
@@ -761,7 +789,7 @@ pub(crate) mod tests {
         });
         let film = Lot::of(&s(&["D:\\Videolar\\Yaz tatili.mkv"])).unwrap();
         let webm = What::Filee(How::To(formats::by_id("webm").unwrap()));
-        let ffmpeg = vec![formats::pack("ffmpeg").unwrap()];
+        let ffmpeg = vec![packs::by_id("ffmpeg").unwrap()];
         let made = Outcome { made: s(&[crate::i18n::samples::made_up("D:\\Holiday\\Beach.webp")]), ..Default::default() };
         type Make = Box<dyn Fn() -> Work>;
         let works: Vec<(&str, Make)> = vec![

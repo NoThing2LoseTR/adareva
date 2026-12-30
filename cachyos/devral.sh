@@ -58,7 +58,7 @@ for f in plasma-org.kde.plasma.desktop-appletsrc kscreenlockerrc; do
     [[ -f $conf/$f ]] && sed -i "${degis[@]}" "$conf/$f"
 done
 apps="$share/applications"
-rm -f -- "$apps/$eski"{-ayarlari,.ayarlar.qml,-bakim,-kilavuz,.bakim.qml,.yenilikler.qml}.desktop "$apps/net.local.$eski-ada-"*.desktop
+rm -f -- "$apps/$eski"{-ayarlari,.ayarlar.qml,-bakim,-disk,-kilavuz,.bakim.qml,.yenilikler.qml,.film.qml}.desktop "$apps/net.local.$eski-ada-"*.desktop
 for f in "$apps/$eski-dosya-"*.desktop; do
     [[ -e $f ]] && mv -- "$f" "$apps/adareva-dosya-${f##*/"$eski"-dosya-}"
 done

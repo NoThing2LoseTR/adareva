@@ -8,6 +8,7 @@ use crate::layout::{OPEN_WIDTH_MIN, SLIM_H_MAX, SLIM_H_MIN};
 use crate::monitors::ScreenName;
 use crate::panels::PanelId;
 use crate::settings::edit::{toml_array, toml_string};
+use crate::tools::filee::packs::ALL;
 use crate::window::hotkeys::Hotkey;
 
 fn panel_words(id: PanelId) -> &'static str {
@@ -56,6 +57,8 @@ pub enum Control {
     OpenTab(PanelId),
     Windows(&'static str),
     TrayIcons,
+    Pack(&'static str),
+    Notes,
 }
 
 pub struct Row {
@@ -161,6 +164,7 @@ impl Control {
                 | Control::Backup
                 | Control::Version
                 | Control::Usage
+                | Control::Notes
                 | Control::Calendars
                 | Control::Language
                 | Control::AiAssistants
@@ -213,6 +217,8 @@ fn toggle(table: &'static str, key: &'static str, get: fn(&Config) -> bool) -> C
 fn slider(table: &'static str, key: &'static str, min: f32, max: f32, step: f32, unit: &'static str, get: fn(&Config) -> f32) -> Control {
     Control::Slider { table, key, min, max, step, unit, get }
 }
+
+pub const GUIDE_COLOUR: Rgba = Rgba(0x4C, 0x8B, 0xF5, 0xFF);
 
 pub fn pages() -> Vec<Page> {
     [
@@ -822,17 +828,26 @@ pub fn pages() -> Vec<Page> {
             title: k!("User guide"),
             glyph: '\u{E897}',
             subtitle: k!("How everything is done, step by step"),
-            colour: Rgba(0x4C, 0x8B, 0xF5, 0xFF),
+            colour: GUIDE_COLOUR,
             rows: vec![
                 row(k!("User guide"), k!("Every part of Adareva with pictures and arrows. It opens as a PDF"), Control::Book),
                 row(k!("First steps"), k!("The language, the parts, the colours and the keys, one after another"), Control::Guide),
             ],
         },
+        extra_page(),
         Page { title: k!("Data & about"), glyph: '\u{E946}', subtitle: k!("Where things are kept, and the version"), colour: Rgba(0xA0, 0x71, 0x4F, 0xFF), rows: about_rows() },
     ]
     .into_iter()
     .chain(report_page())
     .collect()
+}
+
+fn extra_page() -> Page {
+    let tip = row(k!("Adareva works without these"), k!("They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are."), Control::Tip);
+    let each = ALL.iter().map(|p| row(p.name, p.about, Control::Pack(p.id)));
+    let mut rows: Vec<Row> = std::iter::once(tip).chain(each).collect();
+    rows[1].apart = true;
+    Page { title: k!("Extra packages"), glyph: '\u{E7B8}', subtitle: k!("Optional: nothing here is downloaded unless you want it"), colour: Rgba(0x8A, 0x63, 0xD2, 0xFF), rows }
 }
 
 fn report_page() -> Option<Page> {
@@ -851,6 +866,7 @@ fn about_rows() -> Vec<Row> {
     }
     rows.push(row(k!("Version"), "", Control::Version));
     rows.push(row(k!("What it takes"), k!("Adareva's own share of this PC, as in Task Manager"), Control::Usage));
+    rows.push(row(k!("Release notes"), k!("What each version added and mended, the newest first"), Control::Notes));
     rows
 }
 
@@ -1051,8 +1067,9 @@ mod tests {
         assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..10, 10..13]);
         let behaviour = cards_of("Behaviour");
         assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
-        let about: &[std::ops::Range<usize>] = if crate::update::has_feed() { &[0..1, 1..2, 2..3, 3..4, 4..5] } else { &[0..1, 1..2, 2..3, 3..4] };
+        let about: &[std::ops::Range<usize>] = if crate::update::has_feed() { &[0..1, 1..2, 2..3, 3..4, 4..5, 5..6] } else { &[0..1, 1..2, 2..3, 3..4, 4..5] };
         assert_eq!(cards_of("Data & about"), about);
+        assert_eq!(cards_of("Extra packages"), [0..1, 1..1 + ALL.len()], "what they are for, then they");
         let tabs = cards_of("Tabs");
         assert_eq!(tabs[0], 0..PANELS.len(), "tabs on and off share the first card");
     }

@@ -3,6 +3,8 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import ".."
+import "../config" as Sayfalar
+import "../config/bul.js" as Bul
 
 QQC2.ApplicationWindow {
     id: adarevaAyar
@@ -31,6 +33,7 @@ QQC2.ApplicationWindow {
         {ad: Dil.t("Duvar kağıdı"), simge: "preferences-desktop-wallpaper", dosya: "ConfigDuvar"},
         {ad: Dil.t("Telefon paneli"), simge: "smartphone", dosya: "ConfigTelefon"},
         {ad: Dil.t("Yapay zekâ"), simge: "dialog-messages", dosya: "ConfigYapayZeka", cfg: ["yzGizli"]},
+        {ad: Dil.t("Ek paketler"), simge: "package-x-generic", dosya: "ConfigPaketler"},
         {ad: Dil.t("Kullanım kılavuzu"), simge: "help-contents", dosya: "ConfigKilavuz"},
         {ad: Dil.t("Yedek ve durum"), simge: "dialog-information", dosya: "ConfigHakkinda"}
     ]
@@ -144,6 +147,8 @@ QQC2.ApplicationWindow {
             adarevaAyar.build(v.ayarlar);
             adarevaAyar.openPage(0);
             adarevaAyar.visible = true;
+            search.forceActiveFocus();
+            adarevaAyar.api("GET", "/api/ayarlar", null, w => adarevaAyar.portable = w !== null && w.pil === true);
             adarevaAyar.listen(v.no);
         });
     }
@@ -198,6 +203,7 @@ QQC2.ApplicationWindow {
     }
     function openPage(i) {
         const p = pages[i];
+        lit.stop();
         const start = {};
         for (const k of p.cfg || []) {
             if (config[k] !== undefined) {
@@ -225,6 +231,92 @@ QQC2.ApplicationWindow {
         }
     }
 
+    property bool portable: false
+    readonly property string asked: guide ? "" : search.text.trim()
+    readonly property var found: {
+        if (asked === "") {
+            return [];
+        }
+        const about = {cokEkran: Application.screens.length > 1, pil: portable};
+        return Bul.ayarBul(Dil, sections, asked, about).concat(Bul.kilavuzBul(Dil, asked));
+    }
+    onAskedChanged: results.currentIndex = 0
+    Loader {
+        id: helper
+        active: adarevaAyar.config !== null
+        sourceComponent: Sayfalar.Helpers {}
+    }
+    function go(what) {
+        if (what.tur === "kilavuz") {
+            helper.item.openGuideAt(what.no);
+            return;
+        }
+        search.clear();
+        openPage(sections.findIndex(p => p.dosya === what.sayfa));
+        if (what.yer.length) {
+            lit.look(what.yer);
+        }
+    }
+    function rowOf(names) {
+        const labelled = c => names.includes(c.Kirigami.FormData.label);
+        return first(view.item, c => labelled(c) && !c.Kirigami.FormData.isSection)
+            || first(view.item, c => c.height > 0 && (names.includes(c.text) || names.includes(c.ad)))
+            || first(view.item, labelled);
+    }
+    function first(item, right) {
+        for (const c of item.children) {
+            if (c.visible) {
+                const at = right(c) ? c : first(c, right);
+                if (at) {
+                    return at;
+                }
+            }
+        }
+        return null;
+    }
+    Timer {
+        id: lit
+        property var names: []
+        property int tries: 0
+        property Item row: null
+        interval: 100
+        repeat: true
+        function look(what) {
+            names = what;
+            tries = 0;
+            restart();
+        }
+        onRunningChanged: {
+            if (!running) {
+                row = null;
+            }
+        }
+        onTriggered: {
+            tries++;
+            if (!view.item || tries > 26) {
+                stop();
+                return;
+            }
+            if (tries <= 15) {
+                const found = adarevaAyar.rowOf(names);
+                if (found) {
+                    adarevaAyar.show(found, row === null);
+                    row = found;
+                }
+            }
+        }
+    }
+    property real scrolledTo: 0
+    function show(row, first) {
+        const flick = view.item.flickable;
+        if (!flick || (!first && Math.abs(flick.contentY - scrolledTo) > 1)) {
+            return;
+        }
+        const y = row.mapToItem(flick.contentItem, 0, 0).y - flick.height / 3;
+        const top = flick.originY - flick.topMargin;
+        flick.contentY = Math.max(top, Math.min(y, flick.originY + flick.contentHeight + flick.bottomMargin - flick.height));
+        scrolledTo = flick.contentY;
+    }
     RowLayout {
         anchors.fill: parent
         spacing: 0
@@ -238,6 +330,25 @@ QQC2.ApplicationWindow {
             ColumnLayout {
                 anchors.fill: parent
                 spacing: 0
+                Kirigami.SearchField {
+                    id: search
+                    objectName: "ara"
+                    visible: !adarevaAyar.guide
+                    enabled: adarevaAyar.config !== null
+                    Layout.fillWidth: true
+                    Layout.margins: Kirigami.Units.largeSpacing
+                    Layout.bottomMargin: Kirigami.Units.smallSpacing
+                    placeholderText: Dil.t("Ayarlarda ara")
+                    autoAccept: false
+                    onAccepted: {
+                        if (adarevaAyar.found.length) {
+                            adarevaAyar.go(adarevaAyar.found[Math.max(0, results.currentIndex)]);
+                        }
+                    }
+                    Keys.onDownPressed: results.incrementCurrentIndex()
+                    Keys.onUpPressed: results.decrementCurrentIndex()
+                    Keys.onEscapePressed: clear()
+                }
                 ListView {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -253,8 +364,9 @@ QQC2.ApplicationWindow {
                         width: ListView.view.width
                         icon.name: modelData.simge
                         text: modelData.ad
-                        highlighted: adarevaAyar.page === index
+                        highlighted: adarevaAyar.page === index && adarevaAyar.asked === ""
                         onClicked: {
+                            search.clear();
                             if (adarevaAyar.config && adarevaAyar.page !== index) {
                                 adarevaAyar.openPage(index);
                             }
@@ -281,7 +393,9 @@ QQC2.ApplicationWindow {
                 textFormat: Text.PlainText
                 Layout.margins: Kirigami.Units.largeSpacing
                 Layout.bottomMargin: adarevaAyar.guide ? 0 : Kirigami.Units.largeSpacing
-                text: adarevaAyar.current.ad || ""
+                text: adarevaAyar.asked !== "" ? Dil.t("“%1” için").arg(adarevaAyar.asked) : adarevaAyar.current.ad || ""
+                elide: Text.ElideRight
+                Layout.fillWidth: true
             }
             QQC2.Label {
                 visible: adarevaAyar.guide
@@ -305,8 +419,106 @@ QQC2.ApplicationWindow {
             }
             Loader {
                 id: view
+                visible: adarevaAyar.asked === ""
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                Rectangle {
+                    readonly property Item row: lit.row
+                    readonly property Item sheet: row && view.item && view.item.flickable ? view.item.flickable.contentItem : null
+                    objectName: "isik"
+                    z: 5
+                    parent: sheet || view
+                    visible: row !== null
+                    x: Kirigami.Units.smallSpacing
+                    width: parent.width - 2 * x
+                    y: {
+                        lit.tries;
+                        return row ? row.mapToItem(parent, 0, 0).y - Kirigami.Units.smallSpacing : 0;
+                    }
+                    height: row ? Math.max(row.height, Kirigami.Units.gridUnit) + 2 * Kirigami.Units.smallSpacing : 0
+                    radius: Kirigami.Units.cornerRadius
+                    color: Qt.alpha(Kirigami.Theme.highlightColor, 0.18)
+                    border.width: 2
+                    border.color: Kirigami.Theme.highlightColor
+                    opacity: lit.tries > 19 ? Math.max(0, (26 - lit.tries) / 7) : 1
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: 100
+                        }
+                    }
+                }
+            }
+            QQC2.ScrollView {
+                visible: adarevaAyar.asked !== ""
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                contentWidth: availableWidth
+                ListView {
+                    id: results
+                    objectName: "bulunanlar"
+                    clip: true
+                    model: adarevaAyar.found
+                    topMargin: Kirigami.Units.smallSpacing
+                    bottomMargin: Kirigami.Units.smallSpacing
+                    highlightMoveDuration: 0
+                    delegate: Column {
+                        id: one
+                        required property var modelData
+                        required property int index
+                        readonly property bool ofGuide: modelData.tur === "kilavuz"
+                        width: ListView.view.width
+                        Kirigami.ListSectionHeader {
+                            objectName: "kilavuzBasligi"
+                            width: parent.width
+                            visible: one.ofGuide && (one.index === 0 || adarevaAyar.found[one.index - 1]?.tur !== "kilavuz")
+                            text: Dil.t("Kullanım kılavuzunda")
+                        }
+                        QQC2.ItemDelegate {
+                            width: parent.width
+                            highlighted: one.ListView.isCurrentItem
+                            onClicked: adarevaAyar.go(one.modelData)
+                            contentItem: RowLayout {
+                                spacing: Kirigami.Units.largeSpacing
+                                Kirigami.Icon {
+                                    source: one.modelData.simge
+                                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+                                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+                                }
+                                ColumnLayout {
+                                    spacing: 0
+                                    QQC2.Label {
+                                        textFormat: Text.PlainText
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                        text: one.modelData.ad
+                                    }
+                                    QQC2.Label {
+                                        textFormat: Text.PlainText
+                                        Layout.fillWidth: true
+                                        visible: text !== ""
+                                        elide: Text.ElideRight
+                                        opacity: 0.7
+                                        font: Kirigami.Theme.smallFont
+                                        text: one.ofGuide ? Dil.t("%1. sayfa").arg(one.modelData.no) : one.modelData.alt
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Kirigami.PlaceholderMessage {
+                        anchors.centerIn: parent
+                        width: parent.width - Kirigami.Units.gridUnit * 4
+                        visible: adarevaAyar.asked !== "" && results.count === 0
+                        icon.name: "edit-none"
+                        text: Dil.t("Bir şey bulunamadı")
+                        explanation: Dil.t("Başka bir sözcük deneyin. Kullanım kılavuzu her şeyin nasıl yapıldığını gösterir.")
+                        helpfulAction: Kirigami.Action {
+                            icon.name: "help-contents"
+                            text: Dil.t("Kullanım kılavuzu")
+                            onTriggered: helper.item.openGuide()
+                        }
+                    }
+                }
             }
             Kirigami.Separator {
                 visible: adarevaAyar.guide

@@ -38,6 +38,14 @@ pub fn json() -> Value {
     json!({"durum": state, "paketler": names, "neden": why})
 }
 
+pub fn installs(names: &[&str]) -> bool {
+    STATE.lock().is_ok_and(|s| matches!(&*s, State::Installing(n) if n == names))
+}
+
+pub fn why_not(names: &[&str]) -> Option<String> {
+    STATE.lock().ok().and_then(|s| if let State::Failed(n, why) = &*s && n == names { Some(why.clone()) } else { None })
+}
+
 pub fn install(names: &[String]) -> Result<(), String> {
     if names.is_empty() || !names.iter().all(|n| KNOWN.contains(&n.as_str())) {
         return Err(t!("Bilinmeyen paket").into());
@@ -125,7 +133,7 @@ mod tests {
 
     #[test]
     fn every_package_the_converter_asks_for_can_be_installed() {
-        for p in crate::filee::formats::packages() {
+        for p in crate::filee::packs::ALL.iter().flat_map(|p| p.packages()) {
             assert!(KNOWN.contains(&p), "{p}");
         }
     }

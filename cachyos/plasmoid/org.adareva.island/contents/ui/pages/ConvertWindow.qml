@@ -307,8 +307,7 @@ Item {
         Small {
             Layout.fillWidth: true
             elide: Text.ElideRight
-            text: win.conv.lot && win.conv.lot.indirme > 0 ? Ui.Dil.t("İlk seferde dönüştürücü bir kez indirilir: %1 MB").arg(win.conv.lot.indirme)
-                : Ui.Dil.t("Yeni dosya eskisinin yanına kaydedilir; eski dosya olduğu gibi kalır")
+            text: Ui.Dil.t("Yeni dosya eskisinin yanına kaydedilir; eski dosya olduğu gibi kalır")
         }
         Ui.AdarevaIcon {
             visible: legend.visible

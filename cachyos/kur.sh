@@ -398,14 +398,6 @@ if [[ $mode == full ]]; then
     ok "Uygulama menüsüne \"Adareva Ayarları\" ve \"Adareva Bakım\" eklendi" "\"Adareva Settings\" and \"Adareva Maintenance\" are in the app menu now"
 
     if ! $update; then
-        step "Dosya dönüştürücü (Filee)" "File converter (Filee)"
-        say "  Adaya sürüklenen dosyaları 200'e yakın biçime çevirir. Yalnız ilk seferde indirilir (143 MB, diskte 310 MB)." "  It turns files dropped on the island into close to 200 formats. It is downloaded only the first time (143 MB, 310 MB on the disk)."
-        if converter=$("$adareva_bin" --donusturucu); then
-            ok "Dönüştürücü hazır ve denendi (${converter:-Filee})" "The converter is ready and was tried (${converter:-Filee})"
-        else
-            warn "Dönüştürücü şimdi hazırlanamadı; ilk dönüştürmede yeniden denenir. Bildik biçimler onsuz da çalışır." "The converter couldn't be made ready now; the first conversion tries again. The usual formats work without it."
-        fi
-
         step "Güvenlik duvarı (telefon Wi-Fi ile açabilsin)" "Firewall (so that a phone can open the panel over Wi-Fi)"
         p=$(port)
         wifi=$(sed -n 's/^[[:space:]]*wifi[[:space:]]*=[[:space:]]*//p' "$conf/adareva/sensors.conf" 2>/dev/null | tail -n1) || true

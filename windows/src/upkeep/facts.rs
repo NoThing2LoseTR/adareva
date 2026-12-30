@@ -362,8 +362,8 @@ fn quick() -> Facts {
 }
 
 pub fn system_drive() -> PathBuf {
-    let d = std::env::var("SystemDrive").unwrap_or_else(|_| "C:".into());
-    PathBuf::from(format!("{d}\\"))
+    let windows = crate::controls::system::windows_folder();
+    windows.and_then(|w| w.ancestors().last().map(PathBuf::from)).unwrap_or_else(|| r"C:\".into())
 }
 
 fn laptop() -> bool {
@@ -371,7 +371,7 @@ fn laptop() -> bool {
     unsafe { GetSystemPowerStatus(&mut s) }.is_ok() && s.BatteryFlag & 128 == 0 && s.BatteryFlag != 255
 }
 
-pub(super) fn space(dir: &Path) -> Option<(u64, u64)> {
+pub fn space(dir: &Path) -> Option<(u64, u64)> {
     let (mut free, mut all) = (0u64, 0u64);
     unsafe { GetDiskFreeSpaceExW(&HSTRING::from(dir), None, Some(&mut all), Some(&mut free)) }.ok()?;
     Some((free, all))

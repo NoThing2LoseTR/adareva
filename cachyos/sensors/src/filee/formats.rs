@@ -2,7 +2,6 @@ use std::path::Path;
 
 use super::table::ALL;
 use crate::t;
-use crate::jobs;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Group {
@@ -144,6 +143,10 @@ impl Format {
         }
     }
 
+    pub fn wordless(&self) -> bool {
+        matches!(self.group, Group::Image | Group::Video)
+    }
+
     pub fn ending(&self) -> &'static str {
         self.endings.first().copied().unwrap_or_default()
     }
@@ -173,49 +176,6 @@ impl Format {
             (_, Group::Geo) => &["geojson", "kml", "gpx", "shp", "csv", "xlsx"],
         }
     }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Get {
-    Filee(u32),
-    Pacman(&'static str),
-}
-
-#[derive(Debug, PartialEq)]
-pub struct Pack {
-    pub id: &'static str,
-    pub name: &'static str,
-    pub get: Get,
-    program: &'static str,
-}
-
-static PACKS: &[Pack] = &[
-    Pack { id: "ffmpeg", name: "FFmpeg", get: Get::Filee(65), program: "ffmpeg" },
-    Pack { id: "libreoffice", name: "LibreOffice", get: Get::Pacman("libreoffice-fresh"), program: "soffice" },
-    Pack { id: "calibre", name: "calibre", get: Get::Filee(202), program: "ebook-convert" },
-    Pack { id: "pandoc", name: "Pandoc", get: Get::Filee(37), program: "pandoc" },
-    Pack { id: "ghostscript", name: "Ghostscript", get: Get::Pacman("ghostscript"), program: "gs" },
-    Pack { id: "tesseract", name: "Tesseract", get: Get::Pacman("tesseract tesseract-data-eng tesseract-data-tur"), program: "tesseract" },
-    Pack { id: "exiftool", name: "ExifTool", get: Get::Filee(8), program: "exiftool" },
-    Pack { id: "upscayl-bin", name: "Upscayl", get: Get::Filee(4), program: "upscayl-bin" },
-];
-
-#[cfg(test)]
-pub fn packages() -> Vec<&'static str> {
-    PACKS.iter().filter_map(|p| if let Get::Pacman(names) = p.get { Some(names) } else { None }).flat_map(str::split_whitespace).collect()
-}
-
-pub fn pack(id: &str) -> Option<&'static Pack> {
-    PACKS.iter().find(|p| p.id == id)
-}
-
-pub fn here() -> String {
-    PACKS.iter().filter(|p| jobs::which(p.program).is_some()).map(|p| p.id).collect::<Vec<_>>().join("+")
-}
-
-pub fn usual_pack(from: &Format, to: &Format) -> Option<&'static Pack> {
-    let media = |f: &Format| matches!(f.group, Group::Video | Group::Audio) && !matches!(f.id, "mid" | "musicxml");
-    (media(from) || media(to) || to.id == "heic").then(|| pack("ffmpeg")).flatten()
 }
 
 #[cfg(test)]
@@ -248,13 +208,5 @@ mod tests {
                 assert!(to.made, "{} -> {id}", f.id);
             }
         }
-    }
-
-    #[test]
-    fn films_and_sound_need_ffmpeg() {
-        let f = |id| by_id(id).unwrap();
-        let need = |a, b| usual_pack(f(a), f(b)).map(|p| p.id);
-        assert_eq!((need("mkv", "webm"), need("mp3", "ogg"), need("png", "heic")), (Some("ffmpeg"), Some("ffmpeg"), Some("ffmpeg")));
-        assert_eq!((need("png", "webp"), need("mid", "musicxml"), need("docx", "pdf")), (None, None, None));
     }
 }

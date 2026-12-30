@@ -4,7 +4,8 @@ use std::time::Duration;
 
 use crate::edit::No;
 use crate::film::plan::Wish;
-use crate::{dil, film, t, tn};
+use crate::filee::job::{self, Folder};
+use crate::{dil, film, t, tn, trash};
 use crate::jobs::{self, Progress};
 use crate::media::{self, PICTURE_ENDINGS};
 
@@ -224,20 +225,12 @@ fn office_filter(to: To) -> &'static str {
     }
 }
 
-fn scratch() -> Result<PathBuf, String> {
-    let dir = std::env::temp_dir().join(format!("adareva-donustur-{}-{}", std::process::id(), jobs_seq()));
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    Ok(dir)
+fn scratch() -> Result<Folder, String> {
+    Folder::scratch().map_err(|e| e.to_string())
 }
 
-fn jobs_seq() -> u64 {
-    use std::sync::atomic::{AtomicU64, Ordering};
-    static N: AtomicU64 = AtomicU64::new(1);
-    N.fetch_add(1, Ordering::SeqCst)
-}
-
-fn bring(from: &Path, to_dir: &Path, stem: &str) -> Result<Vec<String>, String> {
-    let mut found: Vec<PathBuf> = std::fs::read_dir(from).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+fn bring(from: &Folder, to_dir: &Path, stem: &str) -> Result<Vec<String>, String> {
+    let mut found: Vec<PathBuf> = std::fs::read_dir(&from.0).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
     found.sort();
     let many = found.len() > 1;
     let mut made = Vec::new();
@@ -251,25 +244,24 @@ fn bring(from: &Path, to_dir: &Path, stem: &str) -> Result<Vec<String>, String> 
         }
         made.push(dest.to_string_lossy().into_owned());
     }
-    let _ = std::fs::remove_dir_all(from);
     if made.is_empty() { Err(t!("Dönüştürme sonucunda dosya oluşturulamadı").into()) } else { Ok(made) }
 }
 
-fn office(t: &Tools, src: &Path, to: To, pdf_in: bool, progress: &Progress) -> Result<PathBuf, String> {
+fn office(t: &Tools, src: &Path, to: To, pdf_in: bool, progress: &Progress) -> Result<Folder, String> {
     let exe = t.soffice.clone().ok_or(t!("LibreOffice kurulu değil"))?;
     let dir = scratch()?;
-    let profile = std::env::temp_dir().join(format!("adareva-libreoffice-{}", std::env::var("USER").unwrap_or_default()));
+    let profile = job::scratch_dir().join("libreoffice");
     let mut cmd = Command::new(exe);
-    cmd.arg(format!("-env:UserInstallation=file://{}", profile.display())).args(["--headless", "--norestore", "--nologo", "--nolockcheck"]);
+    cmd.arg(format!("-env:UserInstallation=file://{}", trash::encode(&profile))).args(["--headless", "--norestore", "--nologo", "--nolockcheck"]);
     if pdf_in {
         cmd.arg("--infilter=writer_pdf_import");
     }
-    cmd.args(["--convert-to", office_filter(to), "--outdir"]).arg(&dir).arg(src);
+    cmd.args(["--convert-to", office_filter(to), "--outdir"]).arg(&dir.0).arg(src);
     jobs::run(cmd, progress, Duration::from_secs(600))?;
     Ok(dir)
 }
 
-fn pdf_pages(src: &Path, to: To, progress: &Progress) -> Result<PathBuf, String> {
+fn pdf_pages(src: &Path, to: To, progress: &Progress) -> Result<Folder, String> {
     let dir = scratch()?;
     let mut cmd = Command::new("pdftoppm");
     cmd.args(["-r", "150"]);
@@ -278,7 +270,7 @@ fn pdf_pages(src: &Path, to: To, progress: &Progress) -> Result<PathBuf, String>
     } else {
         cmd.arg("-png");
     }
-    cmd.arg(src).arg(dir.join("sayfa"));
+    cmd.arg(src).arg(dir.0.join("sayfa"));
     jobs::run(cmd, progress, Duration::from_secs(600))?;
     Ok(dir)
 }
@@ -349,10 +341,8 @@ fn one(t: &Tools, kind: Kind, src: &Path, to: To, progress: &Progress, part: (f6
         Kind::Document | Kind::Sheet | Kind::Slides => match to {
             To::Jpg | To::Png => {
                 let pdf_dir = office(t, src, To::Pdf, false, progress)?;
-                let pdf = std::fs::read_dir(&pdf_dir).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).find(|p| media::ending(p) == "pdf").ok_or(t!("PDF yapılamadı"))?;
-                let pages = pdf_pages(&pdf, to, progress);
-                let _ = std::fs::remove_dir_all(&pdf_dir);
-                bring(&pages?, &dir, &name)
+                let pdf = std::fs::read_dir(&pdf_dir.0).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).find(|p| media::ending(p) == "pdf").ok_or(t!("PDF yapılamadı"))?;
+                bring(&pdf_pages(&pdf, to, progress)?, &dir, &name)
             }
             _ => bring(&office(t, src, to, false, progress)?, &dir, &name),
         },
@@ -452,6 +442,28 @@ mod tests {
         }
         assert_eq!(To::from_key("mp4-720"), Some(To::Mp4At(720)));
         assert_eq!(To::from_key("exe"), None);
+    }
+
+    #[test]
+    fn what_is_made_on_the_way_is_in_a_folder_of_the_users_own() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = std::env::temp_dir().join(format!("adareva-ofis-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let (soffice, said) = (d.join("soffice"), d.join("dedi"));
+        let script = format!("#!/bin/sh\nprintf '%s\\n' \"$@\" > '{}'\nwhile [ \"$1\" != --outdir ]; do shift; done\necho pdf > \"$2/a.pdf\"\n", said.display());
+        std::fs::write(&soffice, script).unwrap();
+        std::fs::set_permissions(&soffice, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let t = Tools { soffice: Some(soffice), ..Tools::default() };
+        let own = job::scratch_dir();
+        let made = office(&t, &d.join("a.odt"), To::Pdf, false, &Progress::quiet()).unwrap();
+        let said = std::fs::read_to_string(said).unwrap();
+        assert!(said.contains(&format!("-env:UserInstallation=file://{}/libreoffice\n", trash::encode(&own))), "{said}");
+        assert!(made.0.starts_with(&own) && made.0.metadata().unwrap().permissions().mode() & 0o077 == 0, "{:?}", made.0);
+        let folder = made.0.clone();
+        assert_eq!(bring(&made, &d, "a").unwrap(), [d.join("a.pdf").to_string_lossy()]);
+        drop(made);
+        assert!(!folder.exists());
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

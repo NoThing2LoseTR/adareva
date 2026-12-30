@@ -293,7 +293,7 @@ fn unsubscribe(t: &Tracked) {
     let _ = t.session.RemoveTimelinePropertiesChanged(c);
 }
 
-fn is_playing(s: &Session) -> bool {
+pub(super) fn is_playing(s: &Session) -> bool {
     s.GetPlaybackInfo().and_then(|p| p.PlaybackStatus()).map(|st| st == Status::Playing).unwrap_or(false)
 }
 

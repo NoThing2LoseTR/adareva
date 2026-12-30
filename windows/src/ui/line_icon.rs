@@ -70,6 +70,7 @@ pub enum LineIcon {
     Left,
     Right,
     Down,
+    Up,
     Back,
     Pin,
     Pencil,
@@ -169,6 +170,7 @@ impl LineIcon {
             LineIcon::Left => "M14.5 6l-6 6 6 6",
             LineIcon::Right => "M9.5 6l6 6-6 6",
             LineIcon::Down => "M6 9.5l6 6 6-6",
+            LineIcon::Up => "M6 15l6-6 6 6",
             LineIcon::Back => "M20 12H5 M11 6l-6 6 6 6",
             LineIcon::Download => "M12 4v11 M7.5 10.8l4.5 4.5 4.5-4.5 M5 19.5h14",
             LineIcon::Film => "M5.5 5h13a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11A1.5 1.5 0 0 1 5.5 5z M8 5v14 M16 5v14 M4 9.7h4 M4 14.3h4 M16 9.7h4 M16 14.3h4 M8 12h8",
@@ -399,7 +401,7 @@ impl Painter<'_> {
 mod tests {
     use super::*;
 
-    const ALL: [LineIcon; 72] = [
+    const ALL: [LineIcon; 73] = [
         LineIcon::Shrink, LineIcon::Half, LineIcon::Join, LineIcon::TurnLeft, LineIcon::TurnRight, LineIcon::NoPlace, LineIcon::Cut, LineIcon::Chat, LineIcon::Mail,
         LineIcon::Music, LineIcon::Search, LineIcon::Calendar, LineIcon::Tasks, LineIcon::Notes, LineIcon::Widgets, LineIcon::Picture, LineIcon::Folder,
         LineIcon::Apps, LineIcon::Screenshot, LineIcon::Convert, LineIcon::Shelf, LineIcon::Pulse, LineIcon::Hourglass, LineIcon::Clipboard, LineIcon::Bell,
@@ -407,7 +409,7 @@ mod tests {
         LineIcon::Wifi, LineIcon::Bluetooth, LineIcon::Plane, LineIcon::Moon, LineIcon::BellOff, LineIcon::Lock, LineIcon::Sleep, LineIcon::Person,
         LineIcon::Leaf, LineIcon::Captions, LineIcon::Hotspot, LineIcon::Share, LineIcon::Cast, LineIcon::Screens, LineIcon::Screen, LineIcon::Globe,
         LineIcon::Printer, LineIcon::Power, LineIcon::Refresh, LineIcon::Plus, LineIcon::Close, LineIcon::Area, LineIcon::Trash, LineIcon::Open,
-        LineIcon::Check, LineIcon::Left, LineIcon::Right, LineIcon::Down, LineIcon::Back, LineIcon::Pin, LineIcon::Pencil, LineIcon::Play, LineIcon::Pause, LineIcon::Download, LineIcon::Film,
+        LineIcon::Check, LineIcon::Left, LineIcon::Right, LineIcon::Down, LineIcon::Up, LineIcon::Back, LineIcon::Pin, LineIcon::Pencil, LineIcon::Play, LineIcon::Pause, LineIcon::Download, LineIcon::Film,
         LineIcon::Crop, LineIcon::Phone, LineIcon::PlayBox, LineIcon::Mirror,
     ];
 

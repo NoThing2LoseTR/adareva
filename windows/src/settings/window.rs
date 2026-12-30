@@ -16,7 +16,7 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::WinRT::Composition::ICompositorDesktopInterop;
 use windows::Win32::UI::Controls::MARGINS;
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
-use windows::Win32::UI::Input::KeyboardAndMouse::{GetCapture, GetKeyState, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VIRTUAL_KEY, VK_CONTROL, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SHIFT};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetCapture, GetKeyState, ReleaseCapture, SetCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VIRTUAL_KEY, VK_CONTROL, VK_DOWN, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SHIFT, VK_UP};
 use windows::Win32::UI::Shell::ShellExecuteW;
 use windows::Win32::UI::WindowsAndMessaging::{
     CS_HREDRAW, CS_VREDRAW, KillTimer, SetTimer, WM_TIMER, HWND_NOTOPMOST, HWND_TOPMOST, SWP_NOMOVE, SWP_NOSIZE, CW_USEDEFAULT, CreateWindowExW, DefWindowProcW, DestroyWindow, GWLP_USERDATA, GetClientRect,
@@ -31,10 +31,13 @@ use windows::core::{BOOL, HSTRING, Interface, PCWSTR, Result, w};
 use super::apps::{self, AppsHit};
 use super::calendars::{self, CalHit, PROVIDERS};
 use super::edit::{SaveError, toml_array, toml_string};
+use super::extra::{self, Do};
+use super::find::{self, Place};
 use super::guide;
 use crate::calendar::feeds::{self, Check};
 use super::lines;
-use super::model::{Control, Page, Row, cards, chosen_language, languages, needs, pages, picked, picked_on, screen_of, slider_toml, slider_value, toggle_panel, told};
+use super::model::{Control, GUIDE_COLOUR, Page, Row, cards, chosen_language, languages, needs, pages, picked, picked_on, screen_of, slider_toml, slider_value, toggle_panel, told};
+use super::notes::Notes;
 use super::pc::{self, Entry, PcHit, Step, Typing};
 use super::qr;
 use super::report::{self, ReportHit};
@@ -54,6 +57,7 @@ use crate::music::line::{Moment, Motion};
 use crate::render::device::RenderDevice;
 use crate::sensors::{Overview, guests};
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
+use crate::tools::filee::packs;
 use crate::ui::touch;
 use crate::update::Status;
 
@@ -73,6 +77,15 @@ const CARD_GAP: f32 = 18.0;
 const BOTTOM_ROOM: f32 = 28.0;
 const WHEEL_STEP: f32 = 60.0;
 const NAV_TOP: f32 = 82.0;
+const NAV_UNDER_SEARCH: f32 = 106.0;
+const NAV_UNDER_SEARCH_LOW: f32 = 54.0;
+const LOW: f32 = 560.0;
+const SEARCH_H: f32 = 32.0;
+const FOUND_H: f32 = 60.0;
+const FOUND_HEAD_H: f32 = 42.0;
+const NOTHING_H: f32 = 108.0;
+const LIT_MS: u64 = 1800;
+const LIT_FADE_MS: u64 = 700;
 const NAV_STEP: f32 = 40.0;
 const NAV_GAP: f32 = 3.0;
 const FIELD_ROOM: f32 = 24.0;
@@ -101,11 +114,16 @@ const MAX_LATER: usize = 64;
 #[derive(Clone, Debug)]
 enum Hit {
     Nav(usize),
+    Search,
+    NoSearch,
+    Found(Place),
     Toggle(&'static str, &'static str, bool),
     Choice(&'static str, &'static str, &'static str),
     Language(&'static str),
     Slider(usize, RectF),
     Panel(&'static str, bool),
+    Pack(&'static str, Do),
+    Notes(usize),
     Theme(String),
     Unmute(String),
     Unskip(String),
@@ -138,6 +156,12 @@ enum Hit {
     Step(Option<usize>),
 }
 
+impl Hit {
+    fn is_of_sidebar(&self) -> bool {
+        matches!(self, Hit::Nav(_) | Hit::Search | Hit::NoSearch)
+    }
+}
+
 const TIMER_CHECK: usize = 1;
 const TIMER_APPS: usize = 2;
 const CHECK_MS: u32 = 250;
@@ -148,6 +172,11 @@ const LINES_FRAME_MS: u32 = 33;
 const TIMER_PC: usize = 6;
 const TIMER_USAGE: usize = 7;
 const USAGE_MS: u32 = 3000;
+const TIMER_PACKS: usize = 9;
+const PACKS_BUSY_MS: u32 = 150;
+const PACKS_MS: u32 = 2000;
+const TIMER_LIT: usize = 8;
+const LIT_FRAME_MS: u32 = 40;
 const LOOK_MS: u32 = 2000;
 const COPIED_FOR: Duration = Duration::from_secs(3);
 const SLIDE_FRAME_MS: u32 = 15;
@@ -184,6 +213,8 @@ struct View {
     flip: Option<(&'static str, &'static str, bool, Instant)>,
     tray: Vec<TrayApp>,
     usage: Option<(crate::footprint::Look, Option<f32>)>,
+    packs: Vec<extra::Seen>,
+    notes: Notes,
     motion: RefCell<Motion>,
     seen: Overview,
     code: Option<(String, u64)>,
@@ -194,6 +225,11 @@ struct View {
     picture: Option<qr::Picture>,
     shut: bool,
     typing: Option<Typing>,
+    search: Option<Typing>,
+    asking: bool,
+    found: Vec<Place>,
+    chosen: usize,
+    lit: Option<(&'static str, Instant, f32)>,
     details: Vec<(&'static str, String)>,
     busy: bool,
     long: RefCell<Long>,
@@ -547,6 +583,21 @@ impl Win {
                 self.redraw();
             }
             WM_TIMER if wparam.0 == TIMER_PC => self.on_pc_seen(),
+            WM_TIMER if wparam.0 == TIMER_LIT => {
+                if !self.view.keep_lit() {
+                    unsafe {
+                        let _ = KillTimer(Some(self.hwnd), TIMER_LIT);
+                    }
+                }
+                self.redraw();
+            }
+            WM_TIMER if wparam.0 == TIMER_PACKS => {
+                let was = std::mem::take(&mut self.view.packs);
+                self.look_at_packs();
+                if was != self.view.packs {
+                    self.redraw();
+                }
+            }
             WM_TIMER if wparam.0 == TIMER_USAGE => {
                 self.look_at_usage();
                 self.redraw();
@@ -559,6 +610,11 @@ impl Win {
                 if let Some(c) = crate::app::joined(&mut self.half, wparam.0 as u16) {
                     let step = self.view.typing.as_mut().map_or(Step::Nothing, |t| t.char(c));
                     self.on_typed(step);
+                }
+            }
+            WM_CHAR if self.view.can_search() => {
+                if let Some(c) = crate::app::joined(&mut self.half, wparam.0 as u16) {
+                    self.on_asked_char(c);
                 }
             }
             WM_KEYDOWN if self.view.guide && matches!(VIRTUAL_KEY(wparam.0 as u16), VK_RETURN | VK_RIGHT | VK_LEFT) => {
@@ -575,6 +631,18 @@ impl Win {
                     Step::Nothing => return None,
                     step => self.on_typed(step),
                 }
+            }
+            WM_KEYDOWN if self.view.can_search() && self.view.asking => {
+                let (ctrl, shift) = (held(VK_CONTROL), held(VK_SHIFT));
+                match VIRTUAL_KEY(wparam.0 as u16) {
+                    VK_DOWN => self.view.choose(1),
+                    VK_UP => self.view.choose(-1),
+                    key => match self.view.search.as_mut().map_or(Step::Nothing, |t| t.key(key, ctrl, shift)) {
+                        Step::Nothing => return None,
+                        _ => {}
+                    },
+                }
+                self.redraw();
             }
             WM_CLOSE => {
                 self.hide_picture();
@@ -694,6 +762,7 @@ impl Win {
     }
 
     fn redraw(&mut self) {
+        self.view.notes.keep_up();
         let active = self.view.cfg.active_theme();
         let accent = active.accent;
         let light = is_light_theme(active);
@@ -736,7 +805,7 @@ impl Win {
             self.redraw();
             return;
         }
-        let typed = self.keep_typed();
+        let typed = self.keep_typed() | std::mem::replace(&mut self.view.asking, matches!(hit, Some(Hit::Search)));
         let Some(hit) = hit else {
             if typed {
                 self.redraw();
@@ -744,22 +813,13 @@ impl Win {
             return;
         };
         match hit {
-            Hit::Nav(i) => {
-                self.view.page = i;
-                self.view.scroll = 0.0;
-                self.view.apps_said = None;
-                self.view.tray.clear();
-                self.look_at_tray();
-                self.look_at_pc();
-                self.view.usage = None;
-                self.look_at_usage();
-                if self.view.pages[i].rows.iter().any(|r| matches!(r.control, Control::AiAdd | Control::Calendars)) {
-                    apps::look_again();
-                    unsafe {
-                        SetTimer(Some(self.hwnd), TIMER_APPS, CHECK_MS, None);
-                    }
-                }
+            Hit::Nav(i) => self.go_to_page(i),
+            Hit::Search => {
+                let t = self.view.search.get_or_insert_with(|| Typing::start(Entry::Search, ""));
+                t.point(x, typed && held(VK_SHIFT));
             }
+            Hit::NoSearch => self.view.look_for(None),
+            Hit::Found(place) => self.go_to(place),
             Hit::Toggle(t, k, on) => {
                 self.start_slide(t, k, on);
                 let value = on.to_string();
@@ -843,6 +903,11 @@ impl Win {
                 return;
             }
             Hit::Book => crate::guides::open(),
+            Hit::Pack(id, what) => {
+                extra::press(id, what, &self.app);
+                self.look_at_packs();
+            }
+            Hit::Notes(i) => self.view.notes.toggle(i),
             Hit::Guide => {
                 self.show(View::guide(read_config()));
                 return;
@@ -879,6 +944,86 @@ impl Win {
         self.redraw();
     }
 
+    fn go_to_page(&mut self, i: usize) {
+        self.view.look_for(None);
+        self.view.lit = None;
+        self.view.page = i;
+        self.view.scroll = 0.0;
+        self.view.apps_said = None;
+        self.view.tray.clear();
+        self.look_at_tray();
+        self.look_at_pc();
+        self.view.usage = None;
+        self.look_at_usage();
+        self.look_at_packs();
+        if self.view.pages[i].rows.iter().any(|r| matches!(r.control, Control::AiAdd | Control::Calendars)) {
+            apps::look_again();
+            unsafe {
+                SetTimer(Some(self.hwnd), TIMER_APPS, CHECK_MS, None);
+            }
+        }
+    }
+
+    fn go_to(&mut self, place: Place) {
+        match place {
+            Place::Page(i) => self.go_to_page(i),
+            Place::Row(i, row) => {
+                self.go_to_page(i);
+                self.view.light(row);
+                unsafe {
+                    SetTimer(Some(self.hwnd), TIMER_LIT, LIT_FRAME_MS, None);
+                }
+            }
+            Place::Guide(i) => crate::guides::open_at(find::guide()[i].number),
+        }
+    }
+
+    fn on_asked_char(&mut self, c: char) {
+        const CTRL_F: char = '\u{6}';
+        if !self.view.asking {
+            if c != CTRL_F && (c.is_control() || c == ' ') {
+                return;
+            }
+            self.view.asking = true;
+            let now = self.view.search.take().map(|t| t.text.as_str().to_string()).unwrap_or_default();
+            self.view.search = Some(Typing::start(Entry::Search, &now));
+        }
+        if c == CTRL_F {
+            if let Some(t) = self.view.search.as_mut() {
+                t.text.select_all();
+            }
+            self.redraw();
+            return;
+        }
+        let Some(t) = self.view.search.as_mut() else { return };
+        match t.char(c) {
+            Step::Nothing => return,
+            Step::Changed => {}
+            Step::Keep => {
+                if let Some(place) = self.view.found.get(self.view.chosen).copied() {
+                    self.go_to(place);
+                }
+                self.redraw();
+                return;
+            }
+            Step::Leave => {
+                self.view.look_for(None);
+                self.redraw();
+                return;
+            }
+            Step::Next => self.view.choose(if held(VK_SHIFT) { -1 } else { 1 }),
+            step @ (Step::Copy | Step::Cut) => {
+                let chosen = t.text.selected();
+                if !chosen.is_empty() && clip::write(self.hwnd, clip::Payload::Text(chosen), false).is_ok() && step == Step::Cut {
+                    t.text.backspace(false);
+                }
+            }
+            Step::Paste => t.paste(&clip::read_text(self.hwnd).unwrap_or_default()),
+        }
+        self.view.look_again();
+        self.redraw();
+    }
+
     fn hide_picture(&mut self) {
         if self.view.picture.take().is_some() {
             crate::sensors::guests::drop_ticket();
@@ -912,6 +1057,20 @@ impl Win {
         if let Some(now) = crate::footprint::look() {
             let lately = v.usage.as_ref().and_then(|(before, _)| now.since(before));
             v.usage = Some((now, lately));
+        }
+    }
+
+    fn look_at_packs(&mut self) {
+        let v = &mut self.view;
+        let here = v.pages[v.page].rows.iter().any(|r| matches!(r.control, Control::Pack(_)));
+        unsafe {
+            if !here {
+                let _ = KillTimer(Some(self.hwnd), TIMER_PACKS);
+                return;
+            }
+            v.packs = extra::look();
+            let sight = !IsIconic(self.hwnd).as_bool();
+            SetTimer(Some(self.hwnd), TIMER_PACKS, if sight && extra::busy(&v.packs) { PACKS_BUSY_MS } else { PACKS_MS }, None);
         }
     }
 
@@ -1197,6 +1356,8 @@ impl View {
             motion: RefCell::new(Motion::going()),
             tray: Vec::new(),
             usage: None,
+            packs: Vec::new(),
+            notes: Notes::new(),
             seen: Overview::default(),
             code: None,
             devices: Vec::new(),
@@ -1206,6 +1367,11 @@ impl View {
             picture: None,
             shut: false,
             typing: None,
+            search: None,
+            asking: false,
+            found: Vec::new(),
+            chosen: 0,
+            lit: None,
             details: Vec::new(),
             busy: false,
             long: RefCell::default(),
@@ -1221,6 +1387,94 @@ impl View {
             self.pages = told(if self.guide { guide::pages() } else { pages() }, &cfg);
         }
         self.cfg = cfg;
+        self.look_again();
+        self.clamp_scroll();
+    }
+
+    fn can_search(&self) -> bool {
+        !self.guide && self.typing.is_none() && self.picture.is_none()
+    }
+
+    fn look_for(&mut self, t: Option<Typing>) {
+        self.asking &= t.is_some();
+        self.search = t;
+        self.found.clear();
+        self.look_again();
+    }
+
+    fn asked(&self) -> Option<&str> {
+        self.search.as_ref().map(|t| t.text.as_str().trim()).filter(|t| !t.is_empty())
+    }
+
+    fn look_again(&mut self) {
+        let found = self.asked().map(|q| {
+            let mut all = find::settings(&self.pages, q);
+            all.extend(find::in_guide(q));
+            all
+        });
+        if let Some(found) = found
+            && found != self.found
+        {
+            (self.found, self.chosen, self.scroll) = (found, 0, 0.0);
+        }
+    }
+
+    fn choose(&mut self, by: i32) {
+        let last = self.found.len().saturating_sub(1) as i32;
+        self.chosen = (self.chosen as i32 + by).clamp(0, last) as usize;
+        if let Some((y, _)) = self.found_tops().get(self.chosen).copied() {
+            let room = self.page_h() - FOUND_H - FIELD_ROOM;
+            self.scroll = self.scroll.min(y).max(y - room.max(0.0));
+        }
+    }
+
+    fn found_tops(&self) -> Vec<(f32, bool)> {
+        let mut y = 0.0;
+        let mut before = false;
+        self.found
+            .iter()
+            .map(|p| {
+                let guide = matches!(p, Place::Guide(_));
+                let head = guide && !std::mem::replace(&mut before, guide);
+                if head {
+                    y += FOUND_HEAD_H;
+                }
+                let top = y;
+                y += FOUND_H;
+                (top, head)
+            })
+            .collect()
+    }
+
+    fn found_height(&self) -> f32 {
+        self.found_tops().last().map_or(NOTHING_H, |(y, _)| y + FOUND_H)
+    }
+
+    fn light(&mut self, i: usize) {
+        let Some(label) = self.pages[self.page].rows.get(i).map(|r| r.label) else { return };
+        self.show_row(i);
+        self.lit = Some((label, Instant::now(), self.scroll));
+    }
+
+    fn keep_lit(&mut self) -> bool {
+        let Some((label, since, scroll)) = self.lit else { return false };
+        if since.elapsed() >= Duration::from_millis(LIT_MS + LIT_FADE_MS) {
+            self.lit = None;
+            return false;
+        }
+        if (self.scroll - scroll).abs() < 0.5
+            && let Some(i) = self.pages[self.page].rows.iter().position(|r| r.label == label)
+        {
+            self.show_row(i);
+            self.lit = Some((label, since, self.scroll));
+        }
+        true
+    }
+
+    fn show_row(&mut self, i: usize) {
+        let page = &self.pages[self.page];
+        let (tops, _) = stack(&self.row_heights(), &cards(&page.rows));
+        self.scroll = Self::preview_room(page) + tops[i] - self.page_h() / 3.0;
         self.clamp_scroll();
     }
 
@@ -1247,6 +1501,7 @@ impl View {
         let Some(i) = rows.iter().position(|r| match entry {
             Entry::Name(_) => matches!(r.control, Control::PcNames),
             Entry::Number(_) => matches!(r.control, Control::PcNumbers),
+            Entry::Search => false,
         }) else {
             return;
         };
@@ -1279,12 +1534,36 @@ impl View {
         }
     }
 
+    fn sidebar(&self) -> (Option<RectF>, f32) {
+        let field = |y| Some(RectF { x: NAV_X + 4.0, y, w: SIDEBAR_W - 2.0 * NAV_X - 8.0, h: SEARCH_H });
+        match (self.guide, self.size.1 < LOW) {
+            (true, _) => (None, NAV_TOP),
+            (_, true) => (field(12.0), NAV_UNDER_SEARCH_LOW),
+            _ => (field(66.0), NAV_UNDER_SEARCH),
+        }
+    }
+
     fn draw_sidebar(&self, p: &mut Painter, hits: &mut Vec<(RectF, Hit)>) {
-        draw_brand(p, tr(if self.guide { k!("First steps") } else { k!("Settings") }));
-        let step = nav_step(self.size.1, self.pages.len());
+        let (field, top) = self.sidebar();
+        if field.is_none_or(|f| f.y > SEARCH_H) {
+            draw_brand(p, tr(if self.guide { k!("First steps") } else { k!("Settings") }));
+        }
+        if let Some(r) = field {
+            hits.push((r, Hit::Search));
+            let text = self.search.as_ref().map_or("", |t| t.text.as_str());
+            let inner = RectF { x: r.x + 32.0, w: r.w - 32.0 - if text.is_empty() { 8.0 } else { 30.0 }, ..r };
+            pc::draw_field_in(p, &self.ptr, r, inner, text, tr("Find a setting"), self.search.as_ref().filter(|_| self.asking));
+            p.icon('\u{E721}', RectF { x: r.x + 10.0, w: 14.0, ..r }, 13.0, faint(0xA8));
+            if !text.is_empty() {
+                let x = RectF { x: r.x + r.w - 28.0, w: 26.0, ..r };
+                widgets::cross(p, &self.ptr, x, 9.0);
+                hits.push((x, Hit::NoSearch));
+            }
+        }
+        let step = nav_step(self.size.1, top, self.pages.len());
         for (i, page) in self.pages.iter().enumerate() {
-            let r = RectF { x: NAV_X, y: NAV_TOP + i as f32 * step, w: SIDEBAR_W - 2.0 * NAV_X, h: step - NAV_GAP };
-            self.draw_nav(p, r, page, i == self.page);
+            let r = RectF { x: NAV_X, y: top + i as f32 * step, w: SIDEBAR_W - 2.0 * NAV_X, h: step - NAV_GAP };
+            self.draw_nav(p, r, page, i == self.page && self.asked().is_none());
             hits.push((r, Hit::Nav(i)));
         }
     }
@@ -1301,6 +1580,7 @@ impl View {
             Control::PcNumbers => pc::numbers_height(self.content_w()),
             Control::Guests => pc::devices_height(&self.devices),
             Control::Report => report::height(&self.details),
+            Control::Notes => self.notes.height(),
             _ => row_height(r, self.content_w(), &self.cfg),
         }
     }
@@ -1317,6 +1597,9 @@ impl View {
     fn measure(&self, p: &Painter) {
         let mut long = self.long.borrow_mut();
         let rows = &self.pages[self.page].rows;
+        if rows.iter().any(|r| matches!(r.control, Control::Notes)) {
+            self.notes.measure(p, self.content_w());
+        }
         let which = rows.iter().fold(rows.len(), |k, r| k.rotate_left(7) ^ r.label.as_ptr() as usize);
         let of = (which, self.content_w().to_bits(), crate::i18n::current().code());
         if long.of == of {
@@ -1327,7 +1610,7 @@ impl View {
         for row in rows {
             let w = self.words_w(p, row);
             let lines = |s: &'static str, st: &TextStyle, most: u32| if s.is_empty() { 1 } else { p.lines(tr(s), w, st).map_or(1, |l| line_count(&l)).min(most) };
-            let both = (lines(row.label, &NAME, 2), lines(row.desc, &DESC, MOST_LINES));
+            let both = (lines(row.label, &NAME, 2), lines(row.desc, &DESC, if matches!(row.control, Control::Pack(_)) { MOST_PACK_LINES } else { MOST_LINES }));
             if both != (1, 1) {
                 long.rows.insert(row.label, both);
             }
@@ -1348,7 +1631,7 @@ impl View {
     }
 
     fn moves(&self) -> bool {
-        self.pages[self.page].rows.iter().any(|r| matches!(r.control, Control::MusicLines)) && crate::ui::hover::animations_on()
+        self.asked().is_none() && self.pages[self.page].rows.iter().any(|r| matches!(r.control, Control::MusicLines)) && crate::ui::hover::animations_on()
     }
 
     fn moment(&self) -> Moment {
@@ -1366,12 +1649,69 @@ impl View {
     fn clamp_scroll(&mut self) {
         let view_h = self.page_h();
         let page = &self.pages[self.page];
-        let (_, rows) = stack(&self.row_heights(), &cards(&page.rows));
-        let total = Self::preview_room(page) + rows;
+        let total = if self.asked().is_some() { self.found_height() } else { Self::preview_room(page) + stack(&self.row_heights(), &cards(&page.rows)).1 };
         self.scroll = self.scroll.clamp(0.0, (total - view_h + BOTTOM_ROOM).max(0.0));
     }
 
+    fn draw_found(&self, p: &mut Painter, area: RectF, asked: &str, hits: &mut Vec<(RectF, Hit)>) {
+        let (x, w) = (area.x + PAD, self.content_w());
+        draw_title(p, tr("Search"), &trf("For “{}”", &[&asked]), None, x, w);
+        let view = RectF { x: area.x, y: TOP, w: area.w, h: area.h - TOP };
+        if self.scroll > 0.0 {
+            widgets::hairline(p, area.x, TOP - 1.0, area.w);
+        }
+        p.push_clip(view);
+        let top = TOP - self.scroll;
+        let sub = TextStyle { color: faint(0xA8), ..DESC };
+        if self.found.is_empty() {
+            let r = RectF { x, y: top, w, h: NOTHING_H };
+            widgets::card(p, r);
+            p.text(tr("Nothing found"), RectF { x: x + INSET, y: top + 14.0, w: w - 2.0 * INSET, h: 20.0 }, &TextStyle { color: ink(), ..NAME });
+            p.text(tr("Try another word. The user guide shows how everything is done."), RectF { x: x + INSET, y: top + 35.0, w: w - 2.0 * INSET, h: 18.0 }, &sub);
+            draw_buttons(p, &self.ptr, x + INSET, top + 64.0, [(tr("User guide"), Hit::Book)], hits);
+        }
+        for (i, (place, (y, head))) in self.found.iter().zip(self.found_tops()).enumerate() {
+            if head {
+                let st = TextStyle { size: 13.0, weight: 600, color: ink(), ..TextStyle::default() };
+                p.text(tr("In the user guide"), RectF { x: x + 2.0, y: top + y - FOUND_HEAD_H + 14.0, w, h: 20.0 }, &st);
+            }
+            let r = RectF { x, y: top + y, w, h: FOUND_H - ROW_GAP };
+            let (glyph, colour, name, about) = match *place {
+                Place::Page(i) => (self.pages[i].glyph, self.pages[i].colour, tr(self.pages[i].title), tr(self.pages[i].subtitle).to_string()),
+                Place::Row(i, j) => {
+                    let (page, row) = (&self.pages[i], &self.pages[i].rows[j]);
+                    let desc = tr(row.desc);
+                    let dot = if desc.is_empty() { "" } else { "  ·  " };
+                    (page.glyph, page.colour, tr(row.label), format!("{}{dot}{desc}", tr(page.title)))
+                }
+                Place::Guide(i) => ('\u{E897}', GUIDE_COLOUR, find::guide()[i].title, trf("Page {}", &[&find::guide()[i].number])),
+            };
+            widgets::card(p, r);
+            widgets::card_lit(p, r, self.ptr.look(r));
+            if i == self.chosen && self.asking {
+                p.round_rect_stroke(r, R_CARD, 1.5, p.theme.accent);
+            }
+            p.icon(glyph, RectF { x: r.x + INSET, w: 18.0, ..r }, 18.0, colour);
+            let words = RectF { x: r.x + 52.0, w: r.w - 52.0 - 40.0, ..r };
+            p.text(name, RectF { y: r.y + 9.0, h: 20.0, ..words }, &TextStyle { color: ink(), ..NAME });
+            p.text(&about, RectF { y: r.y + 29.0, h: 18.0, ..words }, &sub);
+            p.icon('\u{E76C}', RectF { x: r.x + r.w - 32.0, w: 14.0, ..r }, 10.0, faint(0x90));
+            hits.push((r, Hit::Found(*place)));
+        }
+        p.pop_clip();
+        hits.retain(|(r, h)| h.is_of_sidebar() || (r.y + r.h > view.y && r.y < view.y + view.h));
+    }
+
+    fn lit(&self, row: &Row) -> f32 {
+        let Some((_, since, _)) = self.lit.filter(|l| l.0 == row.label) else { return 0.0 };
+        let past = (since.elapsed().as_millis() as u64).saturating_sub(LIT_MS);
+        1.0 - (past as f32 / LIT_FADE_MS as f32).min(1.0)
+    }
+
     fn draw_page(&self, p: &mut Painter, area: RectF, hits: &mut Vec<(RectF, Hit)>) {
+        if let Some(asked) = self.asked() {
+            return self.draw_found(p, area, asked, hits);
+        }
         self.measure(p);
         let page = &self.pages[self.page];
         let (x, w) = (area.x + PAD, self.content_w());
@@ -1402,11 +1742,17 @@ impl View {
                 if page.rows[i].control.flips() {
                     widgets::card_lit(p, c, self.ptr.look(r));
                 }
+                let lit = self.lit(&page.rows[i]);
+                if lit > 0.0 {
+                    let a = p.theme.accent;
+                    p.round_rect(c, R_CARD, Rgba(a.0, a.1, a.2, (0x30 as f32 * lit) as u8));
+                    p.round_rect_stroke(c, R_CARD, 2.0, Rgba(a.0, a.1, a.2, (0xFF as f32 * lit) as u8));
+                }
                 self.draw_row(p, r, i, &page.rows[i], hits);
             }
         }
         p.pop_clip();
-        hits.retain(|(r, h)| matches!(h, Hit::Nav(_)) || shows(*r));
+        hits.retain(|(r, h)| h.is_of_sidebar() || shows(*r));
     }
 
     fn draw_preview(&self, p: &mut Painter, r: RectF) {
@@ -1435,6 +1781,7 @@ impl View {
             }
             Control::Choice { options, .. } => widgets::segments_width(p, &labels(options)),
             Control::Slider { .. } => SLIDER_W + VALUE_W,
+            Control::Pack(_) => extra::control_w(p),
             _ => 0.0,
         }
     }
@@ -1528,6 +1875,19 @@ impl View {
                 hits.extend(got.into_iter().map(|(r, h)| (r, Hit::Pc(h))));
             }
             Control::Tip => {}
+            Control::Pack(id) => {
+                let Some((at, pack)) = packs::ALL.iter().enumerate().find(|(_, p)| p.id == *id) else { return };
+                let mut got = Vec::new();
+                let trouble = if widgets::is_light() { TROUBLE_LIGHT } else { TROUBLE };
+                let name_w = p.text_width(pack.name, &NAME).ceil();
+                extra::draw(p, &self.ptr, r, pack, self.packs.get(at), name_w, trouble, &mut got);
+                hits.extend(got.into_iter().map(|(r, what)| (r, Hit::Pack(id, what))));
+            }
+            Control::Notes => {
+                let mut got = Vec::new();
+                self.notes.draw(p, &self.ptr, r, &mut got);
+                hits.extend(got.into_iter().map(|(r, i)| (r, Hit::Notes(i))));
+            }
             Control::Windows(page) => {
                 let b = widgets::button_at(p, &self.ptr, right, cy, tr("Open"));
                 hits.push((b, Hit::Windows(page)));
@@ -1694,14 +2054,18 @@ fn why_unsaved(e: &SaveError) -> String {
 }
 
 fn draw_head(p: &mut Painter, page: &Page, trouble: Option<&str>, x: f32, w: f32) {
+    draw_title(p, tr(page.title), tr(page.subtitle), trouble, x, w);
+}
+
+fn draw_title(p: &mut Painter, name: &str, about: &str, trouble: Option<&str>, x: f32, w: f32) {
     let title = TextStyle { size: 28.0, weight: 600, color: ink(), ..TextStyle::default() };
-    p.text(tr(page.title), RectF { x, y: TITLE_Y, w, h: 38.0 }, &title);
+    p.text(name, RectF { x, y: TITLE_Y, w, h: 38.0 }, &title);
     let sub = TextStyle { size: 13.0, color: match trouble {
         Some(_) if widgets::is_light() => TROUBLE_LIGHT,
         Some(_) => TROUBLE,
         None => faint(0xA8),
     }, ..TextStyle::default() };
-    p.text(trouble.unwrap_or(tr(page.subtitle)), RectF { x, y: SUBTITLE_Y, w, h: 20.0 }, &sub);
+    p.text(trouble.unwrap_or(about), RectF { x, y: SUBTITLE_Y, w, h: 20.0 }, &sub);
 }
 
 const ROW_GAP: f32 = 4.0;
@@ -1712,8 +2076,8 @@ fn row_card(r: RectF, first: bool, last: bool) -> RectF {
     RectF { y: r.y + top, h: r.h - top - bottom, ..r }
 }
 
-fn nav_step(h: f32, pages: usize) -> f32 {
-    ((h - NAV_TOP - NAV_GAP) / pages.max(1) as f32).min(NAV_STEP)
+fn nav_step(h: f32, top: f32, pages: usize) -> f32 {
+    ((h - top - NAV_GAP) / pages.max(1) as f32).min(NAV_STEP)
 }
 
 const ROW_H: f32 = 50.0;
@@ -1724,6 +2088,7 @@ const DESC_LINE: f32 = 16.0;
 const NAME: TextStyle = TextStyle { size: 14.0, weight: 400, color: widgets::WHITE, align: Align::Left, ellipsis: true, mono: false };
 const NAME_LINE: f32 = 18.0;
 const MOST_LINES: u32 = 5;
+const MOST_PACK_LINES: u32 = 12;
 const OF_THE_OPEN: [&str; 3] = ["expanded_w", "expanded_h", "radius_expanded"];
 const SLIDER_W: f32 = 220.0;
 const VALUE_W: f32 = 80.0;
@@ -1766,6 +2131,7 @@ fn row_height(r: &Row, w: f32, cfg: &Config) -> f32 {
         Control::Calendars => calendars::height(feeds::feeds().len()),
         Control::Language => language_height(w),
         Control::Guide | Control::Book | Control::OpenTab(_) | Control::Windows(_) => ROW_DESC_H,
+        Control::Pack(_) => ROW_DESC_H + extra::LINE_H,
         _ if r.desc.is_empty() => ROW_H,
         _ => ROW_DESC_H,
     }
@@ -2073,6 +2439,7 @@ mod tests {
         let mut v = View { pages, page, ptr, size: (W, H), seen: pc::tests::some_pc(), ..View::new(Config::default()) };
         v.usage = Some((crate::footprint::Look::pretend(148, 0.4), Some(0.2)));
         v.details = report::details(&v.cfg, &v.seen);
+        v.packs = packs::ALL.iter().map(|_| extra::Seen { state: packs::State::Away, asked: false, trouble: None }).collect();
         v.clamp_scroll();
         v
     }
@@ -2087,11 +2454,124 @@ mod tests {
     fn every_page_draws_inside_the_window() {
         for page in pages() {
             let hits = drawn("settings-any", &view(page.title, Pointer::default()));
-            assert!(hits.iter().any(|(_, h)| !matches!(h, Hit::Nav(_))), "{}", page.title);
+            assert!(hits.iter().any(|(_, h)| !h.is_of_sidebar()), "{}", page.title);
             for (r, h) in &hits {
                 assert!(r.x >= 0.0 && r.x + r.w <= W && r.y + r.h > 0.0, "{}: {h:?} at {r:?}", page.title);
             }
         }
+    }
+
+    fn asking(title: &str, asked: &str) -> View {
+        let mut v = view(title, Pointer::default());
+        v.asking = true;
+        v.look_for(Some(Typing::start(Entry::Search, asked)));
+        v
+    }
+
+    #[test]
+    fn what_is_looked_for_stands_in_the_page_s_place() {
+        let mut v = asking("Music", "hide the taskbar");
+        let hits = drawn("settings-any", &v);
+        let found: Vec<Place> = hits.iter().filter_map(|(_, h)| if let Hit::Found(p) = h { Some(*p) } else { None }).collect();
+        assert_eq!(found, v.found[..found.len()], "in their order");
+        let Some(Place::Row(page, row)) = found.first().copied() else { panic!("{found:?}") };
+        assert_eq!(v.pages[page].rows[row].label, "When the dock hides");
+        assert!(v.found.iter().any(|p| matches!(p, Place::Guide(_))), "the guide has it too");
+        assert!(hits.iter().any(|(_, h)| matches!(h, Hit::NoSearch)) && !hits.iter().any(|(_, h)| matches!(h, Hit::Toggle(..))), "only the page's own rows are gone");
+        v.choose(100);
+        assert_eq!(v.chosen, v.found.len() - 1);
+        let last = v.found[v.chosen];
+        let (r, _) = drawn("settings-any", &v).into_iter().find(|(_, h)| matches!(h, Hit::Found(p) if *p == last)).expect("in sight");
+        assert!(r.y >= TOP - 0.5 && r.y + r.h <= H + 0.5, "{r:?}");
+        v.choose(-100);
+        assert_eq!((v.chosen, v.scroll), (0, 0.0));
+        v.choose(1);
+        v.look_for(Some(Typing::start(Entry::Search, "clipboard")));
+        assert_eq!(v.chosen, 0);
+        v.look_for(None);
+        assert!(v.found.is_empty() && !v.asking && drawn("settings-any", &v).iter().all(|(_, h)| !matches!(h, Hit::Found(_))));
+    }
+
+    #[test]
+    fn what_nobody_knows_leads_to_the_guide() {
+        let hits = drawn("settings-any", &asking("Music", "qwxzv"));
+        assert!(hits.iter().any(|(_, h)| matches!(h, Hit::Book)));
+        assert!(!hits.iter().any(|(_, h)| matches!(h, Hit::Found(_))));
+    }
+
+    #[test]
+    fn the_first_steps_have_no_search() {
+        let mut v = view("General", Pointer::default());
+        v.guide = true;
+        assert!(!v.can_search() && v.sidebar().0.is_none());
+        v.guide = false;
+        assert!(v.can_search() && v.sidebar().0.is_some());
+        v.typing = Some(Typing::start(Entry::Name("cpu".into()), ""));
+        assert!(!v.can_search(), "a field of the page is being typed into");
+    }
+
+    #[test]
+    fn the_row_that_was_looked_for_comes_into_sight_and_is_lit_for_a_moment() {
+        for title in ["Taskbar", "General", "Appearance", "Data & about"] {
+            let mut v = view(title, Pointer::default());
+            drawn("settings-any", &v);
+            for i in 0..v.pages[v.page].rows.len() {
+                v.light(i);
+                let row = &v.pages[v.page].rows[i];
+                assert_eq!(v.lit(row), 1.0);
+                let (tops, _) = stack(&v.row_heights(), &cards(&v.pages[v.page].rows));
+                let y = TOP - v.scroll + View::preview_room(&v.pages[v.page]) + tops[i];
+                assert!(y >= TOP - 0.5 && y < H - 40.0, "{title}/{}: at {y}", row.label);
+            }
+        }
+        let mut v = view("Taskbar", Pointer::default());
+        v.light(3);
+        assert!(v.keep_lit());
+        let old = Instant::now().checked_sub(Duration::from_millis(LIT_MS + LIT_FADE_MS + 1)).expect("a while ago");
+        v.lit = v.lit.map(|l| (l.0, old, l.2));
+        assert_eq!(v.lit(&v.pages[v.page].rows[3]), 0.0);
+        assert!(!v.keep_lit() && v.lit.is_none());
+    }
+
+    #[test]
+    #[ignore = "pictures to look at"]
+    fn picture_find() {
+        use crate::i18n::{Lang, set};
+        for code in std::env::var("NP_LANG").unwrap_or("tr".into()).split(',') {
+            set(Lang::from_code(code).expect("a language"));
+            let asked = match code {
+                "tr" => "görev çubuğu gizlemesi nasıl kapanıyor",
+                "de" => "Taskleiste ausblenden",
+                "he" => "להסתיר את שורת המשימות",
+                "ja" => "タスクバーを隠す",
+                "ru" => "скрыть панель задач",
+                _ => "hide the taskbar",
+            };
+            drawn(&format!("find-{code}"), &asking("General", asked));
+            drawn(&format!("find-{code}-empty"), &view("General", Pointer::default()));
+            drawn(&format!("find-{code}-none"), &asking("General", "qwxzv"));
+            let mut end = asking("General", asked);
+            end.choose(100);
+            drawn(&format!("find-{code}-end"), &end);
+            let mut low = asking("General", asked);
+            low.size = (MIN_W, MIN_H - 32.0);
+            crate::ui::painter::shot::take(&format!("find-{code}-low"), MIN_W as u32, (MIN_H - 32.0) as u32, |p| low.draw(p, true, &mut Vec::new()));
+            let mut there = view("Taskbar", Pointer::default());
+            drawn("settings-any", &there);
+            let row = there.pages[there.page].rows.iter().position(|r| r.label == "When the dock hides").expect("the row");
+            there.light(row);
+            drawn(&format!("find-{code}-there"), &there);
+            widgets::set_light(true);
+            let mut light = asking("General", asked);
+            light.cfg = config::parse("theme = \"light\"").expect("config");
+            let accent = widgets::window_accent(light.cfg.active_theme().accent);
+            crate::ui::painter::shot::take(&format!("find-{code}-light"), W as u32, H as u32, |p| {
+                p.theme = Box::leak(Box::new(Theme { text: ink(), subtext: faint(0x9E), accent, ..Theme::default() }));
+                light.draw(p, true, &mut Vec::new());
+            });
+            widgets::set_light(false);
+        }
+        set(Lang::En);
     }
 
     #[test]
@@ -2124,6 +2604,53 @@ mod tests {
         }
         let Hit::Tray(h) = &hits[0].1 else { panic!("{:?}", hits[0].1) };
         assert_eq!(h.lists(&v.cfg.taskbar), (vec!["vpn.exe|1".to_string()], vec![]));
+    }
+
+    fn extra_page(w: f32) -> View {
+        use crate::tools::filee::packs::State;
+        let states = [State::Here, State::Getting(crate::tools::filee::Step::Getting("FFmpeg", 30), 0.42), State::Theirs, State::Getting(crate::tools::filee::Step::Unpacking, 0.7), State::Waiting, State::Away, State::Away, State::Removing];
+        let mut v = view("Extra packages", Pointer::default());
+        v.packs = states.into_iter().map(|state| extra::Seen { state, asked: true, trouble: None }).collect();
+        v.packs[6].trouble = Some(tr("The download didn't work. Check the internet connection and try again.").into());
+        v.size.0 = w;
+        crate::ui::painter::shot::take("settings-any", w as u32, H as u32, |p| v.draw(p, true, &mut Vec::new()));
+        let rows = stack(&v.row_heights(), &cards(&v.pages[v.page].rows)).1;
+        v.size.1 = TOP + rows + BOTTOM_ROOM;
+        v
+    }
+
+    #[test]
+    fn an_extra_package_can_be_fetched_stopped_and_removed() {
+        let v = extra_page(MIN_W);
+        let mut hits = Vec::new();
+        crate::ui::painter::shot::take("settings-any", MIN_W as u32, v.size.1 as u32, |p| v.draw(p, true, &mut hits));
+        let said: Vec<_> = hits.iter().filter_map(|(r, h)| if let Hit::Pack(id, what) = h { Some((r, *id, *what)) } else { None }).collect();
+        let what: Vec<_> = said.iter().map(|(_, id, what)| (*id, *what)).collect();
+        assert_eq!(what, [("filee", Do::Remove), ("ffmpeg", Do::Cancel), ("pandoc", Do::Cancel), ("calibre", Do::Cancel), ("tesseract", Do::Get), ("ghostscript", Do::Get)], "the user's own isn't ours to remove");
+        assert!(said.iter().all(|(r, ..)| r.x + r.w <= MIN_W));
+    }
+
+    #[test]
+    #[ignore = "pictures to look at"]
+    fn picture_settings_extra() {
+        use crate::i18n::{Lang, set};
+        for code in std::env::var("NP_LANG").unwrap_or("tr".into()).split(',') {
+            set(Lang::from_code(code).expect("a language"));
+            for w in [W, MIN_W] {
+                let v = extra_page(w);
+                crate::ui::painter::shot::take(&format!("extra-{code}-{w}"), w as u32, v.size.1 as u32, |p| v.draw(p, true, &mut Vec::new()));
+            }
+            widgets::set_light(true);
+            let mut v = extra_page(W);
+            v.cfg = config::parse("theme = \"light\"").expect("config");
+            let accent = widgets::window_accent(v.cfg.active_theme().accent);
+            crate::ui::painter::shot::take(&format!("extra-{code}-light"), W as u32, v.size.1 as u32, |p| {
+                p.theme = Box::leak(Box::new(Theme { text: ink(), subtext: faint(0x9E), accent, ..Theme::default() }));
+                v.draw(p, true, &mut Vec::new());
+            });
+            widgets::set_light(false);
+        }
+        set(Lang::En);
     }
 
     #[test]
@@ -2444,12 +2971,15 @@ mod tests {
 
     #[test]
     fn all_pages_fit_in_the_sidebar_of_a_low_window() {
-        let n = pages().len();
-        for (h, least) in [(H, 28.0), (MIN_H - 32.0, 22.0), (432.0, 18.0)] {
-            let step = nav_step(h, n);
-            assert!(NAV_TOP + n as f32 * step <= h && step - NAV_GAP >= least, "{h}: {step}");
+        let n = pages().len().max(17);
+        for (h, least) in [(H, 26.0), (MIN_H - 32.0, 22.0), (432.0, 18.0)] {
+            let v = View { size: (W, h), ..View::new(Config::default()) };
+            let (field, top) = v.sidebar();
+            let step = nav_step(h, top, n);
+            assert!(top + n as f32 * step <= h && step - NAV_GAP >= least, "{h}: {step}");
+            assert!(field.is_some_and(|f| f.y + f.h < top), "{h}: the search is over them");
         }
-        assert_eq!(nav_step(2000.0, n), NAV_STEP);
+        assert_eq!(nav_step(2000.0, NAV_TOP, n), NAV_STEP);
     }
 
     #[test]

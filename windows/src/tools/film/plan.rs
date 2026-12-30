@@ -9,6 +9,7 @@ pub struct Own {
     pub rate: f64,
     pub codec: String,
     pub sound: Option<String>,
+    pub words: bool,
     pub deep: bool,
     pub hdr: Option<&'static str>,
     pub woven: bool,
@@ -190,10 +191,14 @@ impl Wish {
         all * part
     }
 
-    pub fn is_there(&self, own: &Own) -> bool {
+    pub fn is_whole(&self, own: &Own) -> bool {
         let whole = self.time.is_none() || (self.seconds(own) - own.seconds).abs() < 0.05;
+        whole && self.untouched(own) && !(self.silent && own.sound.is_some())
+    }
+
+    pub fn is_there(&self, own: &Own) -> bool {
         let heard = own.sound.as_deref().is_none_or(|s| matches!(s, "aac" | "mp3"));
-        own.boxed && heard && whole && self.copies(own) && !(self.silent && own.sound.is_some())
+        own.boxed && heard && self.is_whole(own) && self.copies(own)
     }
 
     fn sounds(&self, own: &Own) -> bool {
@@ -306,7 +311,7 @@ fn stays_bright(own: &Own, wish: &Wish) -> bool {
 
 pub const TAMED: &str = "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv";
 
-fn filters(own: &Own, wish: &Wish, n: &Numbers) -> String {
+pub fn filters(own: &Own, wish: &Wish, n: &Numbers) -> String {
     let mut f: Vec<String> = Vec::new();
     if own.woven {
         f.push("bwdif=mode=send_frame:deint=interlaced".into());
@@ -366,18 +371,20 @@ fn quality(coder: Coder, bright: bool, most: f64) -> Vec<String> {
 
 const NOWHERE: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
 
-fn time(t: f64) -> String {
+pub fn time(t: f64) -> String {
     format!("{t:.6}")
+}
+
+pub fn open_at(own: &Own, start: f64, copy: bool, from: &str) -> (Vec<String>, f64) {
+    let ahead = if own.boxed || copy { 0.0 } else { start.min(LOOK_BACK) };
+    let mut a = if start > ahead { seek(own, start - ahead) } else { Vec::new() };
+    a.extend(words(&["-i", from]));
+    (a, ahead)
 }
 
 pub fn runs(own: &Own, wish: &Wish, coder: Coder, less: f64, from: &str, to: &str, log: &str) -> Option<Vec<Vec<String>>> {
     let (start, _) = wish.span(own);
-    let mut head: Vec<String> = Vec::new();
-    let ahead = if own.boxed || coder == Coder::Copy { 0.0 } else { start.min(LOOK_BACK) };
-    if start > ahead {
-        head.extend(seek(own, start - ahead));
-    }
-    head.extend(words(&["-i", from]));
+    let (mut head, ahead) = open_at(own, start, coder == Coder::Copy, from);
     if ahead > 0.0 {
         head.extend(words(&["-ss", &time(ahead)]));
     }
@@ -461,6 +468,10 @@ fn ratio(v: &Value, sign: char) -> Option<f64> {
     (a > 0.0 && b > 0.0).then_some(a / b)
 }
 
+const WORDS: [&str; 19] = [
+    "subrip", "srt", "ass", "ssa", "webvtt", "mov_text", "text", "microdvd", "sami", "realtext", "subviewer", "subviewer1", "jacosub", "mpl2", "pjs", "vplayer", "stl", "eia_608", "ttml",
+];
+
 pub fn own(v: &Value) -> Option<Own> {
     let all = v.get("streams")?.as_array()?;
     let of = |kind: &str| all.iter().find(|s| s["codec_type"] == kind && s.pointer("/disposition/attached_pic").and_then(Value::as_u64) != Some(1));
@@ -490,6 +501,7 @@ pub fn own(v: &Value) -> Option<Own> {
         rate,
         codec: word("codec_name"),
         sound: sound.map(|a| a["codec_name"].as_str().unwrap_or_default().to_lowercase()),
+        words: all.iter().any(|s| s["codec_type"] == "subtitle" && s["codec_name"].as_str().is_some_and(|c| WORDS.contains(&c))),
         deep: dots.contains("10") || dots.contains("12") || dots.starts_with("p01"),
         hdr: ["smpte2084", "arib-std-b67"].into_iter().find(|t| word("color_transfer") == *t),
         woven: matches!(word("field_order").as_str(), "tt" | "bb" | "tb" | "bt"),
@@ -517,7 +529,8 @@ pub fn before(own: &Own, said: &str, at: f64) -> Option<f64> {
         let t: f64 = f.next()?.trim().parse().ok()?;
         f.next()?.contains('K').then_some(t)
     };
-    said.lines().filter_map(whole).map(|t| t - own.start).rfind(|t| *t <= at + 0.02).map(|t| t.max(0.0))
+    let near = (1.0 / own.fps.max(1.0)).clamp(0.02, 0.05);
+    said.lines().filter_map(whole).map(|t| t - own.start).rfind(|t| *t <= at + near).map(|t| t.max(0.0))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -713,7 +726,7 @@ mod tests {
         let own = film(1920, 1080, 30.0, 60.0);
         let before = |said: &str, at: f64| super::before(&own, said, at);
         assert_eq!(before("8.341333,K__\n8.375000,___\n", 9.9), Some(8.341333));
-        assert_eq!(before("4.000000,K__\n10.010000,K__\n", 10.0), Some(10.01));
+        assert_eq!((before("4.000000,K__\n10.010000,K__\n", 10.0), before("4.0,K__\n10.021,K__\n", 10.0), before("4.0,K__\n10.045,K__\n", 10.0)), (Some(10.01), Some(10.021), Some(4.0)));
         assert_eq!((before("12.0,K__", 10.0), before("", 1.0), before("N/A,K__", 1.0), before("0.000000,K__", 1.0)), (None, None, None, Some(0.0)));
         let tv = Own { start: 1.4, ..own.clone() };
         assert_eq!((super::before(&tv, "9.400000,K__", 9.9).map(|t| (t * 1e6).round() / 1e6), before_args(&tv, 9.9)[9].as_str()), (Some(8.0), "1.400000%11.350000"));

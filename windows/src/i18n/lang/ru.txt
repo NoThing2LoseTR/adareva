@@ -18,6 +18,7 @@ A file for each page	Файл на страницу
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Кадр из видео: там Windows их не воспроизводит. Ваши картинки вернутся, когда это выключено.
 A graphics card for each game, Auto HDR	Видеокарта для каждой игры, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	Идёт обслуживание. По кнопке «Отмена» оно продолжится; перезапустить можно, когда оно закончится.
+A moving picture without sound. It is made smaller, as such files get big.	Движущаяся картинка без звука. Она уменьшается, потому что такие файлы большие.
 A new device is asked for a code. It then stands here and on the island.	У нового устройства спрашивается код. Он появится здесь и на острове.
 A new device sees the sensor screen	Экран датчиков видит новое устройство
 A note before events	Напоминание перед событиями
@@ -37,13 +38,15 @@ Adareva Settings	Параметры Adareva
 Adareva Setup	Установка Adareva
 Adareva can fix one of them	Одно из них Adareva может исправить
 Adareva can fix {} of them	Adareva может исправить из них: {}
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva загружает конвертер в фоне, только один раз ({} МБ).
+Adareva converts files too: drag them onto the island	Adareva тоже преобразует файлы: перетащите их на островок
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva загрузит свой конвертер, когда он понадобится, или из настроек, в разделе «Дополнительные пакеты».
 Adareva is removed	Adareva удален
 Adareva is still in use: {}	Adareva все еще используется: {}
 Adareva is still running and couldn't be closed: {}	Adareva все еще работает, и его не удалось закрыть: {}
 Adareva isn't in that folder any more	Adareva больше нет в этой папке
 Adareva needs Windows 11.	Для Adareva нужна Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva воспроизводит здесь ваши видеообои. Выберите их на острове в разделе Обои › Видео; остальное — в Параметрах Adareva › Общие.
+Adareva works without these	Adareva работает и без них
 Adareva {} didn't work here. The version before it is back.	Adareva {} здесь не заработала. Возвращена предыдущая версия.
 Adareva {} is ready	Adareva {} готова
 Adareva {} is running	Adareva {} запущен
@@ -78,6 +81,7 @@ All up to date	Всё обновлено
 All {}	Все ({})
 Allow USB debugging on the phone's screen	Разрешите отладку по USB на экране телефона
 Allow it in Windows Settings › Privacy & security › Notifications	Разрешите в разделе Параметры Windows › Конфиденциальность и защита › Уведомления
+Already on this PC	Уже есть на этом ПК
 Alt+Space	Alt+Пробел
 Alt+`	Alt+`
 Always	Всегда
@@ -280,8 +284,11 @@ Doesn't answer	Не отвечает
 Done	Сделано
 Done: {}	Сделано: {}
 Down and up beside the icon, every second	Загрузка и отдача рядом со значком, каждую секунду
+Download	Загрузить
 Download and convert	Скачать и преобразовать
 Download and go on	Скачать и продолжить
+Download and save	Загрузить и сохранить
+Downloading… ({} MB)	Загрузка… ({} МБ)
 Downloads	Загрузки
 Drag all	Перетащить все
 Drag files over the island to keep them here, then drag them out anywhere	Перетащите файлы на остров, чтобы сохранить их здесь, а потом перетащите куда угодно
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	Вкл
 Duplicate	Повторяющийся
 Dynamic Island and dock	Динамический остров и док
 E-books	Электронные книги
+E-books for Kindle	Книги для Kindle
 E-mail	Почта
+EPS,PostScript,print file	EPS,PostScript,файл для печати
 Each app's volume is in Adareva's Quick Controls	Громкость каждого приложения есть в «Быстром управлении» Adareva
 Each gives a code once that only this PC shows. All of them can only look.	Каждое один раз вводит код, который виден только на этом ПК. Все могут только смотреть.
 Earlier reports	Прежние отчёты
@@ -312,6 +321,7 @@ End	Завершить
 End here	Закончить здесь
 End task	Снять задачу
 Energy saver	Экономия энергии
+Enlarge	Увеличить
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter — открыть  ·  Ctrl+Enter — показать папку  ·  Esc — закрыть
 Environment variables	Переменные среды
 Equaliser	Эквалайзер
@@ -321,6 +331,7 @@ Every screen	Все экраны
 Export	Экспорт
 Extend	Расширить
 Extensions	Расширения
+Extra packages	Дополнительные пакеты
 Fans	Вентиляторы
 Fast Startup	Быстрый запуск
 Fast Startup is turned off	Быстрый запуск выключается
@@ -328,12 +339,15 @@ Fast Startup off	Быстрый запуск выключен
 Fetched from LRCLIB using only the song title and artist	Загружается из LRCLIB только по названию песни и исполнителю
 Fetches damaged parts of Windows anew from the internet	Заново берёт повреждённые части Windows из интернета
 File	Файл
+File converter	Конвертер файлов
 File shelf	Полка файлов
+File type	Тип файла
 Files	Файлы
 Files left over from installed updates	Файлы, оставшиеся от установленных обновлений
 Files that can be converted	Файлы, которые можно преобразовать
 Files to convert	Файлы для преобразования
 Files: {}	Файлов: {}
+Find a setting	Найти настройку
 Find an app	Найти приложение
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Найдите «URL подписки на календарь» (или «Фид календаря проекта» у проекта).
 Finish	Готово
@@ -361,8 +375,11 @@ For one device, {} more	Для одного устройства, осталос
 For print jobs that are stuck	Для застрявших заданий печати
 For sites that don't open and icons that look wrong	Для сайтов, которые не открываются, и неправильных значков
 For the Task Manager's History; it stays on this PC	Для истории в диспетчере задач; остаётся на этом ПК
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Для форматов писателей и программистов: LaTeX, RST, Org, AsciiDoc и подобных, а также чтобы сделать PowerPoint из файла Word. PDF, Word и простому тексту он не нужен.
 For the weather in the Widgets tab	Для погоды на вкладке «Виджеты»
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Для видео и музыки: видеоредактор, кадрирование и обрезка, более чёткие видео для YouTube или WhatsApp, другие форматы видео и звука, картинки HEIC. Читает и видео, которые не открывает Windows, чтобы они могли стать обоями.
 For {} on Wi-Fi	Для {} в Wi-Fi
+For “{}”	По запросу «{}»
 Force end	Завершить принудительно
 Forest	Лес
 Found 1 event in {} ✓	Найдено 1 событие в «{}» ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	Всего
 In the browser	В браузере
 In the island's Wallpapers tab, one for each screen	На вкладке «Обои» острова, своё для каждого экрана
+In the user guide	В руководстве пользователя
 In this folder	В этой папке
 In use	Используется
 In {} days	Через {} дн.
@@ -494,6 +512,7 @@ Install and set up HWiNFO	Установить и настроить HWiNFO
 Install anyway	Всё равно установить
 Install update	Установить обновление
 Installed apps	Установленные приложения
+Installed, {} MB on the drive	Установлено, на диске {} МБ
 Installed. Looking for the phone…	Установлено. Идёт поиск телефона…
 Installing FFmpeg…	Установка FFmpeg…
 Installing, then removing the others. Windows may ask for your permission…	Установка, затем удаление остальных. Windows может запросить разрешение…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	Остановится,
 It took too long	Это заняло слишком много времени
 It was installed, but isn't found. Restart Adareva.	Установлено, но не находится. Перезапустите Adareva.
 Items to keep	Сколько элементов хранить
-Its converter is inside Adareva: drag files onto the island	Его конвертер есть в Adareva: перетащите файлы на остров
 Its level; a click opens the volume, the wheel over it turns it	Показывает громкость; щелчок открывает её, колёсико над значком меняет
 Its own ({})	Как есть ({})
 Its port is taken. Looking for a free one…	Порт занят. Идёт поиск свободного…
@@ -549,6 +567,8 @@ Keep what you copy	Сохранять скопированное
 Kept in the Files tab	Сохранено на вкладке «Файлы»
 Kept: {} - {} ({})	Останется: {} - {} ({})
 Keyboard language	Язык клавиатуры
+Kindle,e-book,MOBI,AZW3	Kindle,электронная книга,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,PowerPoint из Word
 Language	Язык
 Language and region	Язык и регион
 Last changed	Изменён
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	В обслужив�
 Make a video of them	Сделать видео
 Make its text searchable	Текст с поиском
 Make smaller	Уменьшить
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	Делает отсканированный PDF доступным для поиска и записывает текстом субтитры-картинки (DVD, SUP). Читает турецкий и английский.
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Делает книги для Kindle и других читалок: MOBI, AZW3, LIT и другие. Читать их и делать EPUB или PDF можно и без него.
 Maximised windows fill the whole screen, and the dock lies over them	Развёрнутые окна занимают весь экран, а док лежит поверх них
 Measuring…	Измерение…
 Memory	Память
@@ -732,6 +754,7 @@ Nothing came out of that file	При преобразовании не созд�
 Nothing copied yet	Пока ничего не скопировано
 Nothing counted here yet	Экранное время ещё не записано
 Nothing did	Ничего не выделялось
+Nothing found	Ничего не найдено
 Nothing has been changed yet.	Пока ничего не изменено.
 Nothing is noted	Ничего не записывается
 Nothing is noted now	Сейчас ничего не пишется
@@ -749,6 +772,7 @@ Notifications need your permission	Для уведомлений нужно ва
 Notifications: not set up yet: see the Notifications tab	Уведомления: еще не настроены, см. вкладку «Уведомления»
 Notifications: set up	Уведомления: настроены
 Now	Сейчас
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,отсканированный PDF,текст на картинке,субтитры DVD
 OK	ОК
 Ocean	Океан
 Of the time on the small island	Времени на маленьком острове
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	Выкл.: клавиша Windows по-п
 Off: they wait for the charger, and the battery lasts longer	Выкл.: они ждут зарядного устройства, и батарея держится дольше
 Office couldn't be started	Не удалось запустить Office
 Office couldn't convert that file	Office не удалось преобразовать этот файл
+Office documents	Документы Office
 Office took too long	Office слишком долго не отвечал
 Old update components	Старые компоненты обновлений
 Older days go at the next start or the next day	Старое удаляется при запуске или с новым днём
@@ -775,6 +800,7 @@ On: {}	Вкл.: {}
 One PDF	Один PDF
 One long picture	Одна длинная картинка
 One moment	Минутку
+One picture is saved: the one you see now.	Сохраняется один кадр: тот, что виден сейчас.
 One-click maintenance	Обслуживание одним щелчком
 Only an administrator may end it	Завершить может только администратор
 Only its clock stays	Остаются часы
@@ -782,6 +808,7 @@ Only looks, changes nothing	Только смотрит, ничего не ме�
 Only open apps	Только открытые
 Only read: Adareva never changes your calendar.	Только чтение: Adareva никогда не изменяет ваш календарь.
 Only that screen's	Только этого экрана
+Only the sound is saved, without the picture.	Сохраняется только звук, без изображения.
 Opacity	Непрозрачность
 Open	Открыть
 Open Adareva when you sign in	Открывать Adareva при входе в систему
@@ -812,11 +839,14 @@ Open {}	Открыть {}
 Open, so skipped: {}	Открыты, поэтому пропущены: {}
 Opens Windows' own pages	Открывает страницы самой Windows
 Opens Windows' search	Открывает поиск Windows
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	Открывает и создаёт файлы, которыми пользуются типографии и программы для рисования: EPS и PS. PDF он не нужен.
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	Открывает старые и другие офисные файлы: DOC, PPT, ODT, ODP и RTF. Файлы Word, Excel и PowerPoint лучше сохраняют вид, становясь PDF или картинкой. Не нужен, если установлен Microsoft Office.
 Opens or closes the island from any app	Открывает или закрывает остров из любого приложения
 Opens the Search tab from any app	Открывает вкладку «Поиск» из любого приложения
 Opens with a click; drop files on it to delete them	Открывается щелчком; перетащите на неё файлы, чтобы удалить их
 Optimisations for windowed games	Оптимизация для игр в окне
 Optimisations for windowed games on	Оптимизация для игр в окне включена
+Optional: nothing here is downloaded unless you want it	По желанию: без вашего согласия ничего не загружается
 Or copy a website's link or a program's path, then press Paste link.	Или скопируйте ссылку на сайт или путь к программе и нажмите «Вставить ссылку».
 Or do this	Или сделать это
 Other	Другое
@@ -828,6 +858,7 @@ Over USB	По USB
 Over Wi-Fi	По Wi-Fi
 Over its red limit ({} °C) for a minute	Уже минуту выше красной границы ({} °C)
 PC screen only	Только экран компьютера
+Page {}	Страница {}
 Pages	Страницы
 Paired	Сопряжено
 Partly cloudy	Переменная облачность
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	Нажмите на файл, чт
 Press a folder to look into it.	Нажмите на папку, чтобы заглянуть в неё.
 Preview files with Space	Просмотр файлов клавишей Пробел
 Print Screen	Print Screen
+Print files (EPS, PS)	Файлы для печати (EPS, PS)
 Printers	Принтеры
 Printers and scanners	Принтеры и сканеры
 Priority	Приоритет
@@ -904,7 +936,9 @@ Quick settings	Быстрые настройки
 Quick settings button	Кнопка быстрых настроек
 Quietly; a program may close for a moment while it is updated	Тихо; программа может на миг закрыться, пока обновляется
 Quit	Выход
+RAM,memory use,processor use,slow	RAM,сколько занимает памяти,нагрузка на процессор,тормозит
 Rain	Дождь
+Reading text in pictures	Чтение текста на картинках
 Reading the video…	Читаю видео…
 Ready choices	Готовые наборы
 Ready to paste; each one is saved in your Screenshots folder too	Готовы для вставки; каждый также сохраняется в папке «Снимки экрана»
@@ -915,6 +949,7 @@ Recovery	Восстановление
 Recycle Bin	Корзина
 Red light from	Красный свет с
 Refresh rate	Частота обновления
+Release notes	Что нового в версиях
 Reliability history	Журнал стабильности
 Remind me monthly	Напоминать раз в месяц
 Reminder	Напоминание
@@ -929,6 +964,7 @@ Remove the sound	Убрать звук
 Remove {}	Удалить {}
 Removed: {}.	Удалено: {}.
 Removing. Windows may ask for your permission…	Удаление. Windows может запросить разрешение…
+Removing…	Удаление…
 Repair	Восстановление
 Repair disk errors at the next start	Исправить ошибки диска при следующем запуске
 Repairs it if the same error keeps coming back; else leaves it alone	Исправляет, если одна и та же ошибка возвращается; иначе не трогает
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	Сохраните открытые 
 Save your open files, or call it off.	Сохраните открытые файлы или отмените.
 Saved as {}	Сохранено как {}
 Saved just now	Сохранено только что
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	Сохранённые веб-страницы, письма и файлы Markdown становятся PDF, который выглядит как в браузере. Без него тоже получится, но проще.
 Saved {} ago	Сохранено {} назад
 Saved. Anyone who has the file can read the notes in it.	Сохранено. Любой, у кого есть этот файл, может прочитать заметки в нём.
 Saved: {}	Сохранено: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	Не удалось вос
 The backup couldn't be saved.	Не удалось сохранить резервную копию.
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	Кнопка отмечает только то, что показывает панель, поэтому HWiNFO не передаёт лишнего. Прежнее состояние можно вернуть.
 The clipboard has no link or program path.	В буфере обмена нет ссылки или пути к программе.
-The converter couldn't be downloaded. Check the internet connection and try again.	Не удалось загрузить конвертер. Проверьте подключение к Интернету и повторите попытку.
-The converter couldn't be unpacked	Не удалось распаковать конвертер
 The crash logs are read, and likely causes told	Читаются журналы сбоев и называются вероятные причины
 The disk is checked again, and its repair planned for the next start	Диск проверяется ещё раз, а исправление назначается на следующий запуск
 The dock sits in the middle of this edge	Док располагается посередине этого края
+The download didn't work. Check the internet connection and try again.	Загрузить не удалось. Проверьте подключение к интернету и попробуйте ещё раз.
 The file couldn't be opened. Was it moved or deleted?	Не удалось открыть файл. Его переместили или удалили?
-The first time, the converter is downloaded once: {} MB	В первый раз загружается конвертер: {} МБ
 The fix didn't start	Исправление не началось
 The folder itself has to stay; what is in it can be deleted.	Сама папка должна остаться; её содержимое можно удалить.
 The form opens with this and the program's latest records.	Форма открывается с этим и с последними записями программы.
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	Прежние значени
 The one playing	Активный плеер
 The panel opens with no code to type.	Панель откроется без ввода кода.
 The picture is taken over as it is: lossless and quick.	Картинка берётся как есть: без потерь и быстро.
+The picture is written anew for this type.	Изображение перекодируется для этого типа.
 The picture is written anew, with no difference you can see.	Картинка записывается заново, разницы не видно.
 The picture service didn't answer	Сервис изображений не ответил
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Плашка вверху экрана. Наведите на неё: музыка, календарь, заметки, поиск и другое.
@@ -1182,6 +1218,7 @@ The saving one	Экономная
 The shelf is full	Полка заполнена
 The small island, as it rests at the top of the screen while music plays	Маленький остров вверху экрана, пока играет музыка
 The strong one	Мощная
+The subtitles inside the video are saved.	Сохраняются субтитры, которые есть в видео.
 The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
 The update is being fetched again	Обновление загружается повторно
 The video can't be read	Не удаётся прочитать видео
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	Тем�
 There are games in it, which won't work without it.	Внутри игры: без этого они не запустятся.
 There are no black bars in it	В нём нет чёрных полос
 There are no tables in that file	В этом файле нет таблиц
-There is no room for the converter	Нет места для конвертера
+There is no room for the download	Нет места для загрузки
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Не удалось создать временную папку
 There is no sound in that file	В этом файле нет звука
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	В ней нет прозрачных мес�
 There was no full maintenance yet	Полного обслуживания ещё не было
 These never pop up	Уведомления этих приложений не всплывают на острове
 They appear here once something reads them.	Они появятся здесь, как только их кто-то прочитает.
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	Они нужны, чтобы превращать файлы в другие форматы. Когда для дела нужен один из них, вас сначала спросят, и он загрузится один раз. Здесь их можно получить заранее или удалить. Обновления Adareva их не трогают.
 They aren't told again unless they happen again.	О них больше не сообщается, если они не повторятся.
 They begin below	Окна начинаются ниже
 Thin line	Тонкая линия
@@ -1252,6 +1290,7 @@ Troubleshoot	Устранение неполадок
 Troubleshooting	Устранение неполадок
 Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
+Try another word. The user guide shows how everything is done.	Попробуйте другое слово. В руководстве показано, как всё делается.
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
 Turn into	Превратить в
@@ -1260,6 +1299,7 @@ Turn left	Повернуть влево
 Turn on Adareva's taskbar to choose them here.	Включите панель задач Adareva, чтобы выбрать их здесь.
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
 Turn right	Повернуть вправо
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	Превращает картинки, PDF, файлы Word, архивы и многое другое в сотни форматов и выполняет большинство действий на островке: объединить, разделить, один ZIP, убрать фон. Без него Adareva делает только то, что умеет Windows: JPG, PNG, PDF, MP4, MP3 и подобное. Все пакеты ниже, кроме FFmpeg, работают через него и ставят его вместе с собой.
 Turns update services back on that were turned off, and sets the clock	Включает выключенные службы обновления и сверяет часы
 Twice the size	Вдвое больше
 Two pages a sheet	Две страницы на листе
@@ -1271,6 +1311,7 @@ Unknown title	Без названия
 Unpack	Распаковать
 Unpacking the archive	Распаковка архива
 Unpacking the converter	Подготовка конвертера
+Unpacking…	Распаковка…
 Unpin from taskbar	Открепить от панели задач
 Unread badges	Значки непрочитанного
 Unsaved work in it may be lost	Несохранённая работа может пропасть
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	Версия {}. Она уже есть н�
 Version {}. On this PC: {}	Версия {}. На этом ПК: {}
 Version {}. This PC has a newer one: {}	Версия {}. На этом ПК есть новее: {}
 Video	Видео
+Video and sound	Видео и звук
 Video editor	Видеоредактор
 Video wallpapers	Видеообои
 Video wallpapers can't be shown on this PC	Видеообои нельзя показать на этом ПК
@@ -1314,12 +1356,14 @@ Volume mixer	Микшер громкости
 Volume with the wheel	Громкость колёсиком
 Volume, Wi-Fi and more in one click	Громкость, Wi-Fi и другое в один щелчок
 Wait for this one first	Сначала дождитесь завершения этого
+Waiting for its turn	Ждёт своей очереди
 Wallpaper	Обои
 Wallpapers	Обои
 Warnings	Предупреждения
 Warnings: {}	Предупреждения: {}
 Wavy line	Волнистая линия
 Weather	Погода
+Web pages as a PDF	Веб-страницы в PDF
 Web results in Start	Результаты из интернета в «Пуске»
 Web results in Start's search too; Xbox and Game Pass aren't affected	И результаты из интернета в поиске «Пуска»; Xbox и Game Pass не затрагиваются
 Website	Сайт
@@ -1328,6 +1372,7 @@ Weekday	День недели
 Welcome to Adareva	Добро пожаловать в Adareva
 What couldn't be looked into: {}	Не удалось просмотреть: {}
 What drops down from the island	Что выпадает из острова
+What each version added and mended, the newest first	Что добавила и исправила каждая версия, сначала новые
 What fills the disk, Storage Sense	Чем занят диск, «Контроль памяти»
 What goes along	Что прилагается
 What goes back	Что вернётся
@@ -1337,6 +1382,7 @@ What stood out	Что выделялось
 What the PC is busy with is noted from now on. The first minutes show here soon.	С этого момента записывается, чем занят ПК. Первые минуты скоро появятся здесь.
 What the closed island shows	Что показывает закрытый остров
 What took the most	Что забрало больше всего
+What was downloaded couldn't be unpacked	Не удалось распаковать загруженное
 What will be done is written under each. Windows asks for an administrator's permission once.	Под каждой написано, что будет сделано. Windows один раз спросит разрешение администратора.
 What you copy, kept for later	Скопированное, сохраненное на потом
 What's new	Что нового
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	Без мыши и клавиатуры
 Working on it…	Выполняется…
 Write something down…	Запишите что-нибудь…
 Write the report	Написать сообщение
+Writing formats	Форматы для текстов
 W{}	Нед. {}
 Year	Год
 Yellow light from	Жёлтый свет с
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	Видео готово
 Your {} minute timer	Таймер на {} мин
 Yours	Ваши
+add a calendar,events	добавить календарь,события
 all	всё
 at most {} min	не больше {} мин
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	автоматически скрывать,панель задач пропадает,панель задач всегда видна,всегда показывать
+automatic update,new version	автоматическое обновление,новая версия
+autostart,open at startup,when the PC starts	автозапуск,открывать при запуске,при включении компьютера
+background picture	фоновая картинка
 best quality	лучшее качество
+bigger clock,larger text	часы крупнее,крупный текст
 black and white	чёрно-белое
+bug,error,crash,records	ошибка,сбой,вылетает,журналы
+cable	кабель
+change the language	сменить язык
+check for updates,what is new	проверить обновления,что нового
 clean	чистый
+closes too quickly	закрывается слишком быстро
+colour,dark mode,light mode,black,white	цвет,тёмная тема,светлая тема,чёрный,белый
+copied text,copy and paste	скопированный текст,копировать и вставить
+covers the tabs,in the way,browser tabs	закрывает вкладки,мешает,вкладки браузера
 crop, trim, rotate	кадр, длина, поворот
 cropped	кадрировано
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	док,отключить док,вернуть панель задач Windows,две панели задач
 edited	изменено
 email	почта
+equalizer,sound wave,visualizer	эквалайзер,звуковая волна,визуализатор
+export,import,move to a new PC,reset Windows	экспорт,импорт,перенести на новый компьютер,сброс Windows
 ffmpeg couldn't make the video smaller	ffmpeg не удалось уменьшить видео
+file converter,convert files,change the format	конвертер,преобразовать файлы,сменить формат
+gpu,integrated graphics,battery life	видеокарта,встроенная графика,время работы от батареи
 half size	половина
+help,manual,how to use	помощь,инструкция,как пользоваться
+hidden icons,system tray,notification area	скрытые значки,системный трей,область уведомлений
+hide in games,while watching a film	скрывать в играх,во время фильма
+hide the island,make the island disappear,clock at the top	скрыть остров,убрать остров,часы сверху
+how long an app was used	сколько времени использовалось приложение
 iPhone ringtone	Рингтон для iPhone
+icon by the clock,hide the icon	значок у часов,скрыть значок
+icons grow,magnify,animation	значки увеличиваются,лупа,анимация
+internet speed,download speed	скорость интернета,скорость загрузки
 joined	вместе
+live wallpaper,moving background,animated desktop	живые обои,движущийся фон,анимированный рабочий стол
 long	длинное
 min	мин
 mirrored	отражено
+move the taskbar,position	переместить панель задач,положение
 needs one more download	нужна ещё одна загрузка
 no background	без фона
 no room for it on the panel	на панели для него нет места
 no sound	без звука
 none	нет
 not on this PC yet	пока нет на этом компьютере
+notch,floating island	вырез,плавающий остров
+notifications appear twice,two notifications	уведомления приходят дважды,двойные уведомления
 now	сейчас
+open a DOC file,ODT,Office documents	открыть DOC,ODT,документы Office
+opens by itself,opens by mistake,with a click	открывается сам,открывается случайно,по щелчку
+opens too quickly,delay	открывается слишком быстро,задержка
 pages	страницы
 permission wasn't given	разрешение не получено
+phone panel,temperatures on the phone,tablet	панель на телефоне,температура на телефоне,планшет
+picture on the lock screen	картинка на экране блокировки
+print screen,snipping tool,capture the screen,shortcut	print screen,ножницы,снимок экрана,сочетание клавиш
+screensaver,when the PC is idle	заставка,когда компьютер простаивает
 searchable	с поиском
+second monitor,two screens,other monitor	второй монитор,два экрана,другой монитор
+shortcut,hotkey	сочетание клавиш,горячая клавиша
 shortened	укорочено
 since {}	с {}
 smaller	уменьшено
+smaller island,larger island,size of the island	остров меньше,остров больше,размер острова
+smaller taskbar,larger taskbar,height	панель задач меньше,панель задач больше,высота
+song words,karaoke	слова песни,караоке
 suggestions	предложения
+task manager history,what slowed the PC down	история диспетчера задач,что замедляло компьютер
 telemetry	телеметрия
+temperature,overheating,hot	температура,перегрев,греется
 the picture stays as good	картинка не портится
 the way YouTube asks for it	как советует YouTube
 there is no app to update	нет приложения для обновления
 took {}	заняло {}
+transparent,see-through,glass	прозрачность,прозрачный,стекло
+trash,deleted files	мусорка,удалённые файлы
 trimmed	обрезано
+turn notifications off,messages	отключить уведомления,сообщения
 turned	повёрнуто
 twice the size	вдвое больше
 two a sheet	по две на листе
 under 1 min	менее 1 мин
 up to {} W	до {} Вт
+video editor,videos won't open,codec	видеоредактор,видео не открывается,кодек
+web page as a PDF,Markdown,e-mail as a PDF	веб-страница в PDF,Markdown,письмо в PDF
 web results	результаты из интернета
+what's new,what changed,update notes,versions	что нового,что изменилось,список изменений,версии
 winget couldn't install it ({}). Is there an internet connection?	winget не смог установить ({}). Есть ли подключение к интернету?
 {} GB	{} ГБ
 {} GB memory	Память: {} ГБ
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} KB/s	{} КБ/с
 {} MB	{} МБ
 {} MB at most	до {} МБ
+{} MB to download, {} MB on the drive	Загрузка {} МБ, на диске {} МБ
 {} MB/s	{} МБ/с
 {} PDFs	PDF: {}
 {} TB	{} ТБ
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} events	Событий: {}
 {} files	Файлов: {}
 {} files saved	Сохранено файлов: {}
+{} fixed	исправлено: {}
 {} free	Свободно: {}
 {} freed	освобождено {}
 {} h	{} ч
 {} h {} min	{} ч {} мин
+{} is being used right now. Try again in a moment.	{} сейчас используется. Попробуйте чуть позже.
 {} is done	{}: готово
+{} is downloaded first, only this once ({} MB).	Сначала загрузится {}, только в этот раз ({} МБ).
 {} is needed for it	Для этого нужен {}
 {} is out of range	{} вне зоны доступа
 {} is ready	Версия {} готова
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} months ago	{} мес. назад
 {} more, scroll here	Еще {}, прокрутите
 {} needs {}	Для {} нужен {}
+{} new	новых: {}
 {} of {}	{} из {}
 {} of {} GB	{} из {} ГБ
 {} pictures	Изображений: {}

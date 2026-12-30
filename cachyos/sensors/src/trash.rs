@@ -33,7 +33,7 @@ pub fn now_local() -> String {
     format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}", tm.year + 1900, tm.mon + 1, tm.mday, tm.hour, tm.min, tm.sec)
 }
 
-fn encode(path: &Path) -> String {
+pub fn encode(path: &Path) -> String {
     use std::os::unix::ffi::OsStrExt;
     let mut out = String::new();
     for &b in path.as_os_str().as_bytes() {

@@ -4,6 +4,10 @@ function duz(s) {
     return String(s).replace(/</g, "‹");
 }
 
+function resimsiz(s) {
+    return String(s || "").replace(/<\s*img[^>]*>/gi, "").replace(/<(?=\s*img)/gi, "‹");
+}
+
 function json(text) {
     try {
         return JSON.parse(text);

@@ -160,10 +160,6 @@ Ağ (indirme / yükleme)	Network (download / upload)
 Donanım hataları (WHEA yerine)	Hardware errors (as WHEA)
 Çekirdek günlüğü okunamadı.	The kernel's log couldn't be read.
 tek kopya	single
-Dönüştürücü indirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.	The converter couldn't be downloaded. Check the internet connection and try again.
-Dönüştürücünün paketi açılamadı (diskte yer olmayabilir).	The converter's package couldn't be unpacked (the disk may be full).
-Dönüştürücü indiriliyor, yalnız bu seferlik ({} MB)	Downloading the converter, only this once ({} MB)
-Dönüştürücü hazırlanıyor	Preparing the converter
 Resimler	Pictures
 Belgeler	Documents
 Tablolar ve veri	Tables and data
@@ -175,7 +171,6 @@ Arşivler	Archives
 Diğer biçimler	Other formats
 Bu dosya dönüştürülemedi	This file couldn't be converted
 Klasöre yazılamadı	The folder can't be written to
-Dönüştürücü denemede başka bir dosya yaptı	The converter made another file in its trial
 Bu dosyanın parolası var	This file has a password
 Bu dosya boş	This file is empty
 Bu dosyada ses yok	This file has no sound in it
@@ -194,8 +189,6 @@ Wi-Fi'deki {} için	For {} on Wi-Fi
 Bunun için {} gerekiyor: sudo pacman -S {}	This needs {}: sudo pacman -S {}
 {} ve {} tane daha	{} and {} more
 Dönüştürülmedi: {}	Not converted: {}
-Dönüştürücü bu bilgisayarda çalışmadı: {}	The converter didn't run on this PC: {}
-Dönüştürücü denemeyi yapamadı: {}	The converter failed its trial: {}
 dosya	files
 {} indiriliyor, yalnız bu seferlik ({} MB)	Downloading {}, only this once ({} MB)
 {} indirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.	{} couldn't be downloaded. Check the internet connection and try again.
@@ -387,6 +380,7 @@ Kaç tane olduğu öğrenilemedi	Couldn't find out how many
 Sistem güncel	All up to date
 {} paket	{} package¦{} packages
 Kurulu	Installed
+Kurulu, diskte {} MB	Installed, {} MB on the disk
 {}; açık, atlanır: {}	{}; open, skipped: {}
 Boş	Empty
 {} öğe, {}	{} item, {}¦{} items, {}
@@ -932,3 +926,32 @@ e-posta	email
 kesilmiş	trimmed
 düzenlenmiş	edited
 Resim bulunamadı	No picture found
+{} hazırlanıyor	Getting {} ready
+İndirmek için diskte yer yok	There is no room on the disk to download it
+İndirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.	It couldn't be downloaded. Check your internet connection and try again.
+İndirilen dosya açılamadı	The downloaded file couldn't be unpacked
+Bunun için {} gerekiyor	{} is needed for it
+Süren bir iş var; o bitince yeniden deneyin.	Something is still being done; try again when it has finished.
+Kaldırılamadı: {}	It couldn't be removed: {}
+{} MB iner, diskte {} MB yer tutar	{} MB to download, {} MB on the disk
+CachyOS'un paketlerinden kurulur, {} MB iner; parolanızı KDE sorar	Installed from CachyOS' packages, {} MB to download; KDE asks for your password
+CachyOS'un paketlerinden kurulur; parolanızı KDE sorar	Installed from CachyOS' packages; KDE asks for your password
+{} MB iner	{} MB to download
+Bu bilgisayarda zaten var	This PC has it already
+Sırasını bekliyor	Waiting for its turn
+Kuruluyor… Parolanızı KDE sorar.	Installing… KDE asks for your password.
+Kaldırılıyor…	Removing…
+Dosya çevirici	The file converter
+Resimleri, PDF'leri, Word dosyalarını, arşivleri ve daha pek çoğunu yüzlerce biçime çevirir; adadaki işlerin çoğunu da o yapar: birleştirme, bölme, tek ZIP, arka planı silme. O olmadan Adareva yalnız bu bilgisayardaki programların yapabildiğini yapar: JPG, PNG, PDF, MP4, MP3 gibi. Pandoc ve calibre onunla çalışır ve onu da birlikte getirir.	Turns pictures, PDFs, Word files, archives and much more into hundreds of formats, and does most of what the island offers besides: joining, splitting, one ZIP, removing backgrounds. Without it Adareva makes only what the programs of this PC can: JPG, PNG, PDF, MP4, MP3 and the like. Pandoc and calibre work through it and bring it along.
+Video ve ses	Video and sound
+Video ve müzikle ilgili işler için: video düzenleyici, kırpma ve kesme, YouTube ya da WhatsApp için hazır videolar, öbür video ve ses biçimleri, HEIC resimleri. Duvar kâğıdı videolarını ekranın boyuna getirmek de onunla olur. CachyOS'ta çoğu zaman kurulu gelir.	For whatever has to do with video and music: the video editor, cropping and cutting, videos made ready for YouTube or WhatsApp, the other video and sound formats, HEIC pictures. Fitting wallpaper videos to the screen takes it too. CachyOS mostly comes with it.
+Ofis belgeleri	Office documents
+Eski ve başka ofis dosyalarını açar: DOC, PPT, ODT, ODP ve RTF. Word, Excel ve PowerPoint dosyaları PDF ya da resim olurken görünüşlerini daha iyi korur. Ofis programı olarak da kullanabilirsiniz.	Opens old and other office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their looks better on their way to PDF or pictures. You can use it as your office program too.
+Yazı biçimleri	Text formats
+Yazarların ve programcıların biçimleri için: LaTeX, RST, Org, AsciiDoc ve benzerleri; Word dosyasından PowerPoint yapmak için de. PDF, Word ve düz metin bunu istemez.	For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like; and for making PowerPoint of a Word file. PDF, Word and plain text don't need it.
+Kindle için e-kitap	E-books for Kindle
+Kindle ve öbür okuyucular için kitap yapar: MOBI, AZW3, LIT ve başkaları. Bunları açmak, EPUB ya da PDF yapmak onsuz da olur.	Makes books for Kindle and other readers: MOBI, AZW3, LIT and others. Opening these, and making EPUB or PDF, works without it.
+Resimdeki yazıyı okuma	Reading text in pictures
+Taranmış PDF'in içinde arama yapılabilir hâle getirir, yalnız resim olan altyazıları (DVD, SUP) yazıya çevirir. Türkçe ve İngilizce okur.	Makes scanned PDFs searchable and turns subtitles that are only pictures (DVD, SUP) into text. It reads Turkish and English.
+Baskı dosyaları (EPS, PS)	Print files (EPS, PS)
+Matbaaların ve çizim programlarının kullandığı dosyaları açar ve yapar: EPS ve PS. PDF için gerekmez.	Opens and makes the files print shops and drawing programs use: EPS and PS. PDF doesn't need it.

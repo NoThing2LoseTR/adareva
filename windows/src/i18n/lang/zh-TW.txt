@@ -18,6 +18,7 @@ A file for each page	每頁一個檔案
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows 在這些介面不播放影片，因此顯示影片中的一幀。關閉此項後會恢復您自己的圖片。
 A graphics card for each game, Auto HDR	為每個遊戲選擇顯示卡、Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	正在維護。點“取消”會繼續進行；完成後可以重啟。
+A moving picture without sound. It is made smaller, as such files get big.	無聲的動態圖片。這類檔案較大，因此會縮小尺寸。
 A new device is asked for a code. It then stands here and on the island.	新裝置需要輸入程式碼。程式碼會顯示在這裡和靈動島上。
 A new device sees the sensor screen	有新裝置在看感測器螢幕
 A note before events	活動前提醒
@@ -37,13 +38,15 @@ Adareva Settings	Adareva 設定
 Adareva Setup	Adareva 安裝程式
 Adareva can fix one of them	其中 1 項 Adareva 可以修復
 Adareva can fix {} of them	其中 {} 項 Adareva 可以修復
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva 正在後臺下載轉換器，僅此一次 ({} MB)。
+Adareva converts files too: drag them onto the island	Adareva 也能轉換檔案：把它們拖到島上
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva 會在你需要時下載自己的轉換器，也可在設定的「附加套件」中下載。
 Adareva is removed	Adareva 已解除安裝
 Adareva is still in use: {}	Adareva 仍在使用中：{}
 Adareva is still running and couldn't be closed: {}	Adareva 仍在執行，無法關閉：{}
 Adareva isn't in that folder any more	Adareva 已不在該資料夾中
 Adareva needs Windows 11.	Adareva 需要 Windows 11。
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva 在這裡播放你的影片桌布。在島的 桌布 › 影片 中選擇；其餘設定在 Adareva 的 設定 › 常規 中。
+Adareva works without these	沒有這些 Adareva 也能運作
 Adareva {} didn't work here. The version before it is back.	Adareva {} 無法在此電腦上執行，已恢復之前的版本。
 Adareva {} is ready	Adareva {} 已就緒
 Adareva {} is running	Adareva {} 正在執行
@@ -78,6 +81,7 @@ All up to date	全部為最新
 All {}	全部 ({})
 Allow USB debugging on the phone's screen	請在手機螢幕上允許 USB 除錯
 Allow it in Windows Settings › Privacy & security › Notifications	請在 Windows 設定 › 隱私權與安全性 › 通知中允許
+Already on this PC	這台電腦上已有
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	始終
@@ -280,8 +284,11 @@ Doesn't answer	沒有回應
 Done	已完成
 Done: {}	已完成：{}
 Down and up beside the icon, every second	在圖示旁顯示下載和上傳速度，每秒更新
+Download	下載
 Download and convert	下載並轉換
 Download and go on	下載並繼續
+Download and save	下載並儲存
+Downloading… ({} MB)	正在下載…（{} MB）
 Downloads	下載
 Drag all	全部拖曳
 Drag files over the island to keep them here, then drag them out anywhere	將檔案拖到靈動島上即可留在這裡，之後可拖出到任意位置
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	開啟
 Duplicate	複製
 Dynamic Island and dock	靈動島和工作列
 E-books	電子書
+E-books for Kindle	Kindle 電子書
 E-mail	電子郵件
+EPS,PostScript,print file	EPS,PostScript,印刷檔案
 Each app's volume is in Adareva's Quick Controls	每個應用的音量都在 Adareva 的快捷控制中
 Each gives a code once that only this PC shows. All of them can only look.	每臺裝置輸入一次只在這臺電腦上顯示的程式碼。它們都只能檢視。
 Earlier reports	以前的報告
@@ -312,6 +321,7 @@ End	結束
 End here	在這裡結束
 End task	結束任務
 Energy saver	節能模式
+Enlarge	放大
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter 開啟  ·  Ctrl+Enter 顯示所在資料夾  ·  Esc 關閉
 Environment variables	環境變數
 Equaliser	均衡器
@@ -321,6 +331,7 @@ Every screen	所有螢幕
 Export	匯出
 Extend	延伸
 Extensions	擴充功能
+Extra packages	附加套件
 Fans	風扇
 Fast Startup	快速啟動
 Fast Startup is turned off	關閉快速啟動
@@ -328,12 +339,15 @@ Fast Startup off	關閉快速啟動
 Fetched from LRCLIB using only the song title and artist	只用歌曲名稱和歌手從 LRCLIB 取得
 Fetches damaged parts of Windows anew from the internet	從網上重新獲取損壞的 Windows 元件
 File	檔案
+File converter	檔案轉換器
 File shelf	檔案架
+File type	檔案類型
 Files	檔案
 Files left over from installed updates	已安裝更新留下的檔案
 Files that can be converted	可轉換的檔案
 Files to convert	要轉換的檔案
 Files: {}	檔案：{}
+Find a setting	尋找設定
 Find an app	尋找應用程式
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	找到「行事曆訂閱 URL」（或專案的「專案行事曆來源」）。
 Finish	完成
@@ -361,8 +375,11 @@ For one device, {} more	僅限一臺裝置，還剩 {}
 For print jobs that are stuck	用於卡住的列印任務
 For sites that don't open and icons that look wrong	用於打不開的網站和顯示錯誤的圖示
 For the Task Manager's History; it stays on this PC	用於工作管理員的歷程記錄；只留在這部電腦上
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	用於寫作者和程式設計師的格式：LaTeX、RST、Org、AsciiDoc 等，也用於把 Word 檔案做成 PowerPoint。PDF、Word 和純文字不需要它。
 For the weather in the Widgets tab	用於「小工具」索引標籤中的天氣
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	用於影片和音樂：影片編輯器、裁切和剪短、為 YouTube 或 WhatsApp 製作更清晰的影片、其他影片和聲音格式，以及 HEIC 圖片。它還能讀取 Windows 打不開的影片，讓它們可以當桌布。
 For {} on Wi-Fi	用於 Wi-Fi 上的 {}
+For “{}”	「{}」的結果
 Force end	強制結束
 Forest	森林
 Found 1 event in {} ✓	在 {} 中找到 1 個活動 ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	總計
 In the browser	在瀏覽器中開啟
 In the island's Wallpapers tab, one for each screen	在靈動島的“桌布”標籤頁，每個螢幕一個
+In the user guide	使用指南中
 In this folder	在此資料夾中
 In use	正在使用
 In {} days	{} 天後
@@ -494,6 +512,7 @@ Install and set up HWiNFO	安裝並設定 HWiNFO
 Install anyway	仍然安裝
 Install update	安裝更新
 Installed apps	已安裝的應用程式
+Installed, {} MB on the drive	已安裝，佔用磁碟 {} MB
 Installed. Looking for the phone…	已安裝。正在查詢手機…
 Installing FFmpeg…	正在安裝 FFmpeg…
 Installing, then removing the others. Windows may ask for your permission…	正在安裝，隨後解除安裝其他程式。Windows 可能會請求你的許可…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	當前任務完成後�
 It took too long	耗時過長
 It was installed, but isn't found. Restart Adareva.	已安裝，但找不到。請重啟 Adareva。
 Items to keep	保留項目數
-Its converter is inside Adareva: drag files onto the island	轉換器已內建於 Adareva：將檔案拖到靈動島上
 Its level; a click opens the volume, the wheel over it turns it	顯示音量；按一下開啟音量控制，在圖示上捲動可調整音量
 Its own ({})	原始（{}）
 Its port is taken. Looking for a free one…	埠已被佔用。正在查詢空閒埠…
@@ -549,6 +567,8 @@ Keep what you copy	保留複製的內容
 Kept in the Files tab	已儲存在“檔案”標籤頁中
 Kept: {} - {} ({})	保留：{} - {}（{}）
 Keyboard language	鍵盤語言
+Kindle,e-book,MOBI,AZW3	Kindle,電子書,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,Word 轉 PowerPoint
 Language	語言
 Language and region	語言與地區
 Last changed	上次變更
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	維護中有一項�
 Make a video of them	製作成影片
 Make its text searchable	讓文字可搜尋
 Make smaller	縮小檔案
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	讓掃描的 PDF 可以搜尋，並把只是圖片的字幕（DVD、SUP）寫成文字。支援土耳其文和英文。
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	為 Kindle 和其他閱讀器製作書籍：MOBI、AZW3、LIT 等。讀取它們以及製作 EPUB 或 PDF 不需要它。
 Maximised windows fill the whole screen, and the dock lies over them	最大化的視窗占滿整個螢幕，程式塢位於其上方
 Measuring…	正在測量…
 Memory	記憶體
@@ -732,6 +754,7 @@ Nothing came out of that file	轉換後未產生檔案
 Nothing copied yet	尚未複製任何內容
 Nothing counted here yet	尚未記錄螢幕使用時間
 Nothing did	沒有特別的
+Nothing found	找不到
 Nothing has been changed yet.	還沒有任何變更。
 Nothing is noted	沒有在記錄
 Nothing is noted now	目前沒有在記錄
@@ -749,6 +772,7 @@ Notifications need your permission	通知需要取得你的權限
 Notifications: not set up yet: see the Notifications tab	通知：尚未設定，請檢視“通知”索引標籤
 Notifications: set up	通知：已設定
 Now	當前
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,掃描的 PDF,圖片中的文字,DVD 字幕
 OK	確定
 Ocean	海洋
 Of the time on the small island	小靈動島上時間的大小
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	關閉：仍可用 Windows 鍵開啟“�
 Off: they wait for the charger, and the battery lasts longer	關閉：影片會等到接通電源再播放，電池更耐用
 Office couldn't be started	無法啟動 Office
 Office couldn't convert that file	Office 無法轉換該檔案
+Office documents	Office 文件
 Office took too long	Office 花費時間過長
 Old update components	舊的更新元件
 Older days go at the next start or the next day	更早的記錄會在下次啟動時或隔天刪除
@@ -775,6 +800,7 @@ On: {}	開啟：{}
 One PDF	一個 PDF
 One long picture	一張長圖
 One moment	請稍候
+One picture is saved: the one you see now.	只儲存一張圖片：目前看到的畫面。
 One-click maintenance	一鍵維護
 Only an administrator may end it	只有系統管理員可以結束它
 Only its clock stays	僅保留時鐘
@@ -782,6 +808,7 @@ Only looks, changes nothing	只檢視，不作更改
 Only open apps	僅已開啟的應用程式
 Only read: Adareva never changes your calendar.	唯讀：Adareva 絕不會更改你的行事曆。
 Only that screen's	僅該螢幕上的
+Only the sound is saved, without the picture.	只儲存聲音，不含畫面。
 Opacity	不透明度
 Open	開啟
 Open Adareva when you sign in	登入時開啟 Adareva
@@ -812,11 +839,14 @@ Open {}	開啟 {}
 Open, so skipped: {}	已開啟，因此跳過：{}
 Opens Windows' own pages	開啟 Windows 自帶的頁面
 Opens Windows' search	開啟 Windows 搜尋
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	開啟和製作印刷廠和繪圖程式使用的檔案：EPS 和 PS。PDF 不需要它。
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	開啟舊的和其他 Office 檔案：DOC、PPT、ODT、ODP 和 RTF。Word、Excel 和 PowerPoint 檔案變成 PDF 或圖片時能更好地保持外觀。已安裝 Microsoft Office 則不需要。
 Opens or closes the island from any app	從任何應用程式開啟或關閉島嶼
 Opens the Search tab from any app	在任何應用程式中開啟“搜尋”索引標籤
 Opens with a click; drop files on it to delete them	按一下即可開啟；將檔案拖放到上面即可刪除
 Optimisations for windowed games	視窗化遊戲最佳化
 Optimisations for windowed games on	開啟視窗化遊戲最佳化
+Optional: nothing here is downloaded unless you want it	選用：你不需要就不會下載任何東西
 Or copy a website's link or a program's path, then press Paste link.	或複製網站連結或程式路徑，然後按“貼上連結”。
 Or do this	或執行以下操作
 Other	其他
@@ -828,6 +858,7 @@ Over USB	透過 USB
 Over Wi-Fi	透過 Wi-Fi
 Over its red limit ({} °C) for a minute	已超過紅色上限（{} °C）一分鐘
 PC screen only	僅電腦螢幕
+Page {}	第 {} 頁
 Pages	頁面
 Paired	已配對
 Partly cloudy	多雲
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	按一下檔案查看可以對它�
 Press a folder to look into it.	按一下資料夾查看裡面的內容。
 Preview files with Space	按空白鍵預覽檔案
 Print Screen	Print Screen
+Print files (EPS, PS)	印刷檔案（EPS、PS）
 Printers	印表機
 Printers and scanners	印表機和掃描器
 Priority	優先順序
@@ -904,7 +936,9 @@ Quick settings	快速設定
 Quick settings button	快速設定按鈕
 Quietly; a program may close for a moment while it is updated	靜默進行；更新時程式可能會短暫關閉
 Quit	結束
+RAM,memory use,processor use,slow	RAM,記憶體用量,處理器用量,卡頓
 Rain	雨
+Reading text in pictures	辨識圖片中的文字
 Reading the video…	正在讀取影片…
 Ready choices	預設選擇
 Ready to paste; each one is saved in your Screenshots folder too	可直接貼上；每張也會儲存在“螢幕截圖”資料夾中
@@ -915,6 +949,7 @@ Recovery	復原
 Recycle Bin	資源回收筒
 Red light from	紅色起點
 Refresh rate	重新整理率
+Release notes	更新說明
 Reliability history	可靠性歷史記錄
 Remind me monthly	每月提醒我
 Reminder	提醒
@@ -929,6 +964,7 @@ Remove the sound	去掉聲音
 Remove {}	解除安裝 {}
 Removed: {}.	已解除安裝：{}。
 Removing. Windows may ask for your permission…	正在解除安裝。Windows 可能會向你要求權限…
+Removing…	正在移除…
 Repair	修復
 Repair disk errors at the next start	下次開機時修復磁碟錯誤
 Repairs it if the same error keeps coming back; else leaves it alone	同一錯誤反覆出現時才修復，否則不動
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	請儲存開啟的檔案，或在下
 Save your open files, or call it off.	請儲存開啟的檔案，或取消。
 Saved as {}	已另存為 {}
 Saved just now	剛剛已儲存
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	儲存的網頁、電子郵件和 Markdown 檔案會變成與瀏覽器中外觀一致的 PDF。沒有它也可以，只是較樸素。
 Saved {} ago	{}前已儲存
 Saved. Anyone who has the file can read the notes in it.	已儲存。拿到這個檔案的人都能看到裡面的筆記。
 Saved: {}	已儲存：{}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	無法還原備份。沒�
 The backup couldn't be saved.	無法儲存備份。
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	此按鈕只勾選面板顯示的數值，HWiNFO 不會多傳送。也可以恢復原來的樣子。
 The clipboard has no link or program path.	剪貼簿中沒有連結或程式路徑。
-The converter couldn't be downloaded. Check the internet connection and try again.	無法下載轉換器。請檢查網路連線後重試。
-The converter couldn't be unpacked	無法解壓轉換器
 The crash logs are read, and likely causes told	讀取崩潰日誌，並給出可能的原因
 The disk is checked again, and its repair planned for the next start	再次檢查磁碟，並安排在下次開機時修復
 The dock sits in the middle of this edge	工作列位於此邊緣的中間
+The download didn't work. Check the internet connection and try again.	下載失敗。請檢查網路連線後重試。
 The file couldn't be opened. Was it moved or deleted?	無法開啟該檔案。它是否已被移動或刪除?
-The first time, the converter is downloaded once: {} MB	首次使用時會下載一次轉換器：{} MB
 The fix didn't start	修復未能開始
 The folder itself has to stay; what is in it can be deleted.	資料夾本身必須保留；裡面的內容可以刪除。
 The form opens with this and the program's latest records.	表單開啟時會帶有這些內容和程式的最新記錄。
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	舊值會保留；一鍵即�
 The one playing	正在播放的應用程式
 The panel opens with no code to type.	無需輸入程式碼即可開啟面板。
 The picture is taken over as it is: lossless and quick.	畫面原樣保留：無損且快速。
+The picture is written anew for this type.	畫面會為此類型重新編碼。
 The picture is written anew, with no difference you can see.	畫面會重新寫入，肉眼看不出差別。
 The picture service didn't answer	圖片服務沒有回應
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	螢幕頂部的膠囊。指向它即可開啟音樂、日曆、筆記、搜尋等。
@@ -1182,6 +1218,7 @@ The saving one	節能顯示卡
 The shelf is full	檔案架已滿
 The small island, as it rests at the top of the screen while music plays	播放音樂時位於螢幕頂部的小靈動島
 The strong one	高效能顯示卡
+The subtitles inside the video are saved.	儲存影片中內含的字幕。
 The update couldn't be put in place. Nothing has changed.	無法套用更新。未做任何更改。
 The update is being fetched again	正在重新下載更新
 The video can't be read	無法讀取該影片
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	本身�
 There are games in it, which won't work without it.	裡面有遊戲，刪除後這些遊戲無法執行。
 There are no black bars in it	其中沒有黑邊
 There are no tables in that file	該檔案中沒有表格
-There is no room for the converter	沒有空間存放轉換器
+There is no room for the download	沒有空間可供下載
 There is no room for the pictures	沒有空間存放圖片
 There is no room to work in	無法建立臨時資料夾
 There is no sound in that file	該檔案中沒有聲音
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	其中沒有透明部分
 There was no full maintenance yet	尚未進行過全面維護
 These never pop up	這些應用程式的通知不會從靈動島跳出
 They appear here once something reads them.	一旦有程式讀取它們，就會顯示在這裡。
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	它們用於把檔案轉換成其他格式。當你要做的事需要其中之一時，會先詢問你，並且只下載一次。你可以在這裡提前下載或移除。更新 Adareva 時它們保持不變。
 They aren't told again unless they happen again.	除非再次發生，否則不再提示。
 They begin below	視窗從下方開始
 Thin line	細線
@@ -1252,6 +1290,7 @@ Troubleshoot	疑難解答
 Troubleshooting	疑難解答
 Try again	重試
 Try another word, or another tab	換個詞，或換個索引標籤試試
+Try another word. The user guide shows how everything is done.	換個詞試試。使用指南裡有每項功能的操作方法。
 Turn auto-hide off	關閉自動隱藏
 Turn auto-hide on	開啟自動隱藏
 Turn into	轉換成
@@ -1260,6 +1299,7 @@ Turn left	向左旋轉
 Turn on Adareva's taskbar to choose them here.	開啟 Adareva 的工作列後即可在此選擇。
 Turn on location for desktop apps to see networks	開啟桌面應用程式的位置存取權限以檢視網路
 Turn right	向右旋轉
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	把圖片、PDF、Word 檔案、壓縮檔等轉換成數百種格式，並完成島上的大部分工作：合併、分割、打包成一個 ZIP、去除背景。沒有它，Adareva 只能做 Windows 會做的，例如 JPG、PNG、PDF、MP4 和 MP3。下面除 FFmpeg 外的所有套件都透過它運作，並會一併裝上它。
 Turns update services back on that were turned off, and sets the clock	重新開啟被關閉的更新服務，並校準時間
 Twice the size	兩倍大小
 Two pages a sheet	每張兩頁
@@ -1271,6 +1311,7 @@ Unknown title	未知標題
 Unpack	解壓
 Unpacking the archive	正在解壓
 Unpacking the converter	正在準備轉換器
+Unpacking…	正在解壓縮…
 Unpin from taskbar	從工作列取消固定
 Unread badges	未讀徽章
 Unsaved work in it may be lost	未儲存的內容可能會遺失
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	版本 {}。此電腦上已有該版本
 Version {}. On this PC: {}	版本 {}。此電腦上：{}
 Version {}. This PC has a newer one: {}	版本 {}。此電腦上有更新的版本：{}
 Video	影片
+Video and sound	影片與聲音
 Video editor	影片編輯器
 Video wallpapers	影片桌布
 Video wallpapers can't be shown on this PC	此電腦無法顯示影片桌布
@@ -1314,12 +1356,14 @@ Volume mixer	音量混音器
 Volume with the wheel	用滾輪調整音量
 Volume, Wi-Fi and more in one click	一鍵調整音量、Wi-Fi 等
 Wait for this one first	請先等待目前的工作完成
+Waiting for its turn	正在排隊
 Wallpaper	桌布
 Wallpapers	桌布
 Warnings	警告
 Warnings: {}	警告：{}
 Wavy line	波浪線
 Weather	天氣
+Web pages as a PDF	網頁轉 PDF
 Web results in Start	“開始”中的網頁結果
 Web results in Start's search too; Xbox and Game Pass aren't affected	也包括“開始”搜尋中的網頁結果；不影響 Xbox 和 Game Pass
 Website	網站
@@ -1328,6 +1372,7 @@ Weekday	星期
 Welcome to Adareva	歡迎使用 Adareva
 What couldn't be looked into: {}	無法查看的部分：{}
 What drops down from the island	從靈動島下拉顯示的內容
+What each version added and mended, the newest first	每個版本新增和修正的內容，最新的在前
 What fills the disk, Storage Sense	磁碟被什麼佔用、儲存感知
 What goes along	附帶的內容
 What goes back	將還原的專案
@@ -1337,6 +1382,7 @@ What stood out	值得注意的時刻
 What the PC is busy with is noted from now on. The first minutes show here soon.	從現在起會記錄電腦在忙什麼。最初幾分鐘很快就會顯示在這裡。
 What the closed island shows	靈動島收起時顯示的內容
 What took the most	占用最多的應用程式
+What was downloaded couldn't be unpacked	下載的內容無法解壓縮
 What will be done is written under each. Windows asks for an administrator's permission once.	每一項下面寫明瞭要做什麼。Windows 會請求一次管理員許可。
 What you copy, kept for later	保留你複製的內容，供以後使用
 What's new	新功能
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	不使用滑鼠和鍵盤的時間
 Working on it…	正在處理…
 Write something down…	寫點什麼…
 Write the report	撰寫報告
+Writing formats	寫作格式
 W{}	第 {} 週
 Year	年
 Yellow light from	黃色起點
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	影片已就緒
 Your {} minute timer	你的 {} 分鐘計時器
 Yours	你的
+add a calendar,events	新增行事曆,行程
 all	全部
 at most {} min	最多 {} 分鐘
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	自動隱藏,工作列消失,工作列一直顯示,永遠顯示
+automatic update,new version	自動更新,新版本
+autostart,open at startup,when the PC starts	自動啟動,開機啟動,電腦啟動時
+background picture	背景圖片
 best quality	最佳畫質
+bigger clock,larger text	放大時鐘,更大的文字
 black and white	黑白
+bug,error,crash,records	故障,錯誤,當機,記錄
+cable	傳輸線
+change the language	變更語言,切換中文
+check for updates,what is new	檢查更新,新功能
 clean	乾淨
+closes too quickly	關閉太快
+colour,dark mode,light mode,black,white	顏色,深色模式,淺色模式,黑色,白色
+copied text,copy and paste	複製的文字,複製貼上
+covers the tabs,in the way,browser tabs	擋住分頁,礙事,瀏覽器分頁
 crop, trim, rotate	裁剪、剪短、旋轉
 cropped	已裁剪
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	程式塢,關閉程式塢,恢復 Windows 工作列,兩個工作列
 edited	已編輯
 email	郵件
+equalizer,sound wave,visualizer	等化器,聲波,音樂頻譜
+export,import,move to a new PC,reset Windows	匯出,匯入,換新電腦,重設 Windows
 ffmpeg couldn't make the video smaller	ffmpeg 無法縮小該影片
+file converter,convert files,change the format	轉換檔案,轉換器,變更格式
+gpu,integrated graphics,battery life	顯示卡,內建顯示卡,電池續航
 half size	一半
+help,manual,how to use	說明,說明書,怎麼用
+hidden icons,system tray,notification area	隱藏的圖示,系統匣,通知區域
+hide in games,while watching a film	遊戲時隱藏,看電影時
+hide the island,make the island disappear,clock at the top	隱藏島嶼,讓島嶼消失,上方時鐘
+how long an app was used	應用程式使用時間
 iPhone ringtone	iPhone 鈴聲
+icon by the clock,hide the icon	時鐘旁的圖示,隱藏圖示
+icons grow,magnify,animation	圖示變大,放大鏡,動畫
+internet speed,download speed	網速,下載速度
 joined	合併
+live wallpaper,moving background,animated desktop	動態桌布,會動的背景,動態桌面
 long	長圖
 min	分鐘
 mirrored	鏡像
+move the taskbar,position	移動工作列,位置
 needs one more download	需要再下載一次
 no background	無背景
 no room for it on the panel	面板上放不下
 no sound	無聲
 none	無
 not on this PC yet	尚未下載到此電腦
+notch,floating island	瀏海,懸浮島嶼
+notifications appear twice,two notifications	通知出現兩次,重複通知
 now	剛剛
+open a DOC file,ODT,Office documents	開啟 DOC,ODT,Office 文件
+opens by itself,opens by mistake,with a click	自己打開,誤打開,點擊開啟
+opens too quickly,delay	打開太快,延遲
 pages	頁面
 permission wasn't given	未取得權限
+phone panel,temperatures on the phone,tablet	手機面板,手機上看溫度,平板
+picture on the lock screen	鎖定畫面圖片
+print screen,snipping tool,capture the screen,shortcut	螢幕截圖,剪取工具,截圖,快速鍵
+screensaver,when the PC is idle	螢幕保護程式,電腦閒置時
 searchable	可搜尋
+second monitor,two screens,other monitor	第二個螢幕,雙螢幕,另一個螢幕
+shortcut,hotkey	快速鍵,熱鍵
 shortened	已剪短
 since {}	自 {} 起
 smaller	縮小
+smaller island,larger island,size of the island	縮小島嶼,放大島嶼,島嶼大小
+smaller taskbar,larger taskbar,height	縮小工作列,放大工作列,高度
+song words,karaoke	歌詞,卡拉OK
 suggestions	建議
+task manager history,what slowed the PC down	工作管理員歷程記錄,電腦變慢的原因
 telemetry	遙測
+temperature,overheating,hot	溫度,過熱,發燙
 the picture stays as good	畫面不變差
 the way YouTube asks for it	依 YouTube 的建議
 there is no app to update	沒有要更新的應用程式
 took {}	用時 {}
+transparent,see-through,glass	透明,半透明,玻璃
+trash,deleted files	資源回收筒,已刪除的檔案
 trimmed	已裁剪
+turn notifications off,messages	關閉通知,訊息
 turned	旋轉
 twice the size	兩倍
 two a sheet	每張兩頁
 under 1 min	不到 1 分鐘
 up to {} W	最高 {} W
+video editor,videos won't open,codec	影片編輯器,影片打不開,解碼器
+web page as a PDF,Markdown,e-mail as a PDF	網頁轉 PDF,Markdown,郵件轉 PDF
 web results	網頁結果
+what's new,what changed,update notes,versions	新功能,改了什麼,更新紀錄,版本
 winget couldn't install it ({}). Is there an internet connection?	winget 無法安裝（{}）。是否已連線到網際網路？
 {} GB	{} GB
 {} GB memory	視訊記憶體 {} GB
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} KB/s	{} KB/秒
 {} MB	{} MB
 {} MB at most	最大 {} MB
+{} MB to download, {} MB on the drive	下載 {} MB，佔用磁碟 {} MB
 {} MB/s	{} MB/秒
 {} PDFs	{} 個 PDF
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} events	{} 個活動
 {} files	{} 個檔案
 {} files saved	已儲存 {} 個檔案
+{} fixed	{} 項修正
 {} free	可用 {}
 {} freed	已釋放 {}
 {} h	{} 小時
 {} h {} min	{} 小時 {} 分鐘
+{} is being used right now. Try again in a moment.	{} 正在使用中。請稍後再試。
 {} is done	{}已完成
+{} is downloaded first, only this once ({} MB).	會先下載 {}，僅此一次（{} MB）。
 {} is needed for it	為此需要 {}
 {} is out of range	{} 不在範圍內
 {} is ready	{} 已就緒
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} months ago	{} 個月前
 {} more, scroll here	還有 {} 項，在此捲動
 {} needs {}	{} 需要 {}
+{} new	{} 項新增
 {} of {}	{} / {}
 {} of {} GB	{1} GB 的 {0}
 {} pictures	{} 張圖片

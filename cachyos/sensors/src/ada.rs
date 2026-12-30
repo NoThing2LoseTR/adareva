@@ -10,6 +10,7 @@ pub enum Ask {
     Settings(Map<String, Value>),
     Upkeep(Value),
     Code { digits: Option<String>, device: String },
+    Carried(bool),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -76,6 +77,10 @@ pub fn post_code(digits: Option<&str>, device: &str) {
     add(&mut lock(), Ask::Code { digits: digits.map(str::to_string), device: device.to_string() });
 }
 
+pub fn post_carried(carried: bool) {
+    add(&mut lock(), Ask::Carried(carried));
+}
+
 pub fn islands() -> usize {
     let now = Instant::now();
     lock().islands.iter().filter(|(_, seen)| now.duration_since(*seen) < ALIVE).count()
@@ -87,7 +92,7 @@ pub fn came_up() -> Option<u64> {
 
 fn next(events: &VecDeque<Event>, after: u64) -> Option<&Event> {
     let last = |of: fn(&Ask) -> bool| events.iter().rev().find(|e| of(&e.ask)).map(|e| e.no);
-    let newest = [last(|a| matches!(a, Ask::Tab { .. })), last(|a| matches!(a, Ask::Upkeep(_))), last(|a| matches!(a, Ask::Code { .. }))];
+    let newest = [last(|a| matches!(a, Ask::Tab { .. })), last(|a| matches!(a, Ask::Upkeep(_))), last(|a| matches!(a, Ask::Code { .. })), last(|a| matches!(a, Ask::Carried(_)))];
     events.iter().find(|e| e.no > after && (matches!(e.ask, Ask::Settings(_)) || newest.contains(&Some(e.no))))
 }
 
@@ -122,6 +127,7 @@ pub fn wait_json(after: Option<u64>, screen: &str, most: Duration) -> Value {
         Some(Event { no, ask: Ask::Settings(settings) }) => json!({"no": no, "ayarlar": settings}),
         Some(Event { no, ask: Ask::Upkeep(how) }) => json!({"no": no, "bakim": how}),
         Some(Event { no, ask: Ask::Code { digits, device } }) => json!({"no": no, "kod": {"rakamlar": digits, "cihaz": device, "saniye": crate::guests::code().map(|(_, secs)| secs)}}),
+        Some(Event { no, ask: Ask::Carried(carried) }) => json!({"no": no, "tasima": carried}),
         None => json!({"no": no}),
     }
 }
@@ -186,14 +192,15 @@ mod tests {
         let tab = |no, t: &str| Event { no, ask: Ask::Tab { tab: t.into(), target: "ana".into() } };
         let set = |no, k: &str| Event { no, ask: Ask::Settings(json!({k: 1}).as_object().unwrap().clone()) };
         let upkeep = |no| Event { no, ask: Ask::Upkeep(json!({"asama": "calisiyor"})) };
-        let all = VecDeque::from([set(1, "a"), tab(2, "ara"), set(3, "b"), tab(4, "pano"), set(5, "c"), upkeep(6), upkeep(7)]);
+        let carried = |no, c| Event { no, ask: Ask::Carried(c) };
+        let all = VecDeque::from([set(1, "a"), tab(2, "ara"), set(3, "b"), tab(4, "pano"), set(5, "c"), upkeep(6), upkeep(7), carried(8, true), carried(9, false)]);
         let mut seen = Vec::new();
         let mut after = 0;
         while let Some(e) = next(&all, after) {
             seen.push(e.no);
             after = e.no;
         }
-        assert_eq!(seen, [1, 3, 4, 5, 7]);
+        assert_eq!(seen, [1, 3, 4, 5, 7, 9]);
     }
 
     #[test]

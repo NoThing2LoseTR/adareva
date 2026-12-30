@@ -44,6 +44,9 @@ Item {
     function openGuide() {
         Qt.openUrlExternally("file:///usr/local/share/adareva/rehber/kullanim" + (Ui.Dil.en ? "-en.pdf" : "-tr.pdf"));
     }
+    function openGuideAt(page) {
+        run("adareva-sensors --kilavuz " + Math.floor(Number(page)));
+    }
     function sq(s) {
         return "'" + String(s).replace(/'/g, "'\\''") + "'";
     }

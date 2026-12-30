@@ -402,7 +402,7 @@ pub fn become_app(exe: &Path) -> Result<bool, String> {
     Ok(true)
 }
 
-pub fn install(dir: &Path, notifications: bool, converter: bool, asks: &dyn Fn()) -> Result<Option<Outcome>, String> {
+pub fn install(dir: &Path, notifications: bool, asks: &dyn Fn()) -> Result<Option<Outcome>, String> {
     let program = this_as(true)?;
     let unfit = |e: io::Error| trf("It couldn't be put in that folder: {}", &[&e]);
     let from = earlier(dir);
@@ -443,9 +443,6 @@ pub fn install(dir: &Path, notifications: bool, converter: bool, asks: &dyn Fn()
         asks();
         identity::register(dir, true)
     });
-    if converter {
-        crate::tools::filee::engine::want(dir);
-    }
     let config = dir.join("data").join("config.toml");
     if took_over {
         old::keep_defaults(&config);
@@ -1033,7 +1030,7 @@ mod tests {
         assert_eq!(version(), Some(format!("{} 3.2.0", before::NAME)));
         assert_eq!(default_dir(), new);
 
-        assert_eq!(install(&new, false, false, &|| ()), Ok(None));
+        assert_eq!(install(&new, false, &|| ()), Ok(None));
 
         assert!(!old.exists() && !old_shortcut_file().unwrap().exists(), "nothing of it stays");
         assert!(listed(before::APPS_KEY, w!("DisplayVersion")).is_none());
@@ -1060,7 +1057,7 @@ mod tests {
         std::fs::write(old.join("data").join("wallpapers").join("a.mp4"), "film").unwrap();
         let was = inside(&old);
         assert_eq!((version(), default_dir()), (None, new.clone()));
-        assert_eq!(install(&new, false, false, &|| ()), Ok(None));
+        assert_eq!(install(&new, false, &|| ()), Ok(None));
         assert!(new.join(EXE).is_file() && shortcut_file().unwrap().is_file());
         assert!(!new.join("data").join("config.toml").exists(), "as on a new PC");
         assert_eq!(inside(&old), was);
@@ -1094,7 +1091,7 @@ mod tests {
         let was = inside(&data);
         assert!(was.len() >= 8);
 
-        assert_eq!(install(&dir, false, false, &|| ()), Ok(None));
+        assert_eq!(install(&dir, false, &|| ()), Ok(None));
 
         assert_eq!((version().as_deref(), location(APPS_KEY)), (Some(env!("ADAREVA_VERSION")), Some(dir.clone())));
         let now = inside(&data);

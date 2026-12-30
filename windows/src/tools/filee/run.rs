@@ -17,9 +17,10 @@ use windows::Win32::System::JobObjects::AssignProcessToJobObject;
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
 
 use super::super::libre::Job;
-use super::formats::{Format, Pack};
+use super::formats::{Format, Group};
+use super::packs::{DVDS, FFMPEG, Pack};
 use super::tasks::Task;
-use super::{engine, formats};
+use super::{Step, engine, formats, kit, packs, says};
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::tr;
 use crate::tools::News;
@@ -113,8 +114,44 @@ fn answers_file() -> PathBuf {
     engine::home().join(format!("formats-{}.json", engine::VERSION))
 }
 
+fn said(from: &Format) -> Option<Answer> {
+    (cfg!(test) || engine::ready()).then(|| answers().as_ref().and_then(|a| a.get(from.id).cloned())).flatten()
+}
+
+pub fn to_ask(from: &Format) -> bool {
+    engine::ready() && said(from).is_none()
+}
+
 pub fn known(from: &Format) -> Option<Answer> {
-    answers().as_ref().and_then(|a| a.get(from.id).cloned())
+    let a = said(from).or_else(|| says::of(from.id).map(|a| with(a, &|id| packs::by_id(id).is_some_and(|p| p.is_here() || p.is_the_users()))))?;
+    Some(if matches!(from.id, "iso" | "ifo") { without_dvds(a, kit::reads_no_dvds()) } else { a })
+}
+
+fn with(a: Answer, here: &dyn Fn(&str) -> bool) -> Answer {
+    let Answer { mut now, later } = a;
+    let mut rest = Vec::new();
+    for (to, needs) in later {
+        let needs: Vec<String> = needs.into_iter().filter(|id| !here(id)).collect();
+        if needs.is_empty() {
+            now.push(to);
+        } else {
+            rest.push((to, needs));
+        }
+    }
+    Answer { now, later: rest }
+}
+
+fn without_dvds(mut a: Answer, ours: bool) -> Answer {
+    let film = |id: &str| formats::by_id(id).is_some_and(|f| matches!(f.group, Group::Video | Group::Audio) || f.id == "gif");
+    if ours {
+        let (films, rest) = a.now.into_iter().partition(|id| film(id));
+        a.now = rest;
+        a.later.extend(Vec::into_iter(films).map(|id| (id, vec![DVDS.to_string()])));
+    }
+    for (_, needs) in a.later.iter_mut().filter(|(to, _)| film(to)) {
+        needs.iter_mut().filter(|n| *n == FFMPEG).for_each(|n| *n = DVDS.into());
+    }
+    a
 }
 
 #[cfg(test)]
@@ -124,7 +161,7 @@ pub fn teach(id: &str, a: Answer) {
     }
 }
 
-fn forget() {
+pub(super) fn forget() {
     *KNOWN.lock().unwrap_or_else(|e| e.into_inner()) = Some(HashMap::new());
     let _ = std::fs::remove_file(answers_file());
 }
@@ -137,7 +174,7 @@ pub fn ask(about: Vec<&'static Format>, tx: EventSender) {
     }
     let new: Vec<&'static Format> = {
         let mut on = asking();
-        let new: Vec<_> = about.into_iter().filter(|f| known(f).is_none() && !on.contains(&f.id)).collect();
+        let new: Vec<_> = about.into_iter().filter(|f| to_ask(f) && !on.contains(&f.id)).collect();
         on.extend(new.iter().map(|f| f.id));
         new
     };
@@ -170,15 +207,15 @@ pub fn ask_usual(tx: EventSender) {
     ask(USUAL.iter().filter_map(|id| formats::by_id(id)).collect(), tx);
 }
 
-pub fn get_pack(pack: &Pack, stop: &AtomicBool, part: &dyn Fn(f32)) -> Result<(), String> {
-    let said = run(&engine::program(), &words(&["engines", "install", pack.id, "--json"]), &engine::own_data(), stop, &mut |l| {
+pub(super) fn install(pack: &Pack, stop: &AtomicBool, say: &dyn Fn(Step, f32)) -> Result<(), String> {
+    let id = if pack.id == DVDS { FFMPEG } else { pack.id };
+    let said = run(&engine::program(), &words(&["engines", "install", id, "--json"]), &engine::own_data(), stop, &mut |l| {
         if let Some(p) = fraction(l) {
-            part(p);
+            say(Step::Getting(pack.name, pack.mb()), p);
         }
     })?;
     let v: Value = serde_json::from_str(&said).unwrap_or_default();
     if matches!(v["state"].as_str(), Some("installed" | "skipped")) {
-        forget();
         return Ok(());
     }
     let why = v["error"].as_str().unwrap_or("no answer").to_string();
@@ -324,6 +361,28 @@ mod tests {
 
     fn s(v: &[&str]) -> Vec<String> {
         v.iter().map(|x| x.to_string()).collect()
+    }
+
+    #[test]
+    fn a_dvd_needs_filees_own_ffmpeg() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let later = |a: &Answer| a.later.iter().map(|(to, by)| format!("{to}:{}", by.join("+"))).collect::<Vec<_>>();
+        let there = Answer { now: s(&["mp4", "zip", "mp3", "gif", "folder"]), later: vec![("pdf".into(), s(&["libreoffice"]))] };
+        let a = without_dvds(there.clone(), true);
+        assert_eq!(a.now, s(&["zip", "folder"]));
+        assert_eq!(later(&a), ["pdf:libreoffice", "mp4:ffmpeg-dvd", "mp3:ffmpeg-dvd", "gif:ffmpeg-dvd"]);
+        assert_eq!(without_dvds(there.clone(), false), there, "that one reads them");
+        let a = without_dvds(Answer { now: s(&["zip"]), later: vec![("mp4".into(), s(&["ffmpeg"])), ("srt".into(), s(&["tesseract"]))] }, false);
+        assert_eq!(later(&a), ["mp4:ffmpeg-dvd", "srt:tesseract"]);
+    }
+
+    #[test]
+    fn what_is_here_isnt_asked_for_again() {
+        let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        let a = Answer { now: s(&["png"]), later: vec![("heic".into(), s(&["ffmpeg"])), ("odt".into(), s(&["pandoc"])), ("mobi".into(), s(&["pandoc", "calibre"]))] };
+        assert_eq!(with(a.clone(), &|_| false), a);
+        let b = with(a, &|id| matches!(id, "ffmpeg" | "pandoc"));
+        assert_eq!((b.now, b.later), (s(&["png", "heic", "odt"]), vec![("mobi".to_string(), s(&["calibre"]))]));
     }
 
     #[test]

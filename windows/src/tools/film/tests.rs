@@ -314,3 +314,55 @@ fn windows_itself_does_what_it_can_without_ffmpeg() {
     assert!(can(Wish { side: Some(720), ..Wish::default() }) && can(Wish { silent: true, ..Wish::default() }));
     assert!(!can(Wish { turn: 1, ..Wish::default() }) && !can(Wish { part: [0.0, 0.0, 0.5, 1.0], ..Wish::default() }));
 }
+
+#[test]
+#[ignore = "needs Filee"]
+fn a_film_is_saved_as_whatever_is_chosen() {
+    assert!(here() && super::super::filee::engine::ready());
+    let dir = Folder::new("into");
+    let words = dir.0.join("w.srt");
+    std::fs::write(&words, "1\n00:00:01,000 --> 00:00:03,000\nMerhaba\n").unwrap();
+    let film = film(&dir, "a.mp4", "1920x1080", 30, 6, &[]);
+    let file = dir.0.join("k.mkv");
+    run(&["-i", &film.to_string_lossy(), "-i", &words.to_string_lossy(), "-map", "0", "-map", "1", "-c", "copy", "-c:s", "srt", &file.to_string_lossy()]);
+    let own = own(&file).unwrap();
+    assert!(own.words);
+    let cut = Wish { time: Some((2.0, 4.0)), ..Wish::default() };
+    let part = Wish { part: [0.0, 0.0, 0.5, 1.0], turn: 1, ..Wish::default() };
+    for (wish, id, called) in [
+        (&Wish::default(), "mov", "k.mov"),
+        (&Wish::default(), "mp3", "k.mp3"),
+        (&Wish::default(), "srt", "k.srt"),
+        (&cut, "mkv", "k - shortened.mkv"),
+        (&cut, "webm", "k - shortened.webm"),
+        (&cut, "avi", "k - shortened.avi"),
+        (&cut, "wav", "k - shortened.wav"),
+        (&cut, "gif", "k - shortened.gif"),
+        (&part, "png", "k - edited.png"),
+        (&part, "jpg", "k - edited.jpg"),
+        (&part, "pdf", "k - edited.pdf"),
+        (&Wish::default(), "png", "k.png"),
+    ] {
+        let since = Instant::now();
+        let format = formats::by_id(id).unwrap();
+        let (new, _) = save(&file, wish, Some(As { format, at: 3.0 }), &AtomicBool::new(false), &|_, p| assert!((0.0..=1.0).contains(&p), "{id}: {p}"))
+        .unwrap_or_else(|e| panic!("{id}: {}", match e { No::Pointless(w) | No::Cannot(w) => w, No::Stopped => "stopped".into() }));
+        println!("{id}: {} {} bytes, {:.1} s", name(&new), new.metadata().unwrap().len(), since.elapsed().as_secs_f32());
+        assert_eq!(name(&new), called);
+        match into::keeps(format) {
+            Keeps::Film => {
+                let o = super::own(&new).unwrap();
+                let long = wish.time.map_or(6.0, |(a, b)| b - a);
+                assert!((o.w, o.h) == (1920, 1080) && (o.seconds - long).abs() < 0.2 && o.sound.is_some(), "{id}: {o:?}");
+            }
+            Keeps::Still if matches!(id, "png" | "jpg") => {
+                let o = super::own(&new).unwrap();
+                assert_eq!((o.w, o.h), if wish.turn == 1 { (540, 1920) } else { (1920, 1080) }, "{id}");
+            }
+            Keeps::Words => assert!(std::fs::read_to_string(&new).unwrap().contains("Merhaba")),
+            _ => {}
+        }
+    }
+    assert!(dir.names().iter().all(|n| !n.starts_with(".adareva") && !n.ends_with(".part")), "{:?}", dir.names());
+    assert!(matches!(save(&file, &Wish::default(), Some(As { format: formats::by_id("mkv").unwrap(), at: 0.0 }), &AtomicBool::new(false), &|_, _| {}), Err(No::Pointless(_))));
+}

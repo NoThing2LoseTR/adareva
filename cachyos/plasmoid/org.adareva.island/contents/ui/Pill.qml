@@ -44,6 +44,17 @@ Item {
     onHeightChanged: Qt.callLater(fitPanel)
     Component.onCompleted: Qt.callLater(fitPanel)
 
+    property real squeeze: island.makesWay ? 1 : 0
+    Behavior on squeeze {
+        NumberAnimation { duration: 170; easing.type: Easing.InOutQuad }
+    }
+    transform: Scale {
+        origin.x: pill.width / 2
+        origin.y: -pill.above
+        xScale: 1 - pill.squeeze * (1 - Math.min(1, Kirigami.Units.gridUnit * 6.5 / Math.max(1, pill.width)))
+        yScale: 1 - pill.squeeze * (1 - Math.min(1, 5 / Math.max(1, pill.height + pill.above)))
+    }
+
     implicitWidth: row.implicitWidth + 2 * pad + 2 * shoulder + (hanging ? 0 : bodyHeight * 0.3)
     implicitHeight: Kirigami.Units.gridUnit * 2
     Layout.minimumWidth: implicitWidth
@@ -168,6 +179,7 @@ Item {
 
     RowLayout {
         id: row
+        opacity: 1 - pill.squeeze
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: pill.gap / 2

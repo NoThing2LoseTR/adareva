@@ -4,6 +4,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 import ".." as Ui
+import "../../code/tepsi.js" as Tepsi
 
 Item {
     id: page
@@ -212,7 +213,7 @@ Item {
                             }
                             PlasmaComponents.Label {
                                 Layout.fillWidth: true
-                                text: note.model.body || ""
+                                text: Tepsi.resimsiz(note.model.body)
                                 textFormat: Text.StyledText
                                 wrapMode: Text.Wrap
                                 maximumLineCount: 2

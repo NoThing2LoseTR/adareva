@@ -12,16 +12,23 @@ pub struct News {
 }
 
 pub fn since(was: &str, now: &str, turkish: bool, compare: fn(&str, &str) -> Option<Ordering>) -> Vec<News> {
-    read(LIST, was, now, turkish, compare)
+    read(LIST, turkish, &|version| after(version, was, now, compare))
 }
 
-fn read(list: &str, was: &str, now: &str, turkish: bool, compare: fn(&str, &str) -> Option<Ordering>) -> Vec<News> {
-    let (language, mended) = if turkish { ("**TR**", "Düzeltildi: ") } else { ("**EN**", "Fixed: ") };
-    let wanted = |version: &str| match compare(version, now) {
+pub fn all(now: &str, turkish: bool, compare: fn(&str, &str) -> Option<Ordering>) -> Vec<News> {
+    read(LIST, turkish, &|version| matches!(compare(version, now), Some(Ordering::Equal | Ordering::Less)))
+}
+
+fn after(version: &str, was: &str, now: &str, compare: fn(&str, &str) -> Option<Ordering>) -> bool {
+    match compare(version, now) {
         Some(Ordering::Equal) => true,
         Some(Ordering::Less) => !was.is_empty() && compare(version, was) == Some(Ordering::Greater),
         _ => false,
-    };
+    }
+}
+
+fn read(list: &str, turkish: bool, wanted: &dyn Fn(&str) -> bool) -> Vec<News> {
+    let (language, mended) = if turkish { ("**TR**", "Düzeltildi: ") } else { ("**EN**", "Fixed: ") };
     let mut all: Vec<News> = Vec::new();
     let (mut takes, mut speaks) = (false, false);
     for line in list.lines().map(str::trim) {
@@ -61,7 +68,7 @@ mod tests {
 
     #[test]
     fn everything_since_the_version_before_is_told_newest_first() {
-        let versions = |was, now| read(SOME, was, now, true, compare).into_iter().map(|n| n.version).collect::<Vec<_>>();
+        let versions = |was, now| read(SOME, true, &|v| after(v, was, now, compare)).into_iter().map(|n| n.version).collect::<Vec<_>>();
         assert_eq!(versions("0.0.1", "0.0.2"), ["0.0.2"]);
         assert_eq!(versions("0.0.1", "0.0.3"), ["0.0.3", "0.0.2"], "one was left out");
         assert_eq!(versions("0.0", "0.0.2"), ["0.0.2", "0.0.1"]);
@@ -71,8 +78,8 @@ mod tests {
 
     #[test]
     fn what_was_mended_stands_apart_and_the_other_systems_is_left_out() {
-        let tr = read(SOME, "0.0.1", "0.0.2", true, compare).remove(0);
-        let en = read(SOME, "0.0.1", "0.0.2", false, compare).remove(0);
+        let tr = read(SOME, true, &|v| after(v, "0.0.1", "0.0.2", compare)).remove(0);
+        let en = read(SOME, false, &|v| after(v, "0.0.1", "0.0.2", compare)).remove(0);
         let all = |lines: &[&str]| lines.iter().map(|s| s.to_string()).collect::<Vec<_>>();
         if cfg!(windows) {
             assert_eq!((tr.new, tr.fixed), (all(&["Yeni pencere.", "Dock: Çöp kutusu.", "Sağ tık (Windows). Arama da."]), all(&["Donan resim.", "Dock kayması."])));

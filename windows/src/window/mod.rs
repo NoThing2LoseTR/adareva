@@ -1,3 +1,4 @@
+pub mod carried;
 pub mod fit;
 pub mod foreground;
 pub mod overlay;

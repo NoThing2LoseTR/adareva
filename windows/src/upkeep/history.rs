@@ -120,6 +120,7 @@ pub struct Last {
     presets: BTreeMap<String, i64>,
     said: i64,
     broken: i64,
+    desktop: bool,
 }
 
 impl Last {
@@ -259,6 +260,14 @@ pub fn track() {
 
 pub fn said(now: i64) {
     keep(|last| last.said = now);
+}
+
+pub fn wants_desktop() -> bool {
+    lock().desktop
+}
+
+pub fn set_wants_desktop(yes: bool) {
+    keep(|last| last.desktop = yes);
 }
 
 pub fn seen(begun: i64) {

@@ -1,6 +1,10 @@
 pub mod engine;
 pub mod formats;
 pub mod job;
+pub mod kit;
+pub mod kits;
+pub mod packs;
 pub mod run;
+pub mod says;
 pub mod table;
 pub mod tasks;

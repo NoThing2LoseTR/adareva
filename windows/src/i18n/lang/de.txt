@@ -18,6 +18,7 @@ A file for each page	Je Seite eine Datei
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Ein Bild aus den Videos, da Windows dort keine abspielt. Ihre eigenen Bilder kommen zurück, wenn dies aus ist.
 A graphics card for each game, Auto HDR	Eine Grafikkarte für jedes Spiel, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	Eine Wartung läuft. Mit „Abbrechen“ läuft sie weiter; neu starten können Sie, wenn sie fertig ist.
+A moving picture without sound. It is made smaller, as such files get big.	Ein bewegtes Bild ohne Ton. Es wird verkleinert, weil solche Dateien groß werden.
 A new device is asked for a code. It then stands here and on the island.	Ein neues Gerät wird nach einem Code gefragt. Er steht dann hier und auf der Insel.
 A new device sees the sensor screen	Ein neues Gerät sieht die Sensoranzeige
 A note before events	Hinweis vor Terminen
@@ -37,13 +38,15 @@ Adareva Settings	Adareva-Einstellungen
 Adareva Setup	Adareva-Setup
 Adareva can fix one of them	Eines davon kann Adareva beheben
 Adareva can fix {} of them	{} davon kann Adareva beheben
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva lädt den Konverter im Hintergrund, nur dieses eine Mal ({} MB).
+Adareva converts files too: drag them onto the island	Adareva wandelt auch Dateien um: zieh sie auf die Insel
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva lädt seinen eigenen Umwandler herunter, wenn du ihn brauchst, oder aus den Einstellungen unter „Zusatzpakete“.
 Adareva is removed	Adareva wurde entfernt
 Adareva is still in use: {}	Adareva wird noch verwendet: {}
 Adareva is still running and couldn't be closed: {}	Adareva läuft noch und konnte nicht geschlossen werden: {}
 Adareva isn't in that folder any more	Adareva ist nicht mehr in diesem Ordner
 Adareva needs Windows 11.	Adareva erfordert Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva spielt hier Ihre Video-Hintergründe ab. Sie wählen sie auf der Insel unter Hintergründe › Video; alles Weitere finden Sie in den Adareva-Einstellungen › Allgemein.
+Adareva works without these	Adareva läuft auch ohne diese
 Adareva {} didn't work here. The version before it is back.	Adareva {} lief hier nicht. Die vorherige Version ist wieder da.
 Adareva {} is ready	Adareva {} ist bereit
 Adareva {} is running	Adareva {} wird ausgeführt
@@ -78,6 +81,7 @@ All up to date	Alles aktuell
 All {}	Alle {}
 Allow USB debugging on the phone's screen	Erlauben Sie USB-Debugging auf dem Bildschirm des Telefons
 Allow it in Windows Settings › Privacy & security › Notifications	In den Windows-Einstellungen › Datenschutz und Sicherheit › Benachrichtigungen zulassen
+Already on this PC	Schon auf diesem PC
 Alt+Space	Alt+Leertaste
 Alt+`	Alt+`
 Always	Immer
@@ -280,8 +284,11 @@ Doesn't answer	Reagiert nicht
 Done	Erledigt
 Done: {}	Erledigt: {}
 Down and up beside the icon, every second	Download und Upload neben dem Symbol, jede Sekunde
+Download	Herunterladen
 Download and convert	Laden und konvertieren
 Download and go on	Laden und fortfahren
+Download and save	Herunterladen und speichern
+Downloading… ({} MB)	Wird heruntergeladen… ({} MB)
 Downloads	Downloads
 Drag all	Alle ziehen
 Drag files over the island to keep them here, then drag them out anywhere	Dateien auf die Insel ziehen, um sie hier abzulegen, und später an beliebiger Stelle herausziehen
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	Abbild
 Duplicate	Duplizieren
 Dynamic Island and dock	Dynamic Island und Dock
 E-books	E-Books
+E-books for Kindle	E-Books für Kindle
 E-mail	E-Mail
+EPS,PostScript,print file	EPS,PostScript,Druckdatei
 Each app's volume is in Adareva's Quick Controls	Die Lautstärke jeder App steht in Adarevas Schnellsteuerung
 Each gives a code once that only this PC shows. All of them can only look.	Jedes gibt einmal einen Code ein, den nur dieser PC zeigt. Alle können nur zusehen.
 Earlier reports	Frühere Berichte
@@ -312,6 +321,7 @@ End	Beenden
 End here	Hier enden
 End task	Task beenden
 Energy saver	Energiesparmodus
+Enlarge	Vergrößern
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Eingabe öffnet  ·  Strg+Eingabe zeigt den Ordner  ·  Esc schließt
 Environment variables	Umgebungsvariablen
 Equaliser	Equalizer
@@ -321,6 +331,7 @@ Every screen	Alle Bildschirme
 Export	Exportieren
 Extend	Erweitern
 Extensions	Erweiterungen
+Extra packages	Zusatzpakete
 Fans	Lüfter
 Fast Startup	Schnellstart
 Fast Startup is turned off	Der Schnellstart wird ausgeschaltet
@@ -328,12 +339,15 @@ Fast Startup off	Schnellstart aus
 Fetched from LRCLIB using only the song title and artist	Von LRCLIB, nur anhand von Titel und Interpret
 Fetches damaged parts of Windows anew from the internet	Holt beschädigte Teile von Windows neu aus dem Internet
 File	Datei
+File converter	Dateiumwandler
 File shelf	Dateiablage
+File type	Dateityp
 Files	Dateien
 Files left over from installed updates	Dateien, die von installierten Updates übrig sind
 Files that can be converted	Konvertierbare Dateien
 Files to convert	Zu konvertierende Dateien
 Files: {}	Dateien: {}
+Find a setting	Einstellung suchen
 Find an app	Eine App finden
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Suchen Sie „Calendar Subscription URL“ (oder bei einem Projekt „Project calendar feed“).
 Finish	Fertig
@@ -361,8 +375,11 @@ For one device, {} more	Für ein Gerät, noch {}
 For print jobs that are stuck	Für Druckaufträge, die hängen
 For sites that don't open and icons that look wrong	Für Websites, die nicht öffnen, und Symbole, die falsch aussehen
 For the Task Manager's History; it stays on this PC	Für den Verlauf im Task-Manager; bleibt auf diesem PC
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Für die Formate von Autoren und Programmierern: LaTeX, RST, Org, AsciiDoc und Ähnliches, und um aus einer Word-Datei eine PowerPoint-Datei zu machen. PDF, Word und reiner Text brauchen es nicht.
 For the weather in the Widgets tab	Für das Wetter im Tab „Widgets“
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Für Videos und Musik: der Video-Editor, Zuschneiden und Kürzen, schärfere Videos für YouTube oder WhatsApp, andere Video- und Tonformate und HEIC-Bilder. Liest auch Videos, die Windows nicht kann, damit sie ein Hintergrundbild werden können.
 For {} on Wi-Fi	Für {} im WLAN
+For “{}”	Für „{}“
 Force end	Beenden erzwingen
 Forest	Wald
 Found 1 event in {} ✓	1 Termin in {} gefunden ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	Insgesamt
 In the browser	Im Browser
 In the island's Wallpapers tab, one for each screen	Im Tab „Hintergründe“ der Insel, für jeden Bildschirm eines
+In the user guide	Im Handbuch
 In this folder	In diesem Ordner
 In use	In Benutzung
 In {} days	In {} Tagen
@@ -494,6 +512,7 @@ Install and set up HWiNFO	HWiNFO installieren und einrichten
 Install anyway	Trotzdem installieren
 Install update	Update installieren
 Installed apps	Installierte Apps
+Installed, {} MB on the drive	Installiert, {} MB auf dem Laufwerk
 Installed. Looking for the phone…	Installiert. Telefon wird gesucht…
 Installing FFmpeg…	FFmpeg wird installiert…
 Installing, then removing the others. Windows may ask for your permission…	Wird installiert, danach werden die anderen entfernt. Windows fragt evtl. nach Ihrer Erlaubnis…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	Sie hält an, sobald di
 It took too long	Es hat zu lange gedauert
 It was installed, but isn't found. Restart Adareva.	Installiert, wird aber nicht gefunden. Starten Sie Adareva neu.
 Items to keep	Elemente behalten
-Its converter is inside Adareva: drag files onto the island	Der Konverter steckt in Adareva: Dateien auf die Insel ziehen
 Its level; a click opens the volume, the wheel over it turns it	Zeigt die Lautstärke; ein Klick öffnet sie, das Mausrad darüber ändert sie
 Its own ({})	Original ({})
 Its port is taken. Looking for a free one…	Der Port ist belegt. Ein freier wird gesucht…
@@ -549,6 +567,8 @@ Keep what you copy	Kopiertes behalten
 Kept in the Files tab	Im Tab „Dateien“ gespeichert
 Kept: {} - {} ({})	Bleibt: {} - {} ({})
 Keyboard language	Tastatursprache
+Kindle,e-book,MOBI,AZW3	Kindle,E-Book,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,PowerPoint aus Word
 Language	Sprache
 Language and region	Sprache und Region
 Last changed	Zuletzt geändert
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	Die Wartung hat eine
 Make a video of them	Video daraus machen
 Make its text searchable	Text durchsuchbar machen
 Make smaller	Verkleinern
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	Macht ein gescanntes PDF durchsuchbar und schreibt Untertitel auf, die nur Bilder sind (DVD, SUP). Liest Türkisch und Englisch.
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Macht Bücher für Kindle und andere Lesegeräte: MOBI, AZW3, LIT und mehr. Sie zu lesen und EPUB oder PDF zu machen geht auch ohne.
 Maximised windows fill the whole screen, and the dock lies over them	Maximierte Fenster füllen den ganzen Bildschirm, das Dock liegt darüber
 Measuring…	Wird gemessen…
 Memory	Speicher
@@ -732,6 +754,7 @@ Nothing came out of that file	Die Konvertierung hat keine Datei erzeugt
 Nothing copied yet	Noch nichts kopiert
 Nothing counted here yet	Noch keine Bildschirmzeit erfasst
 Nothing did	Nichts fiel auf
+Nothing found	Nichts gefunden
 Nothing has been changed yet.	Es wurde noch nichts geändert.
 Nothing is noted	Es wird nichts notiert
 Nothing is noted now	Zurzeit wird nichts notiert
@@ -749,6 +772,7 @@ Notifications need your permission	Benachrichtigungen brauchen Ihre Erlaubnis
 Notifications: not set up yet: see the Notifications tab	Benachrichtigungen: noch nicht eingerichtet, siehe Tab „Benachrichtigungen“
 Notifications: set up	Benachrichtigungen: eingerichtet
 Now	Jetzt
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,gescanntes PDF,Text im Bild,DVD-Untertitel
 OK	OK
 Ocean	Ozean
 Of the time on the small island	Der Uhrzeit auf der kleinen Insel
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	Aus: Die Windows-Taste öffnet Start weit
 Off: they wait for the charger, and the battery lasts longer	Aus: Sie warten auf das Ladegerät, und der Akku hält länger
 Office couldn't be started	Office konnte nicht gestartet werden
 Office couldn't convert that file	Office konnte die Datei nicht konvertieren
+Office documents	Office-Dokumente
 Office took too long	Office hat zu lange gebraucht
 Old update components	Alte Update-Komponenten
 Older days go at the next start or the next day	Älteres wird beim nächsten Start oder Tag gelöscht
@@ -775,6 +800,7 @@ On: {}	An: {}
 One PDF	Eine PDF
 One long picture	Ein langes Bild
 One moment	Einen Moment
+One picture is saved: the one you see now.	Ein Bild wird gespeichert: das, das Sie gerade sehen.
 One-click maintenance	Wartung mit einem Klick
 Only an administrator may end it	Nur ein Administrator darf es beenden
 Only its clock stays	Nur die Uhr bleibt
@@ -782,6 +808,7 @@ Only looks, changes nothing	Sieht nur nach, ändert nichts
 Only open apps	Nur geöffnete
 Only read: Adareva never changes your calendar.	Nur lesend: Adareva ändert Ihren Kalender nie.
 Only that screen's	Nur die dieses Bildschirms
+Only the sound is saved, without the picture.	Nur der Ton wird gespeichert, ohne Bild.
 Opacity	Deckkraft
 Open	Öffnen
 Open Adareva when you sign in	Adareva bei der Anmeldung öffnen
@@ -812,11 +839,14 @@ Open {}	{} öffnen
 Open, so skipped: {}	Offen, daher übersprungen: {}
 Opens Windows' own pages	Öffnet die Seiten von Windows
 Opens Windows' search	Öffnet die Windows-Suche
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	Öffnet und macht die Dateien, die Druckereien und Zeichenprogramme verwenden: EPS und PS. PDFs brauchen es nicht.
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	Öffnet alte und andere Office-Dateien: DOC, PPT, ODT, ODP und RTF. Word-, Excel- und PowerPoint-Dateien behalten ihr Aussehen besser, wenn sie zu einem PDF oder Bild werden. Nicht nötig, wo Microsoft Office installiert ist.
 Opens or closes the island from any app	Öffnet oder schließt die Insel aus jeder beliebigen App
 Opens the Search tab from any app	Öffnet den Tab „Suche“ aus jeder App
 Opens with a click; drop files on it to delete them	Öffnet sich mit einem Klick; Dateien zum Löschen darauf ziehen
 Optimisations for windowed games	Optimierungen für Spiele im Fenster
 Optimisations for windowed games on	Optimierungen für Spiele im Fenster an
+Optional: nothing here is downloaded unless you want it	Freiwillig: nichts davon wird heruntergeladen, wenn du es nicht willst
 Or copy a website's link or a program's path, then press Paste link.	Oder kopieren Sie den Link einer Website oder den Pfad eines Programms und klicken Sie dann auf „Link einfügen“.
 Or do this	Oder das tun
 Other	Sonstiges
@@ -828,6 +858,7 @@ Over USB	Über USB
 Over Wi-Fi	Über WLAN
 Over its red limit ({} °C) for a minute	Seit einer Minute über der roten Grenze ({} °C)
 PC screen only	Nur PC-Bildschirm
+Page {}	Seite {}
 Pages	Seiten
 Paired	Gekoppelt
 Partly cloudy	Teilweise bewölkt
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	Klicke auf eine Datei, um zu sehen
 Press a folder to look into it.	Klicke auf einen Ordner, um hineinzusehen.
 Preview files with Space	Dateivorschau mit Leertaste
 Print Screen	Druck
+Print files (EPS, PS)	Druckdateien (EPS, PS)
 Printers	Drucker
 Printers and scanners	Drucker und Scanner
 Priority	Priorität
@@ -904,7 +936,9 @@ Quick settings	Schnelleinstellungen
 Quick settings button	Schnelleinstellungen-Taste
 Quietly; a program may close for a moment while it is updated	Still im Hintergrund; ein Programm schließt sich beim Aktualisieren eventuell kurz
 Quit	Beenden
+RAM,memory use,processor use,slow	RAM,Speicherverbrauch,Prozessorauslastung,langsam
 Rain	Regen
+Reading text in pictures	Text in Bildern lesen
 Reading the video…	Video wird gelesen…
 Ready choices	Fertige Auswahlen
 Ready to paste; each one is saved in your Screenshots folder too	Bereit zum Einfügen; jeder wird auch in deinem Screenshots-Ordner gespeichert
@@ -915,6 +949,7 @@ Recovery	Wiederherstellung
 Recycle Bin	Papierkorb
 Red light from	Rotes Licht ab
 Refresh rate	Bildwiederholrate
+Release notes	Versionshinweise
 Reliability history	Zuverlässigkeitsverlauf
 Remind me monthly	Monatlich erinnern
 Reminder	Erinnerung
@@ -929,6 +964,7 @@ Remove the sound	Ton entfernen
 Remove {}	{} entfernen
 Removed: {}.	Entfernt: {}.
 Removing. Windows may ask for your permission…	Wird entfernt. Windows fragt evtl. nach Ihrer Erlaubnis…
+Removing…	Wird entfernt…
 Repair	Reparatur
 Repair disk errors at the next start	Laufwerksfehler beim nächsten Start beheben
 Repairs it if the same error keeps coming back; else leaves it alone	Repariert es, wenn derselbe Fehler immer wiederkommt; sonst bleibt es unberührt
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	Speichern Sie Ihre offenen Dateien, 
 Save your open files, or call it off.	Speichern Sie Ihre offenen Dateien, oder brechen Sie ab.
 Saved as {}	Gespeichert als {}
 Saved just now	Gerade gespeichert
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	Gespeicherte Webseiten, E-Mails und Markdown-Dateien werden zu einem PDF, das wie im Browser aussieht. Ohne es geht das auch, nur schlichter.
 Saved {} ago	Vor {} gespeichert
 Saved. Anyone who has the file can read the notes in it.	Gespeichert. Wer die Datei hat, kann die Notizen darin lesen.
 Saved: {}	Gespeichert: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	Die Sicherung konnte nicht
 The backup couldn't be saved.	Die Sicherung konnte nicht gespeichert werden.
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	Die Taste hakt nur an, was das Panel zeigt; mehr sendet HWiNFO dann nicht. Der vorige Zustand lässt sich zurückholen.
 The clipboard has no link or program path.	Die Zwischenablage enthält keinen Link und keinen Programmpfad.
-The converter couldn't be downloaded. Check the internet connection and try again.	Der Konverter konnte nicht geladen werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.
-The converter couldn't be unpacked	Der Konverter konnte nicht entpackt werden
 The crash logs are read, and likely causes told	Die Absturzprotokolle werden gelesen und wahrscheinliche Ursachen genannt
 The disk is checked again, and its repair planned for the next start	Das Laufwerk wird noch einmal geprüft und die Reparatur für den nächsten Start geplant
 The dock sits in the middle of this edge	Das Dock sitzt mittig an diesem Rand
+The download didn't work. Check the internet connection and try again.	Der Download hat nicht geklappt. Prüf die Internetverbindung und versuch es noch einmal.
 The file couldn't be opened. Was it moved or deleted?	Die Datei konnte nicht geöffnet werden. Wurde sie verschoben oder gelöscht?
-The first time, the converter is downloaded once: {} MB	Beim ersten Mal wird der Konverter einmalig geladen: {} MB
 The fix didn't start	Die Korrektur ist nicht gestartet
 The folder itself has to stay; what is in it can be deleted.	Der Ordner selbst muss bleiben; was darin ist, kann gelöscht werden.
 The form opens with this and the program's latest records.	Das Formular öffnet sich damit und mit den letzten Aufzeichnungen des Programms.
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	Die alten Werte werden aufbew
 The one playing	Aktiver Player
 The panel opens with no code to type.	Das Panel öffnet sich, ohne dass ein Code getippt wird.
 The picture is taken over as it is: lossless and quick.	Das Bild wird unverändert übernommen: verlustfrei und schnell.
+The picture is written anew for this type.	Das Bild wird für diesen Typ neu geschrieben.
 The picture is written anew, with no difference you can see.	Das Bild wird neu geschrieben, ohne sichtbaren Unterschied.
 The picture service didn't answer	Der Bilderdienst antwortet nicht
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Die Pille oben am Bildschirm. Zeigen Sie darauf: Musik, Kalender, Notizen, Suche und mehr.
@@ -1182,6 +1218,7 @@ The saving one	Die sparsame
 The shelf is full	Die Ablage ist voll
 The small island, as it rests at the top of the screen while music plays	Die kleine Insel oben am Bildschirm, während Musik läuft
 The strong one	Die starke
+The subtitles inside the video are saved.	Die Untertitel im Video werden gespeichert.
 The update couldn't be put in place. Nothing has changed.	Das Update konnte nicht eingespielt werden. Es hat sich nichts geändert.
 The update is being fetched again	Das Update wird erneut geladen
 The video can't be read	Das Video kann nicht gelesen werden
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	Designs
 There are games in it, which won't work without it.	Darin sind Spiele, die ohne es nicht mehr laufen.
 There are no black bars in it	Es hat keine schwarzen Balken
 There are no tables in that file	In dieser Datei sind keine Tabellen
-There is no room for the converter	Für den Konverter ist kein Platz
+There is no room for the download	Für den Download ist kein Platz
 There is no room for the pictures	Kein Platz für die Bilder
 There is no room to work in	Temporärer Ordner konnte nicht erstellt werden
 There is no sound in that file	In dieser Datei ist kein Ton
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	Darin ist nichts durchsichtig
 There was no full maintenance yet	Es gab noch keine vollständige Wartung
 These never pop up	Für diese Apps erscheinen keine Pop-ups in der Insel
 They appear here once something reads them.	Sie erscheinen hier, sobald etwas sie ausliest.
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	Sie sind dafür da, Dateien in andere Formate umzuwandeln. Braucht etwas davon eines, wirst du vorher gefragt, und es wird einmal heruntergeladen. Hier kannst du sie schon vorher holen oder wieder entfernen. Updates von Adareva lassen sie, wie sie sind.
 They aren't told again unless they happen again.	Sie werden nicht mehr gemeldet, außer sie treten wieder auf.
 They begin below	Sie beginnen darunter
 Thin line	Dünne Linie
@@ -1252,6 +1290,7 @@ Troubleshoot	Problembehandlung
 Troubleshooting	Problembehandlung
 Try again	Erneut versuchen
 Try another word, or another tab	Anderes Wort oder anderen Tab versuchen
+Try another word. The user guide shows how everything is done.	Versuche ein anderes Wort. Das Handbuch zeigt, wie alles geht.
 Turn auto-hide off	Automatisch ausblenden aus
 Turn auto-hide on	Automatisch ausblenden ein
 Turn into	Umwandeln in
@@ -1260,6 +1299,7 @@ Turn left	Nach links drehen
 Turn on Adareva's taskbar to choose them here.	Schalte die Taskleiste von Adareva ein, um sie hier auszuwählen.
 Turn on location for desktop apps to see networks	Aktivieren Sie den Standort für Desktop-Apps, um Netzwerke zu sehen
 Turn right	Nach rechts drehen
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	Wandelt Bilder, PDFs, Word-Dateien, Archive und vieles mehr in Hunderte Formate um und erledigt die meisten Aufgaben auf der Insel: verbinden, teilen, ein ZIP, Hintergrund entfernen. Ohne ihn macht Adareva nur, was Windows kann, etwa JPG, PNG, PDF, MP4 und MP3. Alle Pakete darunter außer FFmpeg arbeiten mit ihm und bringen ihn mit.
 Turns update services back on that were turned off, and sets the clock	Schaltet abgeschaltete Updatedienste wieder ein und stellt die Uhr
 Twice the size	Doppelte Größe
 Two pages a sheet	Zwei Seiten je Blatt
@@ -1271,6 +1311,7 @@ Unknown title	Unbekannter Titel
 Unpack	Entpacken
 Unpacking the archive	Das Archiv wird entpackt
 Unpacking the converter	Der Konverter wird entpackt
+Unpacking…	Wird entpackt…
 Unpin from taskbar	Von Taskleiste lösen
 Unread badges	Ungelesen-Zähler
 Unsaved work in it may be lost	Nicht Gespeichertes kann verloren gehen
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	Version {}. Sie ist schon auf diesem PC
 Version {}. On this PC: {}	Version {}. Auf diesem PC: {}
 Version {}. This PC has a newer one: {}	Version {}. Dieser PC hat eine neuere: {}
 Video	Video
+Video and sound	Video und Ton
 Video editor	Video-Editor
 Video wallpapers	Video-Hintergründe
 Video wallpapers can't be shown on this PC	Video-Hintergründe können auf diesem PC nicht angezeigt werden
@@ -1314,12 +1356,14 @@ Volume mixer	Lautstärkemixer
 Volume with the wheel	Lautstärke mit dem Mausrad
 Volume, Wi-Fi and more in one click	Lautstärke, WLAN und mehr mit einem Klick
 Wait for this one first	Erst diesen Vorgang abwarten
+Waiting for its turn	Wartet, bis es dran ist
 Wallpaper	Hintergrund
 Wallpapers	Hintergründe
 Warnings	Warnungen
 Warnings: {}	Warnungen: {}
 Wavy line	Wellenlinie
 Weather	Wetter
+Web pages as a PDF	Webseiten als PDF
 Web results in Start	Webergebnisse im Startmenü
 Web results in Start's search too; Xbox and Game Pass aren't affected	Auch Webergebnisse in der Suche des Startmenüs; Xbox und Game Pass sind nicht betroffen
 Website	Website
@@ -1328,6 +1372,7 @@ Weekday	Wochentag
 Welcome to Adareva	Willkommen bei Adareva
 What couldn't be looked into: {}	Nicht einsehbar: {}
 What drops down from the island	Was aus der Insel herunterklappt
+What each version added and mended, the newest first	Was jede Version brachte und behob, die neueste zuerst
 What fills the disk, Storage Sense	Was das Laufwerk füllt, Speicheroptimierung
 What goes along	Was mitgeht
 What goes back	Was zurückgesetzt wird
@@ -1337,6 +1382,7 @@ What stood out	Was auffiel
 What the PC is busy with is noted from now on. The first minutes show here soon.	Ab jetzt wird notiert, womit der PC beschäftigt ist. Die ersten Minuten erscheinen gleich hier.
 What the closed island shows	Was die geschlossene Insel zeigt
 What took the most	Was am meisten brauchte
+What was downloaded couldn't be unpacked	Das Heruntergeladene konnte nicht entpackt werden
 What will be done is written under each. Windows asks for an administrator's permission once.	Was geschieht, steht unter jeder Aufgabe. Windows fragt einmal nach der Erlaubnis eines Administrators.
 What you copy, kept for later	Was Sie kopieren, für später aufbewahrt
 What's new	Neuigkeiten
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	Ohne Maus und Tastatur
 Working on it…	Wird ausgeführt…
 Write something down…	Etwas notieren…
 Write the report	Bericht schreiben
+Writing formats	Schreibformate
 W{}	KW {}
 Year	Jahr
 Yellow light from	Gelbes Licht ab
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	Dein Video ist fertig
 Your {} minute timer	Ihr {}-Minuten-Timer
 Yours	Eigener
+add a calendar,events	Kalender hinzufügen,Termine
 all	alle
 at most {} min	höchstens {} Min.
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	automatisch ausblenden,die Taskleiste verschwindet,Taskleiste immer sichtbar,immer anzeigen
+automatic update,new version	automatisches Update,neue Version
+autostart,open at startup,when the PC starts	Autostart,beim Start öffnen,wenn der PC startet
+background picture	Hintergrundbild
 best quality	beste Qualität
+bigger clock,larger text	größere Uhr,größere Schrift
 black and white	schwarz-weiß
+bug,error,crash,records	Fehler,Absturz,Problem,Protokolle
+cable	Kabel
+change the language	Sprache ändern
+check for updates,what is new	nach Updates suchen,Neuigkeiten
 clean	sauber
+closes too quickly	schließt sich zu schnell
+colour,dark mode,light mode,black,white	Farbe,Dunkelmodus,heller Modus,schwarz,weiß
+copied text,copy and paste	kopierter Text,kopieren und einfügen
+covers the tabs,in the way,browser tabs	verdeckt die Tabs,im Weg,Browser-Tabs
 crop, trim, rotate	zuschneiden, kürzen, drehen
 cropped	zugeschnitten
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	Dock,Dock ausschalten,Windows-Taskleiste zurückholen,zwei Taskleisten
 edited	bearbeitet
 email	E-Mail
+equalizer,sound wave,visualizer	Equalizer,Schallwelle,Visualizer
+export,import,move to a new PC,reset Windows	exportieren,importieren,auf einen neuen PC umziehen,Windows zurücksetzen
 ffmpeg couldn't make the video smaller	ffmpeg konnte das Video nicht verkleinern
+file converter,convert files,change the format	Dateien umwandeln,Konverter,Format ändern
+gpu,integrated graphics,battery life	GPU,integrierte Grafik,Akkulaufzeit
 half size	halbe Größe
+help,manual,how to use	Hilfe,Anleitung,wie benutzt man
+hidden icons,system tray,notification area	ausgeblendete Symbole,Infobereich,Systemtray
+hide in games,while watching a film	im Spiel ausblenden,beim Filmschauen
+hide the island,make the island disappear,clock at the top	Insel ausblenden,Insel verschwinden lassen,Uhr oben
+how long an app was used	wie lange eine App benutzt wurde
 iPhone ringtone	iPhone-Klingelton
+icon by the clock,hide the icon	Symbol neben der Uhr,Symbol ausblenden
+icons grow,magnify,animation	Symbole werden größer,Lupe,Animation
+internet speed,download speed	Internetgeschwindigkeit,Downloadgeschwindigkeit
 joined	zusammengefügt
+live wallpaper,moving background,animated desktop	Live-Hintergrund,bewegter Hintergrund,animierter Desktop
 long	lang
 min	Min.
 mirrored	gespiegelt
+move the taskbar,position	Taskleiste verschieben,Position
 needs one more download	braucht noch einen Download
 no background	ohne Hintergrund
 no room for it on the panel	kein Platz dafür auf dem Panel
 no sound	ohne Ton
 none	keine
 not on this PC yet	noch nicht auf diesem PC
+notch,floating island	Notch,schwebende Insel
+notifications appear twice,two notifications	Benachrichtigungen kommen doppelt,zwei Benachrichtigungen
 now	jetzt
+open a DOC file,ODT,Office documents	DOC öffnen,ODT,Office-Dokumente
+opens by itself,opens by mistake,with a click	öffnet sich von selbst,öffnet sich aus Versehen,per Klick
+opens too quickly,delay	öffnet sich zu schnell,Verzögerung
 pages	Seiten
 permission wasn't given	keine Erlaubnis erteilt
+phone panel,temperatures on the phone,tablet	Handy-Anzeige,Temperaturen auf dem Handy,Tablet
+picture on the lock screen	Bild auf dem Sperrbildschirm
+print screen,snipping tool,capture the screen,shortcut	Druck-Taste,Snipping Tool,Bildschirm aufnehmen,Tastenkürzel
+screensaver,when the PC is idle	Bildschirmschoner,wenn der PC untätig ist
 searchable	durchsuchbar
+second monitor,two screens,other monitor	zweiter Monitor,zwei Bildschirme,anderer Monitor
+shortcut,hotkey	Tastenkürzel,Tastenkombination
 shortened	gekürzt
 since {}	seit {}
 smaller	kleiner
+smaller island,larger island,size of the island	kleinere Insel,größere Insel,Größe der Insel
+smaller taskbar,larger taskbar,height	kleinere Taskleiste,größere Taskleiste,Höhe
+song words,karaoke	Songtext,Karaoke
 suggestions	Vorschläge
+task manager history,what slowed the PC down	Verlauf im Task-Manager,was den PC gebremst hat
 telemetry	Telemetrie
+temperature,overheating,hot	Temperatur,Überhitzung,heiß
 the picture stays as good	das Bild bleibt genauso gut
 the way YouTube asks for it	so wie YouTube es empfiehlt
 there is no app to update	keine App zum Aktualisieren
 took {}	dauerte {}
+transparent,see-through,glass	transparent,durchsichtig,Glas
+trash,deleted files	Mülleimer,gelöschte Dateien
 trimmed	zugeschnitten
+turn notifications off,messages	Benachrichtigungen ausschalten,Nachrichten
 turned	gedreht
 twice the size	doppelt
 two a sheet	zwei je Blatt
 under 1 min	unter 1 Min.
 up to {} W	bis {} W
+video editor,videos won't open,codec	Video-Editor,Video öffnet nicht,Codec
+web page as a PDF,Markdown,e-mail as a PDF	Webseite als PDF,Markdown,E-Mail als PDF
 web results	Webergebnisse
+what's new,what changed,update notes,versions	was ist neu,was wurde geändert,Update-Notizen,Versionen
 winget couldn't install it ({}). Is there an internet connection?	winget konnte es nicht installieren ({}). Besteht eine Internetverbindung?
 {} GB	{} GB
 {} GB memory	{} GB Speicher
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget konnte 
 {} KB/s	{} KB/s
 {} MB	{} MB
 {} MB at most	höchstens {} MB
+{} MB to download, {} MB on the drive	{} MB Download, {} MB auf dem Laufwerk
 {} MB/s	{} MB/s
 {} PDFs	{} PDFs
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget konnte 
 {} events	{} Termine
 {} files	{} Dateien
 {} files saved	{} Dateien gespeichert
+{} fixed	{} behoben
 {} free	{} frei
 {} freed	{} frei gemacht
 {} h	{} Std.
 {} h {} min	{} Std. {} Min.
+{} is being used right now. Try again in a moment.	{} wird gerade benutzt. Versuch es gleich noch einmal.
 {} is done	{} ist fertig
+{} is downloaded first, only this once ({} MB).	Zuerst wird {} heruntergeladen, nur dieses eine Mal ({} MB).
 {} is needed for it	Dafür wird {} gebraucht
 {} is out of range	{} ist außer Reichweite
 {} is ready	{} ist bereit
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget konnte 
 {} months ago	vor {} Monaten
 {} more, scroll here	{} weitere, hier scrollen
 {} needs {}	{} braucht {}
+{} new	{} neu
 {} of {}	{} von {}
 {} of {} GB	{} von {} GB
 {} pictures	{} Bilder

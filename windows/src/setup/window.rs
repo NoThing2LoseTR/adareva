@@ -31,7 +31,6 @@ use crate::log;
 use crate::render::device::RenderDevice;
 use crate::settings::widgets::{self, switch};
 use crate::settings::window::{aurora, glass, raise};
-use crate::tools::filee::engine;
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::winver;
 
@@ -128,16 +127,15 @@ fn versions(there: Option<&str>) -> String {
 }
 
 fn install_all(dir: &std::path::Path, notifications: bool, others: &[(Found, bool)], say: &dyn Fn(Page)) -> Page {
-    let converter = others.iter().any(|(f, _)| f.what == others::Other::Filee);
-    let done = install::install(dir, notifications, converter, &|| say(Page::Busy(tr("Installing. Windows asks for your permission for notifications…"))));
+    let done = install::install(dir, notifications, &|| say(Page::Busy(tr("Installing. Windows asks for your permission for notifications…"))));
     if done.is_err() {
         return installed_page(done);
     }
     let gone: Vec<std::result::Result<&str, String>> = others.iter().filter(|(_, go)| *go).map(|(f, _)| others::remove(f, dir).map(|_| f.what.name())).collect();
-    with_removed(installed_page(done), &gone, converter)
+    with_removed(installed_page(done), &gone)
 }
 
-fn with_removed(page: Page, gone: &[std::result::Result<&str, String>], converter: bool) -> Page {
+fn with_removed(page: Page, gone: &[std::result::Result<&str, String>]) -> Page {
     let Page::Done(title, mut text) = page else { return page };
     let names: Vec<&str> = gone.iter().filter_map(|g| g.as_ref().ok().copied()).collect();
     if !names.is_empty() {
@@ -146,8 +144,8 @@ fn with_removed(page: Page, gone: &[std::result::Result<&str, String>], converte
     for why in gone.iter().filter_map(|g| g.as_ref().err()) {
         text = format!("{text}\n\n{why}");
     }
-    if converter {
-        text = format!("{text}\n\n{}", trf("Adareva is getting its converter in the background, only this once ({} MB).", &[&engine::MB]));
+    if names.contains(&others::Other::Filee.name()) {
+        text = format!("{text}\n\n{}", tr("Adareva downloads its own converter once you need it, or from its Settings, under Extra packages."));
     }
     Page::Done(title, text)
 }
@@ -610,7 +608,7 @@ mod tests {
     fn all_that_became_of_it_has_room() {
         crate::ui::painter::shot::speak();
         let gone = [Ok("EarTrumpet"), Err(trf("{} is still there: permission wasn't given.", &[&"Filee"]))];
-        let page = with_removed(installed_page(Ok(Some(Outcome::Declined))), &gone, true);
+        let page = with_removed(installed_page(Ok(Some(Outcome::Declined))), &gone);
         let h = H + 2.0 * CARD_STEP;
         let Page::Done(_, text) = &page else { panic!() };
         crate::ui::painter::shot::take("setup-done-others", W as u32, h as u32, |p| {
@@ -661,16 +659,16 @@ mod tests {
 
     #[test]
     fn it_says_what_became_of_the_other_programs() {
-        let shown = |gone: &[std::result::Result<&str, String>], converter| match with_removed(Page::Done("t".into(), "how".into()), gone, converter) {
+        let page = |gone: &[std::result::Result<&str, String>]| match with_removed(Page::Done("t".into(), "how".into()), gone) {
             Page::Done(_, text) => text,
             _ => String::new(),
         };
-        let page = |gone: &[_]| shown(gone, false);
         assert_eq!(page(&[]), "how");
-        assert!(shown(&[Ok("Filee")], true).ends_with("Removed: Filee.\n\nAdareva is getting its converter in the background, only this once (180 MB)."));
-        assert_eq!(page(&[Ok("EarTrumpet"), Ok("Filee")]), "how\n\nRemoved: EarTrumpet, Filee.");
+        assert_eq!(page(&[Ok("EarTrumpet")]), "how\n\nRemoved: EarTrumpet.");
+        let both = page(&[Ok("EarTrumpet"), Ok("Filee")]);
+        assert!(both.starts_with("how\n\nRemoved: EarTrumpet, Filee.\n\n") && both.ends_with("under Extra packages."), "where its converter comes from");
         assert_eq!(page(&[Ok("EarTrumpet"), Err("Filee is still there.".into())]), "how\n\nRemoved: EarTrumpet.\n\nFilee is still there.");
-        assert_eq!(with_removed(Page::Trouble("x".into()), &[Ok("Filee")], true), Page::Trouble("x".into()));
+        assert_eq!(with_removed(Page::Trouble("x".into()), &[Ok("Filee")]), Page::Trouble("x".into()));
     }
 
     #[test]

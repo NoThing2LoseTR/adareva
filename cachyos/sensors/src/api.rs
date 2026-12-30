@@ -5,7 +5,8 @@ use std::time::Duration;
 use serde_json::{Value, json};
 
 use crate::jobs::{self, Progress};
-use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kisayol, media, offers, paket, pencere, procs, yedek, t};
+use crate::filee::packs;
+use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kisayol, media, offers, paket, pencere, procs, tasima, yedek, t};
 
 pub struct Request<'a> {
     pub method: &'a str,
@@ -320,10 +321,15 @@ pub fn handle(r: &Request) -> Reply {
             let (no, target) = ada::post(tab, body.get("ekran").and_then(Value::as_str).unwrap_or(""));
             json_reply(json!({"no": no, "hedef": target, "adalar": ada::islands()}))
         }
+        ("POST", "/api/ada/tasima") => {
+            tasima::say(&body);
+            json_reply(json!({}))
+        }
         ("GET", "/api/ada") => json_reply(json!({"adalar": ada::islands(), "acilali": ada::came_up()})),
         ("GET", "/api/ada-bekle") => {
             let after = param(r.query, "son").and_then(|s| s.parse().ok());
             let screen = param(r.query, "ekran").unwrap_or_default();
+            tasima::watch(after.is_none());
             json_reply(ada::wait_json(after, &screen, Duration::from_secs(25)))
         }
         ("POST", "/api/ayar-penceresi" | "/api/ayar-penceresi/guncel" | "/api/ayar-penceresi/yaz") => {
@@ -387,14 +393,19 @@ pub fn handle(r: &Request) -> Reply {
         }
         ("POST", "/api/film" | "/api/film/sonuc" | "/api/film/yap") => {
             let Some(file) = body.get("yol").and_then(Value::as_str).map(PathBuf::from).filter(|f| film::is_film(f)) else { return problem("400 Bad Request", t!("Bu dosya okunamadı")) };
-            let wish = film::wish(&body["istek"]);
+            let (wish, to) = (film::wish(&body["istek"]), film::save_as(&body["istek"]));
             let said = match r.path {
                 "/api/film" => film::look(&file),
-                "/api/film/sonuc" => film::outcome(&file, &wish),
-                _ => Ok(json!({"no": jobs::start(move |p| film::job(&file, &wish, p))})),
+                "/api/film/sonuc" => film::outcome(&file, &wish, to),
+                _ => Ok(json!({"no": jobs::start(move |p| film::job(&file, &wish, to, p))})),
             };
             said.map_or_else(|why| problem("400 Bad Request", &why), json_reply)
         }
+        ("POST", "/api/film/fare") => {
+            film::fare::say(body);
+            json_reply(json!({}))
+        }
+        ("GET", "/api/film/fare") => json_reply(film::fare::wait_json(param(r.query, "son").and_then(|s| s.parse().ok()), Duration::from_secs(25))),
         ("GET", "/api/is") => match param(r.query, "no").and_then(|n| n.parse().ok()).and_then(jobs::status) {
             Some(mut v) => {
                 v["eksik"] = offers::lacking(&v["eksik"]);
@@ -455,6 +466,11 @@ pub fn handle(r: &Request) -> Reply {
             guests::drop_ticket();
             json_reply(devices_json())
         }
+        ("GET", "/api/ek-paketler") => json_reply(packs::json()),
+        ("POST", "/api/ek-paketler") => {
+            let word = |k: &str| body.get(k).and_then(Value::as_str).unwrap_or("");
+            packs::act(word("id"), word("is")).map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(packs::json()))
+        }
         ("GET", "/api/paket") => json_reply(paket::json()),
         ("POST", "/api/paket") => paket::install(&files_of_key(&body, "paketler")).map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(paket::json())),
         ("POST", "/api/duvar") => duvar::let_in().map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(paket::json())),
@@ -505,6 +521,7 @@ pub fn handle(r: &Request) -> Reply {
         ("POST", "/api/disk") => disk::press(&body).map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(disk::json(body.get("sor").and_then(Value::as_str).unwrap_or("")))),
         ("GET", "/api/guncelleme") => json_reply(guncelle::json()),
         ("GET", "/api/yenilikler") => json_reply(guncelle::news_json()),
+        ("GET", "/api/surum-notlari") => json_reply(guncelle::notes_json()),
         ("POST", "/api/yenilikler") => {
             guncelle::news_told();
             json_reply(json!({"tamam": true}))

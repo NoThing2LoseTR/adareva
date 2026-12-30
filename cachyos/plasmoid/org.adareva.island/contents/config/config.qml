@@ -39,6 +39,11 @@ PlasmaConfig.ConfigModel {
         source: "config/ConfigYapayZeka.qml"
     }
     PlasmaConfig.ConfigCategory {
+        name: Ui.Dil.t("Ek paketler")
+        icon: "package-x-generic"
+        source: "config/ConfigPaketler.qml"
+    }
+    PlasmaConfig.ConfigCategory {
         name: Ui.Dil.t("Kullanım kılavuzu")
         icon: "help-contents"
         source: "config/ConfigKilavuz.qml"

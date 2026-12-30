@@ -233,7 +233,11 @@ fn table(lang: Lang) -> &'static HashMap<&'static str, &'static str> {
 }
 
 pub fn tr(key: &str) -> &str {
-    match current() {
+    tr_in(current(), key)
+}
+
+pub fn tr_in(lang: Lang, key: &str) -> &str {
+    match lang {
         Lang::En => key,
         lang => table(lang).get(key).copied().unwrap_or(key),
     }

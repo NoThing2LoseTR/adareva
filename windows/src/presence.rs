@@ -30,6 +30,10 @@ pub fn presence(fullscreen: bool, maximized: bool, cfg: &IslandCfg) -> Presence 
     Presence::Normal
 }
 
+pub fn out_of_the_way(presence: Presence, carried: bool) -> Presence {
+    if carried && presence == Presence::Normal { Presence::Slim } else { presence }
+}
+
 pub fn rest_size(presence: Presence, live: bool, idle: Idle, music_line: bool, music_title: bool) -> SizeClass {
     if presence == Presence::FullscreenClock {
         return SizeClass::Idle;
@@ -149,6 +153,16 @@ mod tests {
     fn fullscreen_without_hide_falls_back_to_dodge() {
         assert_eq!(presence(true, false, &cfg(false, Dodge::Slim)), Presence::Slim);
         assert_eq!(presence(true, false, &cfg(false, Dodge::Off)), Presence::Normal);
+    }
+
+    #[test]
+    fn a_window_that_is_carried_about_makes_it_a_line() {
+        assert_eq!(out_of_the_way(Presence::Normal, true), Presence::Slim);
+        assert_eq!(out_of_the_way(Presence::Normal, false), Presence::Normal);
+        for p in [Presence::Hidden, Presence::FullscreenClock, Presence::Slim] {
+            assert_eq!(out_of_the_way(p, true), p);
+        }
+        assert_eq!(rest_size(Presence::Slim, true, Idle::Clock, false, true), SizeClass::Slim);
     }
 
     #[test]

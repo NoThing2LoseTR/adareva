@@ -111,6 +111,10 @@ impl Progress {
         });
     }
 
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
     #[cfg(test)]
     pub fn halt(&self) {
         self.stop.store(true, Ordering::SeqCst);
@@ -159,6 +163,26 @@ pub fn status(id: u64) -> Option<Value> {
         "no": j.id, "durum": j.state.word(), "ilerleme": (j.part * 1000.0).round() / 1000.0, "yapilan": j.made, "hata": j.error,
         "adim": j.step, "not": j.note, "boylar": j.sizes, "eksik": j.missing,
     }))
+}
+
+fn about<T>(id: u64, what: impl FnOnce(&Job) -> T) -> Option<T> {
+    JOBS.lock().ok()?.iter().find(|j| j.id == id).map(what)
+}
+
+pub fn runs(id: u64) -> bool {
+    about(id, |j| j.state == State::Running) == Some(true)
+}
+
+pub fn any() -> bool {
+    JOBS.lock().is_ok_and(|all| all.iter().any(|j| j.state == State::Running))
+}
+
+pub fn how_far(id: u64) -> Option<(f64, String)> {
+    about(id, |j| (j.part, j.step.clone()))
+}
+
+pub fn why_failed(id: u64) -> Option<String> {
+    about(id, |j| (j.state == State::Failed).then(|| j.error.clone())).flatten()
 }
 
 pub fn stop(id: u64) -> bool {
@@ -268,7 +292,6 @@ pub fn end_group(child: &mut Child) {
 pub struct Said {
     pub out: String,
     pub errors: String,
-    pub ok: bool,
 }
 
 pub fn run_lines(mut cmd: Command, progress: &Progress, most: Duration, line: &mut dyn FnMut(&str)) -> Result<Said, String> {
@@ -305,8 +328,8 @@ pub fn run_lines(mut cmd: Command, progress: &Progress, most: Duration, line: &m
             return Err(if progress.stopped() { t!("Durduruldu").into() } else { t!("Çok uzun sürdü").into() });
         }
     }
-    let ok = child.wait().is_ok_and(|s| s.success());
-    Ok(Said { out: reader.join().unwrap_or_default(), errors: tail(&errors), ok })
+    let _ = child.wait();
+    Ok(Said { out: reader.join().unwrap_or_default(), errors: tail(&errors) })
 }
 
 pub fn ffmpeg(args: &[&str], seconds: Option<f64>, progress: &Progress, (from, to): (f64, f64)) -> Result<(), String> {
@@ -418,7 +441,7 @@ mod tests {
     fn the_lines_come_as_they_are_written_and_the_answer_even_of_a_failure() {
         let mut heard = Vec::new();
         let said = run_lines(sh("echo bir >&2; echo iki >&2; echo yanıt; exit 1"), &Progress::quiet(), Duration::from_secs(5), &mut |l| heard.push(l.to_string())).unwrap();
-        assert_eq!((heard, said.out.as_str(), said.ok), (vec!["bir".to_string(), "iki".into()], "yanıt\n", false));
+        assert_eq!((heard, said.out.as_str()), (vec!["bir".to_string(), "iki".into()], "yanıt\n"));
         assert_eq!(said.errors, "bir · iki");
     }
 

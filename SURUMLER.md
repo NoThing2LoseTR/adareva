@@ -1,5 +1,35 @@
 # Sürümler · Releases
 
+## 0.0.4
+
+**TR**
+- Ayarlarda arama: soldaki kutuya aradığını yaz, ayar bulunur ve satırı ışır. Kılavuzun ilgili sayfası da çıkar, tıklayınca o sayfada açılır.
+- Küçülttüğün dönüştürme işini geri büyütmek kolaylaştı: kutuda yukarı ok ve Büyüt düğmesi var, kutuya basmak da yeter.
+- Video düzenleyicide video oynayınca çalan müzik durur. Fareyi hangisinin penceresine götürürsen o çalar, öbürü bekler.
+- Video düzenleyicide sağda, seçeneklerin altında Dosya uzantısı: düzenlediğin video MKV, WEBM, GIF, MP3, PNG ve 80 kadar türde kaydedilir.
+- Bir pencereyi fareyle taşırken ada açılmaz, üstte ince bir çizgi olur. Pencereyi üst kenara bırakınca da açılmaz.
+- Ayarlarda Ek paketler: dosya çeviricinin kullandığı programlar ne işe yarar, kaç MB. İstediğini indir ya da kaldır; sen istemeden hiçbiri inmez.
+- Ayarlarda Güncelleme notları: her sürümde ne eklendi, ne düzeltildi, hepsi bir arada.
+- Düzeltildi: Ayarlardaki sekme listesinde uzun adlar okların üstüne biniyordu (CachyOS).
+- Düzeltildi: Resim ve videoda işe yaramayan Metin (TXT) seçeneği listeden kalktı.
+- Düzeltildi: Küçük Dönüştür kutusunda yüzde sığmayıp kesiliyordu (Windows).
+- Düzeltildi: Birkaç resimden tek PDF yapılırken okunamayan resim haber verilmeden atlanıyordu (Windows).
+- Düzeltildi: Güvenlik: bakım ve belge çevirme, başka bir programın araya girebileceği klasörleri artık kullanmıyor.
+
+**EN**
+- Search in the settings: type what you need in the box on the left; the setting is found and its row lights up. Matching guide pages come up too.
+- A conversion you made small is easy to enlarge again: an arrow up and an Enlarge button, or press the card itself.
+- A film playing in the video editor stops your music. Whichever window the pointer is over plays, and the other waits.
+- The video editor has a File type section below the options: what you edited is saved as MKV, WEBM, GIF, MP3, PNG and some 80 others.
+- While you carry a window about, the island stays shut as a thin line, also when you let the window go at the top edge.
+- Extra packages in the settings: what each program the file converter uses is for, and its size. Get or remove any; none is downloaded unasked.
+- Release notes in the settings: what each version added and mended, all in one place.
+- Fixed: Long names ran over the arrows in the settings' list of tabs (CachyOS).
+- Fixed: Text (TXT), which never worked for pictures and videos, is no longer in their list.
+- Fixed: In the small Convert card the per cent was cut off (Windows).
+- Fixed: When several pictures became one PDF, one that couldn't be read was left out without a word (Windows).
+- Fixed: Security: maintenance and document conversion no longer use folders where another program could step in.
+
 ## 0.0.3
 
 **TR**

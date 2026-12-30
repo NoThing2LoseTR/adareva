@@ -133,7 +133,7 @@ mod tests {
     fn every_format_and_name_in_the_list_is_there() {
         for t in ALL {
             assert!(t.of.iter().all(|id| formats::by_id(id).is_some()), "{}", t.id);
-            assert!(t.needs.iter().all(|id| formats::pack(id).is_some()), "{}", t.id);
+            assert!(t.needs.iter().all(|id| super::super::packs::by_id(id).is_some()), "{}", t.id);
             assert_eq!(ALL.iter().filter(|o| o.id == t.id).count(), 1, "{}", t.id);
             assert_eq!(t.filees(), !t.id.starts_with("for-") && t.id != "no-sound" && t.id != EDIT);
         }

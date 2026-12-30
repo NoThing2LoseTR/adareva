@@ -23,9 +23,11 @@ mod heat;
 mod isi;
 mod pay;
 mod guncelle;
+mod kilavuz;
 mod jobs;
 mod kayit;
 mod kisayol;
+mod kwin;
 mod linux;
 mod marks;
 mod media;
@@ -44,6 +46,7 @@ mod server;
 mod ses;
 mod sleep;
 mod smbios;
+mod tasima;
 mod trash;
 mod usb;
 mod watts;
@@ -249,16 +252,6 @@ fn open_window(what: &str, name: &str) {
     std::process::exit(1);
 }
 
-fn open_guide() {
-    let file = format!("/usr/local/share/adareva/rehber/kullanim-{}.pdf", if dil::turkish() { "tr" } else { "en" });
-    let opened = std::path::Path::new(&file).is_file() && ["xdg-open", "kde-open"].iter().any(|with| std::process::Command::new(with).arg(&file).status().is_ok_and(|s| s.success()));
-    if !opened {
-        eprintln!("{file}");
-        notify("help-contents", &t!("{} açılamadı", t!("Kullanım kılavuzu")), &file);
-        std::process::exit(1);
-    }
-}
-
 pub fn notify(icon: &str, summary: &str, body: &str) {
     let _ = std::process::Command::new("busctl")
         .args(["--user", "--", "call", "org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify", "susssasa{sv}i", "Adareva", "0", icon, summary, body, "0", "0", "8000"])
@@ -325,16 +318,6 @@ fn prepare_for_installer(args: &[String]) {
     }
 }
 
-fn get_converter() {
-    match filee::job::install() {
-        Ok(version) => println!("{version}"),
-        Err(e) => {
-            eprintln!("  {e}");
-            std::process::exit(1);
-        }
-    }
-}
-
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
@@ -347,7 +330,7 @@ fn main() {
         Some("--ayarlar") => open_window("ayarlar", t!("Adareva Ayarları")),
         Some("--bakim") => open_window("bakim-penceresi", t!("Adareva Bakım")),
         Some("--disk-alani") => open_window(bakim::kos::DISK, t!("Disk alanı")),
-        Some("--kilavuz") => open_guide(),
+        Some("--kilavuz") => kilavuz::open(args.get(2).and_then(|p| p.parse().ok())),
         Some("--rehber") => open_window("rehber", t!("İlk adımlar")),
         Some("--yenilikler") => {
             let _ = ask_service("POST", "/api/ada", &serde_json::json!({"sekme": "yenilikler", "ekran": ""}));
@@ -355,7 +338,6 @@ fn main() {
         Some(bakim::isci::WORKER) => std::process::exit(bakim::isci::main(&args[2..])),
         Some(bakim::kisi::PERSONAL) => std::process::exit(bakim::kisi::main(&args[2..])),
         Some("--video-hazirla") => prepare_for_installer(&args[2..]),
-        Some("--donusturucu") => get_converter(),
         Some("--depolar") => std::process::exit(bakim::depo::main(&args[2..])),
         Some("--ada") => ask_island(args.get(2)),
         Some("--kayitlar") => print_records(),

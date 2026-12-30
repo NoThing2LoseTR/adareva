@@ -137,6 +137,10 @@ impl Format {
         }
     }
 
+    pub fn wordless(&self) -> bool {
+        matches!(self.group, Group::Image | Group::Video)
+    }
+
     pub fn ending(&self) -> &'static str {
         self.endings.first().copied().unwrap_or_default()
     }
@@ -166,41 +170,6 @@ impl Format {
             (_, Group::Geo) => &["geojson", "kml", "gpx", "shp", "csv", "xlsx"],
         }
     }
-}
-
-#[derive(Debug, PartialEq)]
-pub struct Pack {
-    pub id: &'static str,
-    pub name: &'static str,
-    pub mb: u32,
-}
-
-static PACKS: &[Pack] = &[
-    Pack { id: "ffmpeg", name: "FFmpeg", mb: 105 },
-    Pack { id: "libreoffice", name: "LibreOffice", mb: 423 },
-    Pack { id: "calibre", name: "calibre", mb: 297 },
-    Pack { id: "pandoc", name: "Pandoc", mb: 44 },
-    Pack { id: "ghostscript", name: "Ghostscript", mb: 20 },
-    Pack { id: "tesseract", name: "Tesseract", mb: 50 },
-    Pack { id: "weasyprint", name: "WeasyPrint", mb: 32 },
-    Pack { id: "exiftool", name: "ExifTool", mb: 11 },
-    Pack { id: "whisper", name: "Whisper", mb: 157 },
-    Pack { id: "upscayl-bin", name: "Upscayl", mb: 3 },
-];
-
-impl Pack {
-    pub fn is_here(&self) -> bool {
-        super::engine::own_data().join("engines").join(self.id).is_dir()
-    }
-}
-
-pub fn pack(id: &str) -> Option<&'static Pack> {
-    PACKS.iter().find(|p| p.id == id)
-}
-
-pub fn usual_pack(from: &Format, to: &Format) -> Option<&'static Pack> {
-    let media = |f: &Format| matches!(f.group, Group::Video | Group::Audio) && !matches!(f.id, "mid" | "musicxml");
-    (media(from) || media(to) || to.id == "heic").then(|| pack("ffmpeg")).flatten()
 }
 
 #[cfg(test)]
@@ -248,13 +217,5 @@ mod tests {
         ends.sort_unstable();
         ends.dedup();
         assert_eq!(ends.len(), n);
-    }
-
-    #[test]
-    fn films_and_sound_need_ffmpeg() {
-        let f = |id| by_id(id).unwrap();
-        let need = |a, b| usual_pack(f(a), f(b)).map(|p| p.id);
-        assert_eq!((need("mkv", "webm"), need("mp3", "ogg"), need("png", "heic")), (Some("ffmpeg"), Some("ffmpeg"), Some("ffmpeg")));
-        assert_eq!((need("png", "webp"), need("mid", "musicxml"), need("docx", "pdf")), (None, None, None));
     }
 }

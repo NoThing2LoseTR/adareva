@@ -3164,27 +3164,6 @@ function SaglikRaporu {
     Tamam "Sağlık raporu kaydedildi: $raporDosyasi"
 }
 
-function MasaustuKlasoru {
-    $yol = [Environment]::GetFolderPath('Desktop')
-    $konsol = [string]$SistemCS.UserName
-    $calisan = '{0}\{1}' -f $env:USERDOMAIN, $env:USERNAME
-    if ($konsol -and $konsol -ne $calisan) {
-        try {
-            $sid = (New-Object System.Security.Principal.NTAccount($konsol)).Translate([System.Security.Principal.SecurityIdentifier]).Value
-            $profil = [string](Get-CimInstance -ClassName Win32_UserProfile -Filter ("SID='{0}'" -f $sid) -ErrorAction Stop).LocalPath
-            $kabuk = ''
-            try {
-                $anahtar = Get-Item -LiteralPath ('Registry::HKEY_USERS\{0}\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' -f $sid) -ErrorAction Stop
-                $kabuk = [string]$anahtar.GetValue('Desktop', $null, 'DoNotExpandEnvironmentNames')
-            } catch {}
-            if ($kabuk -and $profil) { $kabuk = [regex]::Replace($kabuk, '%USERPROFILE%', $profil.Replace('$', '$$'), 'IgnoreCase, CultureInvariant') }
-            elseif ($profil) { $kabuk = Join-Path $profil 'Desktop' }
-            if ($kabuk -and $kabuk -notmatch '%' -and (Test-Path -LiteralPath $kabuk)) { $yol = $kabuk }
-        } catch {}
-    }
-    return $yol
-}
-
 function IslemAdiYazi {
     switch ([string]$BKM.IslemAdi) {
         'tam-bakim'           { return 'Tam bakım' }

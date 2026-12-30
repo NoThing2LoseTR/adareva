@@ -1,6 +1,7 @@
 fn main() {
     pack_languages();
     pack_upkeep();
+    pack_says();
     news();
     println!("cargo:rustc-env=ADAREVA_VERSION={}", version());
     println!("cargo:rerun-if-changed=res/app.rc");
@@ -107,6 +108,14 @@ fn pack_upkeep() {
     for (name, script) in [("bakim-tr.packed", &all[..]), ("bakim-en.packed", english.as_bytes())] {
         std::fs::write(out.join(name), miniz_oxide::deflate::compress_to_vec(script, 10)).expect("the packed script");
     }
+}
+
+fn pack_says() {
+    let file = "src/tools/filee/says.txt";
+    println!("cargo:rerun-if-changed={file}");
+    let text = std::fs::read(file).expect("the converter's answers");
+    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("OUT_DIR"));
+    std::fs::write(out.join("says.packed"), miniz_oxide::deflate::compress_to_vec(&text, 10)).expect("the packed answers");
 }
 
 #[cfg(windows)]

@@ -43,7 +43,7 @@ pub fn uid() -> u32 {
     unsafe { getuid() }
 }
 
-fn folder() -> PathBuf {
+pub fn folder() -> PathBuf {
     std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from).filter(|d| d.is_absolute()).unwrap_or_else(|| PathBuf::from(format!("/run/user/{}", uid()))).join("adareva")
 }
 

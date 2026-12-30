@@ -1,19 +1,20 @@
-use std::io::{Read, Seek, SeekFrom};
-use std::path::PathBuf;
+use std::io::{Read, Seek, SeekFrom, Write};
+use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 use std::time::Duration;
 
 use serde::Deserialize;
 use windows::Win32::Foundation::{CloseHandle, ERROR_CANCELLED, ERROR_SHARING_VIOLATION, HANDLE, WAIT_TIMEOUT};
 use windows::Win32::System::Threading::{GetExitCodeProcess, WaitForSingleObject};
-use windows::Win32::UI::Shell::{SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
+use windows::Win32::UI::Shell::{FOLDERID_Desktop, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
 use windows::core::{HSTRING, PCWSTR, w};
 
 use super::helper::{self, Order};
 use super::history::{Counts, folder};
 use super::{End, News, facts, gone, history, mend, name_of};
 use crate::events::{AppEvent, EventSender};
-use crate::i18n::{tr, trf};
+use crate::i18n::{self, Lang, tr, trf};
+use crate::setup::install::known;
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
@@ -217,12 +218,13 @@ pub fn start(jobs: Vec<&'static str>, end: End, slug: &str, tx: EventSender) {
         *run = Run { stage: Stage::Asking, before: fix.then(|| Box::new(was)), left, ..Run::default() };
     }
     tell(&tx, News::Run);
-    let order = Order { jobs, end, slug: slug.into(), lang: crate::i18n::current(), stop: stop_file() };
+    let order = Order { jobs, end, slug: slug.into(), lang: i18n::current(), stop: stop_file() };
     crate::net::spawn("upkeep", move || {
         let _ = std::fs::remove_file(&order.stop);
         let begun = chrono::Local::now().timestamp();
         match as_admin(&order) {
             Ok(process) => {
+                history::set_wants_desktop(true);
                 let code = follow(Some(process), begun, &tx);
                 unsafe {
                     let _ = CloseHandle(process);
@@ -255,7 +257,14 @@ pub fn resume(tx: &EventSender) {
     crate::net::spawn("upkeep", move || {
         if busy() {
             follow(None, 0, &tx);
-        } else if let Some(p) = read().filter(|p| p.durum == "calisiyor" && !history::last().knows(p.basladi)) {
+            return;
+        }
+        let Some(p) = read() else { return };
+        if p.durum != "calisiyor" {
+            if history::wants_desktop() {
+                on_desktop(&p);
+            }
+        } else if !history::last().knows(p.basladi) {
             *lock() = Run { stage: Stage::Broken, progress: p, ..Run::default() };
             tell(&tx, News::Run);
         }
@@ -321,7 +330,7 @@ fn as_admin(order: &Order) -> Result<HANDLE, String> {
     }
 }
 
-fn busy() -> bool {
+pub fn busy() -> bool {
     match std::fs::OpenOptions::new().read(true).open(folder().join("adareva-bakim.kilit")) {
         Ok(_) => false,
         Err(e) => e.raw_os_error() == Some(ERROR_SHARING_VIOLATION.0 as i32),
@@ -374,6 +383,7 @@ fn follow(process: Option<HANDLE>, begun: i64, tx: &EventSender) -> i32 {
             facts::forget();
             history::track();
             gone::heard(&progress);
+            on_desktop(&progress);
             let (title, detail, trouble) = ending(&stage, &progress);
             if let Stage::Refused(why) = stage {
                 refuse(why);
@@ -388,12 +398,35 @@ fn follow(process: Option<HANDLE>, begun: i64, tx: &EventSender) -> i32 {
         }
         if matches!(stage, Stage::Counting(_)) && !counting {
             counting = true;
+            on_desktop(&progress);
             tell(tx, News::Counting);
         }
         if changed {
             tell(tx, News::Run);
         }
     }
+}
+
+fn on_desktop(p: &Progress) {
+    history::set_wants_desktop(false);
+    let report = Path::new(&p.rapor);
+    if !history::is_text(report) {
+        return;
+    }
+    let name = if i18n::current() == Lang::Tr { "Bakım Sonucu.txt" } else { "Maintenance Result.txt" };
+    let done = known(&FOLDERID_Desktop).map(|desktop| in_place_of(&desktop.join(name), report));
+    if let Some(Err(e)) = done {
+        crate::log::debug(&format!("upkeep: the desktop: {e}"));
+    }
+}
+
+fn in_place_of(to: &Path, from: &Path) -> std::io::Result<()> {
+    let text = std::fs::read(from)?;
+    match std::fs::remove_file(to) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+        _ => {}
+    }
+    std::fs::OpenOptions::new().write(true).create_new(true).open(to)?.write_all(&text)
 }
 
 fn stage_of(p: Option<&Progress>, over: bool, code: i32) -> Stage {
@@ -467,6 +500,24 @@ mod tests {
         let run = Run { stage: Stage::Running, percent: Some(50), progress: p, ..Run::default() };
         assert_eq!(run.fraction(), 0.75);
         assert_eq!(Run { stage: Stage::Over, ..run }.fraction(), 1.0);
+    }
+
+    #[test]
+    fn a_report_takes_the_place_of_the_last_one_and_isnt_written_into_it() {
+        let dir = std::env::temp_dir().join(format!("adareva-desktop-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (report, desktop, other) = (dir.join("a.txt"), dir.join("Bakım Sonucu.txt"), dir.join("other.ini"));
+        std::fs::write(&report, "new").unwrap();
+        in_place_of(&desktop, &report).unwrap();
+        assert_eq!(std::fs::read_to_string(&desktop).unwrap(), "new");
+        std::fs::write(&other, "important").unwrap();
+        std::fs::remove_file(&desktop).unwrap();
+        std::fs::hard_link(&other, &desktop).unwrap();
+        in_place_of(&desktop, &report).unwrap();
+        assert_eq!((std::fs::read_to_string(&desktop).unwrap().as_str(), std::fs::read_to_string(&other).unwrap().as_str()), ("new", "important"));
+        assert!(in_place_of(&desktop, &dir.join("none.txt")).is_err() && desktop.exists());
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert!(!history::is_text(Path::new("")) && !history::is_text(Path::new(r"C:\Users\ada\x.txt")) && !history::is_text(Path::new(r"C:\BakimRaporlari\..\x.txt")));
     }
 
     #[test]
@@ -614,6 +665,9 @@ mod whole {
         let left: Vec<_> = std::fs::read_dir(r"C:\windows\Temp").unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with("adareva-bakim-")).collect();
         assert!(left.is_empty(), "{left:?}");
         assert!(!busy());
+        let desktop = known(&FOLDERID_Desktop).unwrap();
+        let there = ["Bakım Sonucu.txt", "Maintenance Result.txt"].map(|n| std::fs::read_to_string(desktop.join(n)).unwrap_or_default());
+        assert!(there.contains(&"deneme raporu".to_string()) && !history::wants_desktop(), "{there:?}");
     }
 
     #[test]

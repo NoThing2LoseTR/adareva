@@ -6,7 +6,8 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use windows::Win32::Storage::FileSystem::{FILE_ATTRIBUTE_HIDDEN, MOVE_FILE_FLAGS, MoveFileExW, SetFileAttributesW};
 use windows::core::HSTRING;
 
-use super::formats::{self, Pack};
+use super::formats::{self, Format};
+use super::packs::{self, Pack};
 use super::run::{self, How};
 use super::tasks::Task;
 use super::{Step, engine};
@@ -17,6 +18,8 @@ use crate::tools::convert::{self, Outcome, cannot, free_folder, until_free};
 use crate::{log, net};
 
 const AFTER_START: std::time::Duration = std::time::Duration::from_secs(15);
+const FIRST_WAIT: std::time::Duration = std::time::Duration::from_secs(10 * 60);
+const LAST_WAIT: std::time::Duration = std::time::Duration::from_secs(6 * 3600);
 const NO_ROOM: &str = k!("That folder can't be written to");
 
 struct Beside(PathBuf);
@@ -142,7 +145,7 @@ pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -
                 if let Some(why) = f.why {
                     out.fail(&[f.source], crate::i18n::tr(why).into());
                 }
-                for p in f.needs.iter().filter_map(|id| formats::pack(id)) {
+                for p in f.needs.iter().filter_map(|id| packs::by_id(id)).filter(|p| !p.is_here()) {
                     if !out.missing.contains(&p) {
                         out.missing.push(p);
                     }
@@ -170,15 +173,37 @@ pub fn make(files: &[String], how: How, stop: &AtomicBool, part: &dyn Fn(f32)) -
     out
 }
 
+pub fn of_film(to: &'static Format, packs: &[&'static Pack], dir: &Path, stop: &AtomicBool, say: &dyn Fn(Step, f32), first: impl FnOnce(&Path, &dyn Fn(f32)) -> Result<PathBuf, String>) -> Result<PathBuf, String> {
+    for p in packs {
+        packs::get(p, stop, say)?;
+    }
+    let progress = |p: f32| say(Step::Converting, p);
+    progress(0.0);
+    let work = Beside::new(dir).map_err(|e| cannot(NO_ROOM, e))?;
+    let given = first(&work.0, &|p| progress(p * 0.5))?;
+    let ours = given.starts_with(&work.0);
+    let made = if ours && formats::of(&given.to_string_lossy()) == Some(to) {
+        vec![given.clone()]
+    } else {
+        let out = work.0.join("new");
+        std::fs::create_dir(&out).map_err(|e| cannot(NO_ROOM, e))?;
+        let from = if ours { 0.5 } else { 0.0 };
+        let mut done = run::convert(&[given.to_string_lossy().into_owned()], How::To(to), &out, stop, &|p| progress(from + p * (1.0 - from)))?;
+        let file = done.pop().unwrap_or_default();
+        let made = with_pictures(file.made.iter().map(PathBuf::from).filter(|m| m.exists()).collect());
+        if made.is_empty() {
+            return Err(crate::i18n::tr(file.why.unwrap_or(k!("This file couldn't be converted"))).into());
+        }
+        made
+    };
+    place(&given, &made, dir, Some(to.ending()), None).map_err(|e| cannot(NO_ROOM, e))
+}
+
 pub fn start(job: u64, files: Vec<String>, how: How, packs: Vec<&'static Pack>, tx: EventSender) -> Arc<AtomicBool> {
-    run_after(job, true, packs, tx, move |stop, progress| make(&files, how, stop, progress))
+    start_with(job, packs, tx, move |stop, progress| make(&files, how, stop, progress))
 }
 
 pub fn start_with(job: u64, packs: Vec<&'static Pack>, tx: EventSender, make: impl FnOnce(&AtomicBool, &(dyn Fn(f32) + Sync)) -> Outcome + Send + 'static) -> Arc<AtomicBool> {
-    run_after(job, !packs.is_empty(), packs, tx, make)
-}
-
-fn run_after(job: u64, filee: bool, packs: Vec<&'static Pack>, tx: EventSender, make: impl FnOnce(&AtomicBool, &(dyn Fn(f32) + Sync)) -> Outcome + Send + 'static) -> Arc<AtomicBool> {
     let stop = convert::begin(true);
     let flag = stop.clone();
     net::spawn("filee", move || {
@@ -191,15 +216,10 @@ fn run_after(job: u64, filee: bool, packs: Vec<&'static Pack>, tx: EventSender, 
             }
         };
         let ready = || -> Result<(), String> {
-            if !filee {
-                return Ok(());
-            }
-            let new = !engine::ready();
-            engine::fetch(&flag, &say)?;
             for p in &packs {
-                run::get_pack(p, &flag, &|part| say(Step::Getting(p.name, p.mb), part))?;
+                packs::get(p, &flag, &say)?;
             }
-            if new || !packs.is_empty() {
+            if !packs.is_empty() {
                 run::ask_usual(tx.clone());
             }
             Ok(())
@@ -218,15 +238,19 @@ fn run_after(job: u64, filee: bool, packs: Vec<&'static Pack>, tx: EventSender, 
 }
 
 pub fn start_due(tx: EventSender) {
-    if !engine::due() && !engine::ready() {
-        return;
-    }
-    net::spawn("filee-get", move || {
+    net::spawn("filee-renew", move || {
         std::thread::sleep(AFTER_START);
-        match engine::fetch(&AtomicBool::new(false), &|_, _| {}) {
-            Ok(()) => run::ask_usual(tx),
-            Err(e) => log::debug(&format!("filee: not fetched at the start: {e}")),
+        let mut wait = FIRST_WAIT;
+        loop {
+            let old = packs::old();
+            if old.is_empty() || packs::renew(&old) {
+                break;
+            }
+            std::thread::sleep(wait);
+            wait = (wait * 2).min(LAST_WAIT);
         }
+        engine::tidy();
+        run::ask_usual(tx);
     });
 }
 

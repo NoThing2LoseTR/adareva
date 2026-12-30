@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls as QQC2
 import QtQuick.Shapes
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
@@ -17,6 +16,21 @@ Rectangle {
     radius: Kirigami.Units.cornerRadius * 2
     color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.06)
     implicitHeight: body.implicitHeight + Kirigami.Units.largeSpacing * 2
+
+    MouseArea {
+        id: whole
+        anchors.fill: parent
+        enabled: box.conv.busy
+        hoverEnabled: enabled
+        cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: box.conv.small = false
+        Rectangle {
+            anchors.fill: parent
+            radius: box.radius
+            color: box.color
+            visible: whole.enabled && whole.containsMouse
+        }
+    }
 
     component Small: PlasmaComponents.Label {
         textFormat: Text.PlainText
@@ -50,12 +64,11 @@ Rectangle {
                 font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.72)
                 font.weight: Font.Bold
             }
-            PlasmaComponents.ToolButton {
+            Ui.AdarevaIcon {
                 visible: box.conv.busy
-                icon.name: "view-fullscreen"
-                onClicked: box.conv.small = false
-                QQC2.ToolTip.text: Ui.Dil.t("Büyüt")
-                QQC2.ToolTip.visible: hovered
+                Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 1.05)
+                Layout.preferredHeight: Layout.preferredWidth
+                name: "yukari"
             }
         }
 
@@ -120,8 +133,17 @@ Rectangle {
                 elide: Text.ElideMiddle
                 font.weight: Font.Bold
             }
-            Small {
-                text: box.conv.step + "  ·  " + Ui.Dil.yuzde(Math.round(box.conv.part * 100))
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.smallSpacing * 2
+                Small {
+                    text: box.conv.step
+                }
+                Small {
+                    Layout.fillWidth: false
+                    Layout.alignment: Qt.AlignTop
+                    text: Ui.Dil.yuzde(Math.round(box.conv.part * 100))
+                }
             }
             PlasmaComponents.ProgressBar {
                 Layout.fillWidth: true
@@ -129,10 +151,18 @@ Rectangle {
                 to: 1
                 value: box.conv.part
             }
-            PlasmaComponents.Button {
-                icon.name: "process-stop"
-                text: Ui.Dil.t("Durdur")
-                onClicked: box.conv.stop()
+            RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+                PlasmaComponents.Button {
+                    icon.name: "process-stop"
+                    text: Ui.Dil.t("Durdur")
+                    onClicked: box.conv.stop()
+                }
+                PlasmaComponents.Button {
+                    icon.name: "go-up"
+                    text: Ui.Dil.t("Büyüt")
+                    onClicked: box.conv.small = false
+                }
             }
         }
         Item {

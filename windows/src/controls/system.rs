@@ -62,6 +62,12 @@ pub fn open(target: &str) {
     }
 }
 
+pub fn let_come_forward() {
+    unsafe {
+        let _ = AllowSetForegroundWindow(ASFW_ANY);
+    }
+}
+
 pub fn battery_from(flag: u8, percent: u8, ac_line: u8) -> Option<(u8, bool)> {
     if flag & NO_BATTERY != 0 || percent == UNKNOWN_PERCENT {
         return None;

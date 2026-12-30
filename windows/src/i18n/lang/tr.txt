@@ -18,6 +18,7 @@ A file for each page	Sayfalara böl
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Windows buralarda video oynatmaz, videodan bir kare görünür. Kapatınca kendi resminiz geri gelir.
 A graphics card for each game, Auto HDR	Oyun başına ekran kartı seçimi, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	Bakım sürüyor. İptal derseniz kaldığı yerden devam eder; bitince yeniden başlatabilirsiniz.
+A moving picture without sound. It is made smaller, as such files get big.	Hareketli, sessiz bir resim olur. Böyle dosyalar büyük tuttuğu için boyu küçültülür.
 A new device is asked for a code. It then stands here and on the island.	Yeni bir cihazdan kod istenir. Kod burada ve adada yazar.
 A new device sees the sensor screen	Sensör ekranını yeni bir cihaz görüyor
 A note before events	Etkinliklerden önce hatırlatma
@@ -37,13 +38,15 @@ Adareva Settings	Adareva Ayarları
 Adareva Setup	Adareva Kurulumu
 Adareva can fix one of them	Bir tanesini Adareva düzeltebilir
 Adareva can fix {} of them	{} tanesini Adareva düzeltebilir
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva dönüştürücüyü arka planda indiriyor, yalnız bu seferlik ({} MB).
+Adareva converts files too: drag them onto the island	Adareva da dosya çevirir: dosyaları adaya sürükle
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva kendi çeviricisini gerektiğinde ya da Ayarlar'daki Ek paketler sayfasından indirir.
 Adareva is removed	Adareva kaldırıldı
 Adareva is still in use: {}	Adareva hâlâ kullanımda: {}
 Adareva is still running and couldn't be closed: {}	Adareva hâlâ çalışıyor ve kapatılamadı: {}
 Adareva isn't in that folder any more	Adareva artık o klasörde değil
 Adareva needs Windows 11.	Adareva için Windows 11 gerekir.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva burada video duvar kağıtlarınızı oynatır. Videoları adada, Duvar kağıtları › Video bölümünde seçin; diğer ayarlar Adareva'nın Ayarlar › Genel sayfasında.
+Adareva works without these	Adareva bunlarsız da çalışır
 Adareva {} didn't work here. The version before it is back.	Adareva {} bu bilgisayarda çalışmadı. Önceki sürüm geri geldi.
 Adareva {} is ready	Adareva {} hazır
 Adareva {} is running	Adareva {} çalışıyor
@@ -78,6 +81,7 @@ All up to date	Hepsi güncel
 All {}	Tümü ({})
 Allow USB debugging on the phone's screen	Telefonun ekranında USB hata ayıklamaya izin verin
 Allow it in Windows Settings › Privacy & security › Notifications	Windows Ayarları › Gizlilik ve güvenlik › Bildirimler bölümünden izin verin
+Already on this PC	Bu bilgisayarda zaten var
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	Her zaman
@@ -280,8 +284,11 @@ Doesn't answer	Yanıt vermiyor
 Done	Yapılanlar
 Done: {}	{} iş yapıldı
 Down and up beside the icon, every second	İndirme ve yükleme hızları simgenin yanında her saniye güncellenir
+Download	İndir
 Download and convert	İndir ve dönüştür
 Download and go on	İndir ve sürdür
+Download and save	İndir ve kaydet
+Downloading… ({} MB)	İndiriliyor… ({} MB)
 Downloads	İndirilenler
 Drag all	Tümünü sürükle
 Drag files over the island to keep them here, then drag them out anywhere	Dosyaları adanın üstüne sürükleyin, burada beklesinler; sonra istediğiniz yere sürükleyin
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	Dökü
 Duplicate	Çoğalt
 Dynamic Island and dock	Dynamic Island ve dock
 E-books	E-kitaplar
+E-books for Kindle	Kindle için e-kitap
 E-mail	E-posta
+EPS,PostScript,print file	EPS,PostScript,matbaa,baskı dosyası
 Each app's volume is in Adareva's Quick Controls	Her uygulamanın sesi artık Adareva'nın Hızlı Denetimler'inde
 Each gives a code once that only this PC shows. All of them can only look.	Her biri, yalnız bu bilgisayarın gösterdiği kodu bir kez girer. Hepsi yalnız bakabilir.
 Earlier reports	Eski raporlar
@@ -312,6 +321,7 @@ End	Sonlandır
 End here	Burada bitir
 End task	Görevi sonlandır
 Energy saver	Enerji tasarrufu
+Enlarge	Büyüt
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter açar  ·  Ctrl+Enter klasörü gösterir  ·  Esc kapatır
 Environment variables	Ortam değişkenleri
 Equaliser	Ekolayzır
@@ -321,6 +331,7 @@ Every screen	Tüm ekranlar
 Export	Dışa aktar
 Extend	Genişlet
 Extensions	Eklentiler
+Extra packages	Ek paketler
 Fans	Fanlar
 Fast Startup	Hızlı Başlangıç
 Fast Startup is turned off	Hızlı Başlangıç kapatılır
@@ -328,12 +339,15 @@ Fast Startup off	Hızlı Başlangıç kapalı
 Fetched from LRCLIB using only the song title and artist	Yalnızca şarkı adı ve sanatçı kullanılarak LRCLIB'den alındı
 Fetches damaged parts of Windows anew from the internet	Bozuk Windows bileşenlerini internetten yeniler
 File	Dosya
+File converter	Dosya çevirici
 File shelf	Dosya rafı
+File type	Dosya uzantısı
 Files	Dosyalar
 Files left over from installed updates	Kurulmuş güncellemelerden kalan dosyalar
 Files that can be converted	Dönüştürülebilen dosyalar
 Files to convert	Dönüştürülecek dosyalar
 Files: {}	{} dosya
+Find a setting	Ayarlarda ara
 Find an app	Uygulama bul
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	“Calendar Subscription URL” öğesini (veya bir projedeki “Project calendar feed” öğesini) bulun.
 Finish	Bitir
@@ -361,8 +375,11 @@ For one device, {} more	Tek cihaz için, {} kaldı
 For print jobs that are stuck	Takılan baskı işleri için
 For sites that don't open and icons that look wrong	Açılmayan siteler ve bozuk görünen simgeler için
 For the Task Manager's History; it stays on this PC	Görev Yöneticisi'nin Geçmiş sayfası için; bu bilgisayardan çıkmaz
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Yazarların ve programcıların biçimleri için: LaTeX, RST, Org, AsciiDoc ve benzerleri; Word dosyasından PowerPoint yapmak için de. PDF, Word ve düz metin bunu istemez.
 For the weather in the Widgets tab	Pencere öğeleri sekmesindeki hava durumu için
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Video ve müzikle ilgili işler için: video düzenleyici, kırpma ve kesme, YouTube ya da WhatsApp için daha net videolar, öbür video ve ses biçimleri, HEIC resimleri. Windows'un açamadığı videoları da okur, böylece onlar da duvar kâğıdı olabilir.
 For {} on Wi-Fi	Wi-Fi'deki {} için
+For “{}”	“{}” için
 Force end	Zorla sonlandır
 Forest	Orman
 Found 1 event in {} ✓	{} içinde 1 etkinlik bulundu ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	Toplam
 In the browser	Tarayıcıda aç
 In the island's Wallpapers tab, one for each screen	Adanın Duvar kağıtları sekmesinde, her ekrana ayrı bir video
+In the user guide	Kullanım kılavuzunda
 In this folder	Bu klasörde
 In use	Kullanılanlar
 In {} days	{} gün sonra
@@ -494,6 +512,7 @@ Install and set up HWiNFO	HWiNFO'yu kur ve ayarla
 Install anyway	Yine de yükle
 Install update	Güncellemeyi yükle
 Installed apps	Yüklü uygulamalar
+Installed, {} MB on the drive	Kurulu, diskte {} MB
 Installed. Looking for the phone…	Kuruldu. Telefon aranıyor…
 Installing FFmpeg…	FFmpeg kuruluyor…
 Installing, then removing the others. Windows may ask for your permission…	Yükleniyor, ardından diğerleri kaldırılacak. Windows izninizi isteyebilir…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	Şu anki iş bitince du
 It took too long	Çok uzun sürdü
 It was installed, but isn't found. Restart Adareva.	Kuruldu ama bulunamadı. Adareva'yı yeniden başlatın.
 Items to keep	Saklanacak öğe sayısı
-Its converter is inside Adareva: drag files onto the island	Dönüştürücüsü artık Adareva'nın içinde: dosyayı adaya sürükleyin
 Its level; a click opens the volume, the wheel over it turns it	Ses düzeyini gösterir; tıklayınca açılır, üzerinde tekerlek çevirince değişir
 Its own ({})	Kendi boyu ({})
 Its port is taken. Looking for a free one…	Bağlantı noktası dolu, boş olanı aranıyor…
@@ -549,6 +567,8 @@ Keep what you copy	Kopyaladıklarınızı saklayın
 Kept in the Files tab	Dosyalar sekmesinde saklandı
 Kept: {} - {} ({})	Kalan: {} - {} ({})
 Keyboard language	Klavye dili
+Kindle,e-book,MOBI,AZW3	Kindle,e-kitap,MOBI,AZW3,kitap
+LaTeX,PowerPoint from Word	LaTeX,Word'den PowerPoint,sunum yapma
 Language	Dil
 Language and region	Dil ve bölge
 Last changed	Son değişme
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	Bakım'da burayı do
 Make a video of them	Video yap
 Make its text searchable	Yazısını aranabilir yap
 Make smaller	Küçült
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	Taranmış PDF'in içinde arama yapılabilir hâle getirir, yalnız resim olan altyazıları (DVD, SUP) yazıya çevirir. Türkçe ve İngilizce okur.
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Kindle ve öbür okuyucular için kitap yapar: MOBI, AZW3, LIT ve başkaları. Bunları açmak, EPUB ya da PDF yapmak onsuz da olur.
 Maximised windows fill the whole screen, and the dock lies over them	Büyütülen pencereler bütün ekranı kaplar, dock üstlerinde durur
 Measuring…	Ölçülüyor…
 Memory	Bellek
@@ -732,6 +754,7 @@ Nothing came out of that file	Dönüştürme sonucunda dosya oluşturulamadı
 Nothing copied yet	Henüz bir şey kopyalanmadı
 Nothing counted here yet	Henüz ekran süresi kaydedilmedi
 Nothing did	Dikkat çeken bir şey yok
+Nothing found	Bir şey bulunamadı
 Nothing has been changed yet.	Henüz bir şey değişmedi.
 Nothing is noted	Geçmiş tutulmuyor
 Nothing is noted now	Şu an kaydedilmiyor
@@ -749,6 +772,7 @@ Notifications need your permission	Bildirimler için izniniz gerekiyor
 Notifications: not set up yet: see the Notifications tab	Bildirimler: henüz ayarlanmadı: Bildirimler sekmesine bakın
 Notifications: set up	Bildirimler: ayarlandı
 Now	Şu an
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,taranmış PDF,resimdeki yazı,DVD altyazısı
 OK	Tamam
 Ocean	Okyanus
 Of the time on the small island	Küçük adadaki saatin büyüklüğü
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	Kapalı: Windows tuşu Başlat'ı yine a�
 Off: they wait for the charger, and the battery lasts longer	Kapalıyken videolar şarj aleti takılana kadar durur, pil daha uzun gider
 Office couldn't be started	Office başlatılamadı
 Office couldn't convert that file	Office bu dosyayı dönüştüremedi
+Office documents	Ofis belgeleri
 Office took too long	Office çok uzun sürdü
 Old update components	Eski güncelleme bileşenleri
 Older days go at the next start or the next day	Daha eski günler sonraki açılışta veya ertesi gün silinir
@@ -775,6 +800,7 @@ On: {}	Açık: {}
 One PDF	Tek PDF
 One long picture	Tek uzun resim
 One moment	Bir saniye
+One picture is saved: the one you see now.	Tek bir resim kaydedilir: şu an gördüğünüz kare.
 One-click maintenance	Tek tıkla bakım
 Only an administrator may end it	Bunu yalnız yönetici sonlandırabilir
 Only its clock stays	Yalnız saat kalsın
@@ -782,6 +808,7 @@ Only looks, changes nothing	Yalnız bakar, hiçbir şeyi değiştirmez
 Only open apps	Yalnızca açık olanlar
 Only read: Adareva never changes your calendar.	Salt okunur: Adareva takviminizi asla değiştirmez.
 Only that screen's	Yalnızca o ekrandakiler
+Only the sound is saved, without the picture.	Yalnız sesi kaydedilir, görüntüsü olmaz.
 Opacity	Opaklık
 Open	Aç
 Open Adareva when you sign in	Oturum açınca Adareva açılsın
@@ -812,11 +839,14 @@ Open {}	{} sayfasını aç
 Open, so skipped: {}	Açık, atlanır: {}
 Opens Windows' own pages	Windows'un kendi pencerelerini açar
 Opens Windows' search	Windows aramasını açar
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	Matbaaların ve çizim programlarının kullandığı dosyaları açar ve yapar: EPS ve PS. PDF için gerekmez.
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	Eski ve başka ofis dosyalarını açar: DOC, PPT, ODT, ODP ve RTF. Word, Excel ve PowerPoint dosyaları PDF ya da resim olurken görünüşlerini daha iyi korur. Microsoft Office kurulu bilgisayarda gerekmez.
 Opens or closes the island from any app	Herhangi bir uygulamadan adayı açar veya kapatır
 Opens the Search tab from any app	Arama sekmesini her uygulamadan açar
 Opens with a click; drop files on it to delete them	Tıklayınca açılır; silmek için dosyaları üzerine bırakın
 Optimisations for windowed games	Pencereli oyun optimizasyonu
 Optimisations for windowed games on	Pencereli oyun optimizasyonu açık
+Optional: nothing here is downloaded unless you want it	İsteğe bağlı: sen istemeden hiçbiri inmez
 Or copy a website's link or a program's path, then press Paste link.	Bir site bağlantısı veya program yolu da kopyalayabilirsiniz. Ardından “Bağlantıyı yapıştır” düğmesine basın.
 Or do this	Ya da şunu yap
 Other	Diğer
@@ -828,6 +858,7 @@ Over USB	USB ile
 Over Wi-Fi	Wi-Fi ile
 Over its red limit ({} °C) for a minute	Bir dakikadır kırmızı sınırın ({} °C) üstünde
 PC screen only	Yalnızca bilgisayar ekranı
+Page {}	Sayfa {}
 Pages	Sayfalar
 Paired	Eşleştirildi
 Partly cloudy	Parçalı bulutlu
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	Neler yapılabileceğini görmek i
 Press a folder to look into it.	İçine bakmak için bir klasöre bas.
 Preview files with Space	Space ile dosya önizleme
 Print Screen	Print Screen
+Print files (EPS, PS)	Baskı dosyaları (EPS, PS)
 Printers	Yazıcılar
 Printers and scanners	Yazıcılar ve tarayıcılar
 Priority	Öncelik
@@ -904,7 +936,9 @@ Quick settings	Hızlı ayarlar
 Quick settings button	Hızlı ayarlar düğmesi
 Quietly; a program may close for a moment while it is updated	Sessizce günceller; güncellenen program kısa süre kapanabilir
 Quit	Çıkış
+RAM,memory use,processor use,slow	RAM,bellek kullanımı,işlemci kullanımı,yavaş
 Rain	Yağmur
+Reading text in pictures	Resimdeki yazıyı okuma
 Reading the video…	Video okunuyor…
 Ready choices	Hazır seçimler
 Ready to paste; each one is saved in your Screenshots folder too	Yapıştırmaya hazır; her biri Ekran Görüntüleri klasörünüze de kaydedilir
@@ -915,6 +949,7 @@ Recovery	Kurtarma
 Recycle Bin	Geri Dönüşüm Kutusu
 Red light from	Kırmızı ışık
 Refresh rate	Yenileme hızı
+Release notes	Güncelleme notları
 Reliability history	Güvenilirlik geçmişi
 Remind me monthly	Ayda bir hatırlat
 Reminder	Anımsatıcı
@@ -929,6 +964,7 @@ Remove the sound	Sesi kaldır
 Remove {}	{} kaldırılsın
 Removed: {}.	Kaldırıldı: {}.
 Removing. Windows may ask for your permission…	Kaldırılıyor. Windows izninizi isteyebilir…
+Removing…	Kaldırılıyor…
 Repair	Onarım
 Repair disk errors at the next start	Disk hatasını açılışta onar
 Repairs it if the same error keeps coming back; else leaves it alone	Tekrar eden bir hata bulursa onarır, bulmazsa dokunmaz
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	Açık dosyalarını kaydet, ya da a
 Save your open files, or call it off.	Açık dosyalarını kaydet, ya da vazgeç.
 Saved as {}	{} olarak kaydedildi
 Saved just now	Az önce kaydedildi
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	Kaydedilen web sayfaları, e-postalar ve Markdown dosyaları tarayıcıda göründüğü gibi PDF olur. O olmadan da olur, ama daha sade.
 Saved {} ago	{} önce kaydedildi
 Saved. Anyone who has the file can read the notes in it.	Kaydedildi. Dosyaya sahip olan herkes içindeki notları okuyabilir.
 Saved: {}	Kaydedildi: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	Yedek geri yüklenemedi. H
 The backup couldn't be saved.	Yedek kaydedilemedi.
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	Düğme yalnız panelin gösterdiği değerleri işaretler, ötekilerin işaretini kaldırır; HWiNFO fazlasını göndermez. Eski hâline dönülebilir.
 The clipboard has no link or program path.	Panoda bağlantı veya program yolu yok.
-The converter couldn't be downloaded. Check the internet connection and try again.	Dönüştürücü indirilemedi. İnternet bağlantısını denetleyip yeniden deneyin.
-The converter couldn't be unpacked	Dönüştürücünün paketi açılamadı
 The crash logs are read, and likely causes told	Çökme kayıtları incelenir, olası nedenleri yazılır
 The disk is checked again, and its repair planned for the next start	Disk yeniden denetlenir, onarımı bir sonraki açılışa planlanır
 The dock sits in the middle of this edge	Dock bu kenarın ortasında durur
+The download didn't work. Check the internet connection and try again.	İndirilemedi. İnternet bağlantısına bakıp yeniden dene.
 The file couldn't be opened. Was it moved or deleted?	Dosya açılamadı. Taşınmış ya da silinmiş olabilir mi?
-The first time, the converter is downloaded once: {} MB	İlk seferde dönüştürücü bir kez indirilir: {} MB
 The fix didn't start	Düzeltme başlamadı
 The folder itself has to stay; what is in it can be deleted.	Klasörün kendisi kalmalı; içindekiler silinebilir.
 The form opens with this and the program's latest records.	Form bunlarla ve programın son kayıtlarıyla açılır.
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	Eski değerler saklanır, tek
 The one playing	Çalan
 The panel opens with no code to type.	Panel kod yazmadan açılır.
 The picture is taken over as it is: lossless and quick.	Görüntü olduğu gibi alınır: kayıpsız ve çabuk.
+The picture is written anew for this type.	Görüntü bu uzantı için yeniden yazılır.
 The picture is written anew, with no difference you can see.	Görüntü yeniden yazılır, farkı gözle görülmez.
 The picture service didn't answer	Resim hizmeti yanıt vermedi
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Ekranın üstündeki hap. Üstüne gelince müzik, takvim, notlar, arama ve daha fazlası açılır.
@@ -1182,6 +1218,7 @@ The saving one	Tasarruflu
 The shelf is full	Raf dolu
 The small island, as it rests at the top of the screen while music plays	Ekranın üstünde duran küçük ada, müzik çalarken
 The strong one	Güçlü
+The subtitles inside the video are saved.	Videonun içindeki altyazı kaydedilir.
 The update couldn't be put in place. Nothing has changed.	Güncelleme uygulanamadı. Hiçbir değişiklik yapılmadı.
 The update is being fetched again	Güncelleme yeniden indiriliyor
 The video can't be read	Video okunamıyor
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	Kendi v
 There are games in it, which won't work without it.	İçinde oyun var: silersen o oyunlar çalışmaz.
 There are no black bars in it	Bu videoda siyah şerit yok
 There are no tables in that file	Bu dosyada tablo yok
-There is no room for the converter	Diskte dönüştürücü için yer yok
+There is no room for the download	İndirilecek dosya için yer yok
 There is no room for the pictures	Resimler için yer yok
 There is no room to work in	Geçici çalışma klasörü oluşturulamadı
 There is no sound in that file	Bu dosyada ses yok
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	Bu resimde boş kenar yok
 There was no full maintenance yet	Henüz tam bakım yapılmadı
 These never pop up	Bu uygulamaların bildirimleri açılır pencerede gösterilmez
 They appear here once something reads them.	Bir şey onları okumaya başlayınca burada görünürler.
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	Dosyaları başka biçimlere çevirmek içindir. Yapmak istediğin iş birini isterse önce sana sorulur, bir kez iner. Buradan önceden indirebilir ya da kaldırabilirsin. Adareva güncellenince bunlar olduğu gibi kalır.
 They aren't told again unless they happen again.	Bunlar yeniden olmadıkça bakımlarda yazılmaz.
 They begin below	Pencere altından başlasın
 Thin line	İnce çizgi
@@ -1252,6 +1290,7 @@ Troubleshoot	Sorun giderme
 Troubleshooting	Sorun giderme
 Try again	Yeniden dene
 Try another word, or another tab	Başka bir sözcük veya başka bir sekme deneyin
+Try another word. The user guide shows how everything is done.	Başka bir sözcük deneyin. Kullanım kılavuzu her şeyin nasıl yapıldığını gösterir.
 Turn auto-hide off	Otomatik gizlemeyi kapat
 Turn auto-hide on	Otomatik gizlemeyi aç
 Turn into	Neye dönüşsün
@@ -1260,6 +1299,7 @@ Turn left	Sola döndür
 Turn on Adareva's taskbar to choose them here.	Buradan seçmek için Adareva dock'unu açın.
 Turn on location for desktop apps to see networks	Ağları görmek için masaüstü uygulamalarında konumu açın
 Turn right	Sağa döndür
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	Resimleri, PDF'leri, Word dosyalarını, arşivleri ve daha pek çoğunu yüzlerce biçime çevirir; adadaki işlerin çoğunu da o yapar: birleştirme, bölme, tek ZIP, arka planı silme. O olmadan Adareva yalnız Windows'un yapabildiğini yapar: JPG, PNG, PDF, MP4, MP3 gibi. Aşağıdakiler, FFmpeg dışında, onunla çalışır ve onu da birlikte getirir.
 Turns update services back on that were turned off, and sets the clock	Kapatılmış güncelleme hizmetlerini açar, saati eşitler
 Twice the size	İki katına büyüt
 Two pages a sheet	Bir yaprağa iki sayfa
@@ -1271,6 +1311,7 @@ Unknown title	Bilinmeyen başlık
 Unpack	Klasöre çıkar
 Unpacking the archive	Arşiv klasöre çıkarılıyor
 Unpacking the converter	Dönüştürücü hazırlanıyor
+Unpacking…	Açılıyor…
 Unpin from taskbar	Görev çubuğundan sabitlemeyi kaldır
 Unread badges	Okunmamış rozetleri
 Unsaved work in it may be lost	Kaydedilmemiş işin kaybolabilir
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	Sürüm {}. Bu sürüm zaten yüklü
 Version {}. On this PC: {}	Sürüm {}. Bilgisayardaki: {}
 Version {}. This PC has a newer one: {}	Sürüm {}. Bilgisayarda daha yenisi var: {}
 Video	Video
+Video and sound	Video ve ses
 Video editor	Video düzenleyici
 Video wallpapers	Video duvar kâğıtları
 Video wallpapers can't be shown on this PC	Video duvar kağıtları bu bilgisayarda gösterilemiyor
@@ -1314,12 +1356,14 @@ Volume mixer	Ses karıştırıcı
 Volume with the wheel	Tekerlekle ses düzeyi
 Volume, Wi-Fi and more in one click	Ses düzeyi, Wi-Fi ve fazlası tek tıkla
 Wait for this one first	Önce bunun bitmesini bekleyin
+Waiting for its turn	Sırasını bekliyor
 Wallpaper	Duvar kağıdı
 Wallpapers	Duvar kağıtları
 Warnings	Uyarılar
 Warnings: {}	{} uyarı
 Wavy line	Kıvrımlı çizgi
 Weather	Hava durumu
+Web pages as a PDF	Web sayfasından PDF
 Web results in Start	Başlat'taki web sonuçları
 Web results in Start's search too; Xbox and Game Pass aren't affected	Başlat aramasındaki web sonuçları da; Xbox ve Game Pass etkilenmez
 Website	Web sitesi
@@ -1328,6 +1372,7 @@ Weekday	Gün
 Welcome to Adareva	Adareva'ya hoş geldiniz
 What couldn't be looked into: {}	İçine bakılamayan yerler: {}
 What drops down from the island	Adadan aşağı açılanlar
+What each version added and mended, the newest first	Her sürümde ne eklendi, ne düzeltildi; en yenisi üstte
 What fills the disk, Storage Sense	Diski ne dolduruyor, Depolama Algılayıcısı
 What goes along	Bildirime eklenenler
 What goes back	Geri dönecekler
@@ -1337,6 +1382,7 @@ What stood out	Dikkat çeken anlar
 What the PC is busy with is noted from now on. The first minutes show here soon.	Bilgisayarı neyin yorduğu bundan sonra kaydediliyor. İlk dakikalar birazdan burada görünür.
 What the closed island shows	Küçük adanın gösterdiği
 What took the most	En çok harcayanlar
+What was downloaded couldn't be unpacked	İndirilen dosya açılamadı
 What will be done is written under each. Windows asks for an administrator's permission once.	Ne yapılacağı her birinin altında yazıyor. Windows bir kez yönetici izni sorar.
 What you copy, kept for later	Kopyaladıklarınız, sonrası için saklanır
 What's new	Yenilikler
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	Fare ve klavye kullanılmadan geçen süre
 Working on it…	Üzerinde çalışılıyor…
 Write something down…	Bir şeyler yazın…
 Write the report	Bildirimi yaz
+Writing formats	Yazı biçimleri
 W{}	H{}
 Year	Yıl
 Yellow light from	Sarı ışık
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	Videon hazır
 Your {} minute timer	{} dakikalık zamanlayıcınız
 Yours	Sizinki
+add a calendar,events	takvim ekle,etkinlikler
 all	hepsi
 at most {} min	en çok {} dakika
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	otomatik gizle,görev çubuğu kayboluyor,görev çubuğu hep görünsün,gizlemeyi kapat,sürekli açık kalsın
+automatic update,new version	otomatik güncelleme,yeni sürüm
+autostart,open at startup,when the PC starts	otomatik başlat,açılışta başlasın,bilgisayar açılınca
+background picture	arka plan resmi
 best quality	en iyi kalite
+bigger clock,larger text	saati büyüt,büyük yazı
 black and white	siyah beyaz
+bug,error,crash,records	hata,arıza,çöküyor,kayıtlar
+cable	kablo
+change the language	dili değiştir,ingilizce,türkçe yap
+check for updates,what is new	güncelleme denetle,yenilikler
 clean	temiz
+closes too quickly	çok çabuk kapanıyor
+colour,dark mode,light mode,black,white	renk,rengini değiştir,karanlık mod,koyu tema,açık tema,siyah,beyaz
+copied text,copy and paste	kopyalanan yazı,kopyala yapıştır
+covers the tabs,in the way,browser tabs	sekmeleri kapatıyor,önüme çıkıyor,tarayıcı sekmeleri
 crop, trim, rotate	kırp, kes, döndür
 cropped	kırpılmış
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	dock,dock'u kapat,eski görev çubuğunu geri getir,iki görev çubuğu
 edited	düzenlenmiş
 email	e-posta
+equalizer,sound wave,visualizer	ekolayzer,ses dalgası,müzik çubukları
+export,import,move to a new PC,reset Windows	dışa aktar,içe aktar,yeni bilgisayara taşı,format atmadan önce
 ffmpeg couldn't make the video smaller	ffmpeg videoyu küçültemedi
+file converter,convert files,change the format	dosya çevirici,dosya çevirme,format değiştirme,dönüştürücü,eklenti
+gpu,integrated graphics,battery life	gpu,dahili ekran kartı,pil ömrü
 half size	yarı boy
+help,manual,how to use	yardım,rehber,nasıl kullanılır
+hidden icons,system tray,notification area	gizli simgeler,sistem tepsisi,bildirim alanı
+hide in games,while watching a film	oyunda gizle,film izlerken
+hide the island,make the island disappear,clock at the top	adayı gizle,ada görünmesin,ada kaybolsun,üstteki saat
+how long an app was used	hangi uygulama ne kadar kullanıldı
 iPhone ringtone	iPhone zil sesi
+icon by the clock,hide the icon	saatin yanındaki simge,simgeyi gizle
+icons grow,magnify,animation	simgeler büyüyor,büyüteç,animasyon
+internet speed,download speed	internet hızı,indirme hızı
 joined	birleşik
+live wallpaper,moving background,animated desktop	canlı duvar kağıdı,hareketli arka plan,hareketli masaüstü
 long	uzun
 min	dk
 mirrored	aynalı
+move the taskbar,position	görev çubuğunu taşı,konum,altta üstte
 needs one more download	bir indirme daha gerekir
 no background	arka plansız
 no room for it on the panel	panelde yeri yok
 no sound	sessiz
 none	yok
 not on this PC yet	henüz bu bilgisayarda değil
+notch,floating island	çentik,yüzen ada
+notifications appear twice,two notifications	bildirimler iki kez geliyor,çift bildirim
 now	şimdi
+open a DOC file,ODT,Office documents	DOC açma,ODT,ofis belgesi,Word belgesi
+opens by itself,opens by mistake,with a click	kendiliğinden açılıyor,yanlışlıkla açılıyor,tıklayınca açılsın
+opens too quickly,delay	çok çabuk açılıyor,gecikme
 pages	sayfalar
 permission wasn't given	izin verilmedi
+phone panel,temperatures on the phone,tablet	telefon paneli,telefonda sıcaklık,tablet
+picture on the lock screen	kilit ekranındaki resim
+print screen,snipping tool,capture the screen,shortcut	print screen,ekran alıntısı,ekranı yakala,kısayol
+screensaver,when the PC is idle	ekran koruyucu,bilgisayar boştayken
 searchable	aranabilir
+second monitor,two screens,other monitor	ikinci monitör,iki ekran,öteki monitör
+shortcut,hotkey	kısayol,kısayol tuşu
 shortened	kesilmiş
 since {}	{} tarihinden beri
 smaller	küçük
+smaller island,larger island,size of the island	adayı küçült,adayı büyüt,adanın boyu
+smaller taskbar,larger taskbar,height	görev çubuğunu küçült,görev çubuğunu büyüt,yükseklik
+song words,karaoke	şarkı sözü,karaoke
 suggestions	öneriler
+task manager history,what slowed the PC down	görev yöneticisi geçmişi,bilgisayarı ne yavaşlattı
 telemetry	telemetri
+temperature,overheating,hot	sıcaklık,ısınma,aşırı ısınıyor
 the picture stays as good	görüntüsü bozulmaz
 the way YouTube asks for it	YouTube'un önerdiği gibi
 there is no app to update	güncellenecek uygulama yok
 took {}	{} sürdü
+transparent,see-through,glass	saydam,saydamlık,şeffaf,cam görünüm
+trash,deleted files	çöp kutusu,silinen dosyalar
 trimmed	kırpılmış
+turn notifications off,messages	bildirimleri kapat,mesajlar
 turned	döndürülmüş
 twice the size	iki kat
 two a sheet	ikili
 under 1 min	1 dk'dan az
 up to {} W	{} W'a kadar
+video editor,videos won't open,codec	video düzenleyici,video açılmıyor,kodek,video kesme
+web page as a PDF,Markdown,e-mail as a PDF	web sayfası PDF,Markdown,e-posta PDF
 web results	web sonuçları
+what's new,what changed,update notes,versions	yenilikler,ne değişti,güncellemede ne geldi,sürüm notları,sürümler
 winget couldn't install it ({}). Is there an internet connection?	winget kuramadı ({}). İnternet bağlantısı var mı?
 {} GB	{} GB
 {} GB memory	{} GB bellek
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} KB/s	{} KB/sn
 {} MB	{} MB
 {} MB at most	en çok {} MB
+{} MB to download, {} MB on the drive	{} MB iner, diskte {} MB yer tutar
 {} MB/s	{} MB/sn
 {} PDFs	{} PDF
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} events	{} etkinlik
 {} files	{} dosya
 {} files saved	{} dosya kaydedildi
+{} fixed	{} düzeltme
 {} free	{} boş
 {} freed	{} yer açıldı
 {} h	{} sa
 {} h {} min	{} sa {} dk
+{} is being used right now. Try again in a moment.	{} şu an kullanılıyor. Birazdan yeniden dene.
 {} is done	{} bitti
+{} is downloaded first, only this once ({} MB).	Önce {} iner, yalnız bu sefer ({} MB).
 {} is needed for it	Bunun için {} gerekiyor
 {} is out of range	{} kapsama alanı dışında
 {} is ready	{} hazır
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} months ago	{} ay önce
 {} more, scroll here	{} tane daha, buradan kaydırın
 {} needs {}	{} için {} gerekiyor
+{} new	{} yeni
 {} of {}	{} / {}
 {} of {} GB	{1} GB · {0} dolu
 {} pictures	{} resim

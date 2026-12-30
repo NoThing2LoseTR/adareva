@@ -29,7 +29,7 @@ impl Other {
     pub fn instead(self) -> &'static str {
         match self {
             Other::EarTrumpet => tr("Each app's volume is in Adareva's Quick Controls"),
-            Other::Filee => tr("Its converter is inside Adareva: drag files onto the island"),
+            Other::Filee => tr("Adareva converts files too: drag them onto the island"),
         }
     }
 }

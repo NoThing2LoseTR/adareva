@@ -32,7 +32,7 @@ use crate::popups::volume_keys::{self, VolumeKeys};
 use crate::setup::identity::Outcome;
 use crate::popups::{self as popup, PopupKind, PopupQueue};
 use crate::preview::{Preview, Signal};
-use crate::presence::{HoverDwell, Presence, ToggleDecision, catch_zone, closed_click_through, hover_zone, opens_on_hover, presence, rest_size, toggle_action, unseen};
+use crate::presence::{HoverDwell, Presence, ToggleDecision, catch_zone, closed_click_through, hover_zone, opens_on_hover, out_of_the_way, presence, rest_size, toggle_action, unseen};
 use crate::render::device::RenderDevice;
 use crate::render::island::IslandVisual;
 use crate::search::panel::SearchAction;
@@ -45,6 +45,7 @@ use crate::ui::touch::{self, Lift, TouchDrag};
 use crate::update;
 use crate::window::tray::{Tray, TrayCommand};
 use crate::window::hotkeys::{Hotkeys, JOBS, Job, Refused};
+use crate::window::carried::{self, Carried};
 use crate::window::{foreground, overlay};
 
 const HOVER_ALPHA: u8 = 0x1C;
@@ -132,6 +133,8 @@ pub struct App {
     size: SizeClass,
     presence: Presence,
     dwell: HoverDwell,
+    window_drag: carried::Watch,
+    window_carried: bool,
     window_rect: RectI,
     target_rect: RectI,
     open_extra: f32,
@@ -565,6 +568,8 @@ impl App {
             size: SizeClass::Collapsed,
             presence: Presence::Normal,
             dwell: HoverDwell::default(),
+            window_drag: carried::Watch::default(),
+            window_carried: false,
             window_rect: RectI::default(),
             target_rect: RectI::default(),
             open_extra: 0.0,
@@ -946,7 +951,7 @@ impl App {
                 let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
             }
             if self.size.is_popup() {
-                if opens_on_hover(self.cfg.current.island.open_on) && self.cursor_inside() {
+                if opens_on_hover(self.cfg.current.island.open_on) && !self.window_carried && self.cursor_inside() {
                     self.expand();
                 } else {
                     self.close_popup();
@@ -2100,7 +2105,7 @@ impl App {
         }
         let windows = foreground::without_savers(foreground::app_windows(screen));
         let (fullscreen, maximized) = foreground::screen_state(&windows, screen);
-        presence(fullscreen, maximized, cfg)
+        out_of_the_way(presence(fullscreen, maximized, cfg), self.window_carried)
     }
 
     fn look_at_screens(&mut self) {
@@ -2192,7 +2197,11 @@ impl App {
         if self.dragging.is_some() || self.bar_drag.is_some() || self.tab_drag.is_some() || self.pressed_in || self.picker.is_some() {
             return;
         }
-        let inside = self.hot_zone().contains(pt.x, pt.y);
+        let carried = self.window_drag.look();
+        if (carried == Carried::Yes) != self.window_carried {
+            self.on_window_carried(carried == Carried::Yes);
+        }
+        let inside = carried == Carried::No && self.hot_zone().contains(pt.x, pt.y);
         let now = unsafe { GetTickCount64() };
         let delay = self.cfg.current.island.hover_delay_ms;
         if self.size == SizeClass::Expanded {
@@ -2218,6 +2227,18 @@ impl App {
         }
         if !inside {
             self.follow_cursor();
+        }
+    }
+
+    fn on_window_carried(&mut self, carried: bool) {
+        self.window_carried = carried;
+        if !carried {
+            self.dwell.block_until_leave();
+        }
+        if self.size.is_popup() {
+            self.presence = self.compute_presence();
+        } else {
+            self.on_foreground();
         }
     }
 

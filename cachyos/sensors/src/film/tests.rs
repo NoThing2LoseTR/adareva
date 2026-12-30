@@ -213,7 +213,7 @@ fn the_window_is_told_what_would_come_of_it() {
     let file = film(&dir, "a.mp4", "640x360", 30, 10, &[]);
     let v = look(&file).unwrap();
     assert_eq!((v["ad"].as_str(), v["en"].as_u64(), v["boy"].as_u64(), v["ses"].as_bool(), v["kisa"].as_str()), (Some("a.mp4"), Some(640), Some(360), Some(true), Some("360p")));
-    let of = |w: Value| outcome(&file, &wish(&w)).unwrap();
+    let of = |w: Value| outcome(&file, &wish(&w), None).unwrap();
     let v = of(json!({}));
     assert_eq!((v["ayni"].as_bool(), v["kopya"].as_bool()), (Some(true), Some(true)));
     let v = of(json!({"bas": 5.1, "son": 8}));
@@ -229,4 +229,68 @@ fn the_window_is_told_what_would_come_of_it() {
     progress.halt();
     assert!(make(&file, &Wish { turn: 1, ..Wish::default() }, &progress, (0.0, 1.0)).is_err());
     assert_eq!(dir.names(), ["a.mp4"]);
+}
+
+#[test]
+fn the_window_says_what_it_is_saved_as() {
+    let of = |v: Value| save_as(&v).map(|a| (a.format.id, a.at));
+    assert_eq!((of(json!({"tur": "mkv", "an": 2.5})), of(json!({"tur": "png", "an": -1.0})), of(json!({"tur": "gif"}))), (Some(("mkv", 2.5)), Some(("png", 0.0)), Some(("gif", 0.0))));
+    assert!([json!({}), json!({"tur": "mp4"}), json!({"tur": "../x"}), json!({"tur": 3}), json!({"tur": "ifo"})].into_iter().all(|v| of(v).is_none()));
+}
+
+#[test]
+#[ignore = "needs Filee"]
+fn a_film_is_saved_as_whatever_is_chosen() {
+    assert!(here() && crate::filee::engine::ready());
+    let dir = Folder::new("into");
+    let words = dir.0.join("w.srt");
+    std::fs::write(&words, "1\n00:00:01,000 --> 00:00:03,000\nMerhaba\n").unwrap();
+    let film = film(&dir, "a.mp4", "1920x1080", 30, 6, &[]);
+    let file = dir.0.join("k.mkv");
+    ffmpeg(&["-i", &film.to_string_lossy(), "-i", &words.to_string_lossy(), "-map", "0", "-map", "1", "-c", "copy", "-c:s", "srt", &file.to_string_lossy()]);
+    let own = own(&file).unwrap();
+    assert!(own.words);
+    let cut = Wish { time: Some((2.0, 4.0)), ..Wish::default() };
+    let part = Wish { part: [0.0, 0.0, 0.5, 1.0], turn: 1, ..Wish::default() };
+    for (wish, id, called) in [
+        (&Wish::default(), "mov", "k.mov"),
+        (&Wish::default(), "mp3", "k.mp3"),
+        (&Wish::default(), "srt", "k.srt"),
+        (&cut, "mkv", "k - kesilmiş.mkv"),
+        (&cut, "webm", "k - kesilmiş.webm"),
+        (&cut, "avi", "k - kesilmiş.avi"),
+        (&cut, "wav", "k - kesilmiş.wav"),
+        (&cut, "gif", "k - kesilmiş.gif"),
+        (&part, "png", "k - düzenlenmiş.png"),
+        (&part, "jpg", "k - düzenlenmiş.jpg"),
+        (&part, "pdf", "k - düzenlenmiş.pdf"),
+        (&Wish::default(), "png", "k.png"),
+    ] {
+        let since = std::time::Instant::now();
+        let format = formats::by_id(id).unwrap();
+        let said = outcome(&file, wish, Some(As { format, at: 3.0 })).unwrap();
+        let (new, _) = match make_into(&file, wish, As { format, at: 3.0 }, &Progress::unheard()) {
+            Ok(m) => m,
+            Err(No::Pointless(why) | No::Cannot(why)) => panic!("{id}: {why}"),
+        };
+        let name = new.file_name().unwrap().to_string_lossy().into_owned();
+        println!("{id}: {name} {} bytes, {:.1} s", new.metadata().unwrap().len(), since.elapsed().as_secs_f32());
+        assert_eq!((name.as_str(), said["ad"].as_str().unwrap()), (called, called));
+        match into::keeps(format) {
+            Keeps::Film => {
+                let o = super::own(&new).unwrap();
+                let long = wish.time.map_or(6.0, |(a, b)| b - a);
+                assert!((o.w, o.h) == (1920, 1080) && (o.seconds - long).abs() < 0.2 && o.sound.is_some(), "{id}: {o:?}");
+            }
+            Keeps::Still if matches!(id, "png" | "jpg") => {
+                let o = super::own(&new).unwrap();
+                assert_eq!((o.w, o.h), if wish.turn == 1 { (540, 1920) } else { (1920, 1080) }, "{id}");
+                assert_eq!((said["en"].as_u64(), said["boy"].as_u64()), (Some(o.w.into()), Some(o.h.into())));
+            }
+            Keeps::Words => assert!(std::fs::read_to_string(&new).unwrap().contains("Merhaba")),
+            _ => {}
+        }
+    }
+    assert!(dir.names().iter().all(|n| !n.starts_with('.')), "{:?}", dir.names());
+    assert!(matches!(make_into(&file, &Wish::default(), As { format: formats::by_id("mkv").unwrap(), at: 0.0 }, &Progress::unheard()), Err(No::Pointless(_))));
 }

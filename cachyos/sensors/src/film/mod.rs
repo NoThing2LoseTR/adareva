@@ -1,3 +1,5 @@
+pub mod fare;
+pub mod into;
 pub mod plan;
 
 use std::path::{Path, PathBuf};
@@ -9,10 +11,14 @@ use serde_json::{Value, json};
 
 use crate::convert::{self, writable_dir};
 use crate::edit::{No, UNREADABLE, UNWRITTEN, Unfinished, cannot};
-use crate::filee::job;
+use crate::filee::formats::{self, Format};
+use crate::filee::job::{self, Folder};
+use crate::filee::packs::{Get, Pack};
+use crate::filee::run::{self, How};
 use crate::jobs::{self, Progress};
-use crate::offers::size_text;
+use crate::offers::{self, Lot, What, size_text};
 use crate::{dil, media, names, t};
+use into::{As, First, Keeps};
 use plan::{CARDS, Coder, Goal, Own, SIDES, Wish};
 
 const ASKED: Duration = Duration::from_secs(30);
@@ -81,17 +87,60 @@ pub fn make(file: &Path, wish: &Wish, progress: &Progress, (from, to): (f64, f64
     let dir = writable_dir(file.parent().unwrap_or(Path::new("/")));
     let stem = stem(file, &own, &wish);
     let new = Unfinished(jobs::free_name(&dir, &format!(".{stem}.adareva-{}", std::process::id()), "mp4"));
-    let log = std::env::temp_dir().join(format!("adareva-film-{}-{}", std::process::id(), SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
-    let made = write(file, &own, &wish, &new.0, &log.to_string_lossy(), progress, (from, to));
-    for end in ["-0.log", "-0.log.mbtree"] {
-        let _ = std::fs::remove_file(format!("{}{end}", log.display()));
-    }
-    let is = made?;
+    let is = written(file, &own, &wish, &new.0, progress, (from, to))?;
     let made = job::named_free(&new.0, &dir, &stem, "mp4").map_err(|e| cannot(UNWRITTEN, e))?;
     Ok((made, (own.bytes, is)))
 }
 
-static SEQ: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+fn offered(file: &Path) -> Vec<(&'static Format, Vec<&'static Pack>)> {
+    let Some(lot) = Lot::of(&[file.to_path_buf()], &convert::tools()) else { return Vec::new() };
+    let format = |what: What| match what {
+        What::Own(to) => offers::format_of(to),
+        What::Filee(How::To(f)) => Some(f),
+        _ => None,
+    };
+    let at_hand = |p: &&'static Pack| !matches!(p.get, Get::Pacman(_));
+    lot.offers.iter().filter(|o| o.task.is_none() && o.packs.iter().all(at_hand)).filter_map(|o| Some((format(o.what)?, o.packs.clone()))).collect()
+}
+
+fn make_into(file: &Path, wish: &Wish, to: As, progress: &Progress) -> Result<(PathBuf, (u64, u64)), No> {
+    let own = own(file)?;
+    let f = to.format;
+    let wish = into::counts(&own, wish, f);
+    if into::is_there(&own, &wish, formats::of(file), f) {
+        return Err(No::Pointless(t!("Bu video zaten böyle").into()));
+    }
+    let packs = offered(file).into_iter().find(|(o, _)| *o == f).map(|(_, p)| p).unwrap_or_default();
+    job::prepare(&packs, progress)?;
+    progress.say(t!("Video hazırlanıyor"));
+    let dir = writable_dir(file.parent().unwrap_or(Path::new("/")));
+    let stem = stem(file, &own, &wish);
+    let first = |work: &Path| -> Result<PathBuf, String> {
+        let named = |ending: &str| work.join(format!("{stem}.{ending}"));
+        let from = file.to_string_lossy();
+        let (new, args) = match into::first(&own, wish.clone(), f) {
+            First::Itself => return Ok(file.to_path_buf()),
+            First::Film(wish) => {
+                let new = named("mp4");
+                written(file, &own, &done(file, &own, &wish), &new, progress, (0.0, 0.5))?;
+                return Ok(new);
+            }
+            First::Sound(wish) => (named("flac"), into::sound_args(&own, &wish, &from, &named("flac").to_string_lossy())),
+            First::Picture(wish) => (named("png"), into::picture_args(&own, &wish, to.at, &from, &named("png").to_string_lossy())),
+        };
+        let args: Vec<&str> = args.iter().map(String::as_str).collect();
+        jobs::ffmpeg(&args, Some(wish.seconds(&own)), progress, (0.0, 0.5)).map_err(|e| if progress.stopped() { e } else { cannot(UNREADABLE, e) })?;
+        Ok(new)
+    };
+    let made = job::of_film(f, &dir, progress, first)?;
+    let is = made.metadata().map(|m| m.len()).unwrap_or(0);
+    Ok((made, (own.bytes, is)))
+}
+
+fn written(file: &Path, own: &Own, wish: &Wish, new: &Path, progress: &Progress, part: (f64, f64)) -> Result<u64, String> {
+    let notes = Folder::scratch().map_err(|e| cannot(UNWRITTEN, e))?;
+    write(file, own, wish, new, &notes.0.join("film").to_string_lossy(), progress, part)
+}
 
 fn write(file: &Path, own: &Own, wish: &Wish, new: &Path, log: &str, progress: &Progress, (from, to): (f64, f64)) -> Result<u64, String> {
     let seconds = wish.seconds(own);
@@ -156,6 +205,23 @@ pub fn wish(v: &Value) -> Wish {
     }
 }
 
+pub fn save_as(v: &Value) -> Option<As> {
+    let format = v.get("tur").and_then(Value::as_str).filter(|id| *id != "mp4").and_then(formats::by_id).filter(|f| f.made)?;
+    Some(As { format, at: v.get("an").and_then(Value::as_f64).filter(|s| s.is_finite()).unwrap_or(0.0).max(0.0) })
+}
+
+fn kinds(file: &Path, own: &Own) -> Vec<Value> {
+    let Some(mp4) = formats::by_id("mp4") else { return Vec::new() };
+    let is = formats::of(file);
+    run::ask(is.as_slice());
+    let all: Vec<&'static Format> = offered(file).into_iter().map(|(f, _)| f).collect();
+    let one = |f: &&'static Format| match f.label() {
+        (name, Some(ending)) => json!({"tur": f.id, "ad": format!("{name} ({})", ending.to_uppercase())}),
+        (name, None) => json!({"tur": f.id, "ad": name}),
+    };
+    into::list(own, is, mp4, &all).iter().map(|(family, these)| json!({"ad": family.name(), "turler": these.iter().map(one).collect::<Vec<_>>()})).collect()
+}
+
 pub fn look(file: &Path) -> Result<Value, String> {
     let o = own(file)?;
     let name = |p: Option<&std::ffi::OsStr>| p.unwrap_or_default().to_string_lossy().into_owned();
@@ -163,12 +229,16 @@ pub fn look(file: &Path) -> Result<Value, String> {
         "yol": file.to_string_lossy(), "ad": name(file.file_name()), "klasor": file.parent().map(|d| d.to_string_lossy()),
         "en": o.w, "boy": o.h, "kare": (o.fps * 100.0).round() / 100.0, "sure": o.seconds, "ses": o.sound.is_some(),
         "boyut": size_text(o.bytes), "boylar": SIDES.iter().map(|(s, n)| json!({"boy": s, "ad": n})).collect::<Vec<_>>(),
+        "turler": kinds(file, &o), "soruluyor": formats::of(file).is_some_and(|f| run::is_asked(&[f])),
         "kisa": plan::side_name(o.w.min(o.h)), "parlak": o.hdr.is_some(), "dil": dil::code(), "jeton": crate::api::token(),
     }))
 }
 
-pub fn outcome(file: &Path, wish: &Wish) -> Result<Value, String> {
+pub fn outcome(file: &Path, wish: &Wish, to: Option<As>) -> Result<Value, String> {
     let own = own(file)?;
+    if let Some(As { format: f, .. }) = to {
+        return Ok(outcome_into(file, &own, wish, f));
+    }
     let there = is_there(file, &own, wish);
     let will = done(file, &own, wish);
     let copy = will.copies(&own);
@@ -183,6 +253,28 @@ pub fn outcome(file: &Path, wish: &Wish) -> Result<Value, String> {
     }))
 }
 
+fn outcome_into(file: &Path, own: &Own, wish: &Wish, f: &'static Format) -> Value {
+    let wish = into::counts(own, wish, f);
+    let copy = into::copies(own, &wish, f);
+    let first = offered(file).into_iter().find(|(o, _)| *o == f).map(|(_, p)| p).unwrap_or_default();
+    let will = if copy { done(file, own, &wish) } else { wish };
+    let ((w, h), (from, to)) = (will.size(own), will.span(own));
+    json!({
+        "en": w, "boy": h, "kare": own.fps.round(), "kopya": copy, "bas": from, "son": to, "uzun": false, "mb": null,
+        "ayni": into::is_there(own, &will, formats::of(file), f),
+        "boyut": if copy { size_text(will.taken_over(own) as u64) } else { String::new() },
+        "ad": format!("{}.{}", stem(file, own, &will), f.ending()), "turAd": f.name,
+        "once": first.iter().map(|p| p.name).collect::<Vec<_>>().join(" + "), "onceMb": first.iter().map(|p| p.mb()).sum::<u32>(),
+        "kalan": match into::keeps(f) {
+            Keeps::Film => "film",
+            Keeps::Sound => "ses",
+            Keeps::Moving => "hareketli",
+            Keeps::Still => "kare",
+            Keeps::Words => "yazi",
+        },
+    })
+}
+
 pub fn picture(file: &Path, at: f64) -> Result<Vec<u8>, String> {
     if !at.is_finite() || at < 0.0 {
         return Err("an".into());
@@ -194,9 +286,13 @@ pub fn picture(file: &Path, at: f64) -> Result<Vec<u8>, String> {
     if said.stdout.is_empty() { Err(dil::word(UNREADABLE).into()) } else { Ok(said.stdout) }
 }
 
-pub fn job(file: &Path, wish: &Wish, progress: &Progress) -> Result<Vec<String>, String> {
+pub fn job(file: &Path, wish: &Wish, to: Option<As>, progress: &Progress) -> Result<Vec<String>, String> {
     progress.say(t!("Video hazırlanıyor"));
-    match make(file, wish, progress, (0.0, 1.0)) {
+    let made = match to {
+        Some(to) => make_into(file, wish, to, progress),
+        None => make(file, wish, progress, (0.0, 1.0)),
+    };
+    match made {
         Ok((made, (was, is))) => {
             let sizes = t!("Önce {}, şimdi {}", size_text(was), size_text(is));
             progress.sizes(&sizes);

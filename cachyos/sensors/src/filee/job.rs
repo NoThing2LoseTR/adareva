@@ -1,10 +1,12 @@
 use std::io;
+use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 
-use super::formats::{Get, Pack};
+use super::formats::Format;
+use super::packs::{self, FILEE, Get, Pack};
 use super::run::{self, How};
 use super::tasks::Task;
 use super::{engine, formats};
@@ -22,23 +24,23 @@ const AFTER_START: Duration = Duration::from_secs(20);
 const FAILED: &str = tn!("Bu dosya dönüştürülemedi");
 const NO_ROOM: &str = tn!("Klasöre yazılamadı");
 
-struct Folder(PathBuf);
+pub struct Folder(pub PathBuf);
 
 impl Folder {
     fn beside(dir: &Path) -> io::Result<Folder> {
         Folder::new(dir, ".adareva-")
     }
 
-    fn scratch() -> io::Result<Folder> {
+    pub fn scratch() -> io::Result<Folder> {
         let dir = scratch_dir();
-        std::fs::create_dir_all(&dir)?;
+        std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&dir)?;
         Folder::new(&dir, "is-")
     }
 
     fn new(dir: &Path, start: &str) -> io::Result<Folder> {
         static COUNT: AtomicU32 = AtomicU32::new(0);
         let path = dir.join(format!("{start}{}-{}", std::process::id(), COUNT.fetch_add(1, Ordering::Relaxed)));
-        std::fs::create_dir(&path)?;
+        std::fs::DirBuilder::new().mode(0o700).create(&path)?;
         Ok(Folder(path))
     }
 }
@@ -55,7 +57,7 @@ impl Drop for Folder {
     }
 }
 
-fn scratch_dir() -> PathBuf {
+pub fn scratch_dir() -> PathBuf {
     media::cache_dir().join("donusturme")
 }
 
@@ -241,20 +243,43 @@ pub fn made_of(program: &Path, files: &[PathBuf], how: How, progress: &Progress)
     Ok(out)
 }
 
-pub fn prepare(packs: &[&'static Pack], progress: &Progress) -> Result<(), String> {
-    let new = !engine::ready();
-    engine::fetch(progress)?;
-    for p in packs {
-        match p.get {
-            Get::Filee(mb) => run::get_pack(p, mb, progress)?,
-            Get::Pacman(_) if formats::here().split('+').any(|h| h == p.id) => {}
-            Get::Pacman(name) => {
-                progress.miss(p.id);
-                return Err(t!("Bunun için {} gerekiyor: sudo pacman -S {}", p.name, name));
-            }
+pub fn of_film(to: &'static Format, dir: &Path, progress: &Progress, first: impl FnOnce(&Path) -> Result<PathBuf, String>) -> Result<PathBuf, String> {
+    let no_room = |e: io::Error| format!("{}: {e}", dil::word(NO_ROOM));
+    let (work, scratch) = (Folder::beside(dir).map_err(no_room)?, Folder::scratch().map_err(no_room)?);
+    let given = first(&work.0)?;
+    let ours = given.starts_with(&work.0);
+    let made = if ours && formats::of(&given) == Some(to) {
+        vec![given.clone()]
+    } else {
+        let out = work.0.join("yeni");
+        std::fs::create_dir(&out).map_err(no_room)?;
+        let from = if ours { 0.5 } else { 0.0 };
+        let done = run::convert(&engine::program(), &[given.clone()], How::To(to), &out, &scratch.0, progress, &|p| progress.set(from + p * (1.0 - from)))?;
+        let became = done.into_iter().next();
+        let (made, why) = became.map(|b| (b.made, b.why)).unwrap_or_default();
+        let made = with_pictures(made.into_iter().filter(|m| m.exists()).collect());
+        if made.is_empty() {
+            return Err(why.map_or_else(|| dil::word(FAILED).to_string(), |w| w.to_string()));
         }
+        made
+    };
+    place(&given, &made, dir, Some(to.ending()), None).map_err(no_room)
+}
+
+pub fn prepare(packs: &[&'static Pack], progress: &Progress) -> Result<(), String> {
+    let missing: Vec<&'static Pack> = packs.iter().copied().filter(|p| !p.is_here()).collect();
+    if let Some((p, name)) = missing.iter().find_map(|p| if let Get::Pacman(name) = p.get { Some((p, name)) } else { None }) {
+        progress.miss(p.id);
+        return Err(t!("Bunun için {} gerekiyor: sudo pacman -S {}", p.name, name));
     }
-    if new || !packs.is_empty() {
+    for p in &missing {
+        packs::get(p, progress)?;
+    }
+    if !engine::ready() {
+        progress.miss(FILEE);
+        return Err(t!("Bunun için {} gerekiyor", "Filee"));
+    }
+    if !missing.is_empty() {
         run::ask_usual();
     }
     Ok(())
@@ -262,45 +287,12 @@ pub fn prepare(packs: &[&'static Pack], progress: &Progress) -> Result<(), Strin
 
 pub fn start() {
     let _ = std::fs::remove_dir_all(scratch_dir());
-    if !engine::due() && !engine::ready() {
-        return;
-    }
-    let _ = std::thread::Builder::new().name("filee-get".into()).spawn(|| {
+    let _ = std::thread::Builder::new().name("filee-start".into()).spawn(|| {
         std::thread::sleep(AFTER_START);
-        match engine::fetch(&Progress::unheard()) {
-            Ok(()) => run::ask_usual(),
-            Err(e) => crate::log(&format!("filee: not fetched at the start: {e}")),
-        }
+        packs::renew();
+        run::ask_usual();
     });
 }
-
-pub fn install() -> Result<String, String> {
-    let new = !engine::ready();
-    let got = engine::fetch(&Progress::quiet());
-    if new {
-        eprintln!();
-    }
-    got?;
-    let version = run::version().map_err(|e| t!("Dönüştürücü bu bilgisayarda çalışmadı: {}", e))?;
-    let dir = std::env::temp_dir().join(format!("adareva-donusturucu-{}", std::process::id()));
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let source = dir.join("deneme.png");
-    let webp = formats::by_id("webp").ok_or(dil::word(FAILED))?;
-    let done = std::fs::write(&source, DOT).map_err(|e| e.to_string()).and_then(|_| make(&engine::program(), &[source], How::To(webp), &Progress::unheard()));
-    let good = done.and_then(|made| std::fs::read(&made[0]).map_err(|e| e.to_string())).map(|b| b.starts_with(b"RIFF") && b.get(8..12) == Some(b"WEBP"));
-    let _ = std::fs::remove_dir_all(&dir);
-    match good {
-        Ok(true) => Ok(version),
-        Ok(false) => Err(t!("Dönüştürücü denemede başka bir dosya yaptı").into()),
-        Err(e) => Err(t!("Dönüştürücü denemeyi yapamadı: {}", e)),
-    }
-}
-
-const DOT: &[u8] = &[
-    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x02, 0x00, 0x00, 0x00, 0x90, 0x77, 0x53, 0xDE,
-    0x00, 0x00, 0x00, 0x0C, 0x49, 0x44, 0x41, 0x54, 0x78, 0xDA, 0x63, 0xF8, 0xCF, 0xC0, 0x00, 0x00, 0x03, 0x01, 0x01, 0x00, 0xF7, 0x03, 0x41, 0x43, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE,
-    0x42, 0x60, 0x82,
-];
 
 #[cfg(test)]
 mod tests {

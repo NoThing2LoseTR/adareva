@@ -7,7 +7,7 @@ $ADAREVA = @{
     Dosya = Join-Path $RaporKok 'adareva-durum.json'
     Durum = 'calisiyor'; Adimlar = @(); Adim = 0; AdimBasi = [long]0; Yuzdeli = $false; CiktiBasi = [long]0
     Satir = ''; Kalan = -1; Bitti = [long]0; Durduruldu = $false; Acilan = [double]0; Hata = ''; Evet = $false; Bitis = ''
-    Isler = @(); Tarandi = $false; Rapor = ''; Masaustu = ''; Bolumler = ''
+    Isler = @(); Tarandi = $false; Rapor = ''; Bolumler = ''
     Is = ''; Profiller = $null; Satirlar = @{}; Silinen = @{}; SilinenCokme = [long]0; Gizlenen = [System.Collections.Generic.List[string]]::new()
 }
 $AdarevaBasladi = [DateTimeOffset]::Now.ToUnixTimeSeconds()
@@ -310,28 +310,6 @@ function OrijinalleriYukle {
         if (AdarevaKendiAyari $BKM.Orijinal[$a]) { continue }
         $BKM.Orijinal.Remove($a)
         Bilgi ('Eski ayarlar listesinde aracın değiştirmediği bir şey vardı, sayılmadı: {0}' -f ([string]$a).Substring(0, [math]::Min(120, ([string]$a).Length)))
-    }
-}
-
-function AdarevaYerineYaz {
-    param([string]$Dosya, [string]$Metin)
-    [IO.File]::Delete($Dosya)
-    $utf8 = New-Object System.Text.UTF8Encoding $true
-    $harfler = $utf8.GetPreamble() + $utf8.GetBytes($Metin)
-    $f = [IO.File]::Open($Dosya, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::Read)
-    try { $f.Write($harfler, 0, $harfler.Length) } finally { $f.Dispose() }
-}
-
-function SonucuMasaustuneYaz {
-    param($Satirlar)
-    try {
-        $klasor = MasaustuKlasoru
-        if (-not $klasor -or -not (Test-Path -LiteralPath $klasor)) { return '' }
-        $dosya = Join-Path $klasor 'Bakım Sonucu.txt'
-        AdarevaYerineYaz $dosya ((@($Satirlar) -join "`r`n") + "`r`n")
-        return $dosya
-    } catch {
-        return ''
     }
 }
 
@@ -978,15 +956,12 @@ function AdarevaRaporla {
     if ($ADAREVA.Rapor) {
         $BKM.Klasor = ''
         $BKM.Gunluk = ''
-        $metin = $ozet + $ADAREVA.Bolumler
-        $ADAREVA.Masaustu = [string](SonucuMasaustuneYaz @($metin.TrimEnd()))
         $bolumler = $ADAREVA.Bolumler
         AdarevaEskileriTopla
         $ADAREVA.Bolumler = $bolumler
     } else {
         $dosya = Join-Path $BKM.Klasor 'ozet.txt'
         try { AdarevaMetinYaz $dosya $ozet; $ADAREVA.Rapor = $dosya } catch {}
-        $ADAREVA.Masaustu = [string](SonucuMasaustuneYaz @($ozet))
     }
 }
 
@@ -997,7 +972,6 @@ function AdarevaNot {
     if ($ADAREVA.Bolumler) { $ADAREVA.Bolumler = "{0}`r`n[{1}] {2}`r`n" -f $ADAREVA.Bolumler.TrimEnd(), (Get-Date -Format 'HH:mm:ss'), $Not }
     $metin = (AdarevaOzet).TrimEnd() + $ADAREVA.Bolumler
     if ($ADAREVA.Rapor) { try { AdarevaMetinYaz $ADAREVA.Rapor $metin } catch {} }
-    if ($ADAREVA.Masaustu) { try { AdarevaYerineYaz $ADAREVA.Masaustu $metin } catch {} }
 }
 
 function AdarevaBitisi {

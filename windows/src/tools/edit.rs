@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use windows::Win32::Graphics::Imaging::IWICImagingFactory;
 
 use super::convert::{Kind, NO_ROOM, Outcome, UNREADABLE, Unfinished, cannot, ending_of, kind_of, read};
-use super::filee::formats::Pack;
+use super::filee::packs::{FFMPEG, FILEE, Pack};
 use super::filee::run::How;
 use super::filee::tasks::{EDIT, Task};
 use super::film::{self, plan::Wish};
@@ -216,10 +216,15 @@ pub fn make(files: &[String], t: &'static Task, stop: &AtomicBool, progress: &(d
                     Some(o) if !o.made.is_empty() => {
                         out.made.extend(o.made);
                         out.sizes = (out.sizes.0 + o.sizes.0, out.sizes.1 + o.sizes.1);
+                        if !o.failed.is_empty() {
+                            out.fail(&o.failed, o.why);
+                        }
                     }
                     _ => {
                         if film_wish(t).is_some() {
-                            out.miss_ffmpeg();
+                            out.miss(FFMPEG);
+                        } else if t.filees() {
+                            out.miss(FILEE);
                         }
                         out.fail(job, why);
                     }

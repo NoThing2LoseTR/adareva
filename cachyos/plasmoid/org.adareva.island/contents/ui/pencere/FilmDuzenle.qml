@@ -53,6 +53,8 @@ QQC2.ApplicationWindow {
     property string hedef: "source"
     property int boy: 0
     property bool tam: false
+    property string tur: "mp4"
+    property var turler: []
     property var sonuc: null
 
     readonly property bool yan: don % 2 !== 0
@@ -61,14 +63,14 @@ QQC2.ApplicationWindow {
     readonly property bool kirpik: !Film.hepsiMi(parca)
     readonly property bool kesik: film !== null && (bas > 0.02 || son < film.sure - 0.02)
     readonly property real oran: bicim > 0 ? Film.BICIMLER[bicim][1] * resimBoy / resimEn : 0
-    readonly property bool dokunuldu: kirpik || kesik || don % 4 !== 0 || ayna || sessiz || boy > 0 || hedef !== "source"
+    readonly property bool dokunuldu: kirpik || kesik || don % 4 !== 0 || ayna || sessiz || boy > 0 || hedef !== "source" || tur !== "mp4"
 
     readonly property bool sigar: ["whatsapp", "discord", "mail"].includes(hedef)
     function uyar(b) {
         return !sigar || b <= kisa && !(hedef === "whatsapp" && b > 720);
     }
     function istek() {
-        return Object.assign({don: don, ayna: ayna, parca: parca, sessiz: sessiz, hedef: hedef, tam: tam}, kesik ? {bas: bas, son: son} : {}, boy ? {boy: boy} : {});
+        return Object.assign({don: don, ayna: ayna, parca: parca, sessiz: sessiz, hedef: hedef, tam: tam}, tur !== "mp4" ? {tur: tur, an: an} : {}, kesik ? {bas: bas, son: son} : {}, boy ? {boy: boy} : {});
     }
     onDonChanged: sor.restart()
     onAynaChanged: sor.restart()
@@ -77,6 +79,15 @@ QQC2.ApplicationWindow {
     onHedefChanged: {
         if (!uyar(boy)) {
             boy = 0;
+        }
+        if (hedef !== "source") {
+            tur = "mp4";
+        }
+        sor.restart();
+    }
+    onTurChanged: {
+        if (tur !== "mp4") {
+            hedef = "source";
         }
         sor.restart();
     }
@@ -115,6 +126,8 @@ QQC2.ApplicationWindow {
                 Dil.kod = v.dil;
                 win.son = v.sure;
                 win.film = v;
+                win.turler = v.turler;
+                ogren.kalan = v.soruluyor ? 20 : 0;
                 oynatici.source = win.adres(win.yol);
                 sor.restart();
             } else {
@@ -122,6 +135,23 @@ QQC2.ApplicationWindow {
             }
             win.visible = true;
         });
+    }
+
+    Timer {
+        id: ogren
+        property int kalan: 0
+        interval: 1000
+        repeat: true
+        running: kalan > 0
+        onTriggered: {
+            kalan--;
+            win.api("/api/film", {yol: win.yol}, v => {
+                if (v) {
+                    win.turler = v.turler;
+                    kalan = v.soruluyor ? kalan : 0;
+                }
+            });
+        }
     }
 
     function dondur(yon) {
@@ -147,6 +177,7 @@ QQC2.ApplicationWindow {
         boy = 0;
         tam = false;
         hedef = "source";
+        tur = "mp4";
         bas = 0;
         son = film.sure;
     }
@@ -183,6 +214,59 @@ QQC2.ApplicationWindow {
             pause();
             win.git(win.son);
         }
+    }
+
+    HoverHandler {
+        id: fare
+        target: null
+        parent: win.contentItem
+    }
+    Loader {
+        id: sira
+        source: "SesSirasi.qml"
+        onLoaded: item.api = (path, body, cb) => win.api(path, body, cb)
+    }
+    Binding {
+        target: sira.item
+        property: "ustunde"
+        value: fare.hovered
+    }
+    Binding {
+        target: sira.item
+        property: "sessiz"
+        value: win.sessiz || !(win.film && win.film.ses)
+    }
+    Binding {
+        target: sira.item
+        property: "oynuyor"
+        value: win.oynuyor
+    }
+    Connections {
+        target: sira.item
+        function onFilm(calsin) {
+            if (calsin !== win.oynuyor) {
+                win.oynat();
+            }
+        }
+    }
+    onVisibilityChanged: nasil => {
+        if (nasil === Window.Minimized && sira.item) {
+            oynatici.pause();
+            sira.item.gitti();
+        }
+    }
+    onClosing: olay => {
+        oynatici.pause();
+        if (sira.item && sira.item.gitti()) {
+            olay.accepted = false;
+            win.visible = false;
+            kapan.start();
+        }
+    }
+    Timer {
+        id: kapan
+        interval: 300
+        onTriggered: Qt.quit()
     }
 
     property int is: 0
@@ -856,6 +940,44 @@ QQC2.ApplicationWindow {
                             }
                         }
                     }
+
+                    Column {
+                        visible: win.turler.some(t => t.turler.length > 1)
+                        width: parent.width
+                        spacing: win.gap * 0.6
+                        Baslik {
+                            text: Dil.buyuk(Dil.t("Dosya uzantısı"))
+                        }
+                        Repeater {
+                            model: win.turler
+                            Column {
+                                id: turGrup
+                                required property var modelData
+                                width: parent.width
+                                spacing: win.gap * 0.5
+                                bottomPadding: win.gap * 0.5
+                                Yazi {
+                                    width: parent.width
+                                    text: turGrup.modelData.ad
+                                    opacity: 0.65
+                                    font.pixelSize: Math.round(win.gu * 0.7)
+                                }
+                                Flow {
+                                    width: parent.width
+                                    spacing: win.gap * 0.6
+                                    Repeater {
+                                        model: turGrup.modelData.turler
+                                        Secim {
+                                            required property var modelData
+                                            yazi: modelData.ad
+                                            secili: win.tur === modelData.tur
+                                            onSecildi: win.tur = modelData.tur
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -870,7 +992,10 @@ QQC2.ApplicationWindow {
                 spacing: win.gap * 0.7
 
                 readonly property var s: win.sonuc
-                readonly property bool kaydi: s !== null && s.kopya && win.kesik && Math.abs(s.bas - win.bas) > 0.05
+                readonly property string kalan: s !== null && s.kalan || "film"
+                readonly property bool kaydi: kalan === "film" && s !== null && s.kopya && win.kesik && Math.abs(s.bas - win.bas) > 0.05
+
+                readonly property bool iner: s !== null && !s.ayni && !!s.once
 
                 component Satir: Yazi {
                     Layout.fillWidth: true
@@ -883,7 +1008,15 @@ QQC2.ApplicationWindow {
                     visible: alt.s !== null && !alt.s.uzun
                     font.weight: Font.DemiBold
                     font.pixelSize: Math.round(win.gu * 0.85)
-                    text: alt.s ? alt.s.en + " × " + alt.s.boy + "  ·  " + Film.an(alt.s.son - alt.s.bas, Dil.en) + (alt.s.boyut !== "" ? "  ·  ≈ " + alt.s.boyut : alt.s.mb ? "  ·  " + Dil.t("en çok %1 MB").arg(alt.s.mb) : "") : ""
+                    text: {
+                        if (!alt.s) {
+                            return "";
+                        }
+                        const boy = alt.s.en + " × " + alt.s.boy, sure = Film.an(alt.s.son - alt.s.bas, Dil.en);
+                        const kalan = {film: [boy, sure], ses: [sure], hareketli: [sure], kare: [boy], yazi: []}[alt.kalan];
+                        const tutar = alt.s.boyut !== "" ? ["≈ " + alt.s.boyut] : alt.s.mb ? [Dil.t("en çok %1 MB").arg(alt.s.mb)] : [];
+                        return [...(alt.s.turAd ? [alt.s.turAd] : []), ...kalan, ...tutar].join("  ·  ");
+                    }
                 }
                 Satir {
                     visible: !win.suruyor && win.yapilan === "" && text !== ""
@@ -902,8 +1035,21 @@ QQC2.ApplicationWindow {
                         if (alt.s.ayni) {
                             return win.hedef === "source" ? Dil.t("Henüz bir şey değişmedi.") : Dil.t("Video zaten uygun, olduğu gibi gönderilebilir.");
                         }
+                        if (alt.s.turAd && !alt.s.kopya) {
+                            return {
+                                film: Dil.t("Görüntü bu uzantı için yeniden yazılır."),
+                                ses: Dil.t("Yalnız sesi kaydedilir, görüntüsü olmaz."),
+                                hareketli: Dil.t("Hareketli, sessiz bir resim olur. Böyle dosyalar büyük tuttuğu için boyu küçültülür."),
+                                kare: Dil.t("Tek bir resim kaydedilir: şu an gördüğünüz kare."),
+                                yazi: Dil.t("Videonun içindeki altyazı kaydedilir.")
+                            }[alt.kalan];
+                        }
                         return alt.s.kopya ? Dil.t("Görüntü olduğu gibi alınır: kayıpsız ve çabuk.") : alt.s.mb ? Dil.t("Sığdığı kadar net yapılır.") : Dil.t("Görüntü yeniden yazılır, farkı gözle görülmez.");
                     }
+                }
+                Satir {
+                    visible: alt.iner && !win.suruyor && win.yapilan === ""
+                    text: alt.iner ? Dil.t("Önce %1 iner, yalnız bu seferlik (%2 MB).").arg(alt.s.once).arg(alt.s.onceMb) : ""
                 }
                 Satir {
                     visible: alt.kaydi && !win.suruyor && win.yapilan === ""
@@ -911,7 +1057,7 @@ QQC2.ApplicationWindow {
                     text: alt.s ? Dil.t("Kayıpsız olsun diye %1 anından başlar.").arg(Film.an(alt.s.bas, Dil.en)) : ""
                 }
                 QQC2.CheckBox {
-                    visible: !win.suruyor && win.yapilan === "" && win.kesik && win.bas > 0 && (alt.kaydi || win.tam)
+                    visible: !win.suruyor && win.yapilan === "" && alt.kalan === "film" && win.kesik && win.bas > 0 && (alt.kaydi || win.tam)
                     Layout.fillWidth: true
                     text: Dil.t("Tam seçtiğim yerden başlasın")
                     checked: win.tam
@@ -970,7 +1116,7 @@ QQC2.ApplicationWindow {
                         Layout.fillWidth: true
                         highlighted: !win.suruyor
                         enabled: win.suruyor || win.yapilir
-                        text: win.suruyor ? Dil.t("Durdur") : Dil.t("Kaydet")
+                        text: win.suruyor ? Dil.t("Durdur") : alt.iner ? Dil.t("İndir ve kaydet") : Dil.t("Kaydet")
                         onClicked: win.suruyor ? win.durdur() : win.kaydet()
                     }
                 }

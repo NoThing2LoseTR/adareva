@@ -18,6 +18,7 @@ A file for each page	Mỗi trang một tệp
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.	Một khung hình từ video, vì Windows không phát video ở đó. Ảnh của riêng bạn trở lại khi tắt mục này.
 A graphics card for each game, Auto HDR	Chọn card đồ họa cho từng trò chơi, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.	Đang bảo trì. Nếu Hủy, việc này vẫn tiếp tục; bạn có thể khởi động lại khi xong.
+A moving picture without sound. It is made smaller, as such files get big.	Ảnh động không có âm thanh. Ảnh được thu nhỏ vì loại tệp này rất nặng.
 A new device is asked for a code. It then stands here and on the island.	Thiết bị mới sẽ được hỏi mã. Mã khi đó hiện ở đây và trên island.
 A new device sees the sensor screen	Một thiết bị mới đang xem màn hình cảm biến
 A note before events	Nhắc nhở trước sự kiện
@@ -37,13 +38,15 @@ Adareva Settings	Cài đặt Adareva
 Adareva Setup	Trình cài đặt Adareva
 Adareva can fix one of them	Adareva có thể sửa một mục
 Adareva can fix {} of them	Adareva có thể sửa {} mục
-Adareva is getting its converter in the background, only this once ({} MB).	Adareva đang tải bộ chuyển đổi trong nền, chỉ lần này ({} MB).
+Adareva converts files too: drag them onto the island	Adareva cũng chuyển đổi tệp: kéo chúng vào đảo
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.	Adareva tải trình chuyển đổi của riêng nó khi bạn cần, hoặc từ Cài đặt, mục Gói bổ sung.
 Adareva is removed	Adareva đã được gỡ
 Adareva is still in use: {}	Adareva vẫn đang được sử dụng: {}
 Adareva is still running and couldn't be closed: {}	Adareva vẫn đang chạy và không thể đóng: {}
 Adareva isn't in that folder any more	Adareva không còn ở trong thư mục đó nữa
 Adareva needs Windows 11.	Adareva cần Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.	Adareva phát hình nền video của bạn ở đây. Chọn chúng trên đảo, trong Hình nền › Video; phần còn lại nằm trong Cài đặt của Adareva › Chung.
+Adareva works without these	Adareva vẫn chạy khi không có chúng
 Adareva {} didn't work here. The version before it is back.	Adareva {} không chạy được trên máy này. Phiên bản trước đã trở lại.
 Adareva {} is ready	Adareva {} đã sẵn sàng
 Adareva {} is running	Adareva {} đang chạy
@@ -78,6 +81,7 @@ All up to date	Tất cả đều mới nhất
 All {}	Tất cả ({})
 Allow USB debugging on the phone's screen	Hãy cho phép gỡ lỗi USB trên màn hình điện thoại
 Allow it in Windows Settings › Privacy & security › Notifications	Cho phép trong Cài đặt Windows › Quyền riêng tư & bảo mật › Thông báo
+Already on this PC	Đã có trên máy này
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	Luôn luôn
@@ -280,8 +284,11 @@ Doesn't answer	Không phản hồi
 Done	Đã làm
 Done: {}	Đã làm: {}
 Down and up beside the icon, every second	Tốc độ tải xuống và tải lên cạnh biểu tượng được cập nhật mỗi giây
+Download	Tải về
 Download and convert	Tải về và chuyển đổi
 Download and go on	Tải về và tiếp tục
+Download and save	Tải về và lưu
+Downloading… ({} MB)	Đang tải… ({} MB)
 Downloads	Tải xuống
 Drag all	Kéo tất cả
 Drag files over the island to keep them here, then drag them out anywhere	Kéo tệp lên island để giữ chúng ở đây, rồi kéo ra lại ở bất cứ đâu
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards	Bật 
 Duplicate	Lặp lại
 Dynamic Island and dock	Dynamic Island và dock
 E-books	Sách điện tử
+E-books for Kindle	Sách cho Kindle
 E-mail	Email
+EPS,PostScript,print file	EPS,PostScript,tệp in
 Each app's volume is in Adareva's Quick Controls	Âm lượng từng ứng dụng có trong Điều khiển nhanh của Adareva
 Each gives a code once that only this PC shows. All of them can only look.	Mỗi thiết bị nhập một lần mã chỉ hiện trên PC này. Tất cả chỉ có thể xem.
 Earlier reports	Báo cáo trước đây
@@ -312,6 +321,7 @@ End	Kết thúc
 End here	Kết thúc ở đây
 End task	Kết thúc tác vụ
 Energy saver	Trình tiết kiệm năng lượng
+Enlarge	Phóng to
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes	Enter để mở  ·  Ctrl+Enter hiện thư mục  ·  Esc để đóng
 Environment variables	Biến môi trường
 Equaliser	Bộ cân bằng âm
@@ -321,6 +331,7 @@ Every screen	Mọi màn hình
 Export	Xuất
 Extend	Mở rộng
 Extensions	Tiện ích mở rộng
+Extra packages	Gói bổ sung
 Fans	Quạt
 Fast Startup	Khởi động nhanh
 Fast Startup is turned off	Khởi động nhanh được tắt
@@ -328,12 +339,15 @@ Fast Startup off	Tắt khởi động nhanh
 Fetched from LRCLIB using only the song title and artist	Lấy từ LRCLIB chỉ bằng tên bài hát và nghệ sĩ
 Fetches damaged parts of Windows anew from the internet	Tải lại từ internet những phần Windows bị hỏng
 File	Tệp
+File converter	Trình chuyển đổi tệp
 File shelf	Ngăn tệp
+File type	Loại tệp
 Files	Tệp
 Files left over from installed updates	Tệp còn sót lại từ các bản cập nhật đã cài
 Files that can be converted	Tệp có thể chuyển đổi
 Files to convert	Tệp cần chuyển đổi
 Files: {}	Tệp: {}
+Find a setting	Tìm cài đặt
 Find an app	Tìm ứng dụng
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).	Tìm “Calendar Subscription URL” (hoặc “Project calendar feed” của một dự án).
 Finish	Xong
@@ -361,8 +375,11 @@ For one device, {} more	Cho một thiết bị, còn {}
 For print jobs that are stuck	Cho các lệnh in bị kẹt
 For sites that don't open and icons that look wrong	Cho các trang không mở được và biểu tượng hiển thị sai
 For the Task Manager's History; it stays on this PC	Dùng cho Lịch sử trong Trình quản lý tác vụ; chỉ nằm trên máy này
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Dành cho định dạng của người viết và lập trình viên: LaTeX, RST, Org, AsciiDoc và tương tự, và để làm PowerPoint từ tệp Word. PDF, Word và văn bản thuần không cần nó.
 For the weather in the Widgets tab	Dùng để xem thời tiết trong tab Tiện ích
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Dành cho video và nhạc: trình chỉnh sửa video, cắt khung và cắt đoạn, video sắc nét hơn cho YouTube hay WhatsApp, các định dạng video và âm thanh khác, và ảnh HEIC. Nó cũng đọc được video mà Windows không đọc được, để làm hình nền.
 For {} on Wi-Fi	Cho {} trên Wi-Fi
+For “{}”	Cho “{}”
 Force end	Buộc kết thúc
 Forest	Rừng
 Found 1 event in {} ✓	Tìm thấy 1 sự kiện trong {} ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all	Tổng cộng
 In the browser	Trong trình duyệt
 In the island's Wallpapers tab, one for each screen	Trong thẻ Hình nền của đảo, mỗi màn hình một video
+In the user guide	Trong hướng dẫn sử dụng
 In this folder	Trong thư mục này
 In use	Đang dùng
 In {} days	Sau {} ngày
@@ -494,6 +512,7 @@ Install and set up HWiNFO	Cài và thiết lập HWiNFO
 Install anyway	Vẫn cài đặt
 Install update	Cài đặt bản cập nhật
 Installed apps	Ứng dụng đã cài đặt
+Installed, {} MB on the drive	Đã cài, chiếm {} MB trên ổ đĩa
 Installed. Looking for the phone…	Đã cài đặt. Đang tìm điện thoại…
 Installing FFmpeg…	Đang cài đặt FFmpeg…
 Installing, then removing the others. Windows may ask for your permission…	Đang cài đặt, sau đó gỡ các ứng dụng kia. Windows có thể xin phép bạn…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.	Sẽ dừng khi việc 
 It took too long	Mất quá nhiều thời gian
 It was installed, but isn't found. Restart Adareva.	Đã cài đặt nhưng không tìm thấy. Hãy khởi động lại Adareva.
 Items to keep	Số mục lưu giữ
-Its converter is inside Adareva: drag files onto the island	Bộ chuyển đổi đã có trong Adareva: kéo tệp lên island
 Its level; a click opens the volume, the wheel over it turns it	Hiện mức âm lượng; nhấp để mở, lăn chuột trên biểu tượng để chỉnh
 Its own ({})	Như gốc ({})
 Its port is taken. Looking for a free one…	Cổng đang bận. Đang tìm cổng trống…
@@ -549,6 +567,8 @@ Keep what you copy	Lưu những gì bạn sao chép
 Kept in the Files tab	Được lưu trong tab Tệp
 Kept: {} - {} ({})	Giữ lại: {} - {} ({})
 Keyboard language	Ngôn ngữ bàn phím
+Kindle,e-book,MOBI,AZW3	Kindle,sách điện tử,MOBI,AZW3
+LaTeX,PowerPoint from Word	LaTeX,PowerPoint từ Word
 Language	Ngôn ngữ
 Language and region	Ngôn ngữ & vùng
 Last changed	Sửa lần cuối
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.	Mục Bảo trì có
 Make a video of them	Tạo video
 Make its text searchable	Cho phép tìm chữ
 Make smaller	Giảm dung lượng
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	Giúp tìm kiếm được trong PDF quét, và ghi lại phụ đề vốn chỉ là hình (DVD, SUP). Đọc được tiếng Thổ Nhĩ Kỳ và tiếng Anh.
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Tạo sách cho Kindle và các máy đọc khác: MOBI, AZW3, LIT và hơn nữa. Đọc chúng, và tạo EPUB hay PDF, không cần nó.
 Maximised windows fill the whole screen, and the dock lies over them	Cửa sổ phóng to lấp đầy cả màn hình và dock nằm bên trên
 Measuring…	Đang đo…
 Memory	Bộ nhớ
@@ -732,6 +754,7 @@ Nothing came out of that file	Không lấy được gì từ tệp đó
 Nothing copied yet	Chưa sao chép gì
 Nothing counted here yet	Chưa ghi nhận thời gian sử dụng
 Nothing did	Không có gì nổi bật
+Nothing found	Không tìm thấy gì
 Nothing has been changed yet.	Chưa có gì thay đổi.
 Nothing is noted	Không ghi lại gì
 Nothing is noted now	Hiện không ghi lại gì
@@ -749,6 +772,7 @@ Notifications need your permission	Thông báo cần được bạn cho phép
 Notifications: not set up yet: see the Notifications tab	Thông báo: chưa thiết lập: xem tab Thông báo
 Notifications: set up	Thông báo: đã thiết lập
 Now	Hiện tại
+OCR,scanned PDF,text in a picture,DVD subtitles	OCR,PDF quét,chữ trong ảnh,phụ đề DVD
 OK	OK
 Ocean	Đại dương
 Of the time on the small island	Của giờ trên island nhỏ
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start	Tắt: phím Windows vẫn mở Start
 Off: they wait for the charger, and the battery lasts longer	Tắt: video chờ cắm sạc, và pin dùng được lâu hơn
 Office couldn't be started	Không thể khởi động Office
 Office couldn't convert that file	Office không thể chuyển đổi tệp đó
+Office documents	Tài liệu Office
 Office took too long	Office mất quá nhiều thời gian
 Old update components	Thành phần cập nhật cũ
 Older days go at the next start or the next day	Ngày cũ hơn bị xóa khi khởi động lại hoặc sang ngày mới
@@ -775,6 +800,7 @@ On: {}	Đang bật: {}
 One PDF	Một PDF
 One long picture	Một ảnh dài
 One moment	Chờ một chút
+One picture is saved: the one you see now.	Chỉ lưu một ảnh: ảnh bạn đang thấy.
 One-click maintenance	Bảo trì một chạm
 Only an administrator may end it	Chỉ quản trị viên mới kết thúc được
 Only its clock stays	Chỉ giữ đồng hồ
@@ -782,6 +808,7 @@ Only looks, changes nothing	Chỉ xem, không thay đổi gì
 Only open apps	Chỉ ứng dụng đang mở
 Only read: Adareva never changes your calendar.	Chỉ đọc: Adareva không bao giờ thay đổi lịch của bạn.
 Only that screen's	Chỉ của màn hình đó
+Only the sound is saved, without the picture.	Chỉ lưu âm thanh, không có hình.
 Opacity	Độ mờ đục
 Open	Mở
 Open Adareva when you sign in	Mở Adareva khi bạn đăng nhập
@@ -812,11 +839,14 @@ Open {}	Mở {}
 Open, so skipped: {}	Đang mở nên bỏ qua: {}
 Opens Windows' own pages	Mở các trang của chính Windows
 Opens Windows' search	Mở tìm kiếm của Windows
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.	Mở và tạo các tệp mà nhà in và phần mềm vẽ dùng: EPS và PS. PDF không cần nó.
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.	Mở các tệp Office cũ và loại khác: DOC, PPT, ODT, ODP và RTF. Tệp Word, Excel và PowerPoint giữ được hình thức tốt hơn khi thành PDF hoặc ảnh. Không cần nếu đã cài Microsoft Office.
 Opens or closes the island from any app	Mở hoặc đóng đảo từ bất kỳ ứng dụng nào
 Opens the Search tab from any app	Mở tab Tìm kiếm từ mọi ứng dụng
 Opens with a click; drop files on it to delete them	Mở bằng một cú nhấp; thả tệp vào để xóa
 Optimisations for windowed games	Tối ưu hóa cho trò chơi trong cửa sổ
 Optimisations for windowed games on	Bật tối ưu hóa cho trò chơi trong cửa sổ
+Optional: nothing here is downloaded unless you want it	Tùy chọn: không gói nào được tải nếu bạn không muốn
 Or copy a website's link or a program's path, then press Paste link.	Hoặc sao chép liên kết trang web hay đường dẫn chương trình, rồi nhấn Dán liên kết.
 Or do this	Hoặc làm việc này
 Other	Khác
@@ -828,6 +858,7 @@ Over USB	Qua USB
 Over Wi-Fi	Qua Wi-Fi
 Over its red limit ({} °C) for a minute	Vượt giới hạn đỏ ({} °C) đã một phút
 PC screen only	Chỉ màn hình PC
+Page {}	Trang {}
 Pages	Trang
 Paired	Đã ghép nối
 Partly cloudy	Có mây rải rác
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.	Nhấn vào một tệp để xem 
 Press a folder to look into it.	Nhấn vào một thư mục để xem bên trong.
 Preview files with Space	Xem trước tệp bằng Space
 Print Screen	Print Screen
+Print files (EPS, PS)	Tệp in ấn (EPS, PS)
 Printers	Máy in
 Printers and scanners	Máy in & máy quét
 Priority	Mức ưu tiên
@@ -904,7 +936,9 @@ Quick settings	Cài đặt nhanh
 Quick settings button	Nút cài đặt nhanh
 Quietly; a program may close for a moment while it is updated	Âm thầm; chương trình có thể đóng một lát khi đang cập nhật
 Quit	Thoát
+RAM,memory use,processor use,slow	RAM,dùng bộ nhớ,dùng bộ xử lý,chậm
 Rain	Mưa
+Reading text in pictures	Đọc chữ trong ảnh
 Reading the video…	Đang đọc video…
 Ready choices	Lựa chọn có sẵn
 Ready to paste; each one is saved in your Screenshots folder too	Sẵn sàng để dán; mỗi ảnh cũng được lưu vào thư mục Ảnh chụp màn hình
@@ -915,6 +949,7 @@ Recovery	Khôi phục
 Recycle Bin	Thùng rác
 Red light from	Đèn đỏ từ
 Refresh rate	Tần số làm mới
+Release notes	Ghi chú phát hành
 Reliability history	Lịch sử độ tin cậy
 Remind me monthly	Nhắc tôi hằng tháng
 Reminder	Lời nhắc
@@ -929,6 +964,7 @@ Remove the sound	Bỏ âm thanh
 Remove {}	Gỡ {}
 Removed: {}.	Đã gỡ: {}.
 Removing. Windows may ask for your permission…	Đang gỡ. Windows có thể xin phép bạn…
+Removing…	Đang gỡ…
 Repair	Sửa chữa
 Repair disk errors at the next start	Sửa lỗi ổ đĩa khi khởi động lần tới
 Repairs it if the same error keeps coming back; else leaves it alone	Sửa nếu cùng một lỗi cứ lặp lại; nếu không thì để yên
@@ -963,6 +999,7 @@ Save your open files, or call it off below.	Hãy lưu các tệp đang mở, ho�
 Save your open files, or call it off.	Hãy lưu các tệp đang mở, hoặc hủy.
 Saved as {}	Đã lưu thành {}
 Saved just now	Vừa lưu xong
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.	Trang web đã lưu, e-mail và tệp Markdown thành PDF trông như trong trình duyệt. Không có nó vẫn được, nhưng đơn giản hơn.
 Saved {} ago	Đã lưu {} trước
 Saved. Anyone who has the file can read the notes in it.	Đã lưu. Ai có tệp này cũng đọc được ghi chú bên trong.
 Saved: {}	Đã lưu: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.	Không thể khôi phục 
 The backup couldn't be saved.	Không thể lưu bản sao lưu.
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.	Nút này chỉ đánh dấu những gì bảng hiển thị nên HWiNFO không gửi thừa. Có thể quay lại như cũ.
 The clipboard has no link or program path.	Bộ nhớ tạm không có liên kết hay đường dẫn chương trình.
-The converter couldn't be downloaded. Check the internet connection and try again.	Không tải được bộ chuyển đổi. Hãy kiểm tra kết nối internet rồi thử lại.
-The converter couldn't be unpacked	Không giải nén được bộ chuyển đổi
 The crash logs are read, and likely causes told	Đọc nhật ký sự cố và nêu nguyên nhân có thể
 The disk is checked again, and its repair planned for the next start	Ổ đĩa được kiểm tra lại, việc sửa được hẹn cho lần khởi động tới
 The dock sits in the middle of this edge	Dock nằm ở giữa cạnh này
+The download didn't work. Check the internet connection and try again.	Tải về không được. Hãy kiểm tra kết nối internet và thử lại.
 The file couldn't be opened. Was it moved or deleted?	Không thể mở tệp. Tệp đã bị di chuyển hoặc xóa?
-The first time, the converter is downloaded once: {} MB	Lần đầu, bộ chuyển đổi được tải một lần: {} MB
 The fix didn't start	Việc sửa chưa bắt đầu
 The folder itself has to stay; what is in it can be deleted.	Bản thân thư mục phải ở lại; những gì bên trong có thể xóa.
 The form opens with this and the program's latest records.	Biểu mẫu mở ra với những điều này và các bản ghi mới nhất của chương trình.
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back	Giá trị cũ được giữ
 The one playing	Ứng dụng đang phát nhạc
 The panel opens with no code to type.	Bảng mở ra mà không cần gõ mã.
 The picture is taken over as it is: lossless and quick.	Hình được giữ nguyên: không mất chất lượng và nhanh.
+The picture is written anew for this type.	Hình ảnh được mã hóa lại cho loại này.
 The picture is written anew, with no difference you can see.	Hình được ghi lại, mắt thường không thấy khác.
 The picture service didn't answer	Dịch vụ ảnh không phản hồi
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.	Thanh bo tròn ở đầu màn hình. Trỏ vào để mở nhạc, lịch, ghi chú, tìm kiếm và hơn nữa.
@@ -1182,6 +1218,7 @@ The saving one	Card tiết kiệm
 The shelf is full	Ngăn tệp đã đầy
 The small island, as it rests at the top of the screen while music plays	Island nhỏ ở đầu màn hình khi đang phát nhạc
 The strong one	Card mạnh
+The subtitles inside the video are saved.	Lưu phụ đề có sẵn trong video.
 The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
 The update is being fetched again	Bản cập nhật đang được tải lại
 The video can't be read	Không đọc được video
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes	Giao di
 There are games in it, which won't work without it.	Bên trong có trò chơi, xóa đi thì chúng không chạy được.
 There are no black bars in it	Không có viền đen
 There are no tables in that file	Tệp đó không có bảng nào
-There is no room for the converter	Không đủ chỗ cho bộ chuyển đổi
+There is no room for the download	Không đủ chỗ để tải về
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
 There is no sound in that file	Tệp đó không có âm thanh
@@ -1207,6 +1244,7 @@ There is nothing see-through in it	Không có phần trong suốt
 There was no full maintenance yet	Chưa có lần bảo trì toàn bộ nào
 These never pop up	Những mục này không bao giờ hiện lên
 They appear here once something reads them.	Chúng hiện ở đây khi có gì đó đọc được.
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.	Chúng dùng để chuyển tệp sang định dạng khác. Khi việc bạn muốn cần một gói, bạn được hỏi trước và nó chỉ tải một lần. Ở đây bạn có thể tải trước hoặc gỡ chúng. Các bản cập nhật Adareva giữ nguyên chúng.
 They aren't told again unless they happen again.	Chúng không được báo lại trừ khi xảy ra lần nữa.
 They begin below	Cửa sổ ở bên dưới
 Thin line	Đường mỏng
@@ -1252,6 +1290,7 @@ Troubleshoot	Khắc phục sự cố
 Troubleshooting	Khắc phục sự cố
 Try again	Thử lại
 Try another word, or another tab	Thử từ khác, hoặc tab khác
+Try another word. The user guide shows how everything is done.	Hãy thử từ khác. Hướng dẫn sử dụng chỉ cách làm mọi thứ.
 Turn auto-hide off	Tắt tự động ẩn
 Turn auto-hide on	Bật tự động ẩn
 Turn into	Chuyển thành
@@ -1260,6 +1299,7 @@ Turn left	Xoay trái
 Turn on Adareva's taskbar to choose them here.	Bật thanh tác vụ của Adareva để chọn chúng tại đây.
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turn right	Xoay phải
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	Chuyển ảnh, PDF, tệp Word, tệp nén và nhiều loại khác sang hàng trăm định dạng, và làm hầu hết các việc có trên đảo: ghép, tách, gom một ZIP, xóa nền. Không có nó, Adareva chỉ làm được những gì Windows làm được, như JPG, PNG, PDF, MP4 và MP3. Mọi gói bên dưới trừ FFmpeg đều chạy qua nó và mang nó theo cùng.
 Turns update services back on that were turned off, and sets the clock	Bật lại các dịch vụ cập nhật đã bị tắt và chỉnh đồng hồ
 Twice the size	Gấp đôi kích thước
 Two pages a sheet	Hai trang một tờ
@@ -1271,6 +1311,7 @@ Unknown title	Không rõ tiêu đề
 Unpack	Giải nén
 Unpacking the archive	Đang giải nén
 Unpacking the converter	Đang chuẩn bị bộ chuyển đổi
+Unpacking…	Đang giải nén…
 Unpin from taskbar	Bỏ ghim khỏi thanh tác vụ
 Unread badges	Huy hiệu chưa đọc
 Unsaved work in it may be lost	Công việc chưa lưu có thể bị mất
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already	Phiên bản {}. Đã có trên PC này
 Version {}. On this PC: {}	Phiên bản {}. Trên PC này: {}
 Version {}. This PC has a newer one: {}	Phiên bản {}. PC này có bản mới hơn: {}
 Video	Video
+Video and sound	Video và âm thanh
 Video editor	Trình chỉnh sửa video
 Video wallpapers	Hình nền video
 Video wallpapers can't be shown on this PC	Không thể hiển thị hình nền video trên PC này
@@ -1314,12 +1356,14 @@ Volume mixer	Bộ trộn âm lượng
 Volume with the wheel	Chỉnh âm lượng bằng con lăn
 Volume, Wi-Fi and more in one click	Âm lượng, Wi-Fi và hơn thế trong một cú nhấp
 Wait for this one first	Hãy đợi mục này xong trước
+Waiting for its turn	Đang chờ tới lượt
 Wallpaper	Hình nền
 Wallpapers	Hình nền
 Warnings	Cảnh báo
 Warnings: {}	Cảnh báo: {}
 Wavy line	Đường lượn sóng
 Weather	Thời tiết
+Web pages as a PDF	Trang web thành PDF
 Web results in Start	Kết quả web trong Start
 Web results in Start's search too; Xbox and Game Pass aren't affected	Cả kết quả web trong tìm kiếm của Start; Xbox và Game Pass không bị ảnh hưởng
 Website	Trang web
@@ -1328,6 +1372,7 @@ Weekday	Thứ
 Welcome to Adareva	Chào mừng đến với Adareva
 What couldn't be looked into: {}	Phần không xem được: {}
 What drops down from the island	Những gì trượt xuống từ island
+What each version added and mended, the newest first	Mỗi phiên bản thêm và sửa gì, mới nhất trước
 What fills the disk, Storage Sense	Thứ gì làm đầy ổ đĩa, Cảm biến Lưu trữ
 What goes along	Những gì được gửi kèm
 What goes back	Những gì được hoàn lại
@@ -1337,6 +1382,7 @@ What stood out	Điều nổi bật
 What the PC is busy with is noted from now on. The first minutes show here soon.	Từ giờ máy tính bận việc gì sẽ được ghi lại. Những phút đầu tiên sẽ sớm hiện ở đây.
 What the closed island shows	Những gì island hiển thị khi đóng
 What took the most	Dùng nhiều nhất
+What was downloaded couldn't be unpacked	Không giải nén được phần đã tải
 What will be done is written under each. Windows asks for an administrator's permission once.	Việc sẽ làm được ghi dưới từng mục. Windows hỏi quyền quản trị viên một lần.
 What you copy, kept for later	Những gì bạn sao chép, được lưu để dùng sau
 What's new	Có gì mới
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard	Không dùng chuột hay bàn phím
 Working on it…	Đang xử lý…
 Write something down…	Ghi gì đó xuống…
 Write the report	Viết báo cáo
+Writing formats	Định dạng soạn thảo
 W{}	Tuần {}
 Year	Năm
 Yellow light from	Đèn vàng từ
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready	Video của bạn đã xong
 Your {} minute timer	Hẹn giờ {} phút của bạn
 Yours	Của bạn
+add a calendar,events	thêm lịch,sự kiện
 all	tất cả
 at most {} min	tối đa {} phút
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show	tự động ẩn,thanh tác vụ biến mất,luôn thấy thanh tác vụ,luôn hiển thị
+automatic update,new version	tự động cập nhật,phiên bản mới
+autostart,open at startup,when the PC starts	tự khởi động,mở khi khởi động,khi bật máy tính
+background picture	ảnh nền
 best quality	chất lượng tốt nhất
+bigger clock,larger text	đồng hồ lớn hơn,chữ to hơn
 black and white	đen trắng
+bug,error,crash,records	lỗi,sự cố,treo,nhật ký
+cable	cáp
+change the language	đổi ngôn ngữ
+check for updates,what is new	kiểm tra cập nhật,có gì mới
 clean	sạch
+closes too quickly	đóng quá nhanh
+colour,dark mode,light mode,black,white	màu,chế độ tối,chế độ sáng,đen,trắng
+copied text,copy and paste	văn bản đã sao chép,sao chép và dán
+covers the tabs,in the way,browser tabs	che các thẻ,vướng,tab trình duyệt
 crop, trim, rotate	cắt khung, cắt ngắn, xoay
 cropped	đã cắt khung
+dock,turn the dock off,bring back Windows' taskbar,two taskbars	dock,tắt dock,lấy lại thanh tác vụ Windows,hai thanh tác vụ
 edited	đã chỉnh sửa
 email	email
+equalizer,sound wave,visualizer	bộ chỉnh âm,sóng âm,thanh nhạc
+export,import,move to a new PC,reset Windows	xuất,nhập,chuyển sang máy mới,cài lại Windows
 ffmpeg couldn't make the video smaller	ffmpeg không thu nhỏ được video
+file converter,convert files,change the format	chuyển đổi tệp,trình chuyển đổi,đổi định dạng
+gpu,integrated graphics,battery life	gpu,đồ họa tích hợp,thời lượng pin
 half size	nửa cỡ
+help,manual,how to use	trợ giúp,sách hướng dẫn,cách dùng
+hidden icons,system tray,notification area	biểu tượng ẩn,khay hệ thống,vùng thông báo
+hide in games,while watching a film	ẩn khi chơi game,khi xem phim
+hide the island,make the island disappear,clock at the top	ẩn đảo,làm đảo biến mất,đồng hồ phía trên
+how long an app was used	dùng ứng dụng bao lâu
 iPhone ringtone	Nhạc chuông iPhone
+icon by the clock,hide the icon	biểu tượng cạnh đồng hồ,ẩn biểu tượng
+icons grow,magnify,animation	biểu tượng phóng to,kính lúp,hoạt ảnh
+internet speed,download speed	tốc độ internet,tốc độ tải xuống
 joined	đã gộp
+live wallpaper,moving background,animated desktop	hình nền động,nền chuyển động,màn hình nền động
 long	dài
 min	phút
 mirrored	lật gương
+move the taskbar,position	di chuyển thanh tác vụ,vị trí
 needs one more download	cần tải thêm
 no background	không nền
 no room for it on the panel	bảng không đủ chỗ cho nó
 no sound	không tiếng
 none	không có
 not on this PC yet	chưa có trên máy này
+notch,floating island	tai thỏ,đảo nổi
+notifications appear twice,two notifications	thông báo hiện hai lần,thông báo trùng
 now	bây giờ
+open a DOC file,ODT,Office documents	mở tệp DOC,ODT,tài liệu Office
+opens by itself,opens by mistake,with a click	tự mở,mở nhầm,bằng cách nhấp
+opens too quickly,delay	mở quá nhanh,độ trễ
 pages	trang
 permission wasn't given	chưa được cấp quyền
+phone panel,temperatures on the phone,tablet	bảng trên điện thoại,nhiệt độ trên điện thoại,máy tính bảng
+picture on the lock screen	ảnh trên màn hình khóa
+print screen,snipping tool,capture the screen,shortcut	print screen,công cụ cắt,chụp màn hình,phím tắt
+screensaver,when the PC is idle	bảo vệ màn hình,khi máy tính không dùng
 searchable	tìm được
+second monitor,two screens,other monitor	màn hình thứ hai,hai màn hình,màn hình khác
+shortcut,hotkey	phím tắt,tổ hợp phím
 shortened	đã cắt ngắn
 since {}	từ {}
 smaller	nhỏ hơn
+smaller island,larger island,size of the island	đảo nhỏ hơn,đảo lớn hơn,kích thước đảo
+smaller taskbar,larger taskbar,height	thanh tác vụ nhỏ hơn,thanh tác vụ lớn hơn,chiều cao
+song words,karaoke	lời nhạc,karaoke
 suggestions	gợi ý
+task manager history,what slowed the PC down	lịch sử trình quản lý tác vụ,cái gì làm máy chậm
 telemetry	đo từ xa
+temperature,overheating,hot	nhiệt độ,quá nóng,nóng máy
 the picture stays as good	hình ảnh vẫn đẹp như cũ
 the way YouTube asks for it	đúng như YouTube khuyên
 there is no app to update	không có ứng dụng để cập nhật
 took {}	mất {}
+transparent,see-through,glass	trong suốt,nhìn xuyên,kính
+trash,deleted files	sọt rác,tệp đã xóa
 trimmed	đã cắt
+turn notifications off,messages	tắt thông báo,tin nhắn
 turned	đã xoay
 twice the size	gấp đôi
 two a sheet	hai trang một tờ
 under 1 min	dưới 1 phút
 up to {} W	đến {} W
+video editor,videos won't open,codec	chỉnh sửa video,video không mở được,codec
+web page as a PDF,Markdown,e-mail as a PDF	trang web thành PDF,Markdown,e-mail thành PDF
 web results	kết quả web
+what's new,what changed,update notes,versions	có gì mới,thay đổi gì,ghi chú cập nhật,phiên bản
 winget couldn't install it ({}). Is there an internet connection?	winget không cài được ({}). Có kết nối Internet không?
 {} GB	{} GB
 {} GB memory	Bộ nhớ {} GB
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} KB/s	{} KB/s
 {} MB	{} MB
 {} MB at most	tối đa {} MB
+{} MB to download, {} MB on the drive	Tải {} MB, chiếm {} MB trên ổ đĩa
 {} MB/s	{} MB/s
 {} PDFs	{} PDF
 {} TB	{} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} events	{} sự kiện
 {} files	{} tệp
 {} files saved	Đã lưu {} tệp
+{} fixed	{} đã sửa
 {} free	{} trống
 {} freed	đã giải phóng {}
 {} h	{} giờ
 {} h {} min	{} giờ {} phút
+{} is being used right now. Try again in a moment.	{} đang được dùng. Hãy thử lại sau giây lát.
 {} is done	{} đã xong
+{} is downloaded first, only this once ({} MB).	Trước tiên sẽ tải {}, chỉ lần này ({} MB).
 {} is needed for it	Cần có {} để làm việc này
 {} is out of range	{} nằm ngoài phạm vi
 {} is ready	{} đã sẵn sàng
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} months ago	{} tháng trước
 {} more, scroll here	{} mục nữa, cuộn ở đây
 {} needs {}	{} cần {}
+{} new	{} mới
 {} of {}	{} / {}
 {} of {} GB	{} của {} GB
 {} pictures	{} ảnh

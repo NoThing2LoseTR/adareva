@@ -18,6 +18,7 @@ A file for each page
 A frame of the videos, as Windows plays none there. Your own pictures come back when this is off.
 A graphics card for each game, Auto HDR
 A maintenance is running. With Cancel it goes on; you can restart when it is done.
+A moving picture without sound. It is made smaller, as such files get big.
 A new device is asked for a code. It then stands here and on the island.
 A new device sees the sensor screen
 A note before events
@@ -37,13 +38,15 @@ Adareva Settings
 Adareva Setup
 Adareva can fix one of them
 Adareva can fix {} of them
-Adareva is getting its converter in the background, only this once ({} MB).
+Adareva converts files too: drag them onto the island
+Adareva downloads its own converter once you need it, or from its Settings, under Extra packages.
 Adareva is removed
 Adareva is still in use: {}
 Adareva is still running and couldn't be closed: {}
 Adareva isn't in that folder any more
 Adareva needs Windows 11.
 Adareva plays your video wallpapers here. Choose them on the island, in Wallpapers › Video; the rest is in Adareva's Settings › General.
+Adareva works without these
 Adareva {} didn't work here. The version before it is back.
 Adareva {} is ready
 Adareva {} is running
@@ -78,6 +81,7 @@ All up to date
 All {}
 Allow USB debugging on the phone's screen
 Allow it in Windows Settings › Privacy & security › Notifications
+Already on this PC
 Alt+Space
 Alt+`
 Always
@@ -280,8 +284,11 @@ Doesn't answer
 Done
 Done: {}
 Down and up beside the icon, every second
+Download
 Download and convert
 Download and go on
+Download and save
+Downloading… ({} MB)
 Downloads
 Drag all
 Drag files over the island to keep them here, then drag them out anywhere
@@ -299,7 +306,9 @@ Dumps are turned on, so that the cause of a crash can be found afterwards
 Duplicate
 Dynamic Island and dock
 E-books
+E-books for Kindle
 E-mail
+EPS,PostScript,print file
 Each app's volume is in Adareva's Quick Controls
 Each gives a code once that only this PC shows. All of them can only look.
 Earlier reports
@@ -312,6 +321,7 @@ End
 End here
 End task
 Energy saver
+Enlarge
 Enter opens  ·  Ctrl+Enter shows the folder  ·  Esc closes
 Environment variables
 Equaliser
@@ -321,6 +331,7 @@ Every screen
 Export
 Extend
 Extensions
+Extra packages
 Fans
 Fast Startup
 Fast Startup is turned off
@@ -328,12 +339,15 @@ Fast Startup off
 Fetched from LRCLIB using only the song title and artist
 Fetches damaged parts of Windows anew from the internet
 File
+File converter
 File shelf
+File type
 Files
 Files left over from installed updates
 Files that can be converted
 Files to convert
 Files: {}
+Find a setting
 Find an app
 Find “Calendar Subscription URL” (or a project's “Project calendar feed”).
 Finish
@@ -361,8 +375,11 @@ For one device, {} more
 For print jobs that are stuck
 For sites that don't open and icons that look wrong
 For the Task Manager's History; it stays on this PC
+For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.
 For the weather in the Widgets tab
+For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.
 For {} on Wi-Fi
+For “{}”
 Force end
 Forest
 Found 1 event in {} ✓
@@ -483,6 +500,7 @@ In a phone's browser at home, with a code. Windows may ask to let Adareva throug
 In all
 In the browser
 In the island's Wallpapers tab, one for each screen
+In the user guide
 In this folder
 In use
 In {} days
@@ -494,6 +512,7 @@ Install and set up HWiNFO
 Install anyway
 Install update
 Installed apps
+Installed, {} MB on the drive
 Installed. Looking for the phone…
 Installing FFmpeg…
 Installing, then removing the others. Windows may ask for your permission…
@@ -531,7 +550,6 @@ It stops when the job it is at is done; the PC stays on.
 It took too long
 It was installed, but isn't found. Restart Adareva.
 Items to keep
-Its converter is inside Adareva: drag files onto the island
 Its level; a click opens the volume, the wheel over it turns it
 Its own ({})
 Its port is taken. Looking for a free one…
@@ -549,6 +567,8 @@ Keep what you copy
 Kept in the Files tab
 Kept: {} - {} ({})
 Keyboard language
+Kindle,e-book,MOBI,AZW3
+LaTeX,PowerPoint from Word
 Language
 Language and region
 Last changed
@@ -608,6 +628,8 @@ Maintenance has a job that clears this place the right way.
 Make a video of them
 Make its text searchable
 Make smaller
+Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.
+Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.
 Maximised windows fill the whole screen, and the dock lies over them
 Measuring…
 Memory
@@ -732,6 +754,7 @@ Nothing came out of that file
 Nothing copied yet
 Nothing counted here yet
 Nothing did
+Nothing found
 Nothing has been changed yet.
 Nothing is noted
 Nothing is noted now
@@ -749,6 +772,7 @@ Notifications need your permission
 Notifications: not set up yet: see the Notifications tab
 Notifications: set up
 Now
+OCR,scanned PDF,text in a picture,DVD subtitles
 OK
 Ocean
 Of the time on the small island
@@ -762,6 +786,7 @@ Off: the Windows key still opens Start
 Off: they wait for the charger, and the battery lasts longer
 Office couldn't be started
 Office couldn't convert that file
+Office documents
 Office took too long
 Old update components
 Older days go at the next start or the next day
@@ -775,6 +800,7 @@ On: {}
 One PDF
 One long picture
 One moment
+One picture is saved: the one you see now.
 One-click maintenance
 Only an administrator may end it
 Only its clock stays
@@ -782,6 +808,7 @@ Only looks, changes nothing
 Only open apps
 Only read: Adareva never changes your calendar.
 Only that screen's
+Only the sound is saved, without the picture.
 Opacity
 Open
 Open Adareva when you sign in
@@ -812,11 +839,14 @@ Open {}
 Open, so skipped: {}
 Opens Windows' own pages
 Opens Windows' search
+Opens and makes the files printing houses and drawing programs use: EPS and PS. PDFs don't need it.
+Opens old and other Office files: DOC, PPT, ODT, ODP and RTF. Word, Excel and PowerPoint files keep their look better when they become a PDF or a picture. Not needed where Microsoft Office is installed.
 Opens or closes the island from any app
 Opens the Search tab from any app
 Opens with a click; drop files on it to delete them
 Optimisations for windowed games
 Optimisations for windowed games on
+Optional: nothing here is downloaded unless you want it
 Or copy a website's link or a program's path, then press Paste link.
 Or do this
 Other
@@ -828,6 +858,7 @@ Over USB
 Over Wi-Fi
 Over its red limit ({} °C) for a minute
 PC screen only
+Page {}
 Pages
 Paired
 Partly cloudy
@@ -875,6 +906,7 @@ Press a file to see what can be done with it.
 Press a folder to look into it.
 Preview files with Space
 Print Screen
+Print files (EPS, PS)
 Printers
 Printers and scanners
 Priority
@@ -904,7 +936,9 @@ Quick settings
 Quick settings button
 Quietly; a program may close for a moment while it is updated
 Quit
+RAM,memory use,processor use,slow
 Rain
+Reading text in pictures
 Reading the video…
 Ready choices
 Ready to paste; each one is saved in your Screenshots folder too
@@ -915,6 +949,7 @@ Recovery
 Recycle Bin
 Red light from
 Refresh rate
+Release notes
 Reliability history
 Remind me monthly
 Reminder
@@ -929,6 +964,7 @@ Remove the sound
 Remove {}
 Removed: {}.
 Removing. Windows may ask for your permission…
+Removing…
 Repair
 Repair disk errors at the next start
 Repairs it if the same error keeps coming back; else leaves it alone
@@ -963,6 +999,7 @@ Save your open files, or call it off below.
 Save your open files, or call it off.
 Saved as {}
 Saved just now
+Saved web pages, e-mails and Markdown files become a PDF that looks as it does in the browser. Without it they become one too, but plainer.
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
 Saved: {}
@@ -1133,13 +1170,11 @@ The backup couldn't be restored. Nothing was changed.
 The backup couldn't be saved.
 The button ticks what the panel shows and nothing else, so HWiNFO sends no more than that. How it was before can come back.
 The clipboard has no link or program path.
-The converter couldn't be downloaded. Check the internet connection and try again.
-The converter couldn't be unpacked
 The crash logs are read, and likely causes told
 The disk is checked again, and its repair planned for the next start
 The dock sits in the middle of this edge
+The download didn't work. Check the internet connection and try again.
 The file couldn't be opened. Was it moved or deleted?
-The first time, the converter is downloaded once: {} MB
 The fix didn't start
 The folder itself has to stay; what is in it can be deleted.
 The form opens with this and the program's latest records.
@@ -1171,6 +1206,7 @@ The old values are kept; one button puts them back
 The one playing
 The panel opens with no code to type.
 The picture is taken over as it is: lossless and quick.
+The picture is written anew for this type.
 The picture is written anew, with no difference you can see.
 The picture service didn't answer
 The pill at the top of the screen. Point at it: music, calendar, notes, search and more open.
@@ -1182,6 +1218,7 @@ The saving one
 The shelf is full
 The small island, as it rests at the top of the screen while music plays
 The strong one
+The subtitles inside the video are saved.
 The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
 The video can't be read
@@ -1197,7 +1234,7 @@ Themes without an accent of their own use it, and follow when it changes
 There are games in it, which won't work without it.
 There are no black bars in it
 There are no tables in that file
-There is no room for the converter
+There is no room for the download
 There is no room for the pictures
 There is no room to work in
 There is no sound in that file
@@ -1207,6 +1244,7 @@ There is nothing see-through in it
 There was no full maintenance yet
 These never pop up
 They appear here once something reads them.
+They are for turning files into other formats. When something you want needs one, you are asked first, and it is downloaded once. Here you can get them ahead of time, or remove them again. Updates of Adareva leave them as they are.
 They aren't told again unless they happen again.
 They begin below
 Thin line
@@ -1252,6 +1290,7 @@ Troubleshoot
 Troubleshooting
 Try again
 Try another word, or another tab
+Try another word. The user guide shows how everything is done.
 Turn auto-hide off
 Turn auto-hide on
 Turn into
@@ -1260,6 +1299,7 @@ Turn left
 Turn on Adareva's taskbar to choose them here.
 Turn on location for desktop apps to see networks
 Turn right
+Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.
 Turns update services back on that were turned off, and sets the clock
 Twice the size
 Two pages a sheet
@@ -1271,6 +1311,7 @@ Unknown title
 Unpack
 Unpacking the archive
 Unpacking the converter
+Unpacking…
 Unpin from taskbar
 Unread badges
 Unsaved work in it may be lost
@@ -1296,6 +1337,7 @@ Version {}. It is on this PC already
 Version {}. On this PC: {}
 Version {}. This PC has a newer one: {}
 Video
+Video and sound
 Video editor
 Video wallpapers
 Video wallpapers can't be shown on this PC
@@ -1314,12 +1356,14 @@ Volume mixer
 Volume with the wheel
 Volume, Wi-Fi and more in one click
 Wait for this one first
+Waiting for its turn
 Wallpaper
 Wallpapers
 Warnings
 Warnings: {}
 Wavy line
 Weather
+Web pages as a PDF
 Web results in Start
 Web results in Start's search too; Xbox and Game Pass aren't affected
 Website
@@ -1328,6 +1372,7 @@ Weekday
 Welcome to Adareva
 What couldn't be looked into: {}
 What drops down from the island
+What each version added and mended, the newest first
 What fills the disk, Storage Sense
 What goes along
 What goes back
@@ -1337,6 +1382,7 @@ What stood out
 What the PC is busy with is noted from now on. The first minutes show here soon.
 What the closed island shows
 What took the most
+What was downloaded couldn't be unpacked
 What will be done is written under each. Windows asks for an administrator's permission once.
 What you copy, kept for later
 What's new
@@ -1439,6 +1485,7 @@ Without the mouse or the keyboard
 Working on it…
 Write something down…
 Write the report
+Writing formats
 W{}
 Year
 Yellow light from
@@ -1455,48 +1502,99 @@ Your name, the PC's name, network addresses and the names of your files are left
 Your video is ready
 Your {} minute timer
 Yours
+add a calendar,events
 all
 at most {} min
+auto-hide,the taskbar disappears,keep the taskbar in sight,always show
+automatic update,new version
+autostart,open at startup,when the PC starts
+background picture
 best quality
+bigger clock,larger text
 black and white
+bug,error,crash,records
+cable
+change the language
+check for updates,what is new
 clean
+closes too quickly
+colour,dark mode,light mode,black,white
+copied text,copy and paste
+covers the tabs,in the way,browser tabs
 crop, trim, rotate
 cropped
+dock,turn the dock off,bring back Windows' taskbar,two taskbars
 edited
 email
+equalizer,sound wave,visualizer
+export,import,move to a new PC,reset Windows
 ffmpeg couldn't make the video smaller
+file converter,convert files,change the format
+gpu,integrated graphics,battery life
 half size
+help,manual,how to use
+hidden icons,system tray,notification area
+hide in games,while watching a film
+hide the island,make the island disappear,clock at the top
+how long an app was used
 iPhone ringtone
+icon by the clock,hide the icon
+icons grow,magnify,animation
+internet speed,download speed
 joined
+live wallpaper,moving background,animated desktop
 long
 min
 mirrored
+move the taskbar,position
 needs one more download
 no background
 no room for it on the panel
 no sound
 none
 not on this PC yet
+notch,floating island
+notifications appear twice,two notifications
 now
+open a DOC file,ODT,Office documents
+opens by itself,opens by mistake,with a click
+opens too quickly,delay
 pages
 permission wasn't given
+phone panel,temperatures on the phone,tablet
+picture on the lock screen
+print screen,snipping tool,capture the screen,shortcut
+screensaver,when the PC is idle
 searchable
+second monitor,two screens,other monitor
+shortcut,hotkey
 shortened
 since {}
 smaller
+smaller island,larger island,size of the island
+smaller taskbar,larger taskbar,height
+song words,karaoke
 suggestions
+task manager history,what slowed the PC down
 telemetry
+temperature,overheating,hot
 the picture stays as good
 the way YouTube asks for it
 there is no app to update
 took {}
+transparent,see-through,glass
+trash,deleted files
 trimmed
+turn notifications off,messages
 turned
 twice the size
 two a sheet
 under 1 min
 up to {} W
+video editor,videos won't open,codec
+web page as a PDF,Markdown,e-mail as a PDF
 web results
+what's new,what changed,update notes,versions
 winget couldn't install it ({}). Is there an internet connection?
 {} GB
 {} GB memory
@@ -1504,6 +1602,7 @@ winget couldn't install it ({}). Is there an internet connection?
 {} KB/s
 {} MB
 {} MB at most
+{} MB to download, {} MB on the drive
 {} MB/s
 {} PDFs
 {} TB
@@ -1519,11 +1618,14 @@ winget couldn't install it ({}). Is there an internet connection?
 {} events
 {} files
 {} files saved
+{} fixed
 {} free
 {} freed
 {} h
 {} h {} min
+{} is being used right now. Try again in a moment.
 {} is done
+{} is downloaded first, only this once ({} MB).
 {} is needed for it
 {} is out of range
 {} is ready
@@ -1537,6 +1639,7 @@ winget couldn't install it ({}). Is there an internet connection?
 {} months ago
 {} more, scroll here
 {} needs {}
+{} new
 {} of {}
 {} of {} GB
 {} pictures

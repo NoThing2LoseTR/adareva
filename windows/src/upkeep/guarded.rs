@@ -1,21 +1,24 @@
 use std::ffi::c_void;
-use std::fs::Metadata;
+use std::fs::{File, Metadata, OpenOptions};
 use std::io;
-use std::os::windows::fs::MetadataExt;
+use std::os::windows::fs::{MetadataExt, OpenOptionsExt};
 use std::os::windows::io::AsRawHandle;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use windows::Win32::Foundation::{HANDLE, HLOCAL, LocalFree};
 use windows::Win32::Security::Authorization::{
-    ConvertSecurityDescriptorToStringSecurityDescriptorW, ConvertSidToStringSidW, ConvertStringSecurityDescriptorToSecurityDescriptorW, GetNamedSecurityInfoW, SDDL_REVISION_1, SE_FILE_OBJECT,
+    ConvertSecurityDescriptorToStringSecurityDescriptorW, ConvertSidToStringSidW, ConvertStringSecurityDescriptorToSecurityDescriptorW, GetSecurityInfo, SDDL_REVISION_1, SE_FILE_OBJECT,
     SetNamedSecurityInfoW,
 };
 use windows::Win32::Security::{
     ACL, DACL_SECURITY_INFORMATION, GetSecurityDescriptorDacl, GetSecurityDescriptorOwner, LookupAccountNameW, OBJECT_SECURITY_INFORMATION, OWNER_SECURITY_INFORMATION, PROTECTED_DACL_SECURITY_INFORMATION,
-    PSECURITY_DESCRIPTOR, PSID, SECURITY_ATTRIBUTES, SID_NAME_USE, SetFileSecurityW,
+    PSECURITY_DESCRIPTOR, PSID, SECURITY_ATTRIBUTES, SID_NAME_USE,
 };
-use windows::Win32::Storage::FileSystem::{BY_HANDLE_FILE_INFORMATION, CreateDirectoryW, FILE_ATTRIBUTE_DIRECTORY, FILE_ATTRIBUTE_REPARSE_POINT, GetFileInformationByHandle};
+use windows::Win32::Storage::FileSystem::{
+    BY_HANDLE_FILE_INFORMATION, CreateDirectoryW, FILE_ATTRIBUTE_REPARSE_POINT, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_GENERIC_READ, FILE_READ_ATTRIBUTES, GETFINALPATHNAMEBYHANDLE_FLAGS,
+    GetFileInformationByHandle, GetFinalPathNameByHandleW, MOVE_FILE_FLAGS, MoveFileExW, READ_CONTROL,
+};
 use windows::Win32::System::RemoteDesktop::{WTS_CURRENT_SESSION, WTS_INFO_CLASS, WTSDomainName, WTSFreeMemory, WTSQuerySessionInformationW, WTSUserName};
 use windows::Win32::UI::Shell::{FOLDERID_ProgramData, FOLDERID_ProgramFiles, FOLDERID_ProgramFilesX86, FOLDERID_Profile};
 use windows::core::{Error, HSTRING, PWSTR, Result};
@@ -58,10 +61,10 @@ fn readers_of(sddl: &str) -> Option<Vec<String>> {
 
 const WHAT: OBJECT_SECURITY_INFORMATION = OBJECT_SECURITY_INFORMATION(OWNER_SECURITY_INFORMATION.0 | DACL_SECURITY_INFORMATION.0);
 
-fn rights_of(dir: &Path) -> Option<String> {
+fn rights_of(open: &File) -> Option<String> {
     unsafe {
         let mut d = PSECURITY_DESCRIPTOR::default();
-        GetNamedSecurityInfoW(&HSTRING::from(dir), SE_FILE_OBJECT, WHAT, None, None, None, None, &mut d).ok().ok()?;
+        GetSecurityInfo(handle(open), SE_FILE_OBJECT, WHAT, None, None, None, None, Some(&mut d)).ok().ok()?;
         let d = Rights(d);
         let mut text = PWSTR::null();
         ConvertSecurityDescriptorToStringSecurityDescriptorW(d.0, SDDL_REVISION_1, WHAT, &mut text, None).ok()?;
@@ -99,52 +102,98 @@ fn is_link(m: &Metadata) -> bool {
     m.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT.0 != 0
 }
 
-fn names(file: &Path) -> u32 {
-    let mut info = BY_HANDLE_FILE_INFORMATION::default();
-    let asked = std::fs::File::open(file).is_ok_and(|f| unsafe { GetFileInformationByHandle(HANDLE(f.as_raw_handle()), &mut info) }.is_ok());
-    if asked { info.nNumberOfLinks } else { 1 }
+fn handle(open: &File) -> HANDLE {
+    HANDLE(open.as_raw_handle())
 }
 
-fn cut_links(dir: &Path, deep: u32) {
-    let Ok(all) = std::fs::read_dir(dir) else { return };
-    for path in all.flatten().map(|e| e.path()) {
-        let Ok(m) = std::fs::symlink_metadata(&path) else { continue };
-        let folder = m.file_attributes() & FILE_ATTRIBUTE_DIRECTORY.0 != 0;
-        let _ = match (is_link(&m), folder) {
-            (true, true) => std::fs::remove_dir(&path),
-            (true, false) => std::fs::remove_file(&path),
-            (false, true) if deep > 0 => {
-                cut_links(&path, deep - 1);
-                Ok(())
-            }
-            (false, false) if names(&path) > 1 => std::fs::remove_file(&path),
-            _ => Ok(()),
+fn itself(path: &Path, rights: u32) -> io::Result<File> {
+    OpenOptions::new().access_mode(rights).custom_flags((FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT).0).open(path)
+}
+
+fn names(open: &File) -> u32 {
+    let mut info = BY_HANDLE_FILE_INFORMATION::default();
+    if unsafe { GetFileInformationByHandle(handle(open), &mut info) }.is_ok() { info.nNumberOfLinks } else { u32::MAX }
+}
+
+fn place(open: &File) -> String {
+    let mut buf = vec![0u16; 33_000];
+    let n = unsafe { GetFinalPathNameByHandleW(handle(open), &mut buf, GETFINALPATHNAMEBYHANDLE_FLAGS(0)) } as usize;
+    String::from_utf16_lossy(buf.get(..n).unwrap_or_default())
+}
+
+fn copied(from: &Path, to: &Path, place_of_it: &Path) -> io::Result<()> {
+    let mut old = itself(from, FILE_GENERIC_READ.0)?;
+    let m = old.metadata()?;
+    if !m.is_file() || is_link(&m) || names(&old) != 1 || place(&old).to_lowercase() != place_of_it.to_string_lossy().to_lowercase() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    let mut new = OpenOptions::new().write(true).create_new(true).open(to)?;
+    io::copy(&mut old, &mut new)?;
+    new.set_modified(m.modified()?)
+}
+
+fn carried(from: &Path, to: &Path, place: &Path, deep: u32) -> bool {
+    let Ok(all) = std::fs::read_dir(from) else { return false };
+    let mut whole = true;
+    for e in all {
+        let Ok(e) = e else { return false };
+        let (old, new, place) = (e.path(), to.join(e.file_name()), place.join(e.file_name()));
+        whole &= match std::fs::symlink_metadata(&old) {
+            Ok(m) if is_link(&m) => false,
+            Ok(m) if m.is_dir() => deep > 0 && std::fs::create_dir(&new).is_ok() && carried(&old, &new, &place, deep - 1),
+            Ok(_) => copied(&old, &new, &place).is_ok(),
+            Err(_) => false,
         };
+    }
+    whole
+}
+
+fn aside(dir: &Path) -> Result<PathBuf> {
+    let mut tries = 0;
+    let mut n = 2;
+    loop {
+        let to = PathBuf::from(format!("{} ({n})", dir.display()));
+        match unsafe { MoveFileExW(&HSTRING::from(dir), &HSTRING::from(to.as_path()), MOVE_FILE_FLAGS(0)) } {
+            Ok(()) => return Ok(to),
+            Err(_) if n < 100 && std::fs::symlink_metadata(&to).is_ok() => n += 1,
+            Err(_) if tries < 8 => {
+                tries += 1;
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+            Err(e) => return Err(e),
+        }
     }
 }
 
 pub fn own(dir: &Path) -> Result<()> {
-    if std::fs::symlink_metadata(dir).is_ok_and(|m| is_link(&m)) {
-        std::fs::remove_dir(dir)?;
-    }
-    let before = rights_of(dir).as_deref().and_then(readers_of);
-    let mut readers = before.clone().unwrap_or_default();
     let here = who_is_here().unwrap_or_else(|| AT_THE_PC.into());
-    if !readers.contains(&here) {
-        readers.push(here);
+    let there = itself(dir, READ_CONTROL.0 | FILE_READ_ATTRIBUTES.0);
+    if there.as_ref().is_err_and(|e| e.kind() == io::ErrorKind::NotFound) {
+        return make(dir, &Rights::of(&words(&[here]))?);
     }
-    if before.as_ref() == Some(&readers) {
+    let real = there.ok().filter(|f| f.metadata().is_ok_and(|m| m.is_dir() && !is_link(&m)));
+    let Some(mut readers) = real.as_ref().and_then(rights_of).as_deref().and_then(readers_of) else {
+        drop(real);
+        let old = aside(dir)?;
+        make(dir, &Rights::of(&words(&[here]))?)?;
+        let place = dir.parent().and_then(|p| p.canonicalize().ok()).unwrap_or_default().join(old.file_name().unwrap_or_default());
+        let gone = match std::fs::symlink_metadata(&old) {
+            Ok(m) if is_link(&m) => std::fs::remove_dir(&old).or_else(|_| std::fs::remove_file(&old)),
+            _ if carried(&old, dir, &place, 8) => std::fs::remove_dir_all(&old),
+            _ => Ok(()),
+        };
+        if gone.is_err() || old.exists() {
+            crate::log::debug(&format!("upkeep: {} stays", old.display()));
+        }
+        return Ok(());
+    };
+    if readers.contains(&here) {
         return Ok(());
     }
+    readers.dedup();
+    readers.push(here);
     let rights = Rights::of(&words(&readers))?;
-    if !dir.is_dir() {
-        return make(dir, &rights);
-    }
     let what = OBJECT_SECURITY_INFORMATION(WHAT.0 | PROTECTED_DACL_SECURITY_INFORMATION.0);
-    unsafe { SetFileSecurityW(&HSTRING::from(dir), what, rights.0) }.ok()?;
-    if before.is_none() {
-        cut_links(dir, 8);
-    }
     let (mut owner, mut list, mut there, mut usual) = (PSID::default(), std::ptr::null_mut::<ACL>(), false.into(), false.into());
     unsafe {
         GetSecurityDescriptorOwner(rights.0, &mut owner, &mut usual)?;
@@ -239,8 +288,6 @@ pub fn anew(file: &Path, open: impl Fn(&Path) -> io::Result<std::fs::File>) -> i
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs::OpenOptions;
-    use std::os::windows::fs::OpenOptionsExt;
 
     fn folder(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("adareva-guarded-{name}-{}", std::process::id()));
@@ -267,16 +314,58 @@ mod tests {
     }
 
     #[test]
-    fn the_folder_stays_with_what_is_in_it() {
+    fn an_earlier_folder_is_put_aside_and_what_was_in_it_copied() {
         let dir = folder("own");
-        own(&dir).unwrap();
-        assert!(dir.is_dir());
+        let aside = PathBuf::from(format!("{} (2)", dir.display()));
         std::fs::create_dir_all(dir.join("Raporlar")).unwrap();
         std::fs::write(dir.join(r"Raporlar\a.txt"), "a").unwrap();
+        std::fs::write(dir.join("orijinal-ayarlar.json"), "[]").unwrap();
+        let long_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(9_000_000);
+        File::options().write(true).open(dir.join(r"Raporlar\a.txt")).unwrap().set_modified(long_ago).unwrap();
         own(&dir).unwrap();
         assert_eq!(std::fs::read_to_string(dir.join(r"Raporlar\a.txt")).unwrap(), "a");
+        assert_eq!(std::fs::read_to_string(dir.join("orijinal-ayarlar.json")).unwrap(), "[]");
+        let kept = std::fs::metadata(dir.join(r"Raporlar\a.txt")).unwrap().modified().unwrap();
+        assert!(kept.duration_since(long_ago).unwrap_or_default().as_secs() < 3, "{kept:?}");
+        assert!(!aside.exists(), "all of it is in the new one");
+        let told = itself(&dir, READ_CONTROL.0).ok().as_ref().and_then(rights_of);
+        println!("{told:?}");
+        let ours = told.as_deref().and_then(readers_of);
+        let made = std::fs::metadata(&dir).unwrap().creation_time();
         std::fs::write(dir.join("b.txt"), "b").unwrap();
+        own(&dir).unwrap();
+        assert!(dir.join("b.txt").exists() && !aside.exists());
+        assert!(ours.is_none() || std::fs::metadata(&dir).unwrap().creation_time() == made);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn what_leads_elsewhere_isnt_copied_and_the_old_folder_stays() {
+        let (dir, elsewhere) = (folder("lead"), folder("lead-elsewhere"));
+        let aside = PathBuf::from(format!("{} (2)", dir.display()));
+        for d in [&dir.join("in"), &elsewhere] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::write(elsewhere.join("secret.txt"), "secret").unwrap();
+        std::fs::hard_link(elsewhere.join("secret.txt"), dir.join(r"in\adareva-cikti.txt")).unwrap();
+        std::fs::write(dir.join(r"in\own.txt"), "own").unwrap();
+        own(&dir).unwrap();
+        assert!(!dir.join(r"in\adareva-cikti.txt").exists() && dir.join(r"in\own.txt").exists());
+        assert!(aside.join(r"in\adareva-cikti.txt").exists(), "nothing of anybody's is deleted that isn't in the new one");
+        assert!(copied(&elsewhere.join("secret.txt"), &dir.join("x"), &dir.join("secret.txt")).is_err() && !dir.join("x").exists());
+        let place = elsewhere.canonicalize().unwrap().join("SECRET.txt");
+        std::fs::remove_dir_all(&aside).unwrap();
+        copied(&elsewhere.join("secret.txt"), &dir.join("x"), &place).unwrap();
+        std::fs::create_dir_all(&aside).unwrap();
+        let other = folder("lead-3");
+        std::fs::create_dir_all(&other).unwrap();
+        let first = super::aside(&other).unwrap();
+        std::fs::create_dir_all(&other).unwrap();
+        let second = super::aside(&other).unwrap();
+        assert!(first.to_string_lossy().ends_with(" (2)") && second.to_string_lossy().ends_with(" (3)"), "{second:?}");
+        for d in [&dir, &elsewhere, &aside, &first, &second] {
+            std::fs::remove_dir_all(d).unwrap();
+        }
     }
 
     #[test]
@@ -284,23 +373,6 @@ mod tests {
         let sid = who_is_here();
         assert!(sid.as_deref().is_none_or(|s| s.starts_with("S-1-")), "{sid:?}");
         assert!(Rights::of(&words(&[sid.unwrap_or(AT_THE_PC.into())])).is_ok());
-    }
-
-    #[test]
-    fn a_second_name_of_a_file_elsewhere_goes() {
-        let dir = folder("links");
-        std::fs::create_dir_all(dir.join(r"in\deep")).unwrap();
-        let elsewhere = dir.join("elsewhere.txt");
-        std::fs::write(&elsewhere, "important").unwrap();
-        std::fs::write(dir.join(r"in\own.txt"), "own").unwrap();
-        for name in [r"in\adareva-cikti.txt", r"in\deep\x"] {
-            std::fs::hard_link(&elsewhere, dir.join(name)).unwrap();
-        }
-        assert_eq!((names(&elsewhere), names(&dir.join(r"in\own.txt"))), (3, 1));
-        cut_links(&dir.join("in"), 8);
-        assert!(!dir.join(r"in\adareva-cikti.txt").exists() && !dir.join(r"in\deep\x").exists() && dir.join(r"in\own.txt").exists());
-        assert_eq!(std::fs::read_to_string(&elsewhere).unwrap(), "important");
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

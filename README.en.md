@@ -3,9 +3,9 @@
 <p align="center"><a href="https://github.com/NoThing2LoseTR/adareva"><img src="resimler/dil-tr.svg" alt="Türkçe oku" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.4.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
@@ -40,7 +40,7 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Music** | The playing song with a line that moves to its sound, in seven drawings. Synced lyrics if you turn them on. |
 | **Search and AI** | Apps, files, settings and sums in one field; ChatGPT, Claude, Gemini and others one click above it. |
 | **Files** | Drop a file on the island: it shows what it can become and what else can be done with it. About 200 formats; make it smaller, join, split into pages, turn, take the location out of a photo. It all happens on your own PC and the original never changes. A shelf for things on their way elsewhere, and screenshots. |
-| **Video editor** | Drop a video on the island: crop it, trim it, turn it, take its sound out, pick a size from 4K to 720p. There are ready settings for places like YouTube and e-mail. A video you only trim keeps its picture untouched. |
+| **Video editor** | Drop a video on the island: crop it, trim it, turn it, take its sound out, pick a size from 4K to 720p. There are ready settings for places like YouTube and e-mail, and it saves as MKV, WEBM, GIF, MP3 and some 80 other types. A video you only trim keeps its picture untouched. |
 | **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi, Bluetooth, night light. |
 | **Notes, tasks, calendar** | "Pay the bill tomorrow" goes to tomorrow by itself. |
 | **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. On Windows it also has its own window and a **history**: go back to any day since you installed it and see what wore your PC out. |
@@ -48,6 +48,7 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Screen time, clipboard, notifications, weather, timers, apps** | Each a tab; turn off the ones you don't need and put the rest in your order. |
 | **Video wallpapers** | A different one on each monitor. They stop by themselves behind a game or a full window, and while a laptop runs on its battery. |
 | **Dock** | An island of its own for your windows, or your usual taskbar: your choice. |
+| **Settings** | Type what you need, in your own words, in the box on the left: it finds the setting, lights up its row and lists the guide's page too. |
 | **Phone sensor screen** | See below. |
 
 **[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 52 pages with pictures. Arrows show where to press.
@@ -74,13 +75,13 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.3.zip), open it and run `Adareva-Setup`.
+1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.4.zip), open it and run `Adareva-Setup`.
 2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
 3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
 
 **CachyOS** (Arch with KDE Plasma 6 should do too)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.3.tar.gz) and unpack it.
+1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz) and unpack it.
 2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
 
 The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.
@@ -93,7 +94,7 @@ Nothing about you, and no statistics. It goes online only for what you use:
 
 - the weather of the town you typed ([Open-Meteo](https://open-meteo.com)), and lyrics if you turn them on ([LRCLIB](https://lrclib.net)),
 - wallpapers you browse (Bing, Picsum, Wallhaven), and calendars you add by their link,
-- the file converter, fetched once from [its own page](https://github.com/KnifeLemon/Filee),
+- optional extra packages: the file converter ([Filee](https://github.com/KnifeLemon/Filee)), FFmpeg and others are downloaded once, only when you ask for them (from this page or their maker),
 - the update servers of your own system when you run the maintenance window; on CachyOS also ClamAV's definitions for the virus scan, and for the check of AUR packages the names of the ones you have (aur.archlinux.org) and Arch's list of those that were taken over,
 - this page, once a day, to see whether there is a new version.
 

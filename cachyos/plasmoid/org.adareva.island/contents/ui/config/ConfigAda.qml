@@ -262,7 +262,8 @@ KCM.SimpleKCM {
                     QQC2.Label {
                         textFormat: Text.PlainText
                         text: row.tab ? row.tab.title : row.modelData
-                        Layout.preferredWidth: Kirigami.Units.gridUnit * 10
+                        elide: Text.ElideRight
+                        Layout.preferredWidth: Kirigami.Units.gridUnit * 15
                     }
                     QQC2.ToolButton {
                         icon.name: "go-up"

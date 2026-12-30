@@ -22,6 +22,7 @@ pub const DONE: i32 = 0;
 pub const RUNS_ALREADY: i32 = 3;
 const NOT_ADMIN: i32 = 5;
 const NOT_STARTED: i32 = 6;
+const NO_FOLDER: i32 = 7;
 
 pub fn output_file() -> PathBuf {
     history::folder().join("adareva-cikti.txt")
@@ -109,10 +110,13 @@ pub fn main(args: &[String]) -> i32 {
 
 fn work(order: &Order) -> Result<i32, String> {
     let text = |e: std::io::Error| e.to_string();
+    if run::busy() {
+        return Ok(RUNS_ALREADY);
+    }
     if let Err(e) = guarded::own(&history::folder()) {
         log::debug(&format!("upkeep: the folder: {e}"));
+        return Ok(NO_FOLDER);
     }
-    std::fs::create_dir_all(history::folder()).map_err(text)?;
     let begin = |f: &Path| OpenOptions::new().write(true).create_new(true).share_mode(FILE_SHARE_READ.0).open(f);
     let Some(out) = guarded::anew(&output_file(), begin).map_err(text)? else {
         return Ok(RUNS_ALREADY);

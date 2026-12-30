@@ -7,6 +7,7 @@ pub mod newsong;
 pub mod panel;
 pub mod session;
 pub mod timeline;
+pub mod turns;
 pub mod who;
 
 #[derive(Clone, Debug, Default, PartialEq)]

@@ -9,8 +9,8 @@ use windows::Win32::Storage::FileSystem::{MOVE_FILE_FLAGS, MoveFileExW};
 use windows::core::HSTRING;
 
 use super::documents::{self, Engine, WorkDir};
-use super::filee::formats::Pack;
-use super::filee::run::How;
+use super::filee::packs::{self, FFMPEG, FILEE, Pack};
+use super::filee::run::{self, How};
 use super::filee::{self, Step};
 use super::office::Made;
 use super::pdf::{self, Page};
@@ -353,9 +353,18 @@ impl Outcome {
         self.failed.extend_from_slice(files);
     }
 
-    pub(super) fn miss_ffmpeg(&mut self) {
-        let pack = super::filee::formats::pack("ffmpeg").filter(|p| !film::can_edit() && !self.missing.contains(p));
+    pub(super) fn miss(&mut self, id: &str) {
+        let pack = packs::by_id(id).filter(|p| !(p.is_here() || p.is_the_users() || self.missing.contains(p)));
         self.missing.extend(pack);
+    }
+
+    fn miss_filee(&mut self, file: &str, to: To) {
+        let known = filee::formats::of(file).and_then(run::known);
+        let (Some(a), Some(to)) = (known, super::offers::format_of(to)) else { return };
+        let more = a.later.iter().find(|(t, _)| t == to.id).map(|(_, needs)| needs.as_slice());
+        if more.is_some() || a.now.iter().any(|t| t == to.id) {
+            [FILEE].into_iter().chain(more.unwrap_or_default().iter().map(String::as_str)).for_each(|id| self.miss(id));
+        }
     }
 }
 
@@ -373,10 +382,16 @@ pub fn convert(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress
             }
             Err(No::Pointless(why)) => out.fail(&job[..1], why),
             Err(No::Cannot(why)) => match by_filee(job, to, stop, &part) {
-                Some(file) => out.made.push(file),
+                Some((file, without, its)) => {
+                    out.made.push(file);
+                    if !without.is_empty() {
+                        out.fail(&without, its);
+                    }
+                }
                 None => {
-                    if matches!(to, To::Mp4 | To::Mp4At(_)) {
-                        out.miss_ffmpeg();
+                    match to {
+                        To::Mp4 | To::Mp4At(_) => out.miss(FFMPEG),
+                        _ => out.miss_filee(&job[0], to),
                     }
                     out.fail(&job[..1], why);
                 }
@@ -387,10 +402,11 @@ pub fn convert(files: &[String], kind: Kind, to: To, stop: &AtomicBool, progress
     out
 }
 
-fn by_filee(files: &[String], to: To, stop: &AtomicBool, part: &dyn Fn(f32)) -> Option<String> {
+fn by_filee(files: &[String], to: To, stop: &AtomicBool, part: &dyn Fn(f32)) -> Option<(String, Vec<String>, String)> {
     let f = super::offers::format_of(to).filter(|_| filee::engine::ready())?;
     let how = if files.len() > 1 { How::Recipe(super::offers::MERGE) } else { How::To(f) };
-    filee::job::make(files, how, stop, part).made.into_iter().next()
+    let o = filee::job::make(files, how, stop, part);
+    o.made.into_iter().next().map(|file| (file, o.failed, o.why))
 }
 
 struct Going {
@@ -601,7 +617,12 @@ mod tests {
         let o = convert(&mixed, Kind::Picture, To::Bmp, &go, &|_| {});
         assert_eq!((o.made.len(), o.failed.as_slice(), o.why.as_str()), (2, &mixed[1..2], UNREADABLE));
         let o = convert(&mixed, Kind::Picture, To::Pdf, &go, &|_| {});
-        assert!(o.made.is_empty() && o.why.ends_with("bad.png"));
+        if filee::engine::ready() {
+            assert_eq!((o.made.len(), o.failed.as_slice()), (1, &mixed[1..2]));
+            assert!(!o.why.is_empty());
+        } else {
+            assert!(o.made.is_empty() && o.why.ends_with("bad.png"));
+        }
         go.store(true, Ordering::Relaxed);
         assert_eq!(convert(&files, Kind::Picture, To::Jpg, &go, &|_| {}), Outcome { stopped: true, ..Default::default() });
         assert!(files.iter().all(|f| Path::new(f).exists()));

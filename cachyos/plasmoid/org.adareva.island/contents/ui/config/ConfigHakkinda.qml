@@ -21,7 +21,14 @@ KCM.SimpleKCM {
         lookAtUpdate();
         askServer();
         askSystem();
+        h.api("GET", "/api/surum-notlari", null, v => {
+            if (root && v) {
+                root.notes = v.surumler;
+            }
+        });
     }
+    property var notes: []
+    property int openNote: 0
     function askServer() {
         h.api("GET", "/api/oturum", null, v => root.server = v ? Ui.Dil.t("Çalışıyor (adareva-sensors %1)").arg(v.surum) : Ui.Dil.t("Çalışmıyor: systemctl --user status adareva-sensors"));
     }
@@ -297,6 +304,44 @@ KCM.SimpleKCM {
             visible: root.update["var"] === true
             text: Ui.Dil.t("Günde bir kez yeni sürüme bak, varsa haber ver")
             onToggled: root.keepUpdate({"kendisi": checked})
+        }
+
+        Item {
+            visible: root.notes.length > 0
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: Ui.Dil.t("Güncelleme notları")
+        }
+        ColumnLayout {
+            objectName: "notlar"
+            visible: root.notes.length > 0
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 24
+            spacing: 0
+            Repeater {
+                model: root.notes
+                ColumnLayout {
+                    id: note
+                    required property int index
+                    required property var modelData
+                    readonly property bool open: root.openNote === index
+                    Layout.fillWidth: true
+                    spacing: 0
+                    QQC2.ToolButton {
+                        icon.name: note.open ? "arrow-down" : "arrow-right"
+                        text: Ui.Dil.t("Adareva %1").arg(note.modelData.surum)
+                        font.weight: Font.DemiBold
+                        Accessible.name: text
+                        onClicked: root.openNote = note.open ? -1 : note.index
+                    }
+                    Ui.SurumNotu {
+                        visible: note.open
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Kirigami.Units.gridUnit * 24
+                        Layout.leftMargin: Kirigami.Units.largeSpacing
+                        Layout.bottomMargin: Kirigami.Units.largeSpacing
+                        news: note.modelData
+                    }
+                }
+            }
         }
 
         Item {

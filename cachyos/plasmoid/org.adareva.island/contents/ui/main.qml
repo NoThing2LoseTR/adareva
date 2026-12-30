@@ -688,11 +688,14 @@ PlasmoidItem {
                     root.upkeep = v.bakim;
                 } else if (v.kod) {
                     root.showCode(v.kod);
+                } else if (v.tasima !== undefined) {
+                    root.windowCarried = v.tasima === true;
                 }
                 root.shortcutNo = v.no;
                 shortcutWait.interval = 100;
             } else {
                 root.serviceGone = true;
+                root.windowCarried = false;
                 root.phoneCode = null;
                 root.phoneKnock = null;
                 shortcutWait.interval = 1500;
@@ -1264,6 +1267,30 @@ PlasmoidItem {
         interval: 900
     }
 
+    property bool windowCarried: false
+    readonly property bool makesWay: windowCarried && !expanded
+    onWindowCarriedChanged: {
+        if (windowCarried) {
+            opening.stop();
+            carriedLong.restart();
+            if (!pinned && !holdOpen && !dialogUp) {
+                expanded = false;
+            }
+        } else {
+            carriedLong.stop();
+            justLetGo.restart();
+        }
+    }
+    Timer {
+        id: justLetGo
+        interval: 450
+    }
+    Timer {
+        id: carriedLong
+        interval: 60000
+        onTriggered: root.windowCarried = false
+    }
+
     Timer {
         id: opening
         interval: Math.max(0, Plasmoid.configuration.acilmaGecikmesi)
@@ -1292,7 +1319,7 @@ PlasmoidItem {
     onOverPillChanged: {
         if (overPill) {
             closing.stop();
-            if (Plasmoid.configuration.hoverAcar) {
+            if (Plasmoid.configuration.hoverAcar && !windowCarried && !justLetGo.running) {
                 opening.restart();
             }
         } else {

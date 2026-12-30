@@ -17,7 +17,6 @@ QQC2.ApplicationWindow {
 
     readonly property int port: Number(Application.arguments[Application.arguments.length - 1]) || 8642
     readonly property real gap: Kirigami.Units.largeSpacing * 2
-    readonly property color mark: Kirigami.Theme.linkColor
     property var v: null
     property bool told: false
 
@@ -53,42 +52,6 @@ QQC2.ApplicationWindow {
     Shortcut {
         sequences: ["Escape", "Return", "Enter"]
         onActivated: win.close()
-    }
-
-    component Part: ColumnLayout {
-        id: part
-        property string name
-        property var list: []
-        visible: list.length > 0
-        spacing: Kirigami.Units.smallSpacing * 1.5
-        QQC2.Label {
-            text: part.name
-            color: win.mark
-            font.weight: Font.DemiBold
-        }
-        Repeater {
-            model: part.list
-            RowLayout {
-                required property string modelData
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.largeSpacing
-                Rectangle {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.topMargin: Math.round((words.font.pixelSize * 1.35 - height) / 2)
-                    implicitWidth: 5
-                    implicitHeight: 5
-                    radius: 2.5
-                    color: win.mark
-                }
-                QQC2.Label {
-                    id: words
-                    Layout.fillWidth: true
-                    textFormat: Text.PlainText
-                    text: parent.modelData
-                    wrapMode: Text.Wrap
-                }
-            }
-        }
     }
 
     ColumnLayout {
@@ -134,15 +97,10 @@ QQC2.ApplicationWindow {
                             text: one.modelData.surum
                             font.weight: Font.DemiBold
                         }
-                        Part {
+                        SurumNotu {
                             Layout.fillWidth: true
-                            name: Dil.t("Yeni gelenler")
-                            list: one.modelData.yeni
-                        }
-                        Part {
-                            Layout.fillWidth: true
-                            name: Dil.t("Düzeltilenler")
-                            list: one.modelData.duzelen
+                            news: one.modelData
+                            spacing: Kirigami.Units.largeSpacing * 1.5
                         }
                     }
                 }

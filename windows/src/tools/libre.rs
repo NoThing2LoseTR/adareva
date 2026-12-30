@@ -33,6 +33,10 @@ fn program() -> Option<PathBuf> {
     registered().into_iter().chain(usual).map(|d| d.join("soffice.exe")).find(|p| p.is_file())
 }
 
+pub fn is_here() -> bool {
+    program().is_some()
+}
+
 pub fn can(kind: Kind) -> bool {
     matches!(kind, Kind::Document | Kind::Pdf | Kind::Sheet | Kind::Slides) && program().is_some()
 }

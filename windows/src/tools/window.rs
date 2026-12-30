@@ -1,5 +1,6 @@
 use super::filee::Step;
-use super::filee::formats::{Family, Pack};
+use super::filee::formats::Family;
+use super::filee::packs::{self, Pack};
 use super::names;
 use super::offers::{Lot, Offer, What};
 use super::panel::{ToolAction, ToolsPanel, Work, called, file_name, fitted, made_text, rest_text};
@@ -81,7 +82,7 @@ fn tile(p: &mut Painter, r: RectF, label: &str, ending: Option<&str>, fetched: b
 
 fn task_tile(p: &mut Painter, r: RectF, o: &Offer, lit: bool) {
     const PIC: f32 = 18.0;
-    let Some(t) = o.task else { return tile(p, r, &o.label, o.ending, !o.packs.is_empty(), lit) };
+    let Some(t) = o.task else { return tile(p, r, &o.label, o.ending, o.asks(), lit) };
     let theme = p.theme.clone();
     p.round_rect(r, kit::ROW_R, if lit { fade(theme.accent, 0x4A) } else { fade(theme.text, kit::CARD_FILL) });
     if lit {
@@ -93,7 +94,7 @@ fn task_tile(p: &mut Painter, r: RectF, o: &Offer, lit: bool) {
     let mid = r.y + r.h / 2.0;
     let st = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
     let note = names::note(t);
-    let arrow = if note.is_some() && !o.packs.is_empty() { 9.0 } else { 0.0 };
+    let arrow = if note.is_some() && o.asks() { 9.0 } else { 0.0 };
     let small = kit::fitting(p, &o.label, st, words.w - arrow, 10.5);
     if let Some(note) = note {
         p.text(&o.label, RectF { y: mid - 16.0, h: 18.0, w: words.w - arrow, ..words }, &small);
@@ -104,7 +105,7 @@ fn task_tile(p: &mut Painter, r: RectF, o: &Offer, lit: bool) {
         let two = TextStyle { size: 11.0, ellipsis: false, ..st };
         p.text(&o.label, RectF { y: mid - 15.0, h: 30.0, ..words }, &two);
     }
-    if !o.packs.is_empty() {
+    if o.asks() {
         p.line_icon(LineIcon::Download, RectF { x: r.x + r.w - 16.0, y: r.y + 3.0, w: 13.0, h: 13.0 }, 11.0, theme.subtext);
     }
 }
@@ -173,7 +174,7 @@ impl ToolsPanel {
             self.zones.extend(tasks.iter().enumerate().map(|(i, o)| (cell(i, beside, task_w, h, below), Zone::Into(o.what))));
             let at = self.zone();
             for (i, o) in shown.iter().enumerate() {
-                tile(p, cell(i, across, w, h, room), &o.label, o.ending, !o.packs.is_empty(), at == Zone::Into(o.what));
+                tile(p, cell(i, across, w, h, room), &o.label, o.ending, o.asks(), at == Zone::Into(o.what));
             }
             let all = cell(shown.len(), across, w, h, room);
             tile(p, all, &trf("All {}", &[&lot.offers.len()]), None, false, at == Zone::All);
@@ -233,12 +234,9 @@ impl ToolsPanel {
         let theme = p.theme.clone();
         let foot = RectF { y: r.y + r.h - FOOT_H, h: FOOT_H, ..r };
         let soft = TextStyle { size: 12.0, color: theme.subtext, ..TextStyle::default() };
-        let fetched = lot.offers.iter().any(|o| !o.packs.is_empty());
+        let fetched = lot.offers.iter().any(Offer::asks);
         let hint = match &self.trouble {
             Some(t) => t.clone(),
-            None if !super::filee::engine::ready() && lot.offers.iter().any(|o| matches!(o.what, What::Filee(_))) => {
-                trf("The first time, the converter is downloaded once: {} MB", &[&super::filee::engine::MB])
-            }
             None => tr("The new file is saved beside the old one, which stays as it is").into(),
         };
         let st = TextStyle { color: if self.trouble.is_some() { theme.text } else { theme.subtext }, ..soft };
@@ -292,11 +290,11 @@ impl ToolsPanel {
                 None if usual(all) == 0 => heading(p, &mut y, tr("Or do this")),
                 None => {}
             }
-            let widths: Vec<f32> = these.iter().map(|(o, label)| kit::chip_w(p, !o.packs.is_empty(), label)).collect();
+            let widths: Vec<f32> = these.iter().map(|(o, label)| kit::chip_w(p, o.asks(), label)).collect();
             let places = kit::flow(&widths, view.w, CHIP_GAP);
             for (((o, label), w), (x, row)) in these.iter().zip(&widths).zip(&places) {
                 let c = RectF { x: view.x + x, y: y + *row as f32 * (kit::CHIP_H + CHIP_GAP), w: *w, h: kit::CHIP_H };
-                kit::chip(p, c, (!o.packs.is_empty()).then_some(LineIcon::Download), label, false);
+                kit::chip(p, c, o.asks().then_some(LineIcon::Download), label, false);
                 p.light_as(c, c.h / 2.0);
                 hits.push(HitRegion { rect: c, action: Action::Tool(ToolAction::Convert(o.what)), drag: false });
             }
@@ -346,12 +344,10 @@ fn middle(p: &mut Painter, r: RectF, icon: Option<LineIcon>, title: &str, detail
 }
 
 fn draw_asking(p: &mut Painter, r: RectF, offer: Option<&Offer>, packs: &[&'static Pack], hits: &mut Vec<HitRegion>) {
-    let names: Vec<&str> = packs.iter().map(|k| k.name).collect();
-    let mb: u32 = packs.iter().map(|k| k.mb).sum();
     let what = offer.map(|o| o.label.clone()).unwrap_or_default();
     let task = offer.is_some_and(|o| o.task.is_some());
-    let title = trf("{} needs {}", &[&what, &names.join(" + ")]);
-    let y = middle(p, r, Some(LineIcon::Download), &title, &trf("It is downloaded once ({} MB); after that it is there.", &[&mb]), 14.0 + BUTTON_H);
+    let title = trf("{} needs {}", &[&what, &packs.iter().map(|k| k.name).collect::<Vec<_>>().join(" + ")]);
+    let y = middle(p, r, Some(LineIcon::Download), &title, &trf("It is downloaded once ({} MB); after that it is there.", &[&packs::mb(packs)]), 14.0 + BUTTON_H);
     let all = [
         (Some(LineIcon::Download), if task { tr("Download and go on") } else { tr("Download and convert") }, Action::Tool(ToolAction::Fetch)),
         (None, if task { tr("Do something else") } else { tr("Something else") }, Action::Tool(ToolAction::Again)),

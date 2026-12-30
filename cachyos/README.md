@@ -25,7 +25,7 @@ Adareva for CachyOS with KDE Plasma 6. It speaks English and Turkish: it takes y
    bash kur.sh
    ```
 
-3. Type your sudo password. It asks for nothing else: it installs the packages that are missing and downloads the converter, only the first time (143 MB). Your wallpaper stays.
+3. Type your sudo password. It asks for nothing else: it installs the packages that are missing. Your wallpaper stays.
 
 After the first install a window with four short steps opens: the language, the parts (the phone panel, a video wallpaper), the look, and a few things to try. **Backup and status** in the settings opens it again.
 
@@ -52,7 +52,7 @@ Lyrics come from lrclib.net and are off by default. When they are on, the song's
 
 Drag a file onto the island: the card shows what it can become. Drop it on a format, or on **All** for the whole list. The new file is saved beside the old one, which stays as it is.
 
-Programs on your PC convert the usual formats (FFmpeg, ImageMagick, Poppler, LibreOffice if installed). [Filee](https://github.com/KnifeLemon/Filee) (KnifeLemon, MIT) does the rest. Everything happens on this PC; your files aren't sent anywhere.
+Programs on your PC convert the usual formats (FFmpeg, ImageMagick, Poppler, LibreOffice if installed). [Filee](https://github.com/KnifeLemon/Filee) (KnifeLemon, MIT) does the rest. It is optional, like the other extra packages in Settings: each is downloaded once, only when you ask for it. Everything happens on this PC; your files aren't sent anywhere.
 
 ## Maintenance
 
@@ -109,7 +109,7 @@ It puts the KDE layout back as it was before Adareva and asks whether to delete 
 - **No processor power:** `systemctl status adareva-power`
 - **The wallpaper is black after a start:** its video is on a disk that isn't mounted yet. Click the disk in Dolphin, then run `bash kur.sh --video`.
 - **A tab or the settings don't open:** `systemctl --user restart adareva-sensors plasma-plasmashell`
-- **Converting fails:** `adareva-sensors --donusturucu` tries the converter and says why
+- **Converting fails:** remove Filee in Settings, Extra packages and get it again; its row says why if that fails
 - **Packages don't download ("no servers configured for repository"):** Maintenance → Troubleshooting → **Repair the package repositories**; `bash kur.sh` does it before it installs. CachyOS' repositories, the lists of servers and other settings that a wrong key in `pacdiff` emptied come back from a restore point or a kept copy.
 - **Maintenance doesn't start or breaks off:** `journalctl -u adareva-bakim -n 50`
 - **Plasma keeps crashing with a video:** switch to a console (Ctrl+Alt+F3), sign in, take the videos out and restart:
@@ -121,6 +121,6 @@ It puts the KDE layout back as it was before Adareva and asks whether to delete 
 ## Licences
 
 - Adareva: MIT (`LICENSE`)
-- [Filee](https://github.com/KnifeLemon/Filee): MIT, Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors (`lisanslar/Filee.txt`). It isn't in this package; the setup downloads it from its own page.
+- [Filee](https://github.com/KnifeLemon/Filee): MIT, Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors (`lisanslar/Filee.txt`). An optional extra package, not in this one; it is downloaded when asked for, and so is Pandoc (GPL).
 - The Rust libraries in the service: `lisanslar/rust-kutuphaneleri.txt`
 - The panel's typefaces (Inter, Saira): SIL Open Font License (`lisanslar/`)

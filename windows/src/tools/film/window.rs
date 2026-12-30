@@ -1,6 +1,6 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 
@@ -24,17 +24,19 @@ use windows::core::{HSTRING, Interface, PCWSTR, Result, w};
 use super::plan::Own;
 use super::sight::{self, Asked, Frame, Play, Reel, Stills};
 use super::view::{Do, Hit, SIDE_W, View};
-use super::{Coming, ffmpeg, make, own};
+use super::{Coming, Format, ffmpeg, own, save};
 use crate::config::{Rgba, Theme};
 use crate::controls::system;
 use crate::events::{AppEvent, EventSender};
 use crate::i18n::{tr, trf};
 use crate::layout::RectF;
+use crate::music::turns::{Say, Turns};
 use crate::render::device::RenderDevice;
 use crate::render::image::upload_pbgra;
 use crate::search::shell::show_in_folder;
 use crate::settings::widgets::{Pointer, WHITE, faint};
 use crate::settings::window::{glass, raise};
+use crate::tools::filee::{Step, formats::Family, packs::Pack};
 use crate::tools::{News, convert, edit::No, panel::file_name};
 use crate::ui::painter::{TextCache, draw_on};
 use crate::ui::touch;
@@ -46,6 +48,7 @@ const START_H: f32 = 780.0;
 const MIN_W: f32 = 900.0;
 const MIN_H: f32 = 560.0;
 const WM_TOLD: u32 = WM_APP + 1;
+const WM_HUSH: u32 = WM_APP + 2;
 const TIMER_LOOK: usize = 1;
 const LOOK_MS: u32 = 170;
 const WHEEL_STEP: f32 = 90.0;
@@ -56,14 +59,22 @@ thread_local! {
     static OPEN: RefCell<Vec<(isize, String)>> = const { RefCell::new(Vec::new()) };
 }
 
+#[derive(Default)]
+pub struct Kinds {
+    pub all: Vec<(Family, Vec<&'static Format>)>,
+    pub need: Vec<(&'static Format, Vec<&'static Pack>)>,
+}
+
 pub enum Told {
     Own(std::result::Result<Own, String>),
+    Kinds(Kinds),
     Frame { frame: Frame, at: f64, run: u32 },
     NoPicture,
     Strip(usize, Frame),
     Played(u32),
+    Turn(bool),
     Coming(u32, Coming),
-    Progress(f32),
+    Progress(Step, f32),
     Ended(std::result::Result<(PathBuf, (u64, u64)), No>),
 }
 
@@ -113,6 +124,7 @@ struct Win {
     waiting: Arc<AtomicU32>,
     gone: Arc<AtomicBool>,
     stop: Option<Arc<AtomicBool>>,
+    turns: Turns,
     finger: Option<((f32, f32), f32, bool)>,
     tracking: bool,
     scale: f32,
@@ -203,6 +215,9 @@ impl Win {
         target.SetRoot(&content)?;
         let surface = dev.create_surface(1.0, 1.0)?;
         let (to, hear) = channel();
+        let tell = Tell { to, hwnd: hwnd.0 as isize };
+        let told = tell.clone();
+        let turns = Turns::start(tell.hwnd, move |on| told.say(Told::Turn(on)));
         Ok(Win {
             hwnd,
             _target: target,
@@ -214,7 +229,7 @@ impl Win {
             file: PathBuf::from(file),
             view: View::new(file_name(file)),
             hits: Vec::new(),
-            tell: Tell { to, hwnd: hwnd.0 as isize },
+            tell,
             hear,
             reel: None,
             stills: None,
@@ -225,6 +240,7 @@ impl Win {
             waiting: Arc::default(),
             gone: Arc::default(),
             stop: None,
+            turns,
             finger: None,
             tracking: false,
             scale,
@@ -233,17 +249,27 @@ impl Win {
     }
 
     fn read(&self) {
-        let (file, tell) = (self.file.clone(), self.tell.clone());
+        let (file, tell, gone, tx) = (self.file.clone(), self.tell.clone(), self.gone.clone(), self.tx.clone());
         net::spawn("film-open", move || {
             let known = if super::can_edit() { own(&file) } else { Err(trf("{} is needed for it", &[&"FFmpeg"])) };
+            let own = known.as_ref().ok().cloned();
             tell.say(Told::Own(known));
+            let Some(own) = own else { return };
+            tell.say(Told::Kinds(super::kinds(&file, &own)));
+            if super::learn(&file, &gone, tx) {
+                tell.say(Told::Kinds(super::kinds(&file, &own)));
+            }
         });
     }
 
     fn handle(&mut self, msg: u32, wparam: WPARAM, lparam: LPARAM) -> Option<LRESULT> {
         match msg {
             WM_TOLD => self.listen(),
-            WM_SIZE if wparam.0 as u32 == SIZE_MINIMIZED => self.pause(),
+            WM_SIZE if wparam.0 as u32 == SIZE_MINIMIZED => {
+                self.pause();
+                self.turns.say(Say::Away);
+            }
+            WM_HUSH => self.pause(),
             WM_SIZE => {
                 self.layout();
                 self.ask_still();
@@ -401,11 +427,14 @@ impl Win {
             Hit::Sound => {
                 v.set_silent();
                 self.muted.store(v.silent, Ordering::Relaxed);
+                self.tell_heard();
             }
             Hit::Exact => v.set_exact(),
+            Hit::Into(f) => v.set_into(f),
             Hit::Reset => {
                 v.reset();
                 self.muted.store(false, Ordering::Relaxed);
+                self.tell_heard();
             }
             Hit::Save => return self.save(),
             Hit::Stop => {
@@ -463,6 +492,7 @@ impl Win {
         while let Ok(t) = self.hear.try_recv() {
             match t {
                 Told::Own(Ok(own)) => self.begin(own),
+                Told::Kinds(kinds) => self.view.kinds = kinds,
                 Told::Own(Err(why)) => self.view.trouble = Some(why),
                 Told::Frame { frame, at, run } => {
                     if run != 0 {
@@ -491,14 +521,20 @@ impl Win {
                         self.ask_still();
                     }
                 }
+                Told::Turn(true) => {
+                    if !self.view.playing {
+                        self.toggle();
+                    }
+                }
+                Told::Turn(false) => self.rest(),
                 Told::Coming(of, coming) => {
                     if of == self.looks {
                         self.view.coming = Some(coming);
                     }
                 }
-                Told::Progress(p) => {
+                Told::Progress(step, p) => {
                     if let Some(now) = &mut self.view.job {
-                        *now = p;
+                        *now = (step, p);
                     }
                 }
                 Told::Ended(done) => self.ended(done),
@@ -529,15 +565,32 @@ impl Win {
     }
 
     fn stop_playing(&mut self) {
+        self.turns.say(Say::Still);
+        self.hold();
+    }
+
+    fn hold(&mut self) {
         self.play = None;
         self.view.playing = false;
     }
 
     fn pause(&mut self) {
+        self.turns.say(Say::Still);
+        self.rest();
+    }
+
+    fn rest(&mut self) {
         if self.play.is_some() {
-            self.stop_playing();
+            self.hold();
             self.ask_still();
             self.redraw();
+        }
+    }
+
+    fn tell_heard(&self) {
+        if self.play.is_some() {
+            let heard = !self.muted.load(Ordering::Relaxed) && self.reel.as_ref().is_some_and(|r| r.own.sound.is_some());
+            self.turns.say(Say::Plays { heard });
         }
     }
 
@@ -554,6 +607,11 @@ impl Win {
         self.runs += 1;
         let asked = Asked { from: v.at, to: v.to, size: v.wanted(self.scale, PLAY_MOST), muted: self.muted.clone(), waiting: self.waiting.clone() };
         self.play = Some(Play::start(reel, asked, self.runs, self.tell.clone()));
+        self.tell_heard();
+        let others: Vec<isize> = OPEN.with_borrow(|o| o.iter().map(|(h, _)| *h).filter(|h| *h != self.hwnd.0 as isize).collect());
+        for h in others {
+            let _ = unsafe { PostMessageW(Some(HWND(h as *mut _)), WM_HUSH, WPARAM(0), LPARAM(0)) };
+        }
         self.redraw();
     }
 
@@ -576,8 +634,8 @@ impl Win {
     fn look(&mut self) {
         let Some(own) = self.view.own.clone() else { return };
         self.looks += 1;
-        let (file, wish, no, tell) = (self.file.clone(), self.view.wish(), self.looks, self.tell.clone());
-        net::spawn("film-coming", move || tell.say(Told::Coming(no, super::coming(&file, &own, &wish))));
+        let (file, wish, into, no, tell) = (self.file.clone(), self.view.wish(), self.view.into, self.looks, self.tell.clone());
+        net::spawn("film-coming", move || tell.say(Told::Coming(no, super::coming_into(&file, &own, &wish, into))));
     }
 
     fn save(&mut self) {
@@ -585,19 +643,19 @@ impl Win {
             return;
         }
         self.pause();
-        (self.view.job, self.view.made, self.view.failed) = (Some(0.0), None, None);
+        (self.view.job, self.view.made, self.view.failed) = (Some((Step::Converting, 0.0)), None, None);
         let stop = convert::begin(false);
         self.stop = Some(stop.clone());
-        let (file, wish, tell, tx) = (self.file.clone(), self.view.wish(), self.tell.clone(), self.tx.clone());
+        let (file, wish, to, tell, tx) = (self.file.clone(), self.view.wish(), self.view.save_as(), self.tell.clone(), self.tx.clone());
         net::spawn("film-make", move || {
-            let last = AtomicU32::new(0);
-            let progress = |p: f32| {
-                let now = (p * 200.0) as u32;
-                if last.swap(now, Ordering::Relaxed) != now {
-                    tell.say(Told::Progress(p));
+            let last = Mutex::new((Step::Converting, 0));
+            let say = |step: Step, p: f32| {
+                let now = (step, (p * 200.0) as u32);
+                if std::mem::replace(&mut *last.lock().unwrap_or_else(|e| e.into_inner()), now) != now {
+                    tell.say(Told::Progress(step, p));
                 }
             };
-            let done = make(&file, &wish, &stop, &progress);
+            let done = save(&file, &wish, to, &stop, &say);
             convert::over(&stop);
             if let Err(Told::Ended(done)) = tell.give(Told::Ended(done)) {
                 announce(&done, &tx);
@@ -608,6 +666,10 @@ impl Win {
 
     fn ended(&mut self, done: std::result::Result<(PathBuf, (u64, u64)), No>) {
         (self.view.job, self.stop) = (None, None);
+        if let Some(own) = self.view.own.clone().filter(|_| !self.view.kinds.need.is_empty()) {
+            let (file, tell) = (self.file.clone(), self.tell.clone());
+            net::spawn("film-kinds", move || tell.say(Told::Kinds(super::kinds(&file, &own))));
+        }
         if unsafe { GetForegroundWindow() } != self.hwnd {
             announce(&done, &self.tx);
         }

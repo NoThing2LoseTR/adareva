@@ -63,7 +63,7 @@ pub fn run(job: Job) -> i32 {
     let done = match job {
         Job::Install => window::show(window::Page::install()),
         Job::UninstallFrom(dir) => window::show(window::Page::remove(dir)),
-        Job::InstallTo(dir) => install::install(&dir, false, false, &|| ()).map(|_| ()),
+        Job::InstallTo(dir) => install::install(&dir, false, &|| ()).map(|_| ()),
         Job::Update(dir) => install::update(&dir),
         Job::Uninstall => install::leave_and_uninstall(),
         Job::Trust(on) => {

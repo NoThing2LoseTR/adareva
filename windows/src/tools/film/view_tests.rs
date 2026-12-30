@@ -41,6 +41,25 @@ fn nothing_is_wanted_until_something_is_chosen() {
 }
 
 #[test]
+fn another_type_is_chosen_and_an_mp4_again() {
+    let f = |id| crate::tools::filee::formats::by_id(id).unwrap();
+    let mut v = view();
+    v.at = 12.0;
+    v.set_goal(Goal::Discord);
+    v.set_into(f("gif"));
+    assert!(v.goal == Goal::Source && v.touched() && v.save_as() == Some(As { format: f("gif"), at: 12.0 }));
+    v.set_goal(Goal::WhatsApp);
+    assert!(v.save_as().is_none());
+    v.set_goal(Goal::Source);
+    v.set_into(f("mkv"));
+    v.set_into(f("mp4"));
+    assert!(v.save_as().is_none() && !v.touched());
+    v.set_into(f("mp3"));
+    v.reset();
+    assert!(v.save_as().is_none() && !v.touched());
+}
+
+#[test]
 fn the_ends_of_the_strip_are_dragged() {
     let mut v = view();
     assert_eq!(v.press((100.0 - 5.0, 420.0)), Some(Do::Show));
@@ -165,6 +184,10 @@ fn shown(name: &str, size: (f32, f32), set: impl Fn(&mut Painter, &mut View)) {
         }
         let mut hits = Vec::new();
         v.draw(p, true, &mut hits);
+        if v.clamp_scroll() {
+            hits.clear();
+            v.draw(p, true, &mut hits);
+        }
         check(&v, &hits);
     });
 }
@@ -191,7 +214,7 @@ fn picture_film_window() {
         v.turn_to(true);
         v.flip();
         v.set_silent();
-        v.job = Some(0.42);
+        v.job = Some((Step::Converting, 0.42));
         v.coming = Some(Coming { size: (2160, 3840), copy: false, span: (0.0, 100.0), there: false, long: false, bytes: None });
     });
     shown("film-biten", START, |_, v| {
@@ -205,6 +228,17 @@ fn picture_film_window() {
         v.scroll = 120.0;
         v.coming = Some(Coming { size: (1280, 720), copy: false, span: (5.0, 100.0), there: false, long: true, bytes: None });
     });
+    for (name, id, scroll) in [("film-uzanti", "mkv", 560.0), ("film-uzanti-ses", "mp3", 900.0), ("film-uzanti-gif", "gif", 9000.0)] {
+        shown(name, START, |_, v| {
+            let all: Vec<_> = crate::tools::filee::table::ALL.iter().filter(|f| f.made && FILMS.contains(&f.id)).collect();
+            let of = |id: &str| *all.iter().find(|f| f.id == id).unwrap();
+            let need = vec![(of("gif"), vec![packs::by_id("filee").unwrap()])];
+            v.kinds = Kinds { all: into::list(&own(), None, all.iter().find(|f| f.id == "mp4").unwrap(), &all), need };
+            v.set_into(all.iter().find(|f| f.id == id).unwrap());
+            v.scroll = scroll;
+            v.coming = Some(Coming { size: (3840, 2160), copy: id == "mkv", span: (0.0, 100.0), there: false, long: false, bytes: (id == "mkv").then_some(752_400_000) });
+        });
+    }
     shown("film-okunamayan", (900.0, 560.0), |_, v| {
         v.own = None;
         v.trouble = Some(tr("The video can't be read").into());
@@ -216,3 +250,9 @@ fn picture_film_window() {
         v.coming = Some(Coming { size: (7680, 4320), copy: false, span: (0.0, 100.0), there: false, long: false, bytes: None });
     });
 }
+
+const FILMS: [&str; 88] = [
+    "3g2", "3gp", "aac", "ac3", "aiff", "amr", "apng", "ass", "au", "avi", "avif", "bmp", "caf", "cbz", "cur", "dds", "docx", "dv", "eac3", "eps", "flac", "flv", "gif", "heic", "hwpx", "icns", "ico", "jp2", "jpg", "jxl", "lrc", "m2ts",
+    "m4a", "m4b", "m4r", "m4v", "miff", "mka", "mkv", "mng", "mov", "mp2", "mp3", "mp4", "mpg", "mxf", "odg", "ogg", "ogv", "opus", "pam", "pcx", "pdf", "pdn", "pfm", "png", "ppm", "ps", "psb", "psd", "qoi", "ras", "sgi", "smi", "srt", "sub", "svg",
+    "tga", "tiff", "ts", "tta", "ttml", "vob", "voc", "vtf", "vtt", "w64", "wav", "wbmp", "weba", "webm", "webp", "wma", "wmv", "wv", "xbm", "xcf", "xpm",
+];
