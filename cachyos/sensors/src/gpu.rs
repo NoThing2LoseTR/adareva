@@ -54,10 +54,22 @@ fn amd_name(ids: &str, device: &str, revision: &str) -> Option<String> {
     })
 }
 
-pub fn amd(sys: &Path) -> Option<Reading> {
+pub fn amd_card(sys: &Path) -> Option<PathBuf> {
     let cards = std::fs::read_dir(sys.join("class/drm")).ok()?.flatten().map(|e| e.path()).filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().strip_prefix("card").is_some_and(|n| n.bytes().all(|b| b.is_ascii_digit()))));
-    let asleep = |d: &Path| text(&d.join("power/runtime_status")).as_deref() == Some("suspended");
-    let dev = cards.map(|p| p.join("device")).filter(|d| text(&d.join("vendor")).as_deref() == Some("0x1002") && !asleep(d)).max_by_key(|d| num(&d.join("mem_info_vram_total")).unwrap_or(0.0) as u64)?;
+    cards.map(|p| p.join("device")).filter(|d| text(&d.join("vendor")).as_deref() == Some("0x1002") && !asleep(d)).max_by_key(|d| num(&d.join("mem_info_vram_total")).unwrap_or(0.0) as u64)
+}
+
+pub fn asleep(dev: &Path) -> bool {
+    text(&dev.join("power/runtime_status")).as_deref() == Some("suspended")
+}
+
+pub fn nvidia_card(sys: &Path) -> Option<PathBuf> {
+    let has = |d: &Path, file: &str, start: &str| text(&d.join(file)).is_some_and(|t| t.starts_with(start));
+    std::fs::read_dir(sys.join("bus/pci/devices")).ok()?.flatten().map(|e| e.path()).find(|d| has(d, "vendor", "0x10de") && has(d, "class", "0x03"))
+}
+
+pub fn amd(sys: &Path) -> Option<Reading> {
+    let dev = amd_card(sys)?;
     let chip: Option<PathBuf> = std::fs::read_dir(dev.join("hwmon")).ok().and_then(|all| all.flatten().map(|e| e.path()).next());
     let of = |file: &str, scale: f64| num(&chip.as_ref()?.join(file)).map(|v| v / scale);
     let heat = |label: &str| (1..=3).find(|n| chip.as_ref().and_then(|c| text(&c.join(format!("temp{n}_label")))).as_deref() == Some(label)).and_then(|n| of(&format!("temp{n}_input"), 1000.0));

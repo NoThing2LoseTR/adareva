@@ -26,7 +26,7 @@ pub const NOFOLLOW: i32 = 0o100000;
 const DIRECTORY: i32 = 0o40000;
 const PATH_ONLY: i32 = 0o10000000;
 const CLOEXEC: i32 = 0o2000000;
-const NONBLOCK: i32 = 0o4000;
+pub const NONBLOCK: i32 = 0o4000;
 const WRITE_NEW: i32 = 0o1 | 0o100 | 0o200;
 
 unsafe extern "C" {

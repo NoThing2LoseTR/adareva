@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
-use std::os::unix::fs::PermissionsExt;
+use std::fs::{File, TryLockError};
+use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde_json::Value;
 
@@ -318,14 +319,58 @@ fn unsigned_words(bad: &[String]) -> String {
     t!("Secure Boot açık ama önyükleyicide imzasız dosya var: {}. Düzeltmeden yeniden başlatma, bilgisayar açılmayabilir.", listed(bad))
 }
 
+const BOOT_LOCK: &str = "/run/lock/boot-partition.lock";
+const BOOT_WAIT: Duration = Duration::from_secs(330);
+
+pub fn boot_still(lock: &Path, most: Duration, mut stop: impl FnMut() -> bool) -> Result<Option<File>, ()> {
+    let Ok(file) = File::options().read(true).custom_flags(karantina::NOFOLLOW | karantina::NONBLOCK).open(lock) else { return Ok(None) };
+    let begun = Instant::now();
+    loop {
+        match file.try_lock_shared() {
+            Ok(()) => return Ok(Some(file)),
+            Err(TryLockError::Error(_)) => return Ok(None),
+            Err(TryLockError::WouldBlock) if begun.elapsed() >= most || stop() => return Err(()),
+            Err(TryLockError::WouldBlock) => std::thread::sleep(Duration::from_millis(200)),
+        }
+    }
+}
+
+pub fn boot_quiet(w: &mut Work) -> Result<Option<File>, ()> {
+    let once = boot_still(Path::new(BOOT_LOCK), Duration::ZERO, || false);
+    if once.is_ok() {
+        return once;
+    }
+    w.say(t!("Geri dönüş noktaları önyükleyiciye yazılıyor, bitmesi bekleniyor"));
+    w.now.catch_up(Duration::ZERO);
+    let stop = w.stop_file();
+    boot_still(Path::new(BOOT_LOCK), BOOT_WAIT, || super::isci::stop_asked(&stop))
+}
+
 fn unsigned(w: &mut Work) -> Option<Vec<String>> {
     if !secure_boot_on() || which("sbctl").is_none() {
         return None;
     }
+    let still = boot_quiet(w);
     let out = w.run("sbctl", &["verify"]);
+    drop(still);
     let text = format!("{}\n{}", out.out, out.err);
-    w.report("saglik.txt", &t!("Önyükleyicinin imzası (Secure Boot açık):\n{}", signed_words(&text)));
+    let words = signed_words(&text);
+    if w.signed.as_ref() != Some(&words) {
+        let when = if w.signed.is_none() { t!("Önyükleyicinin imzası (Secure Boot açık):\n{}", words) } else { t!("Önyükleyicinin imzası, bakımdan sonra:\n{}", words) };
+        w.report("saglik.txt", &when);
+        w.signed = Some(words);
+    }
     Some(unsigned_in(&text)).filter(|b| !b.is_empty())
+}
+
+pub fn boot_check(w: &mut Work) {
+    let bad = unsigned(w);
+    w.take_back("imza");
+    w.stay = None;
+    if let Some(bad) = bad {
+        w.warn_fix(unsigned_words(&bad), "imza");
+        w.stay = Some(t!("önyükleyicinin imzası doğrulanamadı.").into());
+    }
 }
 
 pub fn signed_words(verify: &str) -> String {
@@ -857,10 +902,7 @@ fn after_packages(w: &mut Work, changed: &[(String, String, String)]) {
     } else if any(&["plasma-desktop", "plasma-workspace", "kwin", "qt6-base", "qt6-declarative"]) {
         w.advise(t!("Masaüstü güncellendi; oturumu kapatıp açınca yeni sürüme geçer."));
     }
-    if let Some(bad) = unsigned(w) {
-        w.warn_fix(unsigned_words(&bad), "imza");
-        w.stay = Some(t!("önyükleyicinin imzası doğrulanamadı.").into());
-    }
+    boot_check(w);
 }
 
 fn flatpak(w: &mut Work) -> bool {
@@ -1175,6 +1217,51 @@ pub fn unallocated(usage: &str) -> Option<u64> {
     usage.lines().find_map(|l| l.trim().strip_prefix("Device unallocated:")?.trim().parse().ok())
 }
 
+fn devices(show: &str) -> Option<(String, Vec<(String, String)>)> {
+    let id = show.split_once("uuid:")?.1.split_whitespace().next()?.to_string();
+    let all = show
+        .lines()
+        .filter_map(|l| {
+            let mut f = l.trim().strip_prefix("devid")?.split_whitespace();
+            Some((f.next()?.to_string(), l.split_once(" path ")?.1.trim().to_string()))
+        })
+        .collect();
+    Some((id, all))
+}
+
+fn calm(sys: &Path, device: &str) -> u64 {
+    let name = std::fs::canonicalize(device).unwrap_or_else(|_| device.into());
+    let name = name.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let at = std::fs::canonicalize(sys.join("class/block").join(&name)).unwrap_or_default();
+    let turns = [at.join("queue/rotational"), at.join("../queue/rotational")].iter().find_map(|p| std::fs::read_to_string(p).ok());
+    match turns.as_deref().map(str::trim) {
+        Some("1") => 100 << 20,
+        _ if name.starts_with("nvme") => 500 << 20,
+        _ => 200 << 20,
+    }
+}
+
+struct Calm(Vec<PathBuf>);
+
+impl Calm {
+    fn set(sys: &Path, show: &str) -> Calm {
+        let Some((id, all)) = devices(show) else { return Calm(Vec::new()) };
+        let of = |(no, device): &(String, String)| {
+            let file = sys.join("fs/btrfs").join(&id).join("devinfo").join(no).join("scrub_speed_max");
+            (std::fs::read_to_string(&file).ok()?.trim() == "0" && std::fs::write(&file, calm(sys, device).to_string()).is_ok()).then_some(file)
+        };
+        Calm(all.iter().filter_map(of).collect())
+    }
+}
+
+impl Drop for Calm {
+    fn drop(&mut self) {
+        for f in &self.0 {
+            let _ = std::fs::write(f, "0");
+        }
+    }
+}
+
 fn scrub(w: &mut Work) -> bool {
     let places = btrfs_places(w);
     if places.is_empty() || which("btrfs").is_none() {
@@ -1186,6 +1273,7 @@ fn scrub(w: &mut Work) -> bool {
         w.say(t!("Diskteki bütün dosyalar okunup sağlaması yapılıyor"));
         let stop = w.stop_file();
         let mut looked = 0u32;
+        let limits = Calm::set(Path::new("/sys"), &w.run("btrfs", &["filesystem", "show", place]).out);
         let out = w.watch("btrfs", &["scrub", "start", "-B", place], |now, h| {
             if let Heard::Moment = h {
                 looked += 1;
@@ -1197,6 +1285,7 @@ fn scrub(w: &mut Work) -> bool {
             }
             !super::isci::stop_asked(&stop)
         });
+        drop(limits);
         if w.stopped() {
             w.run("btrfs", &["scrub", "cancel", place]);
             return false;
@@ -1363,6 +1452,9 @@ fn network(w: &mut Work) -> bool {
 }
 
 pub fn after(w: &mut Work) {
+    if w.signed.is_some() {
+        boot_check(w);
+    }
     if w.now.state.reboot && w.stay.is_none() {
         w.log(t!("Bazı değişiklikler yeniden başlatınca tamamlanır."));
     }
@@ -1372,6 +1464,43 @@ pub fn after(w: &mut Work) {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn it_waits_while_the_boot_loader_is_written() {
+        let lock = std::env::temp_dir().join(format!("adareva-onyukleyici-{}", std::process::id()));
+        let _ = std::fs::remove_file(&lock);
+        let short = Duration::from_millis(300);
+        assert!(matches!(boot_still(&lock, short, || false), Ok(None)), "no such tools here");
+        let writer = File::create(&lock).unwrap();
+        assert!(matches!(boot_still(&lock, short, || false), Ok(Some(_))));
+        writer.try_lock().unwrap();
+        assert!(boot_still(&lock, short, || false).is_err(), "it takes too long");
+        assert!(boot_still(&lock, BOOT_WAIT, || true).is_err(), "it was called off");
+        let begun = Instant::now();
+        let end = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(700));
+            writer.unlock().unwrap();
+            writer
+        });
+        let held = boot_still(&lock, BOOT_WAIT, || false).unwrap();
+        assert!(begun.elapsed() >= Duration::from_millis(600));
+        let writer = end.join().unwrap();
+        assert!(writer.try_lock().is_err(), "they wait while it is looked at");
+        drop(held);
+        writer.try_lock().unwrap();
+        let _ = std::fs::remove_file(&lock);
+    }
+
+    #[test]
+    fn what_no_longer_is_so_is_taken_back() {
+        let mut w = super::super::isci::tests::a_work("imza-geri", &[]);
+        w.warn("başka");
+        w.warn_fix("imzasız dosya var", "imza");
+        w.take_back("imza");
+        let s = &w.now.state;
+        assert_eq!((s.warnings.clone(), s.fixes.len(), s.about.len()), (vec!["başka".to_string()], 0, 1));
+        std::fs::remove_dir_all(&w.base).unwrap();
+    }
 
     #[test]
     fn an_emptied_list_of_servers_is_put_back() {
@@ -1448,6 +1577,32 @@ mod tests {
         assert_eq!(troubles.len(), 3);
         assert!(troubles[1].starts_with("8 bozuk bölüm") && troubles[2].contains("%6 kalmış"));
         assert_eq!(smart_words(&Value::Null).0, "sağlık kaydı okunamadı");
+    }
+
+    #[test]
+    fn a_disk_is_read_through_calmly() {
+        let show = "Label: none  uuid: 12ab-34\n\tTotal devices 2 FS bytes used 45.75GiB\n\tdevid    1 size 111.79GiB used 60.02GiB path /dev/sda2\n\tdevid    3 size 99.79GiB used 1.02GiB path /dev/nvme9n1p2\n\n";
+        assert_eq!(devices(show), Some(("12ab-34".into(), vec![("1".into(), "/dev/sda2".into()), ("3".into(), "/dev/nvme9n1p2".into())])));
+        assert_eq!(devices(""), None);
+        let sys = std::env::temp_dir().join(format!("adareva-okuma-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&sys);
+        let put = |f: &str, t: &str| {
+            let f = sys.join(f);
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            std::fs::write(f, t).unwrap();
+        };
+        let read = |no: u8| std::fs::read_to_string(sys.join(format!("fs/btrfs/12ab-34/devinfo/{no}/scrub_speed_max"))).unwrap();
+        put("devices/x/sda/queue/rotational", "1\n");
+        std::fs::create_dir_all(sys.join("devices/x/sda/sda2")).unwrap();
+        std::fs::create_dir_all(sys.join("class/block")).unwrap();
+        std::os::unix::fs::symlink("../../devices/x/sda/sda2", sys.join("class/block/sda2")).unwrap();
+        put("fs/btrfs/12ab-34/devinfo/1/scrub_speed_max", "0\n");
+        put("fs/btrfs/12ab-34/devinfo/3/scrub_speed_max", "7000\n");
+        let limits = Calm::set(&sys, show);
+        assert_eq!((read(1), read(3)), ("104857600".into(), "7000\n".into()), "the user's own stays");
+        drop(limits);
+        assert_eq!((read(1), read(3)), ("0".into(), "7000\n".into()));
+        std::fs::remove_dir_all(sys).unwrap();
     }
 
     #[test]

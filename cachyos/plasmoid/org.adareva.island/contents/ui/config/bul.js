@@ -27,6 +27,7 @@ function ayarlar(Dil) {
         {sayfa: "ConfigAda", yer: [Dil.t("İlk sekme:")], soz: "açılınca hangi sekme first default tab"},
         {sayfa: "ConfigAda", yer: [Dil.t("Ekran süresi:")], alt: Dil.t("Hangi uygulamanın ne kadar açık kaldığı sayılsın"), soz: "screen time how long an app was used"},
         {sayfa: "ConfigAda", yer: [Dil.t("Ne kadar saklansın:")], soz: "ekran süresi geçmişi keep screen time history"},
+        {sayfa: "ConfigAda", yer: [Dil.t("Bilgisayarı neyin yorduğunu sakla:")], alt: Dil.t("Görev Yöneticisi'nin Geçmiş penceresi için; bu bilgisayardan çıkmaz. Kapalı: yenisi kaydedilmez, eskisi silinmez."), soz: "görev yöneticisi geçmişi kasıyor yavaşlatan ne harcamış task manager history what slowed the pc down"},
         {sayfa: "ConfigAda", yer: [Dil.t("Müzik sekmesinde:")], ad: Dil.t("Şarkı sözleri"), alt: Dil.t("Çalan şarkının sözleri aksın"), soz: "müzik karaoke music lyrics song words"},
         {sayfa: "ConfigAda", yer: [Dil.t("Adada:")], ad: Dil.t("Şarkı sözleri") + ", " + etiket(Dil.t("Adada:")), alt: Dil.t("Şarkının adı yerine o an söylenen satır"), soz: "karaoke lyrics on the island"},
         {sayfa: "ConfigAda", yer: [Dil.t("Şarkının altındaki çizgi")], soz: "ekolayzer ses dalgası müzik çubukları equalizer sound wave visualizer music bars"},

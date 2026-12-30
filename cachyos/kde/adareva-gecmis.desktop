@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva History
+Name[tr]=Adareva Geçmiş
+GenericName=What the PC was busy with
+GenericName[tr]=Bilgisayarı ne yormuş
+Comment=Go back in time and see which apps took the processor, memory, graphics card and disk
+Comment[tr]=Geriye gidip işlemciyi, belleği, ekran kartını ve diski hangi uygulamanın harcadığını gösterir
+Exec=/usr/local/bin/adareva-sensors --gecmis
+Icon=view-history
+Terminal=false
+Categories=System;
+Keywords=adareva;history;task manager;processor;memory;graphics card;what slowed the pc;
+Keywords[tr]=adareva;geçmiş;görev yöneticisi;işlemci;bellek;ekran kartı;bilgisayarı ne yordu;

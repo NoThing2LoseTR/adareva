@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use serde_json::{Value, json};
 
 use super::isci::{State, Work, write_whole};
-use super::isler::{secure_boot_on, signed_words, snapper_configs, unsigned_in};
+use super::isler::{boot_quiet, secure_boot_on, signed_words, snapper_configs, unsigned_in};
 use super::silinen::About;
 use super::zaman::{self, DAY};
 use super::{listed, some_of};
@@ -120,6 +120,7 @@ pub fn sign(w: &mut Work) -> bool {
         w.did(t!("Secure Boot kapalı ya da sbctl kurulu değil; önyükleyicinin imzaya ihtiyacı yok."));
         return true;
     }
+    let _still = boot_quiet(w);
     let before = verify(w);
     for p in gone_in(&before) {
         w.run("sbctl", &["remove-file", &p]);

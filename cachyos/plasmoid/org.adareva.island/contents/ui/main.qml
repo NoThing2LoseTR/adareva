@@ -145,6 +145,15 @@ PlasmoidItem {
             }
             Plasmoid.configuration.sekmeSurumu = 5;
         }
+        if (Plasmoid.configuration.sekmeSurumu < 6) {
+            const list = Array.from(Plasmoid.configuration.sekmeler || []);
+            if (list.length && !list.includes("duvar")) {
+                const at = list.indexOf("uygulamalar");
+                list.splice(at >= 0 ? at + 1 : list.length, 0, "duvar");
+                Plasmoid.configuration.sekmeler = list;
+            }
+            Plasmoid.configuration.sekmeSurumu = 6;
+        }
         sharedSnapshot = sharedSettings();
         sharedNews = String(Plasmoid.configuration.ortakHaber || "");
     }
@@ -196,6 +205,7 @@ PlasmoidItem {
         {id: "ogeler", title: Dil.t("Pencere öğeleri"), icon: "weather-few-clouds", page: "WidgetsPage", renk: "#0fd4bb"},
         {id: "dosyalar", title: Dil.t("Dosyalar"), icon: "folder", page: "FilesPage", renk: "#fe9823"},
         {id: "uygulamalar", title: Dil.t("Uygulamalar"), icon: "applications-all", page: "AppsPage", renk: "#5ada5f"},
+        {id: "duvar", title: Dil.t("Duvar kağıtları"), icon: "preferences-desktop-wallpaper", page: "WallpaperPage", renk: "#ff9ecb"},
         {id: "gorev", title: Dil.t("Görev Yöneticisi"), icon: "view-process-all", page: "TaskManagerPage", renk: "#46e1fc"},
         {id: "sure", title: Dil.t("Ekran süresi"), icon: "chronometer", page: "ScreenTimePage", renk: "#8593ff"},
         {id: "pano", title: Dil.t("Pano"), icon: "klipper", page: "ClipboardPage", renk: "#c3cfe2"},
@@ -360,7 +370,25 @@ PlasmoidItem {
         urgencies: NotificationManager.Notifications.CriticalUrgency | NotificationManager.Notifications.NormalUrgency
     }
     readonly property alias history: notifs
-    readonly property int unread: Math.min(99, notifs.unreadNotificationsCount + (phoneKnock ? 1 : 0))
+    property int unseen: 0
+    readonly property int unread: Math.min(99, (doNotDisturb ? 0 : unseen) + (phoneKnock ? 1 : 0))
+    function countUnseen() {
+        const N = NotificationManager.Notifications;
+        const read = notifs.lastRead;
+        let n = 0;
+        for (let i = 0; i < notifs.count; i++) {
+            const at = notifs.index(i, 0);
+            const when = notifs.data(at, N.UpdatedRole) || notifs.data(at, N.CreatedRole);
+            n += !notifs.data(at, N.ReadRole) && when && !(read && when <= read) ? 1 : 0;
+        }
+        unseen = n;
+    }
+    Connections {
+        target: notifs
+        function onCountChanged() { Qt.callLater(root.countUnseen); }
+        function onDataChanged() { Qt.callLater(root.countUnseen); }
+        function onLastReadChanged() { Qt.callLater(root.countUnseen); }
+    }
     property bool sawNotifications: false
 
     function clearNotifications() {
@@ -372,7 +400,7 @@ PlasmoidItem {
     function closeNotification(row) {
         notifs.close(notifs.index(row, 0));
     }
-    function openNotification(row, urls, hasAction) {
+    function openNotification(row, urls, hasAction, app) {
         const list = (urls ? Array.from(urls) : []).filter(u => /^(file|https?):/.test(String(u)));
         if (list.length) {
             Qt.openUrlExternally(list[0]);
@@ -380,7 +408,14 @@ PlasmoidItem {
         } else if (hasAction) {
             notifs.invokeDefaultAction(notifs.index(row, 0), NotificationManager.Notifications.Close);
             expanded = false;
+        } else if (app) {
+            closeNotification(row);
+            launchApp(app.id);
         }
+    }
+    function answerNotification(row, action) {
+        notifs.invokeAction(notifs.index(row, 0), action, NotificationManager.Notifications.Close);
+        expanded = false;
     }
 
     NotificationManager.Settings {
@@ -397,6 +432,9 @@ PlasmoidItem {
             d.setFullYear(d.getFullYear() + 1);
             notificationSettings.notificationsInhibitedUntil = d;
         } else {
+            if (sawNotifications) {
+                notifs.lastRead = undefined;
+            }
             notificationSettings.notificationsInhibitedUntil = undefined;
             notificationSettings.revokeApplicationInhibitions();
         }
@@ -621,6 +659,23 @@ PlasmoidItem {
         });
     }
 
+    function openPast() {
+        expanded = false;
+        api("POST", "/api/gecmis/pencere", {}, v => {
+            if (!v) {
+                root.notify(Dil.t("Geçmiş açılamadı"), Dil.t("Adareva servisi yanıt vermiyor: systemctl --user restart adareva-sensors"), "dialog-warning");
+            } else if (!v.acik) {
+                const started = Date.now();
+                const file = decodeURIComponent(String(Qt.resolvedUrl("pencere/AdarevaGecmis.qml")).replace(/^file:\/\//, ""));
+                root.run("exec /usr/local/bin/adareva-sensors --ayar-penceresi " + root.sq(file) + " " + Plasmoid.configuration.port, (code, out, err) => {
+                    if (code !== 0 && Date.now() - started < 5000) {
+                        root.notify(Dil.t("Geçmiş açılamadı"), String(err).trim().split("\n").pop(), "dialog-warning");
+                    }
+                });
+            }
+        });
+    }
+
     property var upkeep: ({asama: "bos", bitisAni: 0, bekliyor: false})
     readonly property bool upkeepRunning: ["soruyor", "calisiyor", "sayiyor"].includes(upkeep.asama)
     readonly property double upkeepLeft: upkeep.asama === "sayiyor" ? Math.max(0, upkeep.bitisAni * 1000 - now.getTime()) : 0
@@ -722,6 +777,10 @@ PlasmoidItem {
         }
         if (asked === "bakim-penceresi" || (asked === "bakim" && !hasTab("bakim"))) {
             openUpkeep("");
+            return;
+        }
+        if (asked === "gecmis") {
+            openPast();
             return;
         }
         if (asked === "disk-alani") {
@@ -848,6 +907,9 @@ PlasmoidItem {
     function thumb(path) {
         return token && path ? servis.adres + "/api/kucuk?yol=" + encodeURIComponent(path) + "&jeton=" + token : "";
     }
+    function smallPicture(id) {
+        return token && id ? servis.adres + "/api/resim?ad=" + encodeURIComponent(id) + "&jeton=" + token : "";
+    }
     function loadKept(name, cb) {
         api("GET", "/api/veri?ad=" + name, null, (v, status) => cb(v ? v.veri : null, status === 200));
     }
@@ -894,7 +956,7 @@ PlasmoidItem {
 
     readonly property string videoPlugin: "org.adareva.video"
     function screens(cb) {
-        const js = "var out = []; for (var i = 0; i < screenCount; i++) { var g = screenGeometry(i); var d = desktopForScreen(i); var p = d ? d.wallpaperPlugin : ''; var v = ''; if (d) { d.currentConfigGroup = ['Wallpaper', p, 'General']; v = String(d.readConfig(p == '" + videoPlugin + "' ? 'Video' : 'Image', '')); } out.push({id: i, x: g.x, y: g.y, w: g.width, h: g.height, eklenti: p, deger: v}); } print(JSON.stringify(out));";
+        const js = "var out = []; for (var i = 0; i < screenCount; i++) { var g = screenGeometry(i); var d = desktopForScreen(i); var p = d ? d.wallpaperPlugin : ''; var v = ''; if (d) { d.currentConfigGroup = ['Wallpaper', p, 'General']; v = String(d.readConfig(p == '" + videoPlugin + "' ? 'Video' : 'Image', '')); } out.push({id: i, x: g.x, y: g.y, w: g.width, h: g.height, eklenti: p, deger: v, dolgu: d ? Number(d.readConfig('FillMode', 2)) : 2}); } print(JSON.stringify(out));";
         plasmaScript(js, out => {
             let plasma = [];
             try {
@@ -957,6 +1019,11 @@ PlasmoidItem {
     }
     function setPictureWallpaper(ids, path, cb) {
         const js = "var ids = " + JSON.stringify(ids) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (ids.length && ids.indexOf(d.screen) < 0) continue; d.wallpaperPlugin = 'org.kde.image'; d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General']; d.writeConfig('Image', " + JSON.stringify(fileUrl(path)) + "); d.writeConfig('FillMode', 2); } print('tamam');";
+        plasmaScript(js, (out, err) => cb && cb(out === "tamam", err));
+    }
+
+    function restoreWallpaper(list, cb) {
+        const js = "var L = " + JSON.stringify(list) + "; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; for (var k = 0; k < L.length; k++) { var w = L[k]; if (d.screen != w.id) continue; d.wallpaperPlugin = w.eklenti; d.currentConfigGroup = ['Wallpaper', w.eklenti, 'General']; if (w.deger && w.eklenti == '" + videoPlugin + "') { d.writeConfig('Video', w.deger); d.writeConfig('Durdu', false); d.writeConfig('Istendi', '" + Date.now() + "'); } else if (w.deger && w.eklenti == 'org.kde.image') { d.writeConfig('Image', w.deger); d.writeConfig('FillMode', w.dolgu); } } } print('tamam');";
         plasmaScript(js, (out, err) => cb && cb(out === "tamam", err));
     }
 
@@ -1210,6 +1277,9 @@ PlasmoidItem {
         });
     }
     readonly property Converter converter: Converter {
+        island: root
+    }
+    readonly property Duvarlar walls: Duvarlar {
         island: root
     }
     property bool filesOver: false

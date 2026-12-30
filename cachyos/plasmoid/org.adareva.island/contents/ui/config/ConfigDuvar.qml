@@ -217,7 +217,7 @@ KCM.SimpleKCM {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 26
             wrapMode: Text.Wrap
             opacity: 0.7
-            text: Ui.Dil.t("Video hemen oynar; bu arada ekranın boyutuna göre küçültülüp sessiz olarak ~/.local/share/adareva/videolar klasörüne kaydedilir, asıl dosyaya dokunulmaz. Oyun ya da film tam ekrandayken video durur; adadaki Hızlı Denetimler'den de durdurabilirsin. Kilit ekranında da her ekranda kendi videosu oynar.")
+            text: Ui.Dil.t("Video hemen oynar; bu arada ekranın boyutuna göre küçültülüp sessiz olarak ~/.local/share/adareva/videolar klasörüne kaydedilir, asıl dosyaya dokunulmaz. Oyun ya da film tam ekrandayken video durur; adadaki Duvar kağıtları sekmesinden de durdurabilirsin. Kilit ekranında da her ekranda kendi videosu oynar.")
         }
     }
 }

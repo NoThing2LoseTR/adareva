@@ -195,7 +195,7 @@ impl Now {
         self.catch_up(Duration::from_millis(400));
     }
 
-    fn catch_up(&mut self, most: Duration) {
+    pub fn catch_up(&mut self, most: Duration) {
         if self.news && self.written.elapsed() >= most {
             self.write();
         }
@@ -284,6 +284,7 @@ pub struct Work {
     job: &'static str,
     pub gone: Gone,
     pub stay: Option<String>,
+    pub signed: Option<String>,
     head: String,
 }
 
@@ -364,6 +365,23 @@ impl Work {
         s.about.insert(text.clone(), about);
         if advice { &mut s.advice } else { &mut s.warnings }.push(text.clone());
         self.now.log(&format!("{} {text}", if advice { '>' } else { '!' }));
+        self.now.write();
+    }
+
+    pub fn take_back(&mut self, fix: &str) {
+        let s = &mut self.now.state;
+        let off: Vec<String> = s.fixes.iter().filter(|(id, _)| id == fix).map(|(_, text)| text.clone()).collect();
+        if off.is_empty() {
+            return;
+        }
+        s.fixes.retain(|(id, _)| id != fix);
+        for list in [&mut s.warnings, &mut s.advice] {
+            list.retain(|text| !off.contains(text));
+        }
+        s.about.retain(|text, _| !off.contains(text));
+        for text in &off {
+            self.now.log(&format!("(-) {text}"));
+        }
         self.now.write();
     }
 
@@ -609,6 +627,12 @@ impl Work {
         }
     }
 
+    fn stays(&mut self, restart: bool) -> bool {
+        let Some(why) = self.stay.clone() else { return false };
+        self.end_note(&if restart { t!("Bilgisayar kendiliğinden yeniden başlatılmadı: {}", why) } else { t!("Bilgisayar kendiliğinden kapatılmadı: {}", why) });
+        true
+    }
+
     fn finish(&mut self, end: End) {
         let restart = end == End::Restart;
         if end == End::On || self.now.state.stopped {
@@ -618,8 +642,7 @@ impl Work {
             self.end_note(t!("Yeniden başlatma gerekmedi; bilgisayar açık kaldı."));
             return;
         }
-        if let Some(why) = self.stay.clone() {
-            self.end_note(&if restart { t!("Bilgisayar kendiliğinden yeniden başlatılmadı: {}", why) } else { t!("Bilgisayar kendiliğinden kapatılmadı: {}", why) });
+        if self.stays(restart) {
             return;
         }
         self.now.state.goes_at = zaman::now() + LAST_CALL;
@@ -634,6 +657,17 @@ impl Work {
             std::thread::sleep(Duration::from_millis(250));
         }
         self.now.state.goes_at = 0;
+        let Ok(_still) = isler::boot_quiet(self) else {
+            self.stay = Some(t!("önyükleyiciye hâlâ yazılıyor.").into());
+            self.stays(restart);
+            return;
+        };
+        if self.signed.is_some() {
+            isler::boot_check(self);
+            if self.stays(restart) {
+                return;
+            }
+        }
         self.end_note(if restart { t!("Başta seçildiği gibi bilgisayar yeniden başlatıldı.") } else { t!("Başta seçildiği gibi bilgisayar kapatıldı.") });
         self.now.state.stage = "bitti".into();
         self.now.state.ended = zaman::now();
@@ -709,6 +743,7 @@ fn work(order: &Order, user: User, base: &Path) -> i32 {
         job: "",
         gone,
         stay: None,
+        signed: None,
         head: String::new(),
     };
     w.now.write();
@@ -753,6 +788,7 @@ pub mod tests {
             job: "",
             gone: Gone::default(),
             stay: None,
+            signed: None,
             head: String::new(),
             base,
         }

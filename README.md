@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.4.zip"><img src="resimler/indir-windows-tr.svg" alt="Windows için indir" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.1.tar.gz"><img src="resimler/indir-cachyos-tr.svg" alt="CachyOS için indir" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-Kullanim-Kilavuzu.pdf"><img src="resimler/kilavuz-tr.svg" alt="Kullanım kılavuzu (PDF)" height="58"></a></p>
@@ -41,12 +41,12 @@ https://github.com/user-attachments/assets/b71e5b64-651c-438d-98ee-96322bda0e39
 | **Arama ve yapay zekâ** | Uygulama, dosya, ayar ve hesap tek kutuda; ChatGPT, Claude, Gemini ve diğerleri hemen üstünde. |
 | **Dosyalar** | Dosyayı adaya sürükle: neye çevrilebileceğini ve başka ne yapılabileceğini gösterir. 200'e yakın biçim; küçült, birleştir, sayfalara böl, döndür, fotoğraftan konumunu sil. Hepsi kendi bilgisayarında olur, asıl dosya hiç değişmez. Başka yere taşıyacakların için raf ve ekran görüntüsü de burada. |
 | **Video düzenleyici** | Videonu adaya bırak: kırp, kes, döndür, sesini kaldır, 4K'dan 720p'ye boyunu seç. YouTube ve e-posta gibi yerler için hazır ayarları var; MKV, WEBM, GIF, MP3 gibi 80 kadar türde kaydeder. Yalnız kestiğin videonun görüntüsü bozulmaz. |
-| **Hızlı denetimler** | Ses, her uygulamanın kendi sesi, her ekranın parlaklığı, Wi-Fi, Bluetooth, gece ışığı. |
+| **Hızlı denetimler** | Ses, her uygulamanın kendi sesi, her ekranın parlaklığı, Wi-Fi ağları, Bluetooth aygıtları, gece ışığı. |
 | **Notlar, yapılacaklar, takvim** | "Yarın faturayı öde" yazınca kendisi yarına koyar. |
-| **Görev yöneticisi** | İşlemci, ekran kartı, bellek, diskler, ağ ve onları kullananlar. Windows'ta kendi penceresi ve **geçmişi** de var: programı kurduğun günden beri bilgisayarı ne yormuş, istediğin güne dönüp bakarsın. |
+| **Görev yöneticisi** | İşlemci, ekran kartı, bellek, diskler, ağ ve onları kullananlar. **Geçmişi** de var: programı kurduğun günden beri bilgisayarı ne yormuş, istediğin güne dönüp bakarsın. Windows'ta kendi penceresinde de açılır. |
 | **Bakım** | Temizlik, onarım, güncelleme, virüs taraması ve ayarlar; ne yapılacağını sen seçersin, sonunda tek bir rapor çıkar. **Disk alanı** diskini neyin doldurduğunu gösterir: en büyük dosya en üstte, yanında klasörlerin haritası. |
 | **Ekran süresi, pano, bildirimler, hava durumu, sayaç, uygulamalar** | Her biri bir sekme; istemediğini kapatır, kalanı istediğin sıraya koyarsın. |
-| **Video duvar kâğıtları** | Her ekrana ayrı video. Oyun ya da büyütülmüş pencere varken ve dizüstü pildeyken kendiliğinden durur. |
+| **Video duvar kâğıtları** | Her ekrana ayrı video; istersen hazır resimler ve her gün yenisi. Oyun ya da büyütülmüş pencere varken ve dizüstü pildeyken kendiliğinden durur. |
 | **Görev çubuğu** | Pencerelerin için ayrı bir ada ya da alıştığın görev çubuğu: seçim senin. |
 | **Ayarlar** | Aradığını soldaki kutuya kendi sözünle yaz: ayarı bulur, satırını ışıtır, kılavuzun sayfasını da gösterir. |
 | **Telefonda sensör ekranı** | Aşağıda. |
@@ -81,7 +81,7 @@ Windows'ta yük, saat, güç, ekran kartı, bellek ve NVMe disklerin sıcaklığ
 
 **CachyOS** (KDE Plasma 6 kullanan Arch'ta da çalışması beklenir)
 
-1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz) ve bir klasöre çıkar.
+1. [tar.gz dosyasını indir](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.1.tar.gz) ve bir klasöre çıkar.
 2. O klasörde boş bir yere sağ tıkla, **Burada Uçbirim Aç** de ve `bash kur.sh` yaz. Ne yapacağını söyler, yalnız şifreni sorar. Bugünkü panellerin saklanır; kaldırırsan geri gelir (`bash /usr/local/share/adareva/kaldir.sh`).
 
 İlk açılışta **dört kısa adım** gelir: dil, hangi parçaları istediğin, görünüşü ve tuşlar. Ayarlardan istediğin zaman yeniden açılır.

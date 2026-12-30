@@ -36,38 +36,38 @@
     }
   },
   "cachyos": {
-    "version": "0.0.4",
-    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz",
-    "size": 7797276,
-    "sha256": "534d008edfc2cdf24a7c088bffbc6760ee9402d9f23cee96eecf4e79f29c864d",
+    "version": "0.0.4.1",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.1.tar.gz",
+    "size": 7950424,
+    "sha256": "90347876fbe5f4b8901c33eb6699ee30cbceb59c34facd77965384cf19062146",
     "notes": {
       "tr": [
-        "Ayarlarda arama: soldaki kutuya aradığını yaz, ayar bulunur ve satırı ışır. Kılavuzun ilgili sayfası da çıkar, tıklayınca o sayfada açılır.",
-        "Küçülttüğün dönüştürme işini geri büyütmek kolaylaştı: kutuda yukarı ok ve Büyüt düğmesi var, kutuya basmak da yeter.",
-        "Video düzenleyicide video oynayınca çalan müzik durur. Fareyi hangisinin penceresine götürürsen o çalar, öbürü bekler.",
-        "Video düzenleyicide sağda, seçeneklerin altında Dosya uzantısı: düzenlediğin video MKV, WEBM, GIF, MP3, PNG ve 80 kadar türde kaydedilir.",
-        "Bir pencereyi fareyle taşırken ada açılmaz, üstte ince bir çizgi olur. Pencereyi üst kenara bırakınca da açılmaz.",
-        "Ayarlarda Ek paketler: dosya çeviricinin kullandığı programlar ne işe yarar, kaç MB. İstediğini indir ya da kaldır; sen istemeden hiçbiri inmez.",
-        "Ayarlarda Güncelleme notları: her sürümde ne eklendi, ne düzeltildi, hepsi bir arada.",
-        "Düzeltildi: Ayarlardaki sekme listesinde uzun adlar okların üstüne biniyordu (CachyOS).",
-        "Düzeltildi: Resim ve videoda işe yaramayan Metin (TXT) seçeneği listeden kalktı.",
-        "Düzeltildi: Küçük Dönüştür kutusunda yüzde sığmayıp kesiliyordu (Windows).",
-        "Düzeltildi: Birkaç resimden tek PDF yapılırken okunamayan resim haber verilmeden atlanıyordu (Windows).",
-        "Düzeltildi: Güvenlik: bakım ve belge çevirme, başka bir programın araya girebileceği klasörleri artık kullanmıyor."
+        "Adada Duvar kağıtları sekmesi: ekranlarının videoları, hazır resimler, her gün yeni bir resim. Videoları durduran düğme de artık orada.",
+        "Hızlı Denetimler'de Wi-Fi ve Bluetooth'un okuna basınca çevredeki ağlar ve aygıtlar listelenir; oradan bağlanır ya da bağlantıyı kesersin.",
+        "Görev Yöneticisi'nde Geçmiş: bilgisayarı ne yormuş, hangi uygulama ne kadar harcamış. İstediğin ana dönüp o anda ne çalıştığına bakarsın.",
+        "Hızlı Denetimler'in altındaki kısayollarda Bilgi Merkezi de var.",
+        "Düzeltildi: Virüs taraması işlemciyi sonuna kadar kullanıp ısıtıyordu. Artık en çok üçte birini kullanır, işlemci ısınınca yavaşlar.",
+        "Düzeltildi: ClamAV tararken kapanırsa tarama yarıda kalıyordu. Artık yeniden açılır ve kaldığı yerden sürer.",
+        "Düzeltildi: Bakım, CachyOS açılış dosyalarını yenilerken henüz atılmamış imzayı görüp uyarıyordu. Artık bitmesini bekler.",
+        "Düzeltildi: Adadaki bildirime basınca uygulaması açılmayabiliyor, bildirimin düğmeleri görünmeyebiliyordu.",
+        "Düzeltildi: Rahatsız etme açıkken de adadaki bildirim sayısı artıyordu.",
+        "Düzeltildi: Donup kalan duvar kağıdı videosu kendiliğinden yeniden başlar.",
+        "Düzeltildi: İki ekran kartı olan bilgisayarda ısı uyarısı yanlış karta bakabiliyordu.",
+        "Düzeltildi: Bir ek paket inerken Filee kaldırılamıyordu. Artık Kaldır'a basınca sıraya girer, inen bitince kendiliğinden kalkar."
       ],
       "en": [
-        "Search in the settings: type what you need in the box on the left; the setting is found and its row lights up. Matching guide pages come up too.",
-        "A conversion you made small is easy to enlarge again: an arrow up and an Enlarge button, or press the card itself.",
-        "A film playing in the video editor stops your music. Whichever window the pointer is over plays, and the other waits.",
-        "The video editor has a File type section below the options: what you edited is saved as MKV, WEBM, GIF, MP3, PNG and some 80 others.",
-        "While you carry a window about, the island stays shut as a thin line, also when you let the window go at the top edge.",
-        "Extra packages in the settings: what each program the file converter uses is for, and its size. Get or remove any; none is downloaded unasked.",
-        "Release notes in the settings: what each version added and mended, all in one place.",
-        "Fixed: Long names ran over the arrows in the settings' list of tabs (CachyOS).",
-        "Fixed: Text (TXT), which never worked for pictures and videos, is no longer in their list.",
-        "Fixed: In the small Convert card the per cent was cut off (Windows).",
-        "Fixed: When several pictures became one PDF, one that couldn't be read was left out without a word (Windows).",
-        "Fixed: Security: maintenance and document conversion no longer use folders where another program could step in."
+        "A Wallpapers tab in the island: your screens' films, ready pictures, a new picture every day. The button that stops the films is there now.",
+        "The arrow beside Wi-Fi and Bluetooth in Quick Controls lists the networks and devices around; connect or disconnect them right there.",
+        "History in the Task Manager: what the PC was busy with and how much each app took. Go back to any moment and see what was running.",
+        "The shortcuts at the bottom of Quick Controls have Info Centre too.",
+        "Fixed: The virus scan used all of the processor and heated it. Now it takes a third at most and slows down as the processor warms up.",
+        "Fixed: When ClamAV closed during a scan, the scan ended there. Now it is started again and goes on where it was.",
+        "Fixed: Maintenance warned of a missing signature while CachyOS was still renewing its boot files. Now it waits for that to end.",
+        "Fixed: Pressing a notification in the island didn't always open its app, and its own buttons could be missing.",
+        "Fixed: The island's count of notifications grew with Do Not Disturb on as well.",
+        "Fixed: A wallpaper film that froze starts again by itself.",
+        "Fixed: On a PC with two graphics cards the heat warning could look at the wrong one.",
+        "Fixed: Filee couldn't be removed while an extra package was downloading. Now it waits its turn and goes by itself once that is done."
       ]
     }
   }

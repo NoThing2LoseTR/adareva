@@ -10,8 +10,54 @@ pub struct Config {
     pub fans: Vec<usize>,
     pub updates: bool,
     pub heat: bool,
+    pub past: PastTime,
     pub language: dil::Choice,
     pub own: Own,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PastTime {
+    Off,
+    OneWeek,
+    ThreeMonths,
+    OneYear,
+    TwoYears,
+    Forever,
+}
+
+impl PastTime {
+    const ALL: [PastTime; 6] = [PastTime::Off, PastTime::OneWeek, PastTime::ThreeMonths, PastTime::OneYear, PastTime::TwoYears, PastTime::Forever];
+
+    pub fn name(self) -> &'static str {
+        self.names().1
+    }
+
+    fn names(self) -> (&'static str, &'static str) {
+        match self {
+            PastTime::Off => ("kapalı", "off"),
+            PastTime::OneWeek => ("1 hafta", "1 week"),
+            PastTime::ThreeMonths => ("3 ay", "3 months"),
+            PastTime::OneYear => ("1 yıl", "1 year"),
+            PastTime::TwoYears => ("2 yıl", "2 years"),
+            PastTime::Forever => ("süresiz", "forever"),
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<PastTime> {
+        let name = name.trim().to_lowercase();
+        PastTime::ALL.into_iter().find(|p| p.names().0 == name || p.names().1 == name).or_else(|| (yes(&name) == Some(false)).then_some(PastTime::Off))
+    }
+
+    pub const fn days(self) -> Option<i64> {
+        match self {
+            PastTime::Off => None,
+            PastTime::OneWeek => Some(7),
+            PastTime::ThreeMonths => Some(92),
+            PastTime::OneYear => Some(366),
+            PastTime::TwoYears => Some(731),
+            PastTime::Forever => Some(i64::MAX),
+        }
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -26,7 +72,7 @@ pub struct Own {
 
 impl Default for Config {
     fn default() -> Self {
-        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, heat: true, language: dil::Choice::Auto, own: Own::default() }
+        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, heat: true, past: PastTime::OneYear, language: dil::Choice::Auto, own: Own::default() }
     }
 }
 
@@ -43,6 +89,9 @@ usb = evet
 guncelleme = evet
 # İşlemci ya da ekran kartı kırmızı sınırda kalınca haber verilsin mi: evet / hayır
 isi_uyarisi = evet
+# Bilgisayarı neyin yorduğu ne kadar saklansın (Görev Yöneticisi'nin Geçmiş penceresi için; bu bilgisayardan çıkmaz):
+# kapalı / 1 hafta / 3 ay / 1 yıl / 2 yıl / süresiz
+gecmis = 1 yıl
 
 # Bundan sonrası isteğe bağlı; başındaki # kaldırılınca geçerli olur.
 # Gösterilecek fanlar, anakart yongasının girişleriyle (fanN): ilki pompa, ikincisi işlemcinin fanı,
@@ -72,6 +121,9 @@ usb = yes
 updates = yes
 # Whether to say when the processor or the graphics card stays over its red limit: yes / no
 heat_warning = yes
+# How long to keep what the PC was busy with (for the Task Manager's History window; it stays on this PC):
+# off / 1 week / 3 months / 1 year / 2 years / forever
+history = 1 year
 
 # The rest is optional; it counts once the # in front is taken away.
 # The fans to show, by the board chip's inputs (fanN): first the pump, second the processor's,
@@ -88,8 +140,8 @@ heat_warning = yes
 # ram = 6000 MT/s
 ";
 
-const KEYS: [(&str, &str); 10] =
-    [("guncelleme", "updates"), ("isi_uyarisi", "heat_warning"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
+const KEYS: [(&str, &str); 11] =
+    [("guncelleme", "updates"), ("isi_uyarisi", "heat_warning"), ("gecmis", "history"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
 
 fn in_english(text: &str) -> bool {
     text.contains("\n# After a change:")
@@ -131,6 +183,7 @@ pub fn parse(text: &str) -> Config {
             "fanlar" | "fans" => c.fans = numbers(value).into_iter().filter(|n| (1..=16).contains(n)).collect(),
             "guncelleme" | "updates" => c.updates = yes(value).unwrap_or(c.updates),
             "isi_uyarisi" | "heat_warning" => c.heat = yes(value).unwrap_or(c.heat),
+            "gecmis" | "history" => c.past = PastTime::from_name(value).unwrap_or(PastTime::Forever),
             "dil" | "language" => c.language = dil::Choice::from_name(value).unwrap_or(c.language),
             "ad" | "name" => {
                 if let Some((of, name)) = value.split_once(" : ").or_else(|| value.split_once(':'))
@@ -169,6 +222,7 @@ pub fn render(text: &str, c: &Config) -> String {
     let more = [
         ("guncelleme", yes_no(c.updates).to_string(), c.updates != usual.updates),
         ("isi_uyarisi", yes_no(c.heat).to_string(), c.heat != usual.heat),
+        ("gecmis", if english { c.past.names().1 } else { c.past.names().0 }.to_string(), c.past != usual.past),
         ("dil", c.language.name().to_string(), c.language != usual.language),
         ("guc", watts(c.own.psu), c.own.psu > 0),
         ("islemci", watts(c.own.cpu_max), c.own.cpu_max > 0),
@@ -295,6 +349,20 @@ mod tests {
         for line in ["wifi = no\n", "updates = no\n", "# psu = 750\npsu = 850\n", "# light = 70, 85\nlight = 60, 75\n", "# name = fan1 : Rear fan\nname = fan2 : Radiator\n", "language = tr\n"] {
             assert!(text.contains(line), "{line} in {text}");
         }
+    }
+
+    #[test]
+    fn how_long_the_past_is_kept_reads_both_ways() {
+        for p in PastTime::ALL {
+            let c = Config { past: p, ..Config::default() };
+            for file in [DEFAULT_FILE, DEFAULT_FILE_EN, "port = 8642\n"] {
+                assert_eq!(parse(&render(file, &c)).past, p, "{file}");
+            }
+            assert_eq!(PastTime::from_name(p.name()), Some(p));
+        }
+        assert!(render(DEFAULT_FILE, &Config { past: PastTime::Off, ..Config::default() }).contains("\ngecmis = kapalı\n"));
+        assert!(render(DEFAULT_FILE_EN, &Config { past: PastTime::Forever, ..Config::default() }).contains("\nhistory = forever\n"));
+        assert_eq!((parse("port = 8642\n").past, parse("gecmis = hayır\n").past, parse("gecmis = 10 yıl\n").past), (PastTime::OneYear, PastTime::Off, PastTime::Forever));
     }
 
     #[test]

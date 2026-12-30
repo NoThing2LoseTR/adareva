@@ -37,6 +37,9 @@ Item {
         text: Ui.Dil.t("Rahatsız etme")
         checked: page.island.doNotDisturb
         onClicked: page.island.setDoNotDisturb(!page.island.doNotDisturb)
+        QQC2.ToolTip.text: Ui.Dil.t("Açıkken bildirimler ekrana çıkmaz, yalnız burada toplanır")
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
     }
 
     readonly property var knock: island.phoneKnock || null
@@ -150,7 +153,9 @@ Item {
                     implicitHeight: body.implicitHeight + 2 * Kirigami.Units.smallSpacing
                     readonly property var urls: note.model.urls ? Array.from(note.model.urls) : []
                     readonly property string picture: urls.length && /\.(png|jpe?g|webp|gif|bmp)$/i.test(String(urls[0])) ? String(urls[0]) : ""
-                    readonly property bool opens: urls.length > 0 || !!note.model.hasDefaultAction
+                    readonly property var app: Tepsi.appOfNote(page.island.installedApps, note.model.desktopEntry, note.model.applicationName)
+                    readonly property var actions: Tepsi.noteActions(note.model.actionNames, note.model.actionLabels)
+                    readonly property bool opens: urls.length > 0 || !!note.model.hasDefaultAction || app !== null
 
                     Rectangle {
                         anchors.fill: parent
@@ -163,7 +168,7 @@ Item {
                     }
                     TapHandler {
                         enabled: note.opens
-                        onTapped: page.island.openNotification(note.index, note.urls, !!note.model.hasDefaultAction)
+                        onTapped: page.island.openNotification(note.index, note.urls, !!note.model.hasDefaultAction, note.app)
                     }
 
                     RowLayout {
@@ -220,6 +225,30 @@ Item {
                                 elide: Text.ElideRight
                                 opacity: 0.85
                                 visible: text !== ""
+                            }
+                            Flow {
+                                Layout.fillWidth: true
+                                Layout.topMargin: 2
+                                visible: note.actions.length > 0
+                                spacing: Kirigami.Units.smallSpacing
+                                Repeater {
+                                    model: note.actions
+                                    PlasmaComponents.ToolButton {
+                                        id: answer
+                                        required property var modelData
+                                        text: Tepsi.duz(modelData.ad)
+                                        font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.72)
+                                        leftPadding: Kirigami.Units.largeSpacing
+                                        rightPadding: Kirigami.Units.largeSpacing
+                                        topPadding: Kirigami.Units.smallSpacing
+                                        bottomPadding: Kirigami.Units.smallSpacing
+                                        background: Rectangle {
+                                            radius: Kirigami.Units.cornerRadius
+                                            color: Qt.alpha(Kirigami.Theme.textColor, answer.pressed ? 0.26 : answer.hovered ? 0.2 : 0.12)
+                                        }
+                                        onClicked: page.island.answerNotification(note.index, modelData.id)
+                                    }
+                                }
                             }
                         }
                         Image {

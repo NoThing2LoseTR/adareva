@@ -60,6 +60,7 @@ fn watch() {
         for line in BufReader::new(out).lines().map_while(Result::ok) {
             match sleeping(&line) {
                 Some(true) => {
+                    crate::past::watch::save_now();
                     usb::rest();
                     let_go(&mut held);
                 }

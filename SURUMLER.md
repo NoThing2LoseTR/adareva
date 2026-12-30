@@ -1,5 +1,35 @@
 # Sürümler · Releases
 
+## 0.0.4.1
+
+**TR**
+- Adada Duvar kağıtları sekmesi: ekranlarının videoları, hazır resimler, her gün yeni bir resim. Videoları durduran düğme de artık orada (CachyOS).
+- Hızlı Denetimler'de Wi-Fi ve Bluetooth'un okuna basınca çevredeki ağlar ve aygıtlar listelenir; oradan bağlanır ya da bağlantıyı kesersin (CachyOS).
+- Görev Yöneticisi'nde Geçmiş: bilgisayarı ne yormuş, hangi uygulama ne kadar harcamış. İstediğin ana dönüp o anda ne çalıştığına bakarsın (CachyOS).
+- Hızlı Denetimler'in altındaki kısayollarda Bilgi Merkezi de var (CachyOS).
+- Düzeltildi: Virüs taraması işlemciyi sonuna kadar kullanıp ısıtıyordu. Artık en çok üçte birini kullanır, işlemci ısınınca yavaşlar (CachyOS).
+- Düzeltildi: ClamAV tararken kapanırsa tarama yarıda kalıyordu. Artık yeniden açılır ve kaldığı yerden sürer (CachyOS).
+- Düzeltildi: Bakım, CachyOS açılış dosyalarını yenilerken henüz atılmamış imzayı görüp uyarıyordu. Artık bitmesini bekler (CachyOS).
+- Düzeltildi: Adadaki bildirime basınca uygulaması açılmayabiliyor, bildirimin düğmeleri görünmeyebiliyordu (CachyOS).
+- Düzeltildi: Rahatsız etme açıkken de adadaki bildirim sayısı artıyordu (CachyOS).
+- Düzeltildi: Donup kalan duvar kağıdı videosu kendiliğinden yeniden başlar (CachyOS).
+- Düzeltildi: İki ekran kartı olan bilgisayarda ısı uyarısı yanlış karta bakabiliyordu (CachyOS).
+- Düzeltildi: Bir ek paket inerken Filee kaldırılamıyordu. Artık Kaldır'a basınca sıraya girer, inen bitince kendiliğinden kalkar (CachyOS).
+
+**EN**
+- A Wallpapers tab in the island: your screens' films, ready pictures, a new picture every day. The button that stops the films is there now (CachyOS).
+- The arrow beside Wi-Fi and Bluetooth in Quick Controls lists the networks and devices around; connect or disconnect them right there (CachyOS).
+- History in the Task Manager: what the PC was busy with and how much each app took. Go back to any moment and see what was running (CachyOS).
+- The shortcuts at the bottom of Quick Controls have Info Centre too (CachyOS).
+- Fixed: The virus scan used all of the processor and heated it. Now it takes a third at most and slows down as the processor warms up (CachyOS).
+- Fixed: When ClamAV closed during a scan, the scan ended there. Now it is started again and goes on where it was (CachyOS).
+- Fixed: Maintenance warned of a missing signature while CachyOS was still renewing its boot files. Now it waits for that to end (CachyOS).
+- Fixed: Pressing a notification in the island didn't always open its app, and its own buttons could be missing (CachyOS).
+- Fixed: The island's count of notifications grew with Do Not Disturb on as well (CachyOS).
+- Fixed: A wallpaper film that froze starts again by itself (CachyOS).
+- Fixed: On a PC with two graphics cards the heat warning could look at the wrong one (CachyOS).
+- Fixed: Filee couldn't be removed while an extra package was downloading. Now it waits its turn and goes by itself once that is done (CachyOS).
+
 ## 0.0.4
 
 **TR**
@@ -48,7 +78,7 @@
 - Düzeltildi: Bakım, öbür disklerdeki çöp kutusunu boş sanıyordu (CachyOS).
 - Düzeltildi: Türkçe kılavuzdaki Bakım resimleri İngilizceydi.
 - Düzeltildi: Apple Music çalarken şarkı ileri geri sarılamıyordu (Windows).
-- Düzeltildi: Dock'ta saatin yanındaki bir uygulamanın simgesi bazen boş kalıyordu; yeri tıklanıyor ama resmi görünmüyordu (Windows).
+- Düzeltildi: Görev çubuğunda saatin yanındaki bir uygulamanın simgesi bazen boş kalıyordu; yeri tıklanıyor ama resmi görünmüyordu (Windows).
 
 **EN**
 - The Task Manager in its own window: apps, processor, memory, graphics card and disk load, the last minute, priority and efficiency mode (Windows).

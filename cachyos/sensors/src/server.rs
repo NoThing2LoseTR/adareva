@@ -236,7 +236,7 @@ fn serve_island(mut stream: TcpStream, peer: IpAddr) -> io::Result<()> {
         return answer(&mut stream, "403 Forbidden", "text/plain", "", b"");
     }
     let known = anahtar::is_ours(&head.adareva);
-    if !known && !matches!(path, "/api/kucuk" | "/api/kare") {
+    if !known && !matches!(path, "/api/kucuk" | "/api/kare" | "/api/resim") {
         return answer(&mut stream, "403 Forbidden", "text/plain", "", b"");
     }
     if !matches!(method, "GET" | "POST") || head.length > MOST_BODY {
@@ -441,7 +441,7 @@ mod tests {
             let said = asked(serve_panel, "127.0.0.1", &format!("{bad}\r\nHost: localhost:8642\r\nX-Adareva: {}\r\n\r\n", anahtar::ours()));
             assert!(said.starts_with("HTTP/1.1 405"), "{bad}: {said}");
         }
-        for path in ["/api/oturum", "/api/veri?ad=notlar", "/api/kucuk?yol=/etc/passwd", "/api/kare?yol=/etc/passwd", "/api/film", "/../config", "/fonts/../../sensors.conf", "/fonts/%2e%2e/x", "//etc", "/sensors.json/x"] {
+        for path in ["/api/oturum", "/api/veri?ad=notlar", "/api/kucuk?yol=/etc/passwd", "/api/kare?yol=/etc/passwd", "/api/resim?ad=ps-1", "/api/film", "/../config", "/fonts/../../sensors.conf", "/fonts/%2e%2e/x", "//etc", "/sensors.json/x"] {
             let said = asked(serve_panel, "127.0.0.1", &format!("GET {path} HTTP/1.1\r\nHost: localhost:8642\r\nX-Adareva: {}\r\n\r\n", anahtar::ours()));
             assert!(said.starts_with("HTTP/1.1 404"), "{path}: {said}");
         }

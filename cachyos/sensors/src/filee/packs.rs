@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
-use std::sync::{Mutex, MutexGuard, TryLockError};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, TryLockError};
 use std::time::Duration;
 
 use serde_json::{Value, json};
@@ -152,10 +153,11 @@ struct Work {
     now: Option<(&'static str, u64)>,
     asked: Vec<(&'static str, u64)>,
     going: Vec<&'static str>,
+    leaving: Vec<(&'static str, Arc<AtomicBool>)>,
     trouble: Vec<(&'static str, String)>,
 }
 
-static WORK: Mutex<Work> = Mutex::new(Work { now: None, asked: Vec::new(), going: Vec::new(), trouble: Vec::new() });
+static WORK: Mutex<Work> = Mutex::new(Work { now: None, asked: Vec::new(), going: Vec::new(), leaving: Vec::new(), trouble: Vec::new() });
 
 fn work() -> MutexGuard<'static, Work> {
     WORK.lock().unwrap_or_else(|e| e.into_inner())
@@ -169,6 +171,7 @@ enum State {
     Waiting,
     Getting(f64, String, bool),
     Installing,
+    Leaving,
     Removing,
 }
 
@@ -181,6 +184,9 @@ fn state(p: &Pack) -> State {
         let w = work();
         if w.going.contains(&p.id) {
             return State::Removing;
+        }
+        if w.leaving.iter().any(|(id, _)| *id == p.id) {
+            return State::Leaving;
         }
         let asked = asked_for(&w, p.id).is_some();
         if let Some((_, no)) = w.now.filter(|(id, _)| *id == p.id) {
@@ -254,6 +260,9 @@ fn begin(p: &'static Pack) -> Result<(), String> {
         return paket::install(&p.packages().iter().map(|n| n.to_string()).collect::<Vec<_>>());
     }
     let mut w = work();
+    if let Some((_, stop)) = w.leaving.iter().find(|(id, _)| *id == FILEE) {
+        stop.store(true, Ordering::Relaxed);
+    }
     w.trouble.retain(|(id, _)| *id != p.id);
     w.asked.retain(|(id, _)| *id != p.id);
     let no = jobs::start(move |progress| {
@@ -266,8 +275,18 @@ fn begin(p: &'static Pack) -> Result<(), String> {
 }
 
 fn cancel(p: &Pack) {
-    let no = asked_for(&work(), p.id);
+    let w = work();
+    if let Some((_, stop)) = w.leaving.iter().find(|(id, _)| *id == p.id) {
+        stop.store(true, Ordering::Relaxed);
+    }
+    let no = asked_for(&w, p.id);
+    drop(w);
     no.map(jobs::stop);
+}
+
+fn is_needed(w: &Work, p: &Pack) -> bool {
+    let fetching = |no: u64| w.asked.iter().any(|(_, n)| *n == no);
+    jobs::any_of(&|no| !fetching(no) || p.id == FILEE)
 }
 
 fn remove(p: &'static Pack) {
@@ -277,13 +296,17 @@ fn remove(p: &'static Pack) {
     let mut w = work();
     w.trouble.retain(|(id, _)| *id != p.id);
     w.asked.retain(|(id, _)| *id != p.id);
-    if jobs::any() {
-        w.trouble.push((p.id, t!("Süren bir iş var; o bitince yeniden deneyin.").into()));
-        return;
+    let stop = Arc::new(AtomicBool::new(false));
+    if is_needed(&w, p) {
+        w.leaving.push((p.id, stop.clone()));
+    } else {
+        w.going.push(p.id);
     }
-    w.going.push(p.id);
     drop(w);
     let _ = std::thread::Builder::new().name("pack-remove".into()).spawn(move || {
+        if !wait_until_free(p, &stop) {
+            return;
+        }
         let done: Vec<_> = p.places().iter().filter(|d| d.is_dir()).filter_map(|d| std::fs::remove_dir_all(d).err()).collect();
         run::forget();
         let mut w = work();
@@ -293,6 +316,26 @@ fn remove(p: &'static Pack) {
             w.trouble.push((p.id, t!("Kaldırılamadı: {}", e)));
         }
     });
+}
+
+fn wait_until_free(p: &Pack, stop: &AtomicBool) -> bool {
+    loop {
+        let mut w = work();
+        if w.going.contains(&p.id) {
+            return true;
+        }
+        let stays = stop.load(Ordering::Relaxed);
+        if stays || !is_needed(&w, p) {
+            w.leaving.retain(|(id, _)| *id != p.id);
+            if stays {
+                return false;
+            }
+            w.going.push(p.id);
+            return true;
+        }
+        drop(w);
+        std::thread::sleep(Duration::from_millis(200));
+    }
 }
 
 fn system_mb(p: &'static Pack) -> Option<u32> {
@@ -331,6 +374,7 @@ fn told(p: &'static Pack, s: &State) -> (String, &'static str) {
         State::Waiting => (t!("Sırasını bekliyor").into(), "iptal"),
         State::Getting(_, step, asked) => (step.clone(), if *asked { "iptal" } else { "" }),
         State::Installing => (t!("Kuruluyor… Parolanızı KDE sorar.").into(), ""),
+        State::Leaving => (t!("Süren iş bitince kaldırılacak").into(), "iptal"),
         State::Removing => (t!("Kaldırılıyor…").into(), ""),
     }
 }
@@ -398,6 +442,23 @@ mod tests {
         assert_eq!(of("ghostscript", State::Away).1, "kur");
         assert_eq!((of("filee", State::Ours).1, of("ffmpeg", State::TheSystems).1), ("kaldir", ""), "the system's own isn't ours to remove");
         assert_eq!((of("pandoc", State::Waiting).1, of("filee", State::Getting(0.4, "x".into(), false)).1), ("iptal", ""));
+        assert_eq!(of("filee", State::Leaving), ("Süren iş bitince kaldırılacak".into(), "iptal"));
+    }
+
+    #[test]
+    fn one_that_is_to_go_waits_for_what_runs() {
+        let (filee, pandoc) = (by_id(FILEE).unwrap(), by_id("pandoc").unwrap());
+        let (go, end) = std::sync::mpsc::channel::<()>();
+        let no = jobs::start(move |_| end.recv().map(|()| Vec::new()).map_err(|e| e.to_string()));
+        assert!(is_needed(&Work::default(), pandoc), "files are being made");
+        let fetches = Work { asked: vec![("calibre", no)], ..Work::default() };
+        assert!(is_needed(&fetches, filee), "Filee fetches another");
+        let stop = Arc::new(AtomicBool::new(false));
+        work().leaving.push((FILEE, stop.clone()));
+        assert_eq!(state(filee), State::Leaving);
+        cancel(filee);
+        assert!(!wait_until_free(filee, &stop) && work().leaving.is_empty());
+        go.send(()).unwrap();
     }
 
     #[test]

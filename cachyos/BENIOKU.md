@@ -14,14 +14,15 @@ Adareva'nın CachyOS (KDE Plasma 6) sürümü. Türkçe ve İngilizce çalışı
   - **Pencere öğeleri:** hava durumu, diskler, sayaç
   - **Dosyalar:** üç bölüm bir arada. *Ekran görüntüsü:* bölge ya da ekran; son görüntüler küçük resimlerle. *Dönüştür:* dosyayı adanın üstüne sürükleyince neye çevrilebildiği görünür (aşağıda "Dosya dönüştürme"). *Dosya rafı:* dosyaları adaya sürükleyip "Rafta tut"a bırakın, sonra istediğiniz yere sürükleyin
   - **Uygulamalar:** sık kullandığınız uygulamalar geniş kutucuklar olarak; tıklayınca açılır. "Ekle" ile kurulu uygulamalardan aranıp eklenir, kutucuğun üzerine gelince çıkan × ile kaldırılır; kutucukları sürükleyerek istediğiniz sıraya koyarsınız. Dört satırdan fazlası tekerlekle kayar. Listede olmayan bir şey de eklenebilir: "Dosya seç…" ile bir betik (.sh), AppImage ya da başka bir dosya; adı kurulu bir uygulamanınkiyse o kutucuk artık bu dosyayla açar. İlk açılışta hesap makinesi ve (kuruluysa) KDE Connect durur
-  - **Görev Yöneticisi:** solda işlemci, bellek, ekran kartı ve ağ; sağda uygulamalar. "Görev Yöneticisi" düğmesi bilgisayarın asıl görev yöneticisini (Sistem İzleyicisi) açar
+  - **Görev Yöneticisi:** solda işlemci, bellek, ekran kartı ve ağ; sağda uygulamalar. "Görev Yöneticisi" düğmesi bilgisayarın asıl görev yöneticisini (Sistem İzleyicisi) açar, "Geçmiş" bilgisayarı bugüne dek neyin yorduğunu gösterir (aşağıda "Geçmiş")
+  - **Duvar kağıtları:** ekranların videoları, konularına göre hazır resimler (Bing, Picsum, Wallhaven) ve bilgisayardan seçtiğiniz resim; "Günlük" açıkken her gün yeni bir resim. Sağ üstteki küçük "Oynat" düğmesi videoların hepsini durdurur ya da sürdürür
   - **Ekran süresi, Pano** (kopyalananlar)
   - **Bakım:** bilgisayarın bakımı, her birinin en son ne zaman yapıldığıyla (aşağıda "Bakım")
-  - **Hızlı Denetimler:** ses, çıkış ve giriş aygıtı, uygulamaların sesleri, mikrofon, parlaklık, Wi-Fi, Bluetooth ve eşleştirilmiş aygıtlar, gece ışığı, rahatsız etme, kilit, uyku; görev çubuğunun sağındaki tepsiden de KDE Connect'teki telefon (pil, bulmak için çaldırma) ve ayarların kısayolları (ekran düzeni, ağ, ses, Bluetooth, yazıcılar, güç, güncellemeler)
+  - **Hızlı Denetimler:** ses, çıkış ve giriş aygıtı, uygulamaların sesleri, mikrofon, parlaklık, Wi-Fi ve Bluetooth (yanlarındaki ok çevredeki ağları ve aygıtları açar: birine basınca bağlanır, bağlı olana basınca kesilir; ağın şifresi satırında sorulur), gece ışığı, rahatsız etme, kilit, uyku; görev çubuğunun sağındaki tepsiden de KDE Connect'teki telefon (pil, bulmak için çaldırma) ve ayarların kısayolları (ekran düzeni, ağ, ses, Bluetooth, yazıcılar, güç, güncellemeler)
 - **Kısayollar:** Meta+F (Windows tuşu + F) kartı Ara sekmesinde açar, yeniden basınca kapatır. Her sekmeye tuş verilebilir (Adareva Ayarları → Kısayollar). Kart, farenin olduğu ekrandaki adada açılır.
 - **Görev çubuğu (altta):** Uygulama menüsü, sabitlenmiş uygulamalar ve sistem tepsisi; varsayılan olarak hep görünür. Eski panelinizdeki sabitlenmiş uygulamalar buraya taşınır. Yan ekranda da bir görev çubuğu olur (yalnız o ekrandaki pencerelerle). Boyu, görünürlüğü ve sistem tepsisi Adareva Ayarları → Görev çubuğu sayfasından değişir.
 - **Yan ekranda da ada:** Dik duran yan ekranın üstünde ana adanın aynısı: aynı kart, aynı sekmeler. Notlar, yapılacaklar, raf ve ekran süresi iki adada da aynıdır (ekran süresini ana ekrandaki ada sayar).
-- **Video duvar kağıdı:** Her ekrana ayrı video verilebilir. Kilit ekranında da her ekranda kendi videosu oynar (Adareva Video). Sesi hep kapalıdır. O ekranda büyütülmüş ya da tam ekran bir pencere (oyun, film) varken video durur.
+- **Video duvar kağıdı:** Her ekrana ayrı video verilebilir. Kilit ekranında da her ekranda kendi videosu oynar (Adareva Video). Sesi hep kapalıdır. O ekranda büyütülmüş ya da tam ekran bir pencere (oyun, film) varken video durur. Donup kalan video kendiliğinden yeniden başlar.
 
 ## Kurulum ve güncelleme
 
@@ -50,9 +51,9 @@ Ana ekran, KDE'de **birincil** olarak seçili ekrandır (Sistem Ayarları → Ek
 
 Üç yoldan açılır: **adaya sağ tıklayıp Adareva Ayarları…**, kartın sağ üstündeki **dişli**, ya da uygulama menüsünde **Adareva Ayarları**. Ayarlar kendi penceresinde açılır (masaüstü ve video bu sırada durmaz); her değişiklik hemen uygulanır, ayrıca kaydetmek gerekmez. Ayarlar bütün adalarda ortaktır.
 
-- **Ada ve sekmeler:** programın dili (sistemin dili, Türkçe ya da English); adanın şekli (damla ya da hap), saatin yanında ne yazacağı (yalnız saat, 23 Ara Çar, Çarşamba, 23.12.2026 ya da 2026-12-23), saatin boyu (%150'ye kadar), şarkı sözleri (müzik sekmesinde ve istenirse adada), kartın boyutu, sekme düğmelerinin boyutu; üzerine gelince açılsın mı, ne kadar beklesin, hangi sekmeyle açılsın; hangi sekmeler hangi sırayla görünsün.
+- **Ada ve sekmeler:** programın dili (sistemin dili, Türkçe ya da English); adanın şekli (damla ya da hap), saatin yanında ne yazacağı (yalnız saat, 23 Ara Çar, Çarşamba, 23.12.2026 ya da 2026-12-23), saatin boyu (%150'ye kadar), şarkı sözleri (müzik sekmesinde ve istenirse adada), kartın boyutu, sekme düğmelerinin boyutu; üzerine gelince açılsın mı, ne kadar beklesin, hangi sekmeyle açılsın; hangi sekmeler hangi sırayla görünsün; ekran süresi ile bilgisayarı neyin yorduğu ne kadar saklansın.
 - **Görev çubuğu:** hep görünsün / pencere gelince çekilsin / kendiliğinden gizlensin; yüksekliği (simgeler de küçülür); sağdaki sistem tepsisi (tek tek simgeleri seçmek için tepsinin sağındaki oka sağ tıklayıp "Yapılandır: Sistem Tepsisi…"); yan ekranda görev çubuğu.
-- **Duvar kağıdı:** her ekrana video ya da resim; kullanılmayan video kopyalarını temizleme.
+- **Duvar kağıdı:** her ekrana video ya da resim (adadaki Duvar kağıtları sekmesinden de olur); kullanılmayan video kopyalarını temizleme.
 - **Telefon paneli:** port, Wi-Fi, USB; Wi-Fi'den bağlanan cihazlar (yanındaki düğme cihazı unutturur); bulunan parçalar; fanların, disklerin ve belleklerin adı ile sırası; güç kaynağının gücü, işlemcinin ve ekran kartının sınırları, ışığın sarı ve kırmızı olduğu sıcaklıklar. Boş bırakılan yerde bulunan değer kalır. Kaydedince servis kendini yeniden başlatır.
 - **Yapay zekâ:** Ara sekmesinin üstünde hangi yardımcıların görüneceği; kendi siteleriniz.
 - **Uygulamalar:** Uygulamalar sekmesindeki uygulamalar (bilgisayardaki uygulamalardan aranıp seçilir ya da bir dosya gösterilir) ve sıraları.
@@ -63,6 +64,14 @@ Ana ekran, KDE'de **birincil** olarak seçili ekrandır (Sistem Ayarları → Ek
 Şarkı sözleri lrclib.net'ten gelir: açarsanız çalan şarkının adı, sanatçısı ve süresi oraya sorulur. Kapalıyken hiçbir şey sorulmaz (varsayılan kapalı).
 
 Notlarınız, yapılacaklarınız, rafınız ve ekran süreniz `~/.local/share/adareva/veri` klasöründe durur; düzen yeniden kurulsa da kaybolmaz.
+
+## Geçmiş
+
+Adadaki Görev Yöneticisi sekmesinin **Geçmiş** düğmesi (uygulama menüsünde de vardır) bilgisayarı neyin yorduğunu gösterir: işlemci, ekran kartı, bellek, disk, ağ ve sıcaklık eğrileri, altında en çok harcayan uygulamalar ve dikkat çeken anlar. 3 saatten bir yıla kadar, istediğiniz döneme bakar, bir ana basınca o anda ne çalıştığını görürsünüz.
+
+- Servis beş saniyede bir bakar. Son bir hafta ayrıntılı, eskisi seyrek saklanır; bir yıl 7 MB kadar tutar. Kayıt yalnız bu bilgisayarda, `~/.local/share/adareva/history` klasöründedir. Pencere başlıkları ve açtığınız dosyalar yazılmaz, yalnız uygulamaların adı ve ne harcadıkları.
+- Ne kadar saklanacağı Adareva Ayarları → Ada ve sekmeler sayfasından seçilir (varsayılan bir yıl). **Kapalı** yenisini yazmaz, eskisini silmez; silmek için pencerede **Geçmişi sil**.
+- Uygulama başına ekran kartı yükü, kartın sürücüsü söylüyorsa yazılır.
 
 ## Dosya dönüştürme
 
@@ -85,10 +94,10 @@ Karttaki **İngiliz anahtarı** sekmesinde yedi hazır seçim durur (Tam bakım,
 - **Başlat**'a basınca KDE yönetici şifrenizi sorar; vermezseniz hiçbir şey yapılmaz. Pencereyi, hatta kartı kapatsanız da bakım sürer: adada küçük bir anahtar görünür, bitince bildirim gelir.
 - **İş bitince** ne olacağı baştan seçilir: bilgisayar açık kalsın (varsayılan), gerekirse yeniden başlasın ya da kapansın. Sormadan yeniden başlatılmaz ve kapatılmaz; son ikisinde 2 dakika önceden haber verilir, vazgeçilebilir. **Durdur** şu anki işi bitirip durur, paket kurulumu yarım kalmaz.
 - Güncellemeden önce snapper varsa geri dönüş noktası alınır. Belgelerinize, şifrelerinize, tarayıcı geçmişine ve açık sekmelere dokunulmaz; açık olan tarayıcının ve uygulamanın önbelleği atlanır. Kalıcı silen işler (çöp kutusu, sahipsiz paketler) hiçbir hazır seçimde yoktur, siz işaretlersiniz. Fare ve güç ayarları Tam bakım'da da yoktur; yalnız **Oyun ve güç ayarları** seçilince değişir.
-- Yeni BIOS ve AUR sürümleri yalnız haber verilir; Secure Boot'un yalnız durumuna bakılır (imzalama ancak siz düğmesine basınca yapılır).
+- Yeni BIOS ve AUR sürümleri yalnız haber verilir; Secure Boot'un yalnız durumuna bakılır (imzalama ancak siz düğmesine basınca yapılır). Güncellemeden sonra CachyOS'un araçları önyükleyiciyi yenileyip imzalar; bakım onlar bitmeden imzaya bakmaz, bilgisayarı da kapatmaz.
 - **Virüs taraması:** ClamAV ile çalışır; kurulu değilse ilk taramada kendisi kurulur, virüs tanımları da o zaman iner (yaklaşık 200 MB).
-  - *Hızlı* tarama kötü bir şeyin girdiği ya da başladığı yerlere bakar: çalışan programlar, açılışta başlayanlar, indirilenler, masaüstü, geçici dosyalar, AUR'dan derlenenler. *Bütün diskler* bağlı disklerin tamamını tarar (Windows'unki bağlıysa o da) ve saatler sürebilir; ikisi de bütün çekirdekleri kullanır ama öteki programlara öncelik verir.
-  - ClamAV yalnız tarama sürerken çalışır (yaklaşık 1,5 GB bellek). 100 MB'tan büyük dosyalara, tarayıcı önbelleklerine ve geri dönüş noktalarına bakılmaz.
+  - *Hızlı* tarama kötü bir şeyin girdiği ya da başladığı yerlere bakar: çalışan programlar, açılışta başlayanlar, indirilenler, masaüstü, geçici dosyalar, AUR'dan derlenenler. *Bütün diskler* bağlı disklerin tamamını tarar (Windows'unki bağlıysa o da) ve saatler sürebilir. İkisi de işlemcinin en çok üçte birini kullanır, öteki programlara öncelik verir; işlemci ısınınca yavaşlar, çok ısınırsa soğumasını bekler.
+  - ClamAV yalnız tarama sürerken çalışır (yaklaşık 1,5 GB bellek); penceresi yoktur, uygulama menüsünde görünmez. Tararken kapanırsa yeniden açılır ve tarama kaldığı yerden sürer. 100 MB'tan büyük dosyalara, tarayıcı önbelleklerine ve geri dönüş noktalarına bakılmaz.
   - Şüpheli dosya **silinmez**, haber verilir. **Düzelt** onu karantinaya alır: açılamaz ve çalışamaz. Yanlış alarmsa pencerenin **Sorun giderme** bölümünden **Karantinadakileri geri koy** ile eski yerine döner. Bir paketin kendi dosyası karantinaya alınmaz.
   - **AUR paketlerinin denetimi:** 2026 yazında AUR'daki yüzlerce paket ele geçirilip içine zararlı yazılım konmuştu. Kurulu AUR paketleri Arch'ın yayımladığı listeyle ve o günlerin tarihiyle karşılaştırılır, zararlının bıraktığı izler aranır; AUR'dan kaldırılmış ve bakan kimsesi kalmamış paketler de söylenir. Bunun için paketlerin adları aur.archlinux.org'a sorulur. Liste her zararlıyı içermeyebilir.
 - **Tek tıkla düzeltme:** bakım bitince Adareva'nın düzeltebileceği uyarının yanında **Düzelt**, hepsi için üstte **Hepsini düzelt** düğmesi durur; ne yapılacağı uyarının altında yazar. KDE yönetici şifrenizi bir kez sorar. Örnekler:

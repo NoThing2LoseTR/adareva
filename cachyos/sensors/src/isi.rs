@@ -41,21 +41,14 @@ fn say(what: &str, red: u32) {
 }
 
 fn gpu_heat(sys: &Path) -> Option<f64> {
-    if let Some(r) = gpu::amd(sys) {
-        return r.temp;
+    if gpu::nvidia_card(sys).is_some_and(|d| !gpu::asleep(&d)) {
+        let out = Command::new("nvidia-smi").args(["--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"]).stdin(Stdio::null()).stderr(Stdio::null()).output();
+        let temp = out.ok().and_then(|o| String::from_utf8_lossy(&o.stdout).lines().next()?.trim().parse().ok());
+        if temp.is_some() {
+            return temp;
+        }
     }
-    if !nvidia_awake(sys) {
-        return None;
-    }
-    let out = Command::new("nvidia-smi").args(["--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"]).stdin(Stdio::null()).stderr(Stdio::null()).output().ok()?;
-    String::from_utf8_lossy(&out.stdout).lines().next()?.trim().parse().ok()
-}
-
-fn nvidia_awake(sys: &Path) -> bool {
-    let text = |p: &Path| std::fs::read_to_string(p).map(|s| s.trim().to_string()).unwrap_or_default();
-    std::fs::read_dir(sys.join("bus/pci/devices")).is_ok_and(|all| {
-        all.flatten().map(|e| e.path()).any(|d| text(&d.join("vendor")) == "0x10de" && text(&d.join("class")).starts_with("0x03") && text(&d.join("power/runtime_status")) != "suspended")
-    })
+    gpu::amd(sys)?.temp
 }
 
 #[cfg(test)]
@@ -67,17 +60,18 @@ mod tests {
         let sys = std::env::temp_dir().join(format!("adareva-isi-{}", std::process::id()));
         let dev = sys.join("bus/pci/devices/0000:01:00.0");
         std::fs::create_dir_all(dev.join("power")).unwrap();
+        let awake = || gpu::nvidia_card(&sys).is_some_and(|d| !gpu::asleep(&d));
         let put = |f: &str, t: &str| std::fs::write(dev.join(f), t).unwrap();
-        assert!(!nvidia_awake(&sys));
+        assert!(!awake());
         put("vendor", "0x10de\n");
         put("class", "0x030000\n");
         put("power/runtime_status", "active\n");
-        assert!(nvidia_awake(&sys));
+        assert!(awake());
         put("power/runtime_status", "suspended\n");
-        assert!(!nvidia_awake(&sys));
+        assert!(!awake());
         put("power/runtime_status", "active\n");
         put("class", "0x040300\n");
-        assert!(!nvidia_awake(&sys), "only its sound");
+        assert!(!awake(), "only its sound");
         std::fs::remove_dir_all(sys).unwrap();
     }
 

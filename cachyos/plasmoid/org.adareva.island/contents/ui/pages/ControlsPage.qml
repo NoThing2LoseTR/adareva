@@ -82,6 +82,9 @@ Item {
     onShownChanged: {
         if (shown) {
             readBrightness();
+        } else {
+            unfold("");
+            allNetworks = false;
         }
     }
 
@@ -91,24 +94,16 @@ Item {
     property bool hasBluetooth: false
     property bool nightLight: false
     property bool hasNightLight: false
-    property bool hasVideos: false
-    property bool videosStopped: false
-    property bool videosRest: false
-    readonly property bool videosPlay: !videosStopped && !videosRest
     function readToggles() {
-        island.run("nmcli radio wifi", (code, out) => {
-            page.hasWifi = code === 0;
-            page.wifi = out.trim() === "enabled";
+        island.run("LC_ALL=C nmcli -t -f WIFI-HW,WIFI general", (code, out) => {
+            const says = out.trim().split(":");
+            page.hasWifi = code === 0 && says[0] !== "missing";
+            page.wifi = page.hasWifi && says[1] === "enabled";
         });
         island.busGet("org.bluez", "/org/bluez/hci0", "org.bluez.Adapter1", "Powered", v => {
             page.hasBluetooth = v !== null;
             page.bluetooth = v === true;
         }, true);
-        island.videoState((any, stopped, resting) => {
-            page.hasVideos = any;
-            page.videosStopped = stopped;
-            page.videosRest = resting;
-        });
         island.busGet("org.kde.KWin", "/org/kde/KWin/NightLight", "org.kde.KWin.NightLight", "enabled", v => {
             page.hasNightLight = v !== null;
             page.nightLight = v === true;
@@ -119,6 +114,7 @@ Item {
         readToggles();
         readAudio();
         readBluetoothDevices();
+        readNetworks(false);
     }
     Timer {
         interval: 4000
@@ -152,26 +148,124 @@ Item {
         onTriggered: page.island.run("pactl set-sink-input-volume " + no + " " + Math.round(value * 100) + "%")
     }
 
-    property var btDevices: []
-    property var btBusy: ({})
-    function readBluetoothDevices() {
-        if (!page.bluetooth) {
-            page.btDevices = [];
+    property string listed: ""
+    onListedChanged: readBluetoothDevices()
+    function unfold(which) {
+        listed = listed === which ? "" : which;
+        asked = "";
+        trouble = ({});
+    }
+
+    property var networks: []
+    property bool allNetworks: false
+    property bool lookingWifi: false
+    property string joining: ""
+    property string asked: ""
+    property var trouble: ({})
+    readonly property string joined: networks.length && networks[0].bagli ? networks[0].ad : ""
+    function keyOf(n) {
+        return (n.kilitli ? "k" : "a") + n.ad;
+    }
+    function readNetworks(look) {
+        if (!wifi) {
+            networks = [];
             return;
         }
-        island.run("busctl --system --json=short call org.bluez / org.freedesktop.DBus.ObjectManager GetManagedObjects", (code, out) => page.btDevices = code === 0 ? Tepsi.bluetooth(out) : []);
+        lookingWifi = lookingWifi || look;
+        island.api("GET", "/api/wifi" + (look ? "?bak=1" : ""), null, v => {
+            if (look) {
+                page.lookingWifi = false;
+            }
+            if (v && Array.isArray(v.aglar) && page.asked === "") {
+                page.networks = page.wifi ? v.aglar : [];
+            }
+        });
+    }
+    onWifiChanged: readNetworks(false)
+    Timer {
+        interval: 12000
+        repeat: true
+        triggeredOnStart: true
+        running: page.shown && page.wifi && page.listed === "wifi" && page.joining === ""
+        onTriggered: page.readNetworks(true)
+    }
+    function join(n, password) {
+        if (n.ayardan && !n.bagli && !n.kayitli) {
+            island.startCommand("kcmshell6 kcm_networkmanagement");
+            return;
+        }
+        if (n.kilitli && !n.kayitli && !password) {
+            trouble = ({});
+            asked = keyOf(n);
+            return;
+        }
+        trouble = ({});
+        joining = keyOf(n);
+        island.api("POST", "/api/wifi", n.bagli ? {kes: true} : {ad: n.ad, kilitli: n.kilitli, sifre: password || ""}, v => {
+            const ok = !!v && v.tamam === true;
+            page.joining = "";
+            page.asked = !ok && !n.bagli && n.kilitli && !n.ayardan ? page.keyOf(n) : "";
+            page.trouble = ok ? ({}) : {ne: page.keyOf(n), yazi: v && v.hata ? v.hata : Ui.Dil.t("Bağlanılamadı")};
+            page.readNetworks(false);
+        });
+    }
+
+    property var btDevices: []
+    property var btAround: []
+    property var btBusy: ({})
+    property bool noScan: false
+    function readBluetoothDevices() {
+        if (!page.bluetooth) {
+            page.btDevices = page.btAround = [];
+            return;
+        }
+        island.run("busctl --system --json=short call org.bluez / org.freedesktop.DBus.ObjectManager GetManagedObjects", (code, out) => {
+            page.btDevices = code === 0 ? Tepsi.bluetooth(out) : [];
+            page.btAround = code === 0 && page.listed === "bluetooth" ? Tepsi.bluetooth(out, true) : [];
+        });
     }
     onBluetoothChanged: readBluetoothDevices()
-    function toggleDevice(d) {
+    property bool lookingBt: false
+    readonly property bool scan: shown && bluetooth && listed === "bluetooth" && !noScan
+    function lookAround() {
+        if (!scan || lookingBt) {
+            return;
+        }
+        lookingBt = true;
+        island.run("command -v bluetoothctl >/dev/null || exit 127; exec bluetoothctl --timeout 20 scan on >/dev/null 2>&1 </dev/null", code => {
+            page.lookingBt = false;
+            page.noScan = code === 127;
+            again.restart();
+        });
+    }
+    onScanChanged: lookAround()
+    Timer {
+        id: again
+        interval: 1000
+        onTriggered: page.lookAround()
+    }
+    function deviceDo(d, commands, wrong) {
         const b = Object.assign({}, btBusy);
         b[d.yol] = true;
         btBusy = b;
-        island.run("busctl --system -- call org.bluez " + island.sq(d.yol) + " org.bluez.Device1 " + (d.bagli ? "Disconnect" : "Connect"), () => {
+        trouble = ({});
+        island.run(commands, code => {
             const after = Object.assign({}, page.btBusy);
             delete after[d.yol];
             page.btBusy = after;
+            if (code !== 0) {
+                page.trouble = {ne: d.yol, yazi: wrong};
+            }
             page.readBluetoothDevices();
         });
+    }
+    function toggleDevice(d) {
+        deviceDo(d, "busctl --system -- call org.bluez " + island.sq(d.yol) + " org.bluez.Device1 " + (d.bagli ? "Disconnect" : "Connect"), Ui.Dil.t("Bağlanılamadı: aygıt açık ve yakında mı?"));
+    }
+    function pairDevice(d) {
+        const at = "org.bluez " + island.sq(d.yol) + " org.bluez.Device1 ";
+        deviceDo(d, "busctl --system --timeout=60 -- call " + at + "Pair && busctl --system -- set-property " + at + "Trusted b true && { busctl --system -- call " + at + "Connect; true; }",
+            Ui.Dil.t("Eşleştirilemedi: aygıt eşleştirme kipinde mi?"));
     }
 
     property var phones: []
@@ -209,9 +303,10 @@ Item {
         {ad: Ui.Dil.t("Yazıcılar"), simge: "printer", komut: "kcmshell6 kcm_printer_manager"},
         {ad: Ui.Dil.t("Güç"), simge: "preferences-system-power-management", komut: "kcmshell6 kcm_powerdevilprofilesconfig"},
         {ad: Ui.Dil.t("Güncellemeler"), simge: "system-software-update", komut: "plasma-discover --mode update"},
+        {ad: Ui.Dil.t("Bilgi Merkezi"), simge: "hwinfo", komut: "kinfocenter"},
         {ad: Ui.Dil.t("Sistem Ayarları"), simge: "systemsettings", komut: "systemsettings"}
     ]
-    Component.onCompleted: island.run("for c in kcmshell6 plasma-discover systemsettings kdeconnect-cli; do command -v \"$c\" >/dev/null 2>&1 && echo \"$c\"; done", (code, out) => {
+    Component.onCompleted: island.run("for c in kcmshell6 plasma-discover kinfocenter systemsettings kdeconnect-cli; do command -v \"$c\" >/dev/null 2>&1 && echo \"$c\"; done", (code, out) => {
         page.commands = out.split("\n").filter(s => s !== "");
         if (page.shown && page.commands.includes("kdeconnect-cli")) {
             page.readPhones();
@@ -238,7 +333,12 @@ Item {
         property string note: ""
         property bool on: false
         property bool available: true
+        property bool folds: false
+        property bool unfolded: false
         signal clicked
+        signal fold
+        readonly property bool tight: width < Kirigami.Units.gridUnit * 8
+        readonly property bool arrow: folds && on
         Layout.fillWidth: true
         Layout.preferredHeight: Math.round(Kirigami.Units.gridUnit * 2.5)
         radius: Kirigami.Units.cornerRadius * 2
@@ -248,11 +348,11 @@ Item {
         border.width: on ? 1 : 0
         RowLayout {
             anchors.fill: parent
-            anchors.margins: Kirigami.Units.largeSpacing
+            anchors.margins: tile.tight ? Kirigami.Units.smallSpacing * 1.5 : Kirigami.Units.largeSpacing
             Kirigami.Icon {
                 source: tile.icon
-                Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                Layout.preferredWidth: tile.tight ? Kirigami.Units.iconSizes.smallMedium : Kirigami.Units.iconSizes.medium
+                Layout.preferredHeight: Layout.preferredWidth
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -260,19 +360,53 @@ Item {
                 PlasmaComponents.Label {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
+                    Layout.rightMargin: tile.arrow && !tile.tight ? foldButton.width : 0
                     text: tile.title
                     font.weight: Font.Bold
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: Math.round(Kirigami.Units.gridUnit * 0.62)
                     elide: Text.ElideRight
                 }
                 PlasmaComponents.Label {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
+                    Layout.rightMargin: tile.arrow ? foldButton.width : 0
                     text: tile.note !== "" ? tile.note : (tile.available ? (tile.on ? Ui.Dil.t("Açık") : Ui.Dil.t("Kapalı")) : Ui.Dil.t("Yok"))
                     opacity: 0.7
                     elide: Text.ElideRight
                     font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.7)
                 }
             }
+        }
+        Rectangle {
+            id: foldButton
+            visible: tile.arrow
+            width: Math.round(Kirigami.Units.gridUnit * (tile.tight ? 1.15 : 1.4))
+            height: width
+            anchors.right: parent.right
+            anchors.rightMargin: Kirigami.Units.smallSpacing
+            y: tile.tight ? parent.height - height - 3 : (parent.height - height) / 2
+            radius: height / 2
+            color: Qt.alpha(Kirigami.Theme.textColor, hoverFold.hovered ? 0.22 : 0.1)
+            Accessible.role: Accessible.Button
+            Accessible.name: tile.unfolded ? Ui.Dil.t("Listeyi kapat") : Ui.Dil.t("Listeyi aç")
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                width: Kirigami.Units.iconSizes.small
+                height: width
+                source: tile.unfolded ? "arrow-up" : "arrow-down"
+            }
+            HoverHandler {
+                id: hoverFold
+                cursorShape: Qt.PointingHandCursor
+            }
+            TapHandler {
+                gesturePolicy: TapHandler.ReleaseWithinBounds
+                onTapped: tile.fold()
+            }
+            QQC2.ToolTip.text: Accessible.name
+            QQC2.ToolTip.visible: hoverFold.hovered && !tile.unfolded
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
         HoverHandler {
             id: hoverTile
@@ -291,6 +425,52 @@ Item {
         opacity: 0.65
         font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.65)
         font.weight: Font.Bold
+    }
+    component Device: ColumnLayout {
+        id: device
+        required property var modelData
+        property bool fresh: false
+        signal pressed
+        readonly property bool busy: !!page.btBusy[modelData.yol]
+        Layout.fillWidth: true
+        spacing: 1
+        RowLayout {
+            Layout.fillWidth: true
+            Kirigami.Icon {
+                source: device.modelData.simge
+                fallback: "bluetooth"
+                Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                Layout.leftMargin: Kirigami.Units.smallSpacing
+                opacity: device.modelData.bagli ? 1 : 0.6
+            }
+            PlasmaComponents.Label {
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+                text: device.modelData.ad + (device.modelData.pil !== undefined ? "  " + Ui.Dil.yuzde(device.modelData.pil) : "")
+                elide: Text.ElideRight
+                font.weight: device.modelData.bagli ? Font.Bold : Font.Normal
+            }
+            PlasmaComponents.Button {
+                enabled: !device.busy
+                text: device.busy ? "…" : device.fresh ? Ui.Dil.t("Eşleştir") : device.modelData.bagli ? Ui.Dil.t("Bağlantıyı kes") : Ui.Dil.t("Bağlan")
+                onClicked: device.pressed()
+            }
+        }
+        Hint {
+            visible: page.trouble.ne === device.modelData.yol
+            text: page.trouble.yazi || ""
+            color: Kirigami.Theme.neutralTextColor
+            opacity: 1
+        }
+    }
+    component Hint: PlasmaComponents.Label {
+        textFormat: Text.PlainText
+        Layout.fillWidth: true
+        Layout.leftMargin: Kirigami.Units.smallSpacing
+        wrapMode: Text.Wrap
+        opacity: 0.7
+        font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.7)
     }
     component Chip: Rectangle {
         id: chip
@@ -525,16 +705,31 @@ Item {
                         Tile {
                             icon: "network-wireless"
                             title: "Wi-Fi"
+                            note: page.wifi ? page.joined : ""
                             on: page.wifi
                             available: page.hasWifi
-                            onClicked: page.island.run("nmcli radio wifi " + (page.wifi ? "off" : "on"), () => page.readToggles())
+                            folds: true
+                            unfolded: page.listed === "wifi"
+                            onFold: page.unfold("wifi")
+                            onClicked: {
+                                page.listed = page.wifi ? "" : "wifi";
+                                page.asked = "";
+                                page.island.run("nmcli radio wifi " + (page.wifi ? "off" : "on"), () => page.readToggles());
+                            }
                         }
                         Tile {
                             icon: "preferences-system-bluetooth"
                             title: "Bluetooth"
+                            note: page.bluetooth && page.btDevices.length && page.btDevices[0].bagli ? page.btDevices[0].ad : ""
                             on: page.bluetooth
                             available: page.hasBluetooth
-                            onClicked: page.island.run("busctl --system set-property org.bluez /org/bluez/hci0 org.bluez.Adapter1 Powered b " + (page.bluetooth ? "false" : "true"), () => page.readToggles())
+                            folds: true
+                            unfolded: page.listed === "bluetooth"
+                            onFold: page.unfold("bluetooth")
+                            onClicked: {
+                                page.listed = page.bluetooth ? "" : "bluetooth";
+                                page.island.run("busctl --system set-property org.bluez /org/bluez/hci0 org.bluez.Adapter1 Powered b " + (page.bluetooth ? "false" : "true"), () => page.readToggles());
+                            }
                         }
                         Tile {
                             icon: page.nightLight ? "redshift-status-on" : "redshift-status-off"
@@ -551,22 +746,6 @@ Item {
                             title: Ui.Dil.t("Rahatsız etme")
                             on: page.island.doNotDisturb
                             onClicked: page.island.setDoNotDisturb(!page.island.doNotDisturb)
-                        }
-                        Tile {
-                            visible: page.hasVideos
-                            icon: page.videosPlay ? "media-playback-start" : "media-playback-pause"
-                            title: Ui.Dil.t("Videolar")
-                            note: page.videosPlay ? Ui.Dil.t("Oynuyor") : page.videosStopped ? Ui.Dil.t("Durdu") : Ui.Dil.t("Pilde durdu")
-                            on: page.videosPlay
-                            onClicked: {
-                                const stop = page.videosPlay;
-                                page.island.stopVideos(stop, ok => {
-                                    if (ok) {
-                                        page.videosStopped = stop;
-                                        page.videosRest = false;
-                                    }
-                                });
-                            }
                         }
                         Tile {
                             icon: "system-lock-screen"
@@ -589,37 +768,123 @@ Item {
                     }
 
                     Caption {
+                        visible: page.wifi && page.listed === "wifi"
+                        text: Ui.Dil.t("WI-FI AĞLARI")
+                    }
+                    Hint {
+                        visible: page.wifi && page.listed === "wifi" && page.networks.length === 0
+                        text: page.lookingWifi ? Ui.Dil.t("Aranıyor…") : Ui.Dil.t("Çevrede ağ bulunamadı")
+                    }
+                    Repeater {
+                        model: page.wifi && page.listed === "wifi" ? page.networks.slice(0, page.allNetworks ? 40 : 6) : []
+                        ColumnLayout {
+                            id: net
+                            required property var modelData
+                            readonly property string key: page.keyOf(modelData)
+                            readonly property bool busy: page.joining === key
+                            readonly property bool asks: page.asked === key && !busy
+                            Layout.fillWidth: true
+                            spacing: Kirigami.Units.smallSpacing
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Kirigami.Icon {
+                                    source: "network-wireless-" + [0, 40, 60, 80, 100][net.modelData.guc] + (net.modelData.kilitli ? "-locked" : "")
+                                    fallback: "network-wireless"
+                                    Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                                    Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                                    Layout.leftMargin: Kirigami.Units.smallSpacing
+                                }
+                                PlasmaComponents.Label {
+                                    textFormat: Text.PlainText
+                                    Layout.fillWidth: true
+                                    text: net.modelData.ad
+                                    elide: Text.ElideRight
+                                    font.weight: net.modelData.bagli ? Font.Bold : Font.Normal
+                                }
+                                PlasmaComponents.Button {
+                                    visible: !net.asks
+                                    enabled: page.joining === ""
+                                    text: net.busy ? "…" : net.modelData.bagli ? Ui.Dil.t("Bağlantıyı kes") : net.modelData.ayardan && !net.modelData.kayitli ? Ui.Dil.t("Ayarlarda aç") : Ui.Dil.t("Bağlan")
+                                    onClicked: page.join(net.modelData, "")
+                                }
+                            }
+                            RowLayout {
+                                visible: net.asks
+                                Layout.fillWidth: true
+                                Layout.leftMargin: Kirigami.Units.smallSpacing
+                                PlasmaComponents.TextField {
+                                    id: password
+                                    Layout.fillWidth: true
+                                    placeholderText: Ui.Dil.t("Wi-Fi şifresi")
+                                    echoMode: shown.checked ? TextInput.Normal : TextInput.Password
+                                    inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
+                                    onVisibleChanged: {
+                                        text = "";
+                                        if (visible) {
+                                            forceActiveFocus();
+                                        }
+                                    }
+                                    onAccepted: if (text !== "") page.join(net.modelData, text)
+                                    Keys.onEscapePressed: page.asked = ""
+                                }
+                                PlasmaComponents.ToolButton {
+                                    id: shown
+                                    checkable: true
+                                    icon.name: checked ? "password-show-off" : "password-show-on"
+                                    QQC2.ToolTip.text: Ui.Dil.t("Şifreyi göster")
+                                    QQC2.ToolTip.visible: hovered
+                                }
+                                PlasmaComponents.Button {
+                                    text: Ui.Dil.t("Bağlan")
+                                    enabled: password.text !== ""
+                                    onClicked: page.join(net.modelData, password.text)
+                                }
+                            }
+                            Hint {
+                                visible: page.trouble.ne === net.key
+                                text: page.trouble.yazi || ""
+                                color: Kirigami.Theme.neutralTextColor
+                                opacity: 1
+                            }
+                        }
+                    }
+                    Chip {
+                        visible: page.wifi && page.listed === "wifi" && !page.allNetworks && page.networks.length > 6
+                        icon: "arrow-down"
+                        title: Ui.Dil.t("%1 ağ daha").arg(page.networks.length - 6)
+                        onClicked: page.allNetworks = true
+                    }
+
+                    Caption {
                         visible: page.bluetooth && page.btDevices.length > 0
                         text: Ui.Dil.t("BLUETOOTH AYGITLARI")
                     }
                     Repeater {
                         model: page.bluetooth ? page.btDevices : []
-                        RowLayout {
-                            id: device
-                            required property var modelData
-                            readonly property bool busy: !!page.btBusy[modelData.yol]
-                            Layout.fillWidth: true
-                            Kirigami.Icon {
-                                source: device.modelData.simge
-                                fallback: "bluetooth"
-                                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                                Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                                Layout.leftMargin: Kirigami.Units.smallSpacing
-                                opacity: device.modelData.bagli ? 1 : 0.6
-                            }
-                            PlasmaComponents.Label {
-                                textFormat: Text.PlainText
-                                Layout.fillWidth: true
-                                text: device.modelData.ad + (device.modelData.pil !== undefined ? "  " + Ui.Dil.yuzde(device.modelData.pil) : "")
-                                elide: Text.ElideRight
-                                font.weight: device.modelData.bagli ? Font.Bold : Font.Normal
-                            }
-                            PlasmaComponents.Button {
-                                enabled: !device.busy
-                                text: device.busy ? "…" : (device.modelData.bagli ? Ui.Dil.t("Bağlantıyı kes") : Ui.Dil.t("Bağlan"))
-                                onClicked: page.toggleDevice(device.modelData)
-                            }
+                        Device {
+                            onPressed: page.toggleDevice(modelData)
                         }
+                    }
+                    Caption {
+                        visible: page.bluetooth && page.listed === "bluetooth"
+                        text: Ui.Dil.t("ÇEVREDEKİ AYGITLAR")
+                    }
+                    Hint {
+                        visible: page.bluetooth && page.listed === "bluetooth" && page.btAround.length === 0 && !page.noScan
+                        text: Ui.Dil.t("Aranıyor… Aygıtı eşleştirme kipine al.")
+                    }
+                    Repeater {
+                        model: page.bluetooth && page.listed === "bluetooth" ? page.btAround.slice(0, 12) : []
+                        Device {
+                            fresh: true
+                            onPressed: page.pairDevice(modelData)
+                        }
+                    }
+                    Chip {
+                        visible: page.bluetooth && page.listed === "bluetooth" && page.noScan
+                        icon: "preferences-system-bluetooth"
+                        title: Ui.Dil.t("Ayarlarda aç")
+                        onClicked: page.island.startCommand("kcmshell6 kcm_bluetooth")
                     }
 
                     Caption {

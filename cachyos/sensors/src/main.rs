@@ -25,6 +25,7 @@ mod pay;
 mod guncelle;
 mod kilavuz;
 mod jobs;
+mod kablosuz;
 mod kayit;
 mod kisayol;
 mod kwin;
@@ -36,16 +37,19 @@ mod news;
 mod offers;
 mod okuma;
 mod paket;
+mod past;
 mod page;
 mod pc;
 mod pencere;
 mod pil;
 mod power;
 mod procs;
+mod resimler;
 mod server;
 mod ses;
 mod sleep;
 mod smbios;
+mod son;
 mod tasima;
 mod trash;
 mod usb;
@@ -210,6 +214,8 @@ fn serve() {
     bakim::gecmis::watch_month();
     guncelle::start();
     isi::start(&cfg);
+    past::watch::start(&cfg);
+    son::start();
     let usb = (cfg.usb && at > 0).then(|| usb::start(at));
     if cfg.usb || cfg.wifi {
         sleep::start();
@@ -225,6 +231,7 @@ pub fn restart() {
     use std::os::unix::process::CommandExt;
     std::thread::spawn(|| {
         std::thread::sleep(Duration::from_millis(300));
+        past::watch::save_now();
         let exe = std::env::current_exe().ok().filter(|p| p.is_file()).unwrap_or_else(|| "/usr/local/bin/adareva-sensors".into());
         let e = std::process::Command::new(exe).exec();
         log(&format!("restart: {e}"));
@@ -330,6 +337,7 @@ fn main() {
         Some("--ayarlar") => open_window("ayarlar", t!("Adareva Ayarları")),
         Some("--bakim") => open_window("bakim-penceresi", t!("Adareva Bakım")),
         Some("--disk-alani") => open_window(bakim::kos::DISK, t!("Disk alanı")),
+        Some("--gecmis") => open_window("gecmis", t!("Geçmiş")),
         Some("--kilavuz") => kilavuz::open(args.get(2).and_then(|p| p.parse().ok())),
         Some("--rehber") => open_window("rehber", t!("İlk adımlar")),
         Some("--yenilikler") => {

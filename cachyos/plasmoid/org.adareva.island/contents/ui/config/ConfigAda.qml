@@ -39,6 +39,7 @@ KCM.SimpleKCM {
         {id: "ogeler", title: Ui.Dil.t("Pencere öğeleri"), icon: "weather-few-clouds"},
         {id: "dosyalar", title: Ui.Dil.t("Dosyalar (ekran görüntüsü, dönüştür, raf)"), icon: "folder"},
         {id: "uygulamalar", title: Ui.Dil.t("Uygulamalar"), icon: "applications-all"},
+        {id: "duvar", title: Ui.Dil.t("Duvar kağıtları"), icon: "preferences-desktop-wallpaper"},
         {id: "gorev", title: Ui.Dil.t("Görev Yöneticisi"), icon: "view-process-all"},
         {id: "sure", title: Ui.Dil.t("Ekran süresi"), icon: "chronometer"},
         {id: "pano", title: Ui.Dil.t("Pano"), icon: "klipper"},
@@ -54,7 +55,7 @@ KCM.SimpleKCM {
     }
     Component.onCompleted: {
         rebuild();
-        askLanguage();
+        askService();
     }
     function setShown(id, on) {
         const shown = Array.from(cfg_sekmeler || []);
@@ -76,11 +77,13 @@ KCM.SimpleKCM {
     }
 
     readonly property var languages: ["otomatik", "tr", "en"]
-    function askLanguage() {
+    function askService() {
         h.api("GET", "/api/ayarlar", null, v => {
             if (v) {
                 language.currentIndex = Math.max(0, root.languages.indexOf(v.dil));
                 language.enabled = true;
+                past.currentIndex = past.model.findIndex(m => m.id === v.gecmis);
+                past.enabled = past.currentIndex >= 0;
             }
         });
     }
@@ -93,7 +96,7 @@ KCM.SimpleKCM {
             model: [Ui.Dil.t("Sistemin dili"), "Türkçe", "English"]
             onActivated: index => h.api("POST", "/api/ayarlar", {dil: root.languages[index]}, v => {
                 if (!v) {
-                    root.askLanguage();
+                    root.askService();
                 }
             })
         }
@@ -195,6 +198,31 @@ KCM.SimpleKCM {
             textRole: "text"
             currentIndex: Math.max(0, model.findIndex(m => m.gun === root.cfg_ekranSuresiSakla))
             onActivated: index => root.cfg_ekranSuresiSakla = model[index].gun
+        }
+        ColumnLayout {
+            Kirigami.FormData.label: Ui.Dil.t("Bilgisayarı neyin yorduğunu sakla:")
+            Kirigami.FormData.buddyFor: past
+            spacing: Kirigami.Units.smallSpacing
+            QQC2.ComboBox {
+                id: past
+                enabled: false
+                model: [{text: Ui.Dil.t("Kapalı"), id: "off"}, {text: Ui.Dil.t("1 hafta"), id: "1 week"}, {text: Ui.Dil.t("3 ay"), id: "3 months"}, {text: Ui.Dil.t("1 yıl"), id: "1 year"}, {text: Ui.Dil.t("2 yıl"), id: "2 years"}, {text: Ui.Dil.t("Süresiz"), id: "forever"}]
+                textRole: "text"
+                onActivated: index => h.api("POST", "/api/ayarlar", {gecmis: model[index].id}, v => {
+                    if (!v) {
+                        root.askService();
+                    }
+                })
+            }
+            QQC2.Label {
+                Layout.fillWidth: true
+                Layout.maximumWidth: Kirigami.Units.gridUnit * 24
+                text: Ui.Dil.t("Görev Yöneticisi'nin Geçmiş penceresi için; bu bilgisayardan çıkmaz. Kapalı: yenisi kaydedilmez, eskisi silinmez.")
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                font: Kirigami.Theme.smallFont
+                opacity: 0.7
+            }
         }
 
         Item {

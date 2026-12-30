@@ -104,7 +104,7 @@ function playerStreams(output, who) {
     return {nolar: own.map(s => s.index), ses: Math.max(...own.map(s => level(s.volume))), sessiz: own.every(s => !!s.mute)};
 }
 
-function bluetooth(text) {
+function bluetooth(text, around) {
     const v = json(text);
     const objects = v && Array.isArray(v.data) ? v.data[0] : null;
     if (!objects || typeof objects !== "object") {
@@ -114,7 +114,7 @@ function bluetooth(text) {
     const out = [];
     for (const path of Object.keys(objects)) {
         const dev = objects[path]["org.bluez.Device1"];
-        if (!dev || !(val(dev, "Paired") || val(dev, "Bonded"))) {
+        if (!dev || (around ? val(dev, "Paired") || val(dev, "Bonded") || val(dev, "Blocked") || !val(dev, "Name") || val(dev, "RSSI") === undefined : !(val(dev, "Paired") || val(dev, "Bonded")))) {
             continue;
         }
         out.push({
@@ -122,6 +122,7 @@ function bluetooth(text) {
             ad: val(dev, "Alias") || val(dev, "Name") || val(dev, "Address") || path,
             simge: val(dev, "Icon") || "bluetooth",
             bagli: val(dev, "Connected") === true,
+            yakin: around ? val(dev, "RSSI") : 0,
             pil: undefined
         });
         const battery = objects[path]["org.bluez.Battery1"];
@@ -129,7 +130,7 @@ function bluetooth(text) {
             out[out.length - 1].pil = val(battery, "Percentage");
         }
     }
-    out.sort((a, b) => (b.bagli - a.bagli) || a.ad.localeCompare(b.ad));
+    out.sort((a, b) => (b.bagli - a.bagli) || (b.yakin - a.yakin) || a.ad.localeCompare(b.ad));
     return out;
 }
 
@@ -138,4 +139,17 @@ function phones(text) {
         const at = l.indexOf(" ");
         return {id: l.slice(0, at), ad: l.slice(at + 1)};
     });
+}
+
+function appOfNote(apps, entry, name) {
+    const plain = s => String(s || "").toLowerCase();
+    const of = plain(entry).replace(/\.desktop$/, "");
+    const called = plain(name);
+    return (of && apps.find(a => plain(a.id) === of)) || (called && (apps.find(a => plain(a.ad) === called) || apps.find(a => plain(a.id) === called))) || null;
+}
+
+function noteActions(names, labels) {
+    const said = labels ? Array.from(labels) : [];
+    return (names ? Array.from(names) : []).map((id, i) => ({id: String(id), ad: String(said[i] || "").trim()}))
+        .filter(a => a.ad !== "" && !["default", "close", "settings"].includes(a.id)).slice(0, 3);
 }

@@ -4,9 +4,9 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use crate::jobs::{self, Progress};
+use crate::jobs;
 use crate::filee::packs;
-use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kisayol, media, offers, paket, pencere, procs, tasima, yedek, t};
+use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kablosuz, kisayol, media, offers, paket, past, pencere, procs, resimler, tasima, yedek, t};
 
 pub struct Request<'a> {
     pub method: &'a str,
@@ -152,42 +152,7 @@ fn trash_videos(paths: &[String]) -> Value {
     json!({"tasindi": gone, "olmadi": kept})
 }
 
-const PICTURE_HOSTS: [&str; 5] = ["w.wallhaven.cc", "th.wallhaven.cc", "www.bing.com", "picsum.photos", "fastly.picsum.photos"];
-
-pub fn picture_url_ok(url: &str) -> bool {
-    let Some(rest) = url.strip_prefix("https://") else { return false };
-    let host = rest.split(['/', '?', '#']).next().unwrap_or("");
-    PICTURE_HOSTS.contains(&host) && url.len() < 600 && !url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '\'' || c == '"')
-}
-
-fn is_picture(bytes: &[u8]) -> bool {
-    bytes.len() > 1024 && (bytes.starts_with(&[0xFF, 0xD8, 0xFF]) || bytes.starts_with(b"\x89PNG\r\n\x1a\n") || (bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP")))
-}
-
-fn fetch_picture(url: &str, name: &str, progress: &Progress) -> Result<String, String> {
-    let dir = media::data_dir().join("duvar-kagitlari");
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let clean: String = name.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.')).take(100).collect();
-    let clean = clean.trim_start_matches('.').to_string();
-    let base = if clean.is_empty() { format!("resim-{}", std::process::id()) } else { clean };
-    let out = dir.join(if base.ends_with(".jpg") || base.ends_with(".png") { base } else { format!("{base}.jpg") });
-    if out.is_file() {
-        return Ok(out.to_string_lossy().into_owned());
-    }
-    let tmp = dir.join(format!(".{}.indiriliyor", std::process::id()));
-    let mut cmd = std::process::Command::new(jobs::which("curl").ok_or(t!("curl bulunamadı"))?);
-    cmd.args(["-fsSL", "--max-time", "120", "--proto", "=https", "--proto-redir", "=https", "-o"]).arg(&tmp).arg(url);
-    let got = jobs::run(cmd, progress, Duration::from_secs(130));
-    let bytes = std::fs::read(&tmp).unwrap_or_default();
-    if got.is_err() || !is_picture(&bytes) {
-        let _ = std::fs::remove_file(&tmp);
-        return Err(got.err().map(|e| t!("İndirilemedi: {}", e)).unwrap_or_else(|| t!("İndirilen dosya bir resim değil").into()));
-    }
-    std::fs::rename(&tmp, &out).map_err(|e| e.to_string())?;
-    Ok(out.to_string_lossy().into_owned())
-}
-
-pub const KEPT_NAMES: [&str; 7] = ["notlar", "yapilacaklar", "raf", "ekran-suresi", "ekran-suresi-eski", "yapay-zeka", "hava"];
+pub const KEPT_NAMES: [&str; 8] = ["notlar", "yapilacaklar", "raf", "ekran-suresi", "ekran-suresi-eski", "yapay-zeka", "hava", "duvar"];
 const MOST_KEPT: usize = 2 * 1024 * 1024;
 
 fn kept_file(name: &str) -> Option<PathBuf> {
@@ -229,7 +194,7 @@ pub fn settings_json() -> Value {
     let kind = |of: &str| if of.contains("fan") { "fan" } else if of.starts_with("dimm") { "bellek" } else { "disk" };
     names.extend(rest.into_iter().filter(|(_, name)| !name.is_empty()).map(|(of, name)| json!({"ne": of, "asil": of, "simdi": "", "ad": name, "tur": kind(of), "yer": true, "sigmadi": false})));
     json!({
-        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "isi": c.heat, "adlar": names, "dosya": config::file().to_string_lossy(),
+        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "isi": c.heat, "gecmis": c.past.name(), "adlar": names, "dosya": config::file().to_string_lossy(),
         "guc": c.own.psu, "islemci": c.own.cpu_max, "ekran": c.own.gpu_max, "bellek": memory_speed(&c.own.ram), "isik": c.own.light, "olagan": LIGHT,
         "dil": c.language.name(), "bulunan": crate::parts_json(), "pil": crate::pil::now().portable,
     })
@@ -260,6 +225,9 @@ pub fn save_settings(v: &Value) -> Result<(), String> {
     if let Some(b) = v.get("isi").and_then(Value::as_bool) {
         c.heat = b;
     }
+    if let Some(p) = v.get("gecmis").and_then(Value::as_str).and_then(config::PastTime::from_name) {
+        c.past = p;
+    }
     if let Some(all) = v.get("adlar").and_then(Value::as_array) {
         let line = |s: &str| s.replace(['\n', '\r'], " ").trim().to_string();
         let text = |x: &Value, k: &str| x.get(k).and_then(Value::as_str).map(line).unwrap_or_default();
@@ -282,9 +250,15 @@ pub fn save_settings(v: &Value) -> Result<(), String> {
 }
 
 pub fn handle(r: &Request) -> Reply {
-    if r.path == "/api/kucuk" || r.path == "/api/kare" {
+    if matches!(r.path, "/api/kucuk" | "/api/kare" | "/api/resim") {
         if token().is_empty() || !anahtar::same(param(r.query, "jeton").unwrap_or_default().as_bytes(), token().as_bytes()) {
             return problem("403 Forbidden", "jeton");
+        }
+        if r.path == "/api/resim" {
+            return match resimler::small(&param(r.query, "ad").unwrap_or_default()) {
+                Ok(bytes) => Reply { status: "200 OK", kind: "image/jpeg", body: bytes, restart: false },
+                Err(e) => problem("404 Not Found", &e),
+            };
         }
         let Some(path) = param(r.query, "yol").map(PathBuf::from) else { return problem("400 Bad Request", "yol") };
         let e = media::ending(&path);
@@ -311,6 +285,10 @@ pub fn handle(r: &Request) -> Reply {
         ("GET", "/api/oturum") => json_reply(json!({"surum": env!("ADAREVA_VERSION"), "jeton": token(), "dil": dil::code()})),
         ("GET", "/api/kullanim") => json_reply(crate::pay::json()),
         ("GET", "/api/surecler") => json_reply(procs::list_json()),
+        ("GET", "/api/gecmis") => json_reply(past::seen(r.query)),
+        ("GET", "/api/gecmis/an") => past::then(r.query).map_or_else(|| problem("400 Bad Request", "bas, son"), json_reply),
+        ("GET" | "POST", "/api/gecmis/pencere") => json_reply(past::window(r.method == "POST")),
+        ("POST", "/api/gecmis/sil") => json_reply(past::cleared()),
         ("GET", "/api/uygulamalar") => json_reply(apps::list_json()),
         ("POST", "/api/uygulamalar/dosya") => apps::file_json(&body).map_or_else(|e| problem("400 Bad Request", &e), json_reply),
         ("POST", "/api/ada") => {
@@ -348,6 +326,13 @@ pub fn handle(r: &Request) -> Reply {
             json_reply(json!({"acik": open}))
         }
         ("GET", "/api/ayar-penceresi") => json_reply(pencere::wait_json(param(r.query, "son").and_then(|s| s.parse().ok()), Duration::from_secs(25))),
+        ("GET", "/api/wifi") => json_reply(kablosuz::list(param(r.query, "bak").as_deref() == Some("1"))),
+        ("POST", "/api/wifi") => {
+            let text = |k: &str| body.get(k).and_then(Value::as_str).unwrap_or("");
+            let yes = |k: &str| body.get(k).and_then(Value::as_bool).unwrap_or(false);
+            let done = if yes("kes") { kablosuz::leave() } else { kablosuz::join(text("ad"), yes("kilitli"), text("sifre")) };
+            json_reply(done.map_or_else(|e| json!({"tamam": false, "hata": e}), |_| json!({"tamam": true})))
+        }
         ("POST", "/api/kisayollar") => {
             let wants: Vec<kisayol::Want> = body
                 .get("liste")
@@ -441,10 +426,18 @@ pub fn handle(r: &Request) -> Reply {
             }
             json_reply(json!({"videolar": list, "klasor": user_dir("XDG_VIDEOS_DIR", "Videos").to_string_lossy()}))
         }
+        ("GET", "/api/resimler") => {
+            let size = |name, most| param(r.query, name).and_then(|n| n.parse::<u32>().ok()).unwrap_or(most).clamp(320, 7680);
+            resimler::list_json(&param(r.query, "bolum").unwrap_or_default(), (size("en", 1920), size("boy", 1080))).map_or_else(|| problem("400 Bad Request", "bolum"), json_reply)
+        }
         ("POST", "/api/duvar-kagidi") => {
-            let Some(url) = body.get("adres").and_then(Value::as_str).map(str::to_string).filter(|u| picture_url_ok(u)) else { return problem("400 Bad Request", t!("Bu adres kullanılamaz")) };
-            let name = body.get("ad").and_then(Value::as_str).unwrap_or("").to_string();
-            json_reply(json!({"no": jobs::start(move |p| fetch_picture(&url, &name, p).map(|out| vec![out]))}))
+            let id = body.get("resim").and_then(Value::as_str).unwrap_or("").to_string();
+            if !resimler::is_ours(&id) {
+                return problem("400 Bad Request", t!("Resim bulunamadı"));
+            }
+            let size = |name, most| body.get(name).and_then(Value::as_u64).unwrap_or(most).clamp(320, 7680) as u32;
+            let size = (size("en", 1920), size("boy", 1080));
+            json_reply(json!({"no": jobs::start(move |p| resimler::large(&id, size, p).map(|out| vec![out]))}))
         }
         ("POST", "/api/cop") => json_reply(trash_videos(&files_of_key(&body, "yollar"))),
         ("GET", "/api/ayarlar") => json_reply(settings_json()),
@@ -597,13 +590,11 @@ pub mod tests {
     }
 
     #[test]
-    fn only_the_wallpaper_sources_may_be_fetched() {
-        assert!(picture_url_ok("https://w.wallhaven.cc/full/ab/wallhaven-abcd12.jpg"));
-        assert!(picture_url_ok("https://www.bing.com/th?id=OHR.X_UHD.jpg&w=3840&h=2160"));
-        assert!(!picture_url_ok("http://w.wallhaven.cc/full/ab/x.jpg"));
-        assert!(!picture_url_ok("https://w.wallhaven.cc.evil.com/x.jpg"));
-        assert!(!picture_url_ok("https://evil.com/?w.wallhaven.cc"));
-        assert!(!picture_url_ok("https://picsum.photos/id/1/10/10.jpg' -o /etc/x"));
+    fn only_the_wallpaper_sources_pictures_are_given() {
+        assert_eq!(ask("GET", "/api/resim", "ad=ps-1&jeton=yanlis", "", false).0, "403 Forbidden");
+        assert_eq!(ask("GET", "/api/resim", &format!("ad=..%2F..%2Fetc%2Fpasswd&jeton={}", token()), "", false).0, "404 Not Found");
+        assert_eq!(ask("GET", "/api/resimler", "bolum=..%2Fx", "", true).0, "400 Bad Request");
+        assert_eq!(ask("POST", "/api/duvar-kagidi", "", r#"{"resim":"https://evil.example/x.jpg"}"#, true).0, "400 Bad Request");
     }
 
     #[test]

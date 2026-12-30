@@ -15,7 +15,7 @@
     </entry>
     <entry name="sekmeler" type="StringList">
       <label>The tabs shown, in order</label>
-      <default>muzik,ara,takvim,notlar,ogeler,dosyalar,uygulamalar,gorev,sure,pano,bildirim,denetim,sistem,bakim</default>
+      <default>muzik,ara,takvim,notlar,ogeler,dosyalar,uygulamalar,duvar,gorev,sure,pano,bildirim,denetim,sistem,bakim</default>
     </entry>
     <entry name="ilkSekme" type="String">
       <label>The tab the card opens on: "otomatik" or a tab's id</label>
@@ -50,7 +50,7 @@
       <default>14</default>
     </entry>
     <entry name="sekmeSurumu" type="Int">
-      <label>Which tab list the settings were made for (2: Dönüştür added, Duvar kağıtları gone; 3: Dosyalar and Uygulamalar; 4: Yapay zekâ in Ara, Yapılacaklar in Notlar; 5: Bakım added); the island moves older lists on</label>
+      <label>Which tab list the settings were made for (2: Dönüştür added, Duvar kağıtları gone; 3: Dosyalar and Uygulamalar; 4: Yapay zekâ in Ara, Yapılacaklar in Notlar; 5: Bakım added; 6: Duvar kağıtları back); the island moves older lists on</label>
       <default>1</default>
     </entry>
     <entry name="yanEkran" type="Bool">

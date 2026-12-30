@@ -173,8 +173,8 @@ pub fn runs(id: u64) -> bool {
     about(id, |j| j.state == State::Running) == Some(true)
 }
 
-pub fn any() -> bool {
-    JOBS.lock().is_ok_and(|all| all.iter().any(|j| j.state == State::Running))
+pub fn any_of(which: &dyn Fn(u64) -> bool) -> bool {
+    JOBS.lock().is_ok_and(|all| all.iter().any(|j| j.state == State::Running && which(j.id)))
 }
 
 pub fn how_far(id: u64) -> Option<(f64, String)> {

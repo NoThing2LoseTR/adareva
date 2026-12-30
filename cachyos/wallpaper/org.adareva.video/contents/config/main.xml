@@ -14,7 +14,7 @@
       <default>buyuk</default>
     </entry>
     <entry name="Durdu" type="Bool">
-      <label>The desktop's video was stopped by the user, in the island's quick controls</label>
+      <label>The desktop's video was stopped by the user, in the island's Wallpapers tab</label>
       <default>false</default>
     </entry>
     <entry name="Istendi" type="String">

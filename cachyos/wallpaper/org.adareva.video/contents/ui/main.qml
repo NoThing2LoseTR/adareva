@@ -90,9 +90,50 @@ WallpaperItem {
                 return;
             }
             const tries = left - 1;
-            video.source = "";
-            video.source = Qt.binding(() => root.source);
+            root.reopen();
             left = tries;
+        }
+    }
+    function reopen() {
+        video.source = "";
+        video.source = Qt.binding(() => root.source);
+    }
+    Timer {
+        id: eye
+        property int at: -1
+        property int stuck: 0
+        property int moving: 0
+        property int patience: 3
+        interval: 4900
+        repeat: true
+        running: !root.still && root.source !== "" && !again.running
+        onRunningChanged: {
+            at = -1;
+            stuck = moving = 0;
+        }
+        onTriggered: {
+            const before = at;
+            at = video.position;
+            if (before === -1) {
+                return;
+            }
+            if (at !== before || (video.duration > 0 && video.duration < 1000)) {
+                stuck = 0;
+                moving++;
+                if (moving > 3) {
+                    patience = 3;
+                }
+                return;
+            }
+            moving = 0;
+            stuck++;
+            if (stuck >= patience) {
+                console.warn("Adareva Video: " + root.source + " duruyordu (" + at + " ms), yeniden açılıyor");
+                patience = Math.min(60, patience * 2);
+                stuck = 0;
+                at = -1;
+                root.reopen();
+            }
         }
     }
     Component.onCompleted: {

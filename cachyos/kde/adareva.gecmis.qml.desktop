@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Adareva: History
+Name[tr]=Adareva: Geçmiş
+Comment=KDE knows the open History window by this file (its name and icon)
+Comment[tr]=Açık olan Geçmiş penceresini KDE bu dosyayla tanır (adı ve simgesi)
+Exec=/usr/local/bin/adareva-sensors --gecmis
+Icon=view-history
+Terminal=false
+NoDisplay=true

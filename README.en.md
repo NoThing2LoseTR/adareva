@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.4.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.1.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
@@ -41,12 +41,12 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Search and AI** | Apps, files, settings and sums in one field; ChatGPT, Claude, Gemini and others one click above it. |
 | **Files** | Drop a file on the island: it shows what it can become and what else can be done with it. About 200 formats; make it smaller, join, split into pages, turn, take the location out of a photo. It all happens on your own PC and the original never changes. A shelf for things on their way elsewhere, and screenshots. |
 | **Video editor** | Drop a video on the island: crop it, trim it, turn it, take its sound out, pick a size from 4K to 720p. There are ready settings for places like YouTube and e-mail, and it saves as MKV, WEBM, GIF, MP3 and some 80 other types. A video you only trim keeps its picture untouched. |
-| **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi, Bluetooth, night light. |
+| **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi networks, Bluetooth devices, night light. |
 | **Notes, tasks, calendar** | "Pay the bill tomorrow" goes to tomorrow by itself. |
-| **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. On Windows it also has its own window and a **history**: go back to any day since you installed it and see what wore your PC out. |
+| **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. It has a **history** too: go back to any day since you installed it and see what wore your PC out. On Windows it also opens in its own window. |
 | **Maintenance** | Cleaning, repairs, updates, a virus scan and settings; you choose what is done, and it ends in a single report. **Disk space** shows what filled your disk: the largest file on top, with a map of the folders. |
 | **Screen time, clipboard, notifications, weather, timers, apps** | Each a tab; turn off the ones you don't need and put the rest in your order. |
-| **Video wallpapers** | A different one on each monitor. They stop by themselves behind a game or a full window, and while a laptop runs on its battery. |
+| **Video wallpapers** | A different one on each monitor, or ready pictures with a new one every day. They stop by themselves behind a game or a full window, and while a laptop runs on its battery. |
 | **Dock** | An island of its own for your windows, or your usual taskbar: your choice. |
 | **Settings** | Type what you need, in your own words, in the box on the left: it finds the setting, lights up its row and lists the guide's page too. |
 | **Phone sensor screen** | See below. |
@@ -81,7 +81,7 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **CachyOS** (Arch with KDE Plasma 6 should do too)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.tar.gz) and unpack it.
+1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.1.tar.gz) and unpack it.
 2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
 
 The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.

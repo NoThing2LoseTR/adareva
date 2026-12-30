@@ -48,6 +48,12 @@ pub fn local(at: i64) -> Local {
     Local { year: tm.year + 1900, month: tm.mon + 1, day: tm.mday, hour: tm.hour, minute: tm.min, second: tm.sec }
 }
 
+pub fn local_day(at: i64) -> i64 {
+    let mut tm = Tm { sec: 0, min: 0, hour: 0, mday: 1, mon: 0, year: 70, wday: 0, yday: 0, isdst: 0, gmtoff: 0, zone: std::ptr::null() };
+    let ahead = if unsafe { localtime_r(&at, &mut tm) }.is_null() { 0 } else { tm.gmtoff };
+    (at + ahead).div_euclid(DAY)
+}
+
 pub fn unix(l: Local) -> i64 {
     let mut tm = Tm { sec: l.second, min: l.minute, hour: l.hour, mday: l.day, mon: l.month - 1, year: l.year - 1900, wday: 0, yday: 0, isdst: -1, gmtoff: 0, zone: std::ptr::null() };
     unsafe { mktime(&mut tm) }

@@ -4,10 +4,10 @@ use std::io::{Read, Write};
 use std::os::fd::{AsRawFd, RawFd};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::os::unix::net::UnixStream;
-use std::os::unix::process::CommandExt;
+use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, sync_channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
@@ -19,6 +19,7 @@ use super::isler::{packages_free, pacman};
 use super::karantina::NOFOLLOW;
 use super::some_of;
 use crate::jobs::{end_group, which};
+use crate::linux::{self, Roots};
 use crate::t;
 
 const RUN: &str = "/run/adareva-bakim-virus";
@@ -245,6 +246,27 @@ fn door(run: &Path) -> PathBuf {
     run.join("s/clamd.ctl")
 }
 
+fn settled(run: &Path, path: &Path, tally: &Tally) -> Option<Says> {
+    for _ in 0..2 {
+        let round = tally.round.load(Relaxed);
+        let says = ask(run, path);
+        if says != Says::Lost {
+            return Some(says);
+        }
+        if ready(run) {
+            continue;
+        }
+        tally.lost.store(true, Relaxed);
+        while tally.round.load(Relaxed) == round {
+            if tally.over() {
+                return None;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }
+    Some(Says::Unread)
+}
+
 fn ask(run: &Path, path: &Path) -> Says {
     const NONBLOCK: i32 = 0o4000;
     let Ok(file) = OpenOptions::new().read(true).custom_flags(NOFOLLOW | NONBLOCK).open(path) else { return Says::Unread };
@@ -308,7 +330,7 @@ fn start(w: &mut Work, threads: usize) -> Result<Clamd, String> {
     let words = File::create(run.join("clamd.txt")).map_err(|e| e.to_string())?;
     let errors = words.try_clone().map_err(|e| e.to_string())?;
     let mut c = Command::new("nice");
-    c.args(["-n", "10", "ionice", "-c", "2", "-n", "7", "clamd", "--config-file"]).arg(run.join("clamd.conf")).env("LC_ALL", "C.UTF-8").stdin(Stdio::null()).stdout(words).stderr(errors).process_group(0);
+    c.args(["-n", "19", "ionice", "-c", "2", "-n", "7", "clamd", "--config-file"]).arg(run.join("clamd.conf")).env("LC_ALL", "C.UTF-8").stdin(Stdio::null()).stdout(words).stderr(errors).process_group(0);
     w.log("$ clamd");
     let child = c.spawn().map_err(|e| format!("clamd: {e}"))?;
     let mut clamd = Clamd { child, run, unpack };
@@ -348,7 +370,11 @@ struct Tally {
     weight: AtomicU64,
     unread: AtomicU64,
     lost: AtomicBool,
+    round: AtomicUsize,
+    gone: AtomicBool,
     stop: AtomicBool,
+    at_once: AtomicUsize,
+    ended: AtomicBool,
     found: Mutex<Vec<(PathBuf, String)>>,
 }
 
@@ -357,15 +383,61 @@ impl Tally {
         match says {
             Says::Clean => {}
             Says::Found(name) => self.found.lock().unwrap_or_else(|e| e.into_inner()).push((path.to_path_buf(), name)),
-            Says::Unread => _ = self.unread.fetch_add(1, Relaxed),
-            Says::Lost => return self.lost.store(true, Relaxed),
+            Says::Unread | Says::Lost => _ = self.unread.fetch_add(1, Relaxed),
         }
         self.files.fetch_add(1, Relaxed);
         self.weight.fetch_add(size + EACH, Relaxed);
     }
 
     fn over(&self) -> bool {
-        self.stop.load(Relaxed) || self.lost.load(Relaxed)
+        self.stop.load(Relaxed) || self.gone.load(Relaxed)
+    }
+
+    fn turn(&self, nth: usize) -> bool {
+        while nth >= self.at_once.load(Relaxed) {
+            if self.over() || self.ended.load(Relaxed) {
+                return false;
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
+        true
+    }
+}
+
+const COOL: f64 = 74.0;
+const HOT: f64 = 80.0;
+const TOO_HOT: f64 = 87.0;
+const PATIENCE: u32 = 60;
+
+struct Pace {
+    most: usize,
+    now: usize,
+    waited: u32,
+}
+
+impl Pace {
+    fn new(most: usize) -> Pace {
+        Pace { most, now: most.div_ceil(2), waited: 0 }
+    }
+
+    fn step(&mut self, heat: Option<f64>) -> usize {
+        let Some(t) = heat else { return self.most.div_ceil(2) };
+        if t < HOT {
+            self.waited = 0;
+        }
+        self.now = if t >= HOT && self.waited >= PATIENCE {
+            1
+        } else if t >= TOO_HOT || (t >= HOT && self.now == 0) {
+            self.waited += 1;
+            0
+        } else if t >= HOT {
+            (self.now - 1).max(1)
+        } else if t >= COOL {
+            self.now.max(1)
+        } else {
+            (self.now + 1).min(self.most)
+        };
+        self.now
     }
 }
 
@@ -436,7 +508,7 @@ fn cores(all: usize, (free, swap): (u64, u64)) -> Option<usize> {
         return None;
     }
     let room = free.saturating_sub(LIST) / (250 << 20);
-    Some(all.min(room.max(2) as usize).max(1))
+    Some(all.div_ceil(3).min(room.max(2) as usize).max(1))
 }
 
 pub fn run(w: &mut Work) -> bool {
@@ -465,8 +537,7 @@ pub fn run(w: &mut Work) -> bool {
     let table = mounts(&std::fs::read_to_string("/proc/self/mountinfo").unwrap_or_default());
     let mut roots = if whole { disks(&table) } else { likely(&w.user.home, running()) };
     roots.retain(|r| whole || mount_of(&table, r).is_some_and(|m| local(m) || m.kind == "tmpfs"));
-    let done = go(w, &clamd.run, &table, &roots, threads);
-    drop(clamd);
+    let done = go(w, clamd, &table, &roots, threads);
     told(w, whole, &roots, done)
 }
 
@@ -489,12 +560,40 @@ struct Done {
     unread: u64,
     large: u64,
     found: Vec<(PathBuf, String)>,
-    lost: bool,
+    lost: Option<String>,
 }
 
-fn go(w: &mut Work, run: &Path, table: &[Mount], roots: &[PathBuf], threads: usize) -> Done {
+fn ended_of(clamd: &mut Clamd) -> String {
+    let begun = Instant::now();
+    let status = loop {
+        match clamd.child.try_wait() {
+            Ok(None) if begun.elapsed() < Duration::from_secs(5) => std::thread::sleep(Duration::from_millis(100)),
+            Ok(s) => break s,
+            Err(_) => break None,
+        }
+    };
+    let said = std::fs::read_to_string(clamd.run.join("clamd.txt")).unwrap_or_default();
+    let error = said.lines().rev().find(|l| l.contains("ERROR") || l.contains("Error")).unwrap_or("").trim();
+    match status.and_then(|s| s.signal()) {
+        Some(9) => t!("bellek yetmedi").to_string(),
+        _ if error.to_lowercase().contains("memory") => t!("bellek yetmedi").to_string(),
+        Some(n) => t!("çöktü, sinyal {}", n),
+        _ if !error.is_empty() => error.chars().take(160).collect(),
+        None if status.is_none() => t!("cevap vermedi").to_string(),
+        None => t!("kendi kapandı").to_string(),
+    }
+}
+
+const AGAIN: usize = 5;
+
+fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: usize) -> Done {
+    let run = &clamd.run.clone();
+    let mut clamd = Some(clamd);
+    let mut why = None;
+    let mut pace = Pace::new(threads);
+    let sensors = Roots::real();
     let stop_file = w.stop_file();
-    let tally = Tally::default();
+    let tally = Tally { at_once: AtomicUsize::new(pace.now), ..Tally::default() };
     let asked = || tally.over() || stop_asked(&stop_file);
     w.say(t!("Taranacak dosyalar sayılıyor"));
     let (mut count, mut weight) = (0u64, 0u64);
@@ -509,22 +608,25 @@ fn go(w: &mut Work, run: &Path, table: &[Mount], roots: &[PathBuf], threads: usi
         });
     }
     let large = walk.large;
-    w.log(&t!("{} dosya, {} çekirdekte taranıyor", count, threads));
+    w.log(&t!("{} dosya, en çok {} çekirdekte taranıyor", count, threads));
     let (to, from) = sync_channel::<(PathBuf, u64)>(4096);
     let from: Arc<Mutex<Receiver<(PathBuf, u64)>>> = Arc::new(Mutex::new(from));
     std::thread::scope(|s| {
         let working: Vec<_> = (0..threads)
-            .map(|_| {
+            .map(|nth| {
                 let (from, tally) = (from.clone(), &tally);
                 s.spawn(move || {
-                    loop {
+                    while tally.turn(nth) || tally.over() {
                         let next = from.lock().unwrap_or_else(|e| e.into_inner()).recv();
                         let Ok((path, size)) = next else { break };
                         if tally.over() {
                             continue;
                         }
-                        tally.take(&path, size, ask(run, &path));
+                        if let Some(says) = settled(run, &path, tally) {
+                            tally.take(&path, size, says);
+                        }
                     }
+                    tally.ended.store(true, Relaxed);
                 })
             })
             .collect();
@@ -537,21 +639,55 @@ fn go(w: &mut Work, run: &Path, table: &[Mount], roots: &[PathBuf], threads: usi
                 }
             }
         });
+        let mut looked = Instant::now();
+        let mut heat = None;
         while !working.iter().all(|t| t.is_finished()) {
             std::thread::sleep(Duration::from_millis(250));
             if stop_asked(&stop_file) {
                 tally.stop.store(true, Relaxed);
             }
+            if looked.elapsed() >= Duration::from_secs(1) {
+                looked = Instant::now();
+                heat = linux::cpu_heat(&sensors);
+                tally.at_once.store(pace.step(heat), Relaxed);
+            }
+            if tally.lost.load(Relaxed) && !tally.over() {
+                let round = tally.round.load(Relaxed);
+                if ready(run) {
+                    tally.lost.store(false, Relaxed);
+                    tally.round.store(round + 1, Relaxed);
+                    continue;
+                }
+                let of = clamd.as_mut().map_or(String::new(), ended_of);
+                w.log(&t!("ClamAV kapandı: {}", of));
+                drop(clamd.take());
+                if round < AGAIN {
+                    pace = Pace::new((pace.most / 2).max(1));
+                    w.now.show(t!("ClamAV kapandı, yeniden açılıyor"));
+                    clamd = start(w, threads).inspect_err(|e| w.log(e)).ok();
+                }
+                if clamd.is_none() {
+                    why = Some(of);
+                    tally.gone.store(true, Relaxed);
+                    continue;
+                }
+                tally.at_once.store(pace.now, Relaxed);
+                tally.lost.store(false, Relaxed);
+                tally.round.store(round + 1, Relaxed);
+            }
             let (files, part) = (tally.files.load(Relaxed), tally.weight.load(Relaxed));
             w.now.percent(Some((100 * part / weight.max(1)).min(99) as u8));
             let bad = tally.found.lock().unwrap_or_else(|e| e.into_inner()).len();
-            let words = t!("{} / {} dosya tarandı", grouped(files.min(count)), grouped(count));
+            let mut words = t!("{} / {} dosya tarandı", grouped(files.min(count)), grouped(count));
+            if let Some(t) = heat.filter(|t| *t >= HOT) {
+                words += &if pace.now == 0 { t!("; işlemci {} °C, soğuması bekleniyor", t.round()) } else { t!("; işlemci {} °C, yavaşlatıldı", t.round()) };
+            }
             w.now.show(&if bad > 0 { t!("{}, {} şüpheli", words, bad) } else { words });
         }
     });
     let mut found = tally.found.into_inner().unwrap_or_else(|e| e.into_inner());
     found.sort();
-    Done { files: tally.files.into_inner(), unread: tally.unread.into_inner(), large, found, lost: tally.lost.into_inner() }
+    Done { files: tally.files.into_inner(), unread: tally.unread.into_inner(), large, found, lost: why }
 }
 
 pub fn grouped(n: u64) -> String {
@@ -585,8 +721,8 @@ fn told(w: &mut Work, whole: bool, roots: &[PathBuf], d: Done) -> bool {
         w.warn(t!("Virüs taraması durduruldu; {} dosyaya bakılmıştı.", grouped(d.files)));
         return false;
     }
-    if d.lost {
-        w.warn(t!("Virüs taraması yarıda kaldı: ClamAV kapandı (bellek yetmemiş olabilir). {} dosyaya bakılmıştı.", grouped(d.files)));
+    if let Some(why) = &d.lost {
+        w.warn(t!("Virüs taraması yarıda kaldı: ClamAV kapandı ({}). {} dosyaya bakılmıştı.", why, grouped(d.files)));
         return false;
     }
     if names.is_empty() {
@@ -632,13 +768,37 @@ mod tests {
     #[test]
     fn it_takes_the_cores_that_memory_allows() {
         const G: u64 = 1 << 30;
-        assert_eq!(cores(24, (32 * G, 0)), Some(24));
-        assert_eq!(cores(24, (4 * G, 0)), Some(9));
+        assert_eq!(cores(24, (32 * G, 0)), Some(8));
+        assert_eq!((cores(8, (32 * G, 0)), cores(4, (32 * G, 0)), cores(2, (32 * G, 0))), (Some(3), Some(2), Some(1)));
+        assert_eq!(cores(64, (4 * G, 0)), Some(9));
         assert_eq!(cores(16, (2 * G, 8 * G)), Some(2));
         assert_eq!(cores(1, (32 * G, 0)), Some(1));
         assert_eq!(cores(4, (G, G)), None, "there isn't room for the list");
         assert_eq!(memory("MemTotal:       32000000 kB\nMemAvailable:    1048576 kB\nSwapFree:              0 kB\n"), (G, 0));
         assert_eq!((grouped(12), grouped(1234), grouped(1234567)), ("12".into(), "1.234".into(), "1.234.567".into()));
+    }
+
+    #[test]
+    fn it_works_less_while_the_processor_is_hot() {
+        let mut p = Pace::new(8);
+        assert_eq!(p.now, 4);
+        let mut go = |heat: f64, n: usize| (0..n).map(|_| p.step(Some(heat))).last().unwrap();
+        assert_eq!(go(60.0, 2), 6);
+        assert_eq!(go(60.0, 9), 8, "no more than it may");
+        assert_eq!(go(77.0, 5), 8, "warm: it stays as it is");
+        assert_eq!(go(82.0, 3), 5);
+        assert_eq!(go(82.0, 20), 1, "it goes on, slowly");
+        assert_eq!(go(90.0, 1), 0);
+        assert_eq!(go(84.0, 5), 0, "it waits until it has cooled");
+        assert_eq!(go(79.0, 1), 1);
+        assert_eq!(go(70.0, 3), 4);
+        assert_eq!(go(95.0, 30), 0);
+        assert_eq!(go(95.0, 60), 1, "others keep it hot: the scan must end some day");
+        assert_eq!(go(95.0, 5), 1);
+        assert_eq!((go(75.0, 1), go(95.0, 1)), (1, 0), "it had cooled: it waits again");
+        let mut blind = Pace::new(8);
+        assert_eq!((blind.step(None), blind.step(None)), (4, 4));
+        assert_eq!(Pace::new(1).step(None), 1);
     }
 
     const TABLE: &str = "22 1 0:21 /@ / rw,noatime shared:1 - btrfs /dev/sda2 rw,subvol=/@

@@ -10,7 +10,9 @@ Adareva for CachyOS with KDE Plasma 6. It speaks English and Turkish: it takes y
   - **Calendar**, **Notes and to-dos**, **Widgets** (weather, disks, timer), **Clipboard**, **Notifications**, **Screen time**
   - **Files:** screenshots, a converter for close to 200 formats, and a shelf that holds files for a while
   - **Apps**, in the order you drag them into; your own scripts and AppImages too
-  - **Task Manager**, **System** (sensors) and **Quick Settings** (sound, brightness, Wi-Fi, Bluetooth, night light and more)
+  - **Task Manager**, with a **History** of what has worked the PC most since the first day (it stays on this PC), and **System** (sensors)
+  - **Quick Settings:** sound, brightness, the Wi-Fi networks and Bluetooth devices around, night light and more
+  - **Wallpapers:** a video for each screen, ready pictures, a new picture every day
   - **Maintenance:** updates, clean-up, repair and reports for this PC
 - **A taskbar** at the bottom with your pinned apps and the system tray, on the side screen too.
 - **Video wallpapers**, each screen its own, on the lock screen as well. They pause while a window covers them.
@@ -41,7 +43,7 @@ A new version installs the same way, over the old one. Your panels, settings and
 
 Right-click the island and choose **Adareva Settings…**, or use the gear on the card, or **Adareva Settings** in the app menu. Every change counts at once.
 
-- **Island and tabs:** language, shape, what stands beside the clock, sizes, lyrics, which tabs in which order
+- **Island and tabs:** language, shape, what stands beside the clock, sizes, lyrics, which tabs in which order, how long the history is kept
 - **Apps**, **Shortcuts** (Meta+F opens Search), **Taskbar**, **Wallpaper**, **AI**
 - **Phone panel:** port, Wi-Fi, USB, devices on Wi-Fi, names and order of fans, disks and memory, limits for power and temperature
 - **Backup and status:** the guides with pictures (use, and the sensor panel; they open as PDFs), a backup of settings and notes in one file, updates, reporting a problem
@@ -61,7 +63,7 @@ The wrench on the card has seven ready choices: Full maintenance, Quick clean-up
 - KDE asks for your administrator password when it starts. Without it nothing is done.
 - It goes on when you close the window. The PC restarts or switches off only if you chose that, and you get two minutes to call it off.
 - Your documents, passwords and browser history aren't touched. Jobs that delete for good (trash, orphaned packages) are in no ready choice. Settings for the mouse and power change only with **Game and power settings**.
-- **Virus scan:** it uses ClamAV, which the first scan installs, with its virus definitions (about 200 MB). The *quick* one looks where something bad comes in or starts from: running programs, what starts by itself, downloads, the desktop, temporary files, AUR builds. *All disks* goes through every mounted disk and can take hours. Both use all cores but let other programs go first; ClamAV runs only meanwhile (about 1.5 GB of memory).
+- **Virus scan:** it uses ClamAV, which the first scan installs, with its virus definitions (about 200 MB). The *quick* one looks where something bad comes in or starts from: running programs, what starts by itself, downloads, the desktop, temporary files, AUR builds. *All disks* goes through every mounted disk and can take hours. Both use a third of the processor at most, let other programs go first and slow down when it gets warm; ClamAV runs only meanwhile (about 1.5 GB of memory).
 - A suspicious file is **not deleted**. **Fix** puts it in quarantine, where it can't be opened or run; **Put back what is in quarantine** (under Troubleshooting) undoes that after a false alarm.
 - **Check of the AUR packages:** in the summer of 2026 malware was put into hundreds of AUR packages. Yours are compared with the list that Arch published and with the days it happened, and the traces it leaves are looked for. You are also told which packages were taken out of the AUR or are looked after by nobody; for that, their names are asked of aur.archlinux.org. The list may not have every one.
 - What can be put right has a **Fix** button. A line you delete isn't told again until the same happens anew.

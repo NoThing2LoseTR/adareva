@@ -20,6 +20,7 @@ KCM.SimpleKCM {
         {id: "ogeler", title: Ui.Dil.t("Pencere öğeleri")},
         {id: "dosyalar", title: Ui.Dil.t("Dosyalar")},
         {id: "uygulamalar", title: Ui.Dil.t("Uygulamalar")},
+        {id: "duvar", title: Ui.Dil.t("Duvar kağıtları")},
         {id: "gorev", title: Ui.Dil.t("Görev Yöneticisi")},
         {id: "sure", title: Ui.Dil.t("Ekran süresi")},
         {id: "pano", title: Ui.Dil.t("Pano")},

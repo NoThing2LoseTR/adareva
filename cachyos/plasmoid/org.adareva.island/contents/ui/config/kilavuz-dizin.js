@@ -34,7 +34,7 @@ var SAYFALAR = {
 [
 9,
 "Ses, parlaklık, Wi-Fi",
-"Hızlı Denetimler sekmesi. 1 Sesin çıktığı yer: kulaklık, hoparlör, monitör. 2 Her uygulamanın kendi sesi. Oyunu kısıp Discord'u açabilirsin. 3 Her ekranın parlaklığı ayrı ayrı. 4 Kutuya basınca açılır ya da kapanır. › ağların listesini açar. 5 Kilitle, uyut, bildirimleri sustur. 6 Bilgisayarın asıl ayar sayfalarına kısayollar."
+"Hızlı Denetimler sekmesi. 1 Sesin çıktığı yer: kulaklık, hoparlör, monitör. 2 Her uygulamanın kendi sesi. Oyunu kısıp Discord'u açabilirsin. 3 Her ekranın parlaklığı ayrı ayrı. 4 Kutuya basınca açılır ya da kapanır. › ağların listesini açar. 5 Kilitle, uyut, bildirimleri sustur. 6 Bilgisayarın asıl ayar sayfalarına kısayollar. CachyOS'ta › listeyi burada açar: çevredeki Wi-Fi ağları ya da Bluetooth aygıtları. Birine bas, bağlansın; bağlı olana bas, kesilsin."
 ],
 [
 10,
@@ -79,7 +79,7 @@ var SAYFALAR = {
 [
 18,
 "Bilgisayarı ne yormuş?",
-"Aynı pencerede Geçmiş : Adareva kurulduğu günden beri kim ne harcamış. (Windows) 1 Ne kadar geriye bakacağını seç: 3 saat, gün, hafta, ay, yıl ya da hepsi. 2 Fareyi eğrilerin üstünde gezdir, o anda ne olduğu yazar. 3 En çok harcayanlar , büyükten küçüğe. 4 Dikkat çeken anlar : en çok ısındığı, en çok zorlandığı zamanlar. Bas, oraya git. Kayıt yalnız bilgisayarında durur. Geçmişi sil hepsini siler. Ne açık olduğu ve ne harcadığı tutulur; içinde ne yazdığın ya da neye baktığın tutulmaz."
+"Kurulduğu günden beri kim ne harcamış. Windows'ta aynı pencerede, CachyOS'ta adadaki Görev Yöneticisi sekmesinde Geçmiş 'e bas. 1 Ne kadar geriye bakacağını seç: 3 saat, gün, hafta, ay, yıl ya da hepsi. 2 Fareyi eğrilerin üstünde gezdir, o anda ne olduğu yazar. 3 En çok harcayanlar , büyükten küçüğe. 4 Dikkat çeken anlar : en çok ısındığı, en çok zorlandığı zamanlar. Bas, oraya git. Kayıt yalnız bilgisayarında durur. Geçmişi sil hepsini siler. Ne açık olduğu ve ne harcadığı tutulur; içinde ne yazdığın ya da neye baktığın tutulmaz."
 ],
 [
 19,
@@ -94,7 +94,7 @@ var SAYFALAR = {
 [
 21,
 "Video duvar kâğıdı",
-"Her ekrana ayrı bir video koyabilirsin. 1 Adada Duvar kağıtları sekmesini aç. 2 Video 'ya bas. 3 Ekranın kutusuna bas, videonu seç. Hemen oynamaya başlar. 4 Hepsini durdur ya da başlat. CachyOS'ta: Adareva Ayarları → Duvar kağıdı , ekranın yanındaki Video seç… Durdurmak için adada Hızlı Denetimler → Videolar . Oyunda, büyütülmüş pencerede ve dizüstü pildeyken video durur, bilgisayarı yormaz. Videonun sesi hep kapalıdır. Kendi dosyana dokunulmaz: arkada küçültülmüş bir kopyası hazırlanır, hazır olunca o oynar. Uzun ve 4K videolar da olur: küçültülmüş kopyaları az yer tutar."
+"Her ekrana ayrı bir video koyabilirsin. 1 Adada Duvar kağıtları sekmesini aç. 2 Video 'ya bas. 3 Ekranın kutusuna bas, videonu seç. Hemen oynamaya başlar. 4 Hepsini durdur ya da başlat. Hazır resimler de bu sekmededir: üstten bir başlık seç, resme bas. Günlük her gün yenisini koyar. Oyunda, büyütülmüş pencerede ve dizüstü pildeyken video durur, bilgisayarı yormaz. Videonun sesi hep kapalıdır. Kendi dosyana dokunulmaz: arkada küçültülmüş bir kopyası hazırlanır, hazır olunca o oynar. Uzun ve 4K videolar da olur: küçültülmüş kopyaları az yer tutar."
 ],
 [
 22,
@@ -114,7 +114,7 @@ var SAYFALAR = {
 [
 25,
 "Virüs taraması",
-"Windows'ta Microsoft Defender, CachyOS'ta ClamAV tarar. 1 Bakım penceresinde Virüs taraması 'nı seç. 2 Hızlı : kötü şeylerin girdiği yerlere bakar, birkaç dakika sürer. Bütün diskler saatler sürebilir. 3 AUR paketleri : ele geçirilmiş bir paket kurulu mu? (CachyOS) CachyOS'ta ClamAV yoksa ilk taramada kendiliğinden kurulur, 200 MB kadar indirir. Tarama sürerken 1,5 GB bellek kullanır. Bulunan dosya silinmez , sana söylenir. Düzelt onu karantinaya alır, artık açılamaz. Yanlış alarmsa: Bakım penceresi → Sorun giderme → Karantinadakileri geri koy . Windows'ta Bulduğunu Defender kendisi engeller; sonucu raporda ve Windows Güvenliği 'nde yazar."
+"Windows'ta Microsoft Defender, CachyOS'ta ClamAV tarar. 1 Bakım penceresinde Virüs taraması 'nı seç. 2 Hızlı : kötü şeylerin girdiği yerlere bakar, birkaç dakika sürer. Bütün diskler saatler sürebilir. 3 AUR paketleri : ele geçirilmiş bir paket kurulu mu? (CachyOS) CachyOS'ta İlk taramada ClamAV kurulur, 200 MB iner. Tararken 1,5 GB bellek ve işlemcinin en çok üçte birini kullanır. Bulunan dosya silinmez , sana söylenir. Düzelt onu karantinaya alır, artık açılamaz. Yanlış alarmsa: Bakım penceresi → Sorun giderme → Karantinadakileri geri koy . Windows'ta Bulduğunu Defender kendisi engeller; sonucu raporda ve Windows Güvenliği 'nde yazar."
 ],
 [
 26,
@@ -281,7 +281,7 @@ var SAYFALAR = {
 [
 9,
 "Sound, brightness, Wi-Fi",
-"The Quick Controls tab. 1 Where the sound comes out: headphones, speakers, monitor. 2 Each app's own volume. Turn the game down and Discord up. 3 The brightness of each screen. 4 Press a tile to switch it. The › opens the list of networks. 5 Lock, sleep, silence notifications. 6 Shortcuts to the computer's own settings pages."
+"The Quick Controls tab. 1 Where the sound comes out: headphones, speakers, monitor. 2 Each app's own volume. Turn the game down and Discord up. 3 The brightness of each screen. 4 Press a tile to switch it. The › opens the list of networks. 5 Lock, sleep, silence notifications. 6 Shortcuts to the computer's own settings pages. On CachyOS the › opens the list right here: the Wi-Fi networks or Bluetooth devices around. Press one to connect, press it again to disconnect."
 ],
 [
 10,
@@ -326,7 +326,7 @@ var SAYFALAR = {
 [
 18,
 "What has worked the PC?",
-"History in the same window: who used what since the day Adareva was installed. (Windows) 1 Choose how far back to look: 3 hours, a day, week, month, year or all of it. 2 Move the mouse over the curves; it says what was going on then. 3 What took the most , from large to small. 4 What stood out : when it was hottest and busiest. Press one to go there. The record stays on your PC. Delete the history clears all of it. It keeps what was open and what it used, never what you wrote or looked at."
+"Who used what since the first day. Press History : in the same window on Windows, in the island's Task Manager tab on CachyOS. 1 Choose how far back to look: 3 hours, a day, week, month, year or all of it. 2 Move the mouse over the curves; it says what was going on then. 3 What took the most , from large to small. 4 What stood out : when it was hottest and busiest. Press one to go there. The record stays on your PC. Delete the history clears all of it. It keeps what was open and what it used, never what you wrote or looked at."
 ],
 [
 19,
@@ -341,7 +341,7 @@ var SAYFALAR = {
 [
 21,
 "Video wallpaper",
-"Every screen can have a video of its own. 1 Open the Wallpapers tab in the island. 2 Press Video . 3 Press the screen's box and pick your video. It plays at once. 4 Stop or start all of them. On CachyOS: Adareva Settings → Wallpaper , then Choose a video… beside the screen. To pause them: Quick Controls → Videos in the island. It pauses in games, under maximised windows and on battery, so it doesn't tire the PC. The video never has sound. Your own file isn't touched: a smaller copy is made meanwhile and takes over when it is ready. Long and 4K videos are fine too: their smaller copies take little room."
+"Every screen can have a video of its own. 1 Open the Wallpapers tab in the island. 2 Press Video . 3 Press the screen's box and pick your video. It plays at once. 4 Stop or start all of them. Ready pictures are in this tab too: choose a heading on top and press a picture. Daily puts up a new one every day. It pauses in games, under maximised windows and on battery, so it doesn't tire the PC. The video never has sound. Your own file isn't touched: a smaller copy is made meanwhile and takes over when it is ready. Long and 4K videos are fine too: their smaller copies take little room."
 ],
 [
 22,
@@ -361,7 +361,7 @@ var SAYFALAR = {
 [
 25,
 "Virus scan",
-"Microsoft Defender scans on Windows, ClamAV on CachyOS. 1 Choose Virus scan in the maintenance window. 2 Quick looks where bad things get in: minutes. All disks : hours. 3 AUR packages : is one installed that was taken over? (CachyOS) On CachyOS The first scan installs ClamAV and downloads about 200 MB. It uses 1.5 GB of memory while it scans. A found file isn't deleted ; you are told. Fix puts it in quarantine, where it can't run. If it was a false alarm: maintenance window → Troubleshooting → Put back what is in quarantine . On Windows Defender blocks what it finds by itself; the result is in the report and in Windows Security ."
+"Microsoft Defender scans on Windows, ClamAV on CachyOS. 1 Choose Virus scan in the maintenance window. 2 Quick looks where bad things get in: minutes. All disks : hours. 3 AUR packages : is one installed that was taken over? (CachyOS) On CachyOS The first scan installs ClamAV and downloads about 200 MB. It runs only while it scans: 1.5 GB of memory, a third of the processor at most. A found file isn't deleted ; you are told. Fix puts it in quarantine, where it can't run. If it was a false alarm: maintenance window → Troubleshooting → Put back what is in quarantine . On Windows Defender blocks what it finds by itself; the result is in the report and in Windows Security ."
 ],
 [
 26,

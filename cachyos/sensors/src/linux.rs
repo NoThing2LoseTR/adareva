@@ -231,7 +231,21 @@ fn whole_cpu(temps: &[(usize, String, f64)]) -> Option<&(usize, String, f64)> {
 }
 
 pub fn cpu_heat(roots: &Roots) -> Option<f64> {
-    whole_cpu(&temps(cpu_chip(&chips(&roots.sys))?)).map(|t| t.2)
+    cpu_sensor(&roots.sys)?.heat()
+}
+
+pub fn cpu_sensor(sys: &Path) -> Option<CpuSensor> {
+    let chip = cpu_chip(&chips(sys))?.clone();
+    let n = whole_cpu(&temps(&chip))?.0;
+    Some(CpuSensor(chip.dir.join(format!("temp{n}_input"))))
+}
+
+pub struct CpuSensor(PathBuf);
+
+impl CpuSensor {
+    pub fn heat(&self) -> Option<f64> {
+        num(&self.0).map(|t| t / 1000.0)
+    }
 }
 
 const FANS: usize = 6;

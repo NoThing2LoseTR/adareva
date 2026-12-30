@@ -158,6 +158,15 @@ Item {
             }
             PlasmaComponents.Button {
                 Layout.fillWidth: true
+                icon.name: "view-history"
+                text: Ui.Dil.t("Geçmiş")
+                onClicked: page.island.openPast()
+                QQC2.ToolTip.text: Ui.Dil.t("Bilgisayarı neyin yorduğunu geriye gidip görün")
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
+            PlasmaComponents.Button {
+                Layout.fillWidth: true
                 readonly property var app: page.island.tabApp("gorev")
                 visible: app !== null
                 icon.name: "utilities-system-monitor"
