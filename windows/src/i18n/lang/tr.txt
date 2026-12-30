@@ -25,7 +25,7 @@ A note before events	Etkinliklerden önce hatırlatma
 A program's data: its settings and what it saved may go with it.	Bir programın verisi: silersen ayarları ve kaydettikleri gidebilir.
 A restart is needed	Yeniden başlatman gerekiyor
 A thin line never covers their tabs. Or they begin below it, and the strip beside it stays free.	İnce çizgi, pencerenin sekmelerini örtmez. Pencere adanın altından da başlayabilir; o zaman adanın yanları boş kalır.
-A thin strip at the end of the dock	Dock'un sonunda ince bir şerit
+A thin strip at the end of the dock	Görev çubuğunun sonunda ince bir şerit
 A whole disk. Press a folder to look into it.	Diskin tamamı. İçine bakmak için bir klasöre bas.
 AI	Yapay zekâ
 AI apps on this PC, a website, or any program	Bu bilgisayardaki yapay zekâ uygulamaları, bir web sitesi veya herhangi bir program
@@ -51,7 +51,7 @@ Adareva {} didn't work here. The version before it is back.	Adareva {} bu bilgis
 Adareva {} is ready	Adareva {} hazır
 Adareva {} is running	Adareva {} çalışıyor
 Adareva's controls on the island, or Windows' quick settings	Adadaki Adareva denetimleri veya Windows hızlı ayarları
-Adareva's own dock	Adareva'nın kendi dock'u
+Adareva's own dock	Adareva'nın kendi görev çubuğu
 Adareva's own share of this PC, as in Task Manager	Adareva'nın bu bilgisayardan aldığı pay, Görev Yöneticisi'ndeki gibi
 Add a reminder, e.g. Meeting 15:30	Anımsatıcı ekleyin, ör. Toplantı 15:30
 Add a task, e.g. Pay rent friday	Görev ekleyin, ör. Kirayı öde 18:00
@@ -82,6 +82,7 @@ All {}	Tümü ({})
 Allow USB debugging on the phone's screen	Telefonun ekranında USB hata ayıklamaya izin verin
 Allow it in Windows Settings › Privacy & security › Notifications	Windows Ayarları › Gizlilik ve güvenlik › Bildirimler bölümünden izin verin
 Already on this PC	Bu bilgisayarda zaten var
+Already set: {}	Zaten böyle: {}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	Her zaman
@@ -103,9 +104,10 @@ Archives	Arşivler
 Area	Alan
 As Windows ({})	Windows'taki gibi ({})
 As it fits	Sığdığı kadar
-As it is	Olduğu gibi
 As it was before	Önceki hâline dön
 As the panel shows them. An empty field keeps the name that was found.	Panelde göründüğü gibi. Boş bırakırsanız bulunan ad kalır.
+Ask {}: “{}”	{} yardımcısına sor: “{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Dizüstü fişten çıkınca sorar. Modlar Hızlı Denetimler'dedir: Dengeli, Oyun, İş, Ekonomi.
 Asleep	Uykuda
 Assistants	Asistanlar
 Auto	Otomatik
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Otomatik seçilince
 Back	Geri
 Background	Arka plan
 Backup	Yedek
+Balanced	Dengeli
 Battery opens	Pil simgesi şunu açar
 Begin	Başlat
 Behaviour	Davranış
@@ -190,7 +193,7 @@ Clipboard history	Pano geçmişi
 Clipboard history, screenshots and wallpapers	Pano geçmişi, ekran görüntüleri ve duvar kağıtları
 Clipboard settings	Pano ayarları
 Clock	Saat
-Clock on the dock	Dock'ta saat
+Clock on the dock	Görev çubuğunda saat
 Clock on the other screens	Öteki ekranlarda saat
 Clock size	Saat boyutu
 Clock while music plays	Müzik çalarken saat
@@ -278,7 +281,7 @@ Display	Ekran
 Do not disturb	Rahatsız etme
 Do something else	Başka bir şey yap
 Do you see the same notification twice? Turn that app's banners off in Windows and this on: then only the island shows it.	Aynı bildirimi iki yerde mi görüyorsunuz? O uygulamanın sağ altta çıkan kutusunu Windows'ta kapatıp bunu açın: bildirim yalnız adadan iner.
-Dock	Dock
+Dock	Görev çubuğu
 Documents	Belgeler
 Doesn't answer	Yanıt vermiyor
 Done	Yapılanlar
@@ -304,7 +307,7 @@ Drop files here	Dosyaları buraya bırakın
 Drop it on what it should become	Neye dönüşecekse onun üstüne bırakın
 Dumps are turned on, so that the cause of a crash can be found afterwards	Döküm kaydı açılır; bir çökmenin sebebi sonradan bulunabilir
 Duplicate	Çoğalt
-Dynamic Island and dock	Dynamic Island ve dock
+Dynamic Island and dock	Dynamic Island ve görev çubuğu
 E-books	E-kitaplar
 E-books for Kindle	Kindle için e-kitap
 E-mail	E-posta
@@ -328,6 +331,7 @@ Equaliser	Ekolayzır
 Events from the calendars you use	Kullandığınız takvimlerdeki etkinlikler
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva'nın her parçası resimlerle, okla gösterilerek. PDF olarak açılır
 Every screen	Tüm ekranlar
+Everything as you have set it yourself	Her şey sizin ayarladığınız gibi
 Export	Dışa aktar
 Extend	Genişlet
 Extensions	Eklentiler
@@ -374,7 +378,7 @@ For e-mail	E-posta için
 For one device, {} more	Tek cihaz için, {} kaldı
 For print jobs that are stuck	Takılan baskı işleri için
 For sites that don't open and icons that look wrong	Açılmayan siteler ve bozuk görünen simgeler için
-For the Task Manager's History; it stays on this PC	Görev Yöneticisi'nin Geçmiş sayfası için; bu bilgisayardan çıkmaz
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	Görev Yöneticisi'nin Geçmiş sayfası için; bu bilgisayardan çıkmaz. Kapalı: yenisi kaydedilmez, eskisi silinmez.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Yazarların ve programcıların biçimleri için: LaTeX, RST, Org, AsciiDoc ve benzerleri; Word dosyasından PowerPoint yapmak için de. PDF, Word ve düz metin bunu istemez.
 For the weather in the Widgets tab	Pencere öğeleri sekmesindeki hava durumu için
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Video ve müzikle ilgili işler için: video düzenleyici, kırpma ve kesme, YouTube ya da WhatsApp için daha net videolar, öbür video ve ses biçimleri, HEIC resimleri. Windows'un açamadığı videoları da okur, böylece onlar da duvar kâğıdı olabilir.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Wi-Fi'deki {} için
 For “{}”	“{}” için
 Force end	Zorla sonlandır
 Forest	Orman
+Forever	Süresiz
 Found 1 event in {} ✓	{} içinde 1 etkinlik bulundu ✓
 Found by itself, now and whenever something changes	Kendisi bulur; şimdi ve bir şey değiştiğinde
 Found {} events in {} ✓	{1} içinde {0} etkinlik bulundu ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	Duvar kağıtla
 From the top	Üstte
 Full maintenance	Tam bakım
 Full over maximised windows	Ekranı kaplayan pencerelerde tam
+Full power and Windows' Game Mode; notifications and videos wait	Tam güç ve Windows Oyun Modu; bildirimler ve videolar bekler
 Full width	Tam genişlik
 GPU scheduling	GPU zamanlaması
+Game	Oyun
 Game Mode	Oyun Modu
 Game Mode is turned on	Oyun Modu açılır
 Game Mode on	Oyun Modu açık
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	GitHub'a ulaşılamadı
 Glass	Cam
 Go on measuring	Ölçmeyi sürdür
+Goes as soon as what is running is done	Süren iş bitince kaldırılacak
 Goes in once you are away for {} minutes. Click: now	{} dk boşta kalınca kurulur. Tıkla: şimdi
 Google Calendar, Outlook or Todoist, by their secret link	Gizli bağlantılarıyla Google Takvim, Outlook veya Todoist
 Google's adb tool is needed for a phone on USB	USB'ye takılan telefon için Google'ın adb programı gerekiyor
@@ -459,7 +467,7 @@ Hidden	Gizli
 Hidden (password). Click to copy it again.	Gizli (parola). Yeniden kopyalamak için tıklayın.
 Hidden on screen and encrypted for your Windows account	Ekranda gizlenir ve Windows hesabınız için şifrelenir
 Hides	Gizlensin
-Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Açıkken Windows görev çubuğunu gizler. Geri getirmek için dock’a sağ tıklayıp “Windows görev çubuğunu göster”i seçin.
+Hides Windows' taskbar while on. Right-click the dock for Show Windows taskbar.	Açıkken Windows görev çubuğunu gizler. Geri getirmek için Adareva'nın çubuğuna sağ tıklayıp “Windows görev çubuğunu göster”i seçin.
 High	Yüksek
 Highest: {}	En çok: {}
 History	Geçmiş
@@ -469,15 +477,16 @@ Hold the figures	Sayıları durdur
 Hopping dots	Zıplayan noktalar
 Hover	Üzerine gelme
 How everything is done, step by step	Her şey nasıl yapılır, adım adım
-How fast the dock moves	Dock'un ne kadar hızlı hareket ettiği
+How fast the dock moves	Görev çubuğunun ne kadar hızlı hareket ettiği
 How large the app icons are	Uygulama simgelerinin boyutu
+How large the icons at the top of the open island are. Larger ones make the island larger too.	Açık adanın üstündeki simgelerin büyüklüğü. Büyütünce ada da büyür.
 How long the pointer rests before it opens	Açılmadan önce işaretçinin ne kadar bekleyeceği
 How long volume, caps lock… popups stay	Ses düzeyi, Caps Lock… açılır pencerelerinin ekranda kalma süresi
 How many Hz the screens run at	Ekranların Hz ayarı
 How quickly the island opens and closes	Adanın ne kadar hızlı açılıp kapandığı
 How round the corners of the large island are. It opens as you move this.	Fareyle açılan büyük adanın alt köşeleri ne kadar yuvarlak olsun. Kaydırdıkça ada açılır.
 How round the small island is	Küçük adanın köşeleri ne kadar yuvarlak olsun
-How thick the dock is	Dock'un kalınlığı
+How thick the dock is	Görev çubuğunun kalınlığı
 How thick the line is over maximised windows	Ekranı kaplayan pencerelerin üstündeki çizginin kalınlığı
 How to plug in a phone	Telefon nasıl bağlanır
 IME mode	IME modu
@@ -486,16 +495,17 @@ Icon size	Simge boyutu
 Icon zoom	Simge yakınlaştırma
 Icons by the clock	Saatin yanındaki simgeler
 Icons grow under the pointer	Simgeler işaretçinin altında büyür
-Icons on a side dock	Dikey dock'ta simgeler
+Icons on a side dock	Dikey görev çubuğunda simgeler
 If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK hata bulursa bir sonraki açılışta düzeltilir
 If Start's search doesn't find things; some results may be missing for a few hours	Başlat araması bulamıyorsa; birkaç saat eksik sonuç çıkabilir
 If games stutter after a driver update; close the games first	Sürücü güncellemesinden sonra oyunlar takılıyorsa; önce oyunları kapat
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	İnternet düzelmiyorsa; elle girilmiş IP, DNS ve bazı VPN ayarları silinir
+If the page opens empty, paste it with Ctrl+V	Sayfa boş açılırsa Ctrl+V ile yapıştırın
 If the same happens again, the next maintenance tells it with its date.	Aynısı yeniden olursa sonraki bakımda tarihiyle yazılır.
 If updates keep failing; takes a restart	Güncellemeler sürekli hata veriyorsa; yeniden başlatma ister
 If you downloaded a newer one, open that file instead.	Yenisini indirdiyseniz bunu kapatıp o dosyayı açın.
 Images	Resimler
-In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Dosya Gezgini'nde ve masaüstünde; ok tuşlarıyla ilerlenir, Space veya Esc kapatır
+In Explorer and on the desktop; arrow keys go on, Space or Esc closes	Dosya Gezgini'nde ve masaüstünde; ok tuşlarıyla ilerlenir, boşluk tuşu veya Esc kapatır
 In a phone's browser at home, with a code. Windows may ask to let Adareva through.	Evdeki telefonun tarayıcısında, kod girerek. Windows, Adareva'ya izin verip vermeyeceğini sorabilir.
 In all	Toplam
 In the browser	Tarayıcıda aç
@@ -580,6 +590,7 @@ Last time: {}.	En son {}.
 Last: {}	Son çalan: {}
 Last: {} · {}	Son çalan: {} · {}
 Latest records	Son kayıtlar
+Least power; the videos and what only decorates rest	En az güç; videolar ve yalnız süs olanlar durur
 Leaves alone what was used in the last 24 hours	Son 24 saatte kullanılanlara dokunmaz
 Leaves your documents, passwords and browser history alone	Belgelerine, şifrelerine ve tarayıcı geçmişine dokunmaz
 Left	Sol
@@ -616,7 +627,7 @@ Looking… Windows may ask for your location first	Aranıyor… Windows önce ko
 Looks for what may be behind blue screens, freezes and games that crash	Mavi ekran, donma ve oyun çökmelerinin olası sebebini arar
 Looks once a day, and puts it in place when nobody is at the PC	Günde bir kez bakar, bilgisayar boştayken kurar
 Low	Düşük
-Lower shows more of what is behind the island and the dock	Düşürdükçe ada ve dock'un arkası daha çok görünür
+Lower shows more of what is behind the island and the dock	Düşürdükçe adanın ve görev çubuğunun arkası daha çok görünür
 Lyrics and colours while something plays	Bir şey çalarken şarkı sözleri ve renkler
 Lyrics on closed island	Küçük adada şarkı sözleri
 Made as sharp as fits.	Sığdığı kadar net yapılır.
@@ -630,7 +641,7 @@ Make its text searchable	Yazısını aranabilir yap
 Make smaller	Küçült
 Makes a scanned PDF searchable, and writes down subtitles that are only pictures (DVD, SUP). It reads Turkish and English.	Taranmış PDF'in içinde arama yapılabilir hâle getirir, yalnız resim olan altyazıları (DVD, SUP) yazıya çevirir. Türkçe ve İngilizce okur.
 Makes books for Kindle and other readers: MOBI, AZW3, LIT and more. Reading them, and making EPUB or PDF, works without it.	Kindle ve öbür okuyucular için kitap yapar: MOBI, AZW3, LIT ve başkaları. Bunları açmak, EPUB ya da PDF yapmak onsuz da olur.
-Maximised windows fill the whole screen, and the dock lies over them	Büyütülen pencereler bütün ekranı kaplar, dock üstlerinde durur
+Maximised windows fill the whole screen, and the dock lies over them	Büyütülen pencereler bütün ekranı kaplar, görev çubuğu üstlerinde durur
 Measuring…	Ölçülüyor…
 Memory	Bellek
 Memory integrity	Bellek bütünlüğü
@@ -643,7 +654,7 @@ Microphone	Mikrofon
 Microphone in use	Mikrofon kullanımda
 Microphone is muted	Mikrofon sessiz
 Microphone mute	Mikrofonu sessize al
-Microphone on the dock	Dock'ta mikrofon
+Microphone on the dock	Görev çubuğunda mikrofon
 Microsoft Defender's full scan, with the USB disks that are plugged in	Microsoft Defender tam taraması, takılı USB diskler de
 Microsoft Store cache	Microsoft Store önbelleği
 Middle-click closes an app	Orta tıklama uygulamayı kapatır
@@ -653,6 +664,7 @@ Mirror	Aynala
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster
 Mobile hotspot	Mobil etkin nokta
 Mobile hotspot isn't available on this connection	Bu bağlantıda mobil etkin nokta kullanılamıyor
+Mode	Mod
 Mono	Tek renk
 Mono audio	Mono ses
 Month	Ay
@@ -664,6 +676,7 @@ More accessibility settings	Diğer erişilebilirlik ayarları
 More apps	Diğer uygulamalar
 More display settings	Diğer ekran ayarları
 More files	Diğer dosyalar
+More power settings	Diğer güç ayarları
 More tools	Ek araçlar
 Mostly clear	Çoğunlukla açık
 Mouse	Fare
@@ -685,7 +698,7 @@ Needs a password: opening Windows' Wi-Fi list	Parola gerekiyor: Windows Wi-Fi li
 Network	Ağ
 Network and internet	Ağ ve internet
 Network connections	Ağ bağlantıları
-Network on the dock	Dock'ta ağ
+Network on the dock	Görev çubuğunda ağ
 Network repair	Ağ onarımı
 Network speed always shown	Ağ hızını her zaman göster
 Never	Hiçbir zaman
@@ -706,7 +719,7 @@ No Wi-Fi adapter	Wi-Fi bağdaştırıcısı yok
 No app has an icon there now.	Şu anda orada simgesi olan bir uygulama yok.
 No app matches	Eşleşen uygulama yok
 No cookies to delete	Silinecek çerez yok
-No dock here	Burada dock olmasın
+No dock here	Burada görev çubuğu olmasın
 No file larger than 1 MB here	Burada 1 MB'tan büyük dosya yok
 No job is chosen	Yapılacak bir iş seçilmedi
 No lyrics for this track	Bu parça için şarkı sözü yok
@@ -738,6 +751,7 @@ Not connected	Bağlı değil
 Not converted	Dönüştürülmedi
 Not converted: {}	Dönüştürülmedi: {}
 Not converted: {} and {} more	Dönüştürülmedi: {} ve {} tane daha
+Not now	Şimdi değil
 Not on this PC	Bu bilgisayarda yok
 Not read yet	Henüz okunmadı
 Not saved. Adareva can't write to its folder: {}	Kaydedilmedi. Adareva kendi klasörüne yazamıyor: {}
@@ -776,7 +790,7 @@ OCR,scanned PDF,text in a picture,DVD subtitles	OCR,taranmış PDF,resimdeki yaz
 OK	Tamam
 Ocean	Okyanus
 Of the time on the small island	Küçük adadaki saatin büyüklüğü
-Of the words in the island, the dock and Settings	Ada, dock ve Ayarlar'daki metinlerin dili
+Of the words in the island, the dock and Settings	Ada, görev çubuğu ve Ayarlar'daki metinlerin dili
 Off	Kapalı
 Off, with background recording	Kapalı, arka planda kayıt açık
 Off: it opens a new window, as on Windows' taskbar	Kapalı: Windows görev çubuğundaki gibi yeni bir pencere açar
@@ -792,6 +806,7 @@ Old update components	Eski güncelleme bileşenleri
 Older days go at the next start or the next day	Daha eski günler sonraki açılışta veya ertesi gün silinir
 On	Açık
 On average	Ortalama
+On the battery	Pile geçildi
 On the closed island, between the cover and the bars	Küçük adada, kapak ile çubukların arasında
 On the island, 10 minutes before each one starts	Adada, her biri başlamadan 10 dakika önce
 On the left, under “Settings for my calendars”, pick a calendar.	Solda, “Takvimlerimin ayarları” altında bir takvim seçin.
@@ -871,6 +886,7 @@ Paused	Duraklatıldı
 Paused: a program is fullscreen	Durdu: tam ekran bir program açık
 Paused: a window is in front of it	Durdu: önünde bir pencere var
 Paused: the PC is on its battery	Durdu: bilgisayar pille çalışıyor
+Paused: the videos rest in the mode you chose	Durdu: seçtiğiniz modda videolar oynamaz
 Performance settings	Performans ayarları
 Permission wasn't given	İzin verilmedi
 Permission wasn't given; nothing was done.	Yönetici izni verilmedi, hiçbir şey yapılmadı.
@@ -904,7 +920,7 @@ Power supply	Güç kaynağı
 Press Enter to save	Kaydetmek için Enter'a basın
 Press a file to see what can be done with it.	Neler yapılabileceğini görmek için bir dosyaya bas.
 Press a folder to look into it.	İçine bakmak için bir klasöre bas.
-Preview files with Space	Space ile dosya önizleme
+Preview files with Space	Boşluk tuşuyla dosya önizleme
 Print Screen	Print Screen
 Print files (EPS, PS)	Baskı dosyaları (EPS, PS)
 Printers	Yazıcılar
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	Sessizce güncelle
 Quit	Çıkış
 RAM,memory use,processor use,slow	RAM,bellek kullanımı,işlemci kullanımı,yavaş
 Rain	Yağmur
+Read	Okunan
+Read from disk	Diskten okunan
 Reading text in pictures	Resimdeki yazıyı okuma
 Reading the video…	Video okunuyor…
 Ready choices	Hazır seçimler
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} önce kaydedildi
 Saved. Anyone who has the file can read the notes in it.	Kaydedildi. Dosyaya sahip olan herkes içindeki notları okuyabilir.
 Saved: {}	Kaydedildi: {}
+Saver	Ekonomi
+Saver mode on the battery	Pilde Ekonomi modu
 Say Yes when Windows asks	Windows sorduğunda Evet deyin
 Scan again	Yeniden tara
 Scanned today	Bugün tarandı
@@ -1017,12 +1037,12 @@ Screens	Ekranlar
 Screenshot	Ekran görüntüsü
 Screenshot key	Ekran görüntüsü tuşu
 Screenshot taken	Ekran görüntüsü alındı
-Scroll over the dock to turn the volume	Ses düzeyini değiştirmek için dock üzerinde kaydırın
+Scroll over the dock to turn the volume	Ses düzeyini değiştirmek için görev çubuğunun üstünde tekerleği çevirin
 Search	Ara
 Search & AI	Ara ve yapay zekâ
 Search has room for no more: hide one to add another.	Ara sekmesinde yer kalmadı. Yeni asistan eklemek için mevcut asistanlardan birini gizleyin.
 Search key	Arama tuşu
-Search on the dock	Dock'ta arama
+Search on the dock	Görev çubuğunda arama
 Search the web for “{}”	Web'de ara: “{}”
 Second screen only	Yalnızca ikinci ekran
 Secured	Güvenli
@@ -1040,7 +1060,8 @@ Settings error	Ayar hatası
 Settings › Sensor screen › Set HWiNFO up	Ayarlar › Sensör ekranı › HWiNFO'yu ayarla
 Settings, notes, tasks and reminders in one file	Ayarlar, notlar, görevler ve anımsatıcılar tek dosyada
 Shape	Şekil
-Share of all the work; memory on average, disk in all	Bütün işin payı; bellek ortalama, disk toplam
+Share of all the work; memory on average	Bütün işin payı; bellek ortalama
+Share of all the work; memory on average, disk read and written together	Bütün işin payı; bellek ortalama, disk okunan ve yazılanın toplamı
 Show Windows taskbar	Windows görev çubuğunu göster
 Show Windows' taskbar	Windows görev çubuğunu göster
 Show desktop	Masaüstünü göster
@@ -1082,12 +1103,12 @@ Something in it belongs to Windows, so it isn't deleted as a whole.	İçinde Win
 Something unexpected went wrong	Beklenmeyen bir hata oldu
 Sound	Ses
 Sound devices	Ses aygıtları
-Sound on the dock	Dock'ta ses
+Sound on the dock	Görev çubuğunda ses
 Sound output	Ses çıkışı
 Sound wave	Ses dalgası
 Source quality	Kaynak kalitesi
 Space	Uzay
-Space between an island dock and the screen edge	Ada biçimli dock ile ekran kenarı arasındaki boşluk
+Space between an island dock and the screen edge	Ada biçimli görev çubuğu ile ekran kenarı arasındaki boşluk
 Speakers	Hoparlörler
 Start	Başlat
 Start HWiNFO	HWiNFO'yu başlat
@@ -1095,7 +1116,7 @@ Start at the top and add below, or centred along the side	Üstten başlar, yenil
 Start button	Başlat düğmesi
 Start exactly where I chose	Tam seçtiğim yerden başlasın
 Start here	Buradan başlat
-Start on the dock	Dock'ta Başlat
+Start on the dock	Görev çubuğunda Başlat
 Start settings	Başlat ayarları
 Start with Windows	Windows ile başlat
 Started at {}, {} so far	Başlangıç {}, {} oldu
@@ -1125,6 +1146,7 @@ System properties	Sistem özellikleri
 System repair	Sistem onarımı
 System sounds	Sistem sesleri
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD'de TRIM, sabit diskte gerekiyorsa birleştirme
+Tab icons	Sekme simgeleri
 Tables and data	Tablolar ve veri
 Tabs	Sekmeler
 Takes the PC back to a restore point	Bilgisayarı bir geri yükleme noktasına döndürür
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Bu b
 That picture couldn't be written	Bu resim yazılamadı
 That time is over	Bu saat geçti
 The AI apps on this PC are all in the AI tab.	Bu bilgisayardaki yapay zekâ uygulamalarının hepsi zaten yapay zekâ sekmesinde.
+The PC is at its charger	Bilgisayar fişe takıldı
 The PC is on for {}	Bilgisayar {} önce açıldı
 The PC needs it: it can't be ended	Bilgisayara gerekli: sonlandırılamaz
 The PC restarts in {}	Bilgisayar {} sonra yeniden başlayacak
@@ -1172,7 +1195,7 @@ The button ticks what the panel shows and nothing else, so HWiNFO sends no more 
 The clipboard has no link or program path.	Panoda bağlantı veya program yolu yok.
 The crash logs are read, and likely causes told	Çökme kayıtları incelenir, olası nedenleri yazılır
 The disk is checked again, and its repair planned for the next start	Disk yeniden denetlenir, onarımı bir sonraki açılışa planlanır
-The dock sits in the middle of this edge	Dock bu kenarın ortasında durur
+The dock sits in the middle of this edge	Görev çubuğu bu kenarın ortasında durur
 The download didn't work. Check the internet connection and try again.	İndirilemedi. İnternet bağlantısına bakıp yeniden dene.
 The file couldn't be opened. Was it moved or deleted?	Dosya açılamadı. Taşınmış ya da silinmiş olabilir mi?
 The fix didn't start	Düzeltme başlamadı
@@ -1224,6 +1247,7 @@ The update is being fetched again	Güncelleme yeniden indiriliyor
 The video can't be read	Video okunamıyor
 The video couldn't be saved	Video kaydedilemedi
 The video is fine already, send it as it is.	Video zaten uygun, olduğu gibi gönderilebilir.
+The videos on the desktop rest; notifications come	Masaüstündeki videolar durur, bildirimler gelir
 The weather service didn't answer	Hava durumu hizmeti yanıt vermedi
 The window couldn't be opened.	Pencere açılamadı.
 Their copies stay out of the history	Bu uygulamalardan kopyaladıklarınız pano geçmişine kaydedilmez.
@@ -1266,7 +1290,7 @@ This replaces your settings, notes, tasks and reminders.	Ayarlarınızın, notla
 This video can go to YouTube just as it is	Bu video YouTube'a olduğu gibi yüklenebilir
 This video is already like that	Bu video zaten böyle
 Thunderstorm	Gök gürültülü fırtına
-Ticked ones stay on the dock, the others go under ^	İşaretli olanlar dock'ta kalır, diğerleri ^ altına gider
+Ticked ones stay on the dock, the others go under ^	İşaretli olanlar görev çubuğunda kalır, diğerleri ^ altına gider
 Time for a full maintenance	Tam bakım zamanı geldi
 Time for the monthly maintenance	Aylık bakım zamanı
 Time's up	Süre doldu
@@ -1291,12 +1315,14 @@ Troubleshooting	Sorun giderme
 Try again	Yeniden dene
 Try another word, or another tab	Başka bir sözcük veya başka bir sekme deneyin
 Try another word. The user guide shows how everything is done.	Başka bir sözcük deneyin. Kullanım kılavuzu her şeyin nasıl yapıldığını gösterir.
+Turn Saver mode on?	Ekonomi modu açılsın mı?
 Turn auto-hide off	Otomatik gizlemeyi kapat
 Turn auto-hide on	Otomatik gizlemeyi aç
 Turn into	Neye dönüşsün
 Turn it on	Aç
 Turn left	Sola döndür
-Turn on Adareva's taskbar to choose them here.	Buradan seçmek için Adareva dock'unu açın.
+Turn on	Aç
+Turn on Adareva's taskbar to choose them here.	Buradan seçmek için Adareva'nın görev çubuğunu açın.
 Turn on location for desktop apps to see networks	Ağları görmek için masaüstü uygulamalarında konumu açın
 Turn right	Sağa döndür
 Turns pictures, PDFs, Word files, archives and many others into hundreds of formats, and does most of the jobs offered on the island: join, split, one ZIP, remove the background. Without it Adareva makes only what Windows can, such as JPG, PNG, PDF, MP4 and MP3. All packages below except FFmpeg work through it and bring it along.	Resimleri, PDF'leri, Word dosyalarını, arşivleri ve daha pek çoğunu yüzlerce biçime çevirir; adadaki işlerin çoğunu da o yapar: birleştirme, bölme, tek ZIP, arka planı silme. O olmadan Adareva yalnız Windows'un yapabildiğini yapar: JPG, PNG, PDF, MP4, MP3 gibi. Aşağıdakiler, FFmpeg dışında, onunla çalışır ve onu da birlikte getirir.
@@ -1391,7 +1417,7 @@ When a network connects or disconnects	Bir ağa bağlanıldığında veya bağla
 When it is on, you can go back and see what the PC was busy with, and which apps it was.	Açık olunca geriye gidip bilgisayarı neyin, hangi uygulamanın yorduğunu görebilirsiniz.
 When nothing is playing	Hiçbir şey çalmıyorken
 When several apps have music, the island shows this one	Birden çok uygulamada müzik varken ada bunu gösterir
-When the dock hides	Dock ne zaman gizlensin
+When the dock hides	Görev çubuğu ne zaman gizlensin
 When the processor or the graphics card stays over its red limit for a minute	İşlemci ya da ekran kartı bir dakika boyunca kırmızı sınırının üstünde kalınca
 When you delete it, it goes into the Recycle Bin.	Silersen Geri Dönüşüm Kutusu'na gider.
 Where	Nerede
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	Arkadaki pencereler g�
 Windows blocked a part of the converter	Windows, dönüştürücünün bir parçasını engelledi
 Windows blue	Windows mavisi
 Windows can't read that picture	Windows bu resmi okuyamıyor
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows bu videoyu okuyamıyor, FFmpeg okuyabilir. Kurmak için buraya basın (bir kez, yaklaşık 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows bu videoyu okuyamıyor, FFmpeg okuyabilir. İndirmek için buraya basın (bir kez, {} MB)
 Windows couldn't join {}	Windows şu ağa bağlanamadı: {}
 Windows couldn't list Wi-Fi networks	Windows Wi-Fi ağlarını listeleyemedi
 Windows couldn't make the video smaller	Windows videoyu küçültemedi
@@ -1450,7 +1476,7 @@ Windows didn't take the picture	Windows resmi kabul etmedi
 Windows didn't turn {} on	Windows şunu açmadı: {}
 Windows doesn't let it be changed	Windows bunu değiştirmeye izin vermiyor
 Windows features	Windows özellikleri
-Windows go under the dock	Pencereler dock'un altına uzanır
+Windows go under the dock	Pencereler görev çubuğunun altına uzanır
 Windows has no support for this file's format	Windows bu dosyanın biçimini desteklemiyor
 Windows hasn't found your Bluetooth devices. If its own Bluetooth page keeps searching too, Windows can look for the problem.	Windows Bluetooth cihazlarınızı bulamadı. Windows'un kendi Bluetooth sayfası da aramaya devam ediyorsa Windows sorunu araştırabilir.
 Windows image repair (DISM)	Windows görüntüsü onarımı (DISM)
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	Kapalıyken Ayarlar ve 
 Without it, the strip lights up only under the pointer	Bu kapalıyken şerit yalnızca işaretçinin altında yanar
 Without sound	Sessiz
 Without the mouse or the keyboard	Fare ve klavye kullanılmadan geçen süre
+Work	İş
 Working on it…	Üzerinde çalışılıyor…
 Write something down…	Bir şeyler yazın…
 Write the report	Bildirimi yaz
 Writing formats	Yazı biçimleri
+Written	Yazılan
+Written to disk	Diske yazılan
 W{}	H{}
 Year	Yıl
 Yellow light from	Sarı ışık
@@ -1499,6 +1528,7 @@ You're all caught up	Yeni bildirim yok
 Your calendars	Takvimleriniz
 Your info	Bilgileriniz
 Your name, the PC's name, network addresses and the names of your files are left out.	Adın, bilgisayarın adı, ağ adresleri ve dosyalarının adları çıkarılır.
+Your question is copied	Sorunuz kopyalandı
 Your video is ready	Videon hazır
 Your {} minute timer	{} dakikalık zamanlayıcınız
 Yours	Sizinki
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	otomatik başlat,açılışta başl
 background picture	arka plan resmi
 best quality	en iyi kalite
 bigger clock,larger text	saati büyüt,büyük yazı
+bigger icons,smaller icons,size of the icons	simgeleri büyült,simgeleri küçült,simge boyu,ikon boyutu
 black and white	siyah beyaz
 bug,error,crash,records	hata,arıza,çöküyor,kayıtlar
 cable	kablo
@@ -1563,7 +1594,9 @@ pages	sayfalar
 permission wasn't given	izin verilmedi
 phone panel,temperatures on the phone,tablet	telefon paneli,telefonda sıcaklık,tablet
 picture on the lock screen	kilit ekranındaki resim
+power saving,economy mode,game mode,work mode,laptop	güç tasarrufu,ekonomi modu,oyun modu,iş modu,dizüstü,pil
 print screen,snipping tool,capture the screen,shortcut	print screen,ekran alıntısı,ekranı yakala,kısayol
+read or written, not noted which: {}	okunan mı yazılan mı bilinmeyen: {}
 screensaver,when the PC is idle	ekran koruyucu,bilgisayar boştayken
 searchable	aranabilir
 second monitor,two screens,other monitor	ikinci monitör,iki ekran,öteki monitör
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} items, {}	{} öğe, {}
 {} min	{} dk
 {} min – {} h	{} dakika – {} saat
+{} mode again	Yeniden {} modu
 {} months	{} ay
 {} months ago	{} ay önce
 {} more, scroll here	{} tane daha, buradan kaydırın
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} of {} GB	{1} GB · {0} dolu
 {} pictures	{} resim
 {} presentations	{} sunu
+{} read, {} written	{} okunan, {} yazılan
 {} rpm	{} dev/dk
 {} sound files	{} ses dosyası
 {} spreadsheets	{} elektronik tablo

@@ -41,7 +41,7 @@ pub fn on_battery() -> bool {
 }
 
 pub fn saving() -> bool {
-    now().saving || crate::controls::system::energy_saver() == Some(true)
+    now().saving || crate::mode::now() == crate::mode::Mode::Saver || crate::controls::system::energy_saver() == Some(true)
 }
 
 static VIDEOS_GO_ON: AtomicBool = AtomicBool::new(false);
@@ -51,7 +51,7 @@ pub fn set_videos_go_on(on: bool) -> bool {
 }
 
 pub fn videos_rest() -> bool {
-    !VIDEOS_GO_ON.load(Ordering::Relaxed) && on_battery()
+    crate::mode::videos_rest() || !VIDEOS_GO_ON.load(Ordering::Relaxed) && on_battery()
 }
 
 #[cfg(test)]

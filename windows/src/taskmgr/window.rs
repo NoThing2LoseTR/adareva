@@ -687,13 +687,18 @@ pub struct Figure {
     pub w: f32,
 }
 
-pub fn figures(w: f32) -> Vec<Figure> {
-    let all = [
+pub fn figures(w: f32, apart: bool) -> Vec<Figure> {
+    let mut all = vec![
         Figure { column: Column::Cpu, name: k!("Processor"), w: 84.0 },
         Figure { column: Column::Memory, name: k!("Memory"), w: 84.0 },
         Figure { column: Column::Gpu, name: k!("Graphics card"), w: 104.0 },
-        Figure { column: Column::Disk, name: k!("Disk"), w: 94.0 },
     ];
+    let two = [Figure { column: Column::Read, name: k!("Read"), w: 90.0 }, Figure { column: Column::Written, name: k!("Written"), w: 90.0 }];
+    if apart && NAME_LEAST + all.iter().chain(&two).map(|f| f.w).sum::<f32>() <= w {
+        all.extend(two);
+    } else {
+        all.push(Figure { column: Column::Disk, name: k!("Disk"), w: 94.0 });
+    }
     let mut room = w - NAME_LEAST;
     all.into_iter()
         .take_while(|f| {
@@ -962,7 +967,7 @@ impl View {
 
     fn draw_list(&self, p: &mut Painter, a: RectF, s: &SystemSample, hits: &mut Vec<(RectF, Hit)>) {
         widgets::card(p, a);
-        let figures = figures(a.w);
+        let figures = figures(a.w, false);
         let lines = self.lines();
         let still = self.stands_still();
         let accent = p.theme.accent;
@@ -1268,7 +1273,7 @@ impl View {
 
 #[cfg(test)]
 mod tests {
-    use super::super::calc::ProcId;
+    use super::super::calc::{Moved, ProcId};
     use super::super::look::Set;
     use super::super::sampler::Sensors;
     use super::*;
@@ -1284,7 +1289,7 @@ mod tests {
             cpu,
             mem: mem * MIB,
             gpu: Some(gpu),
-            disk: Some((disk * MIB as f32) as u64),
+            disk: Some(Moved { read: (disk * MIB as f32) as u64, wrote: 0 }),
             kind,
             ..AppRow::default()
         }
@@ -1425,11 +1430,13 @@ mod tests {
 
     #[test]
     fn only_the_columns_there_is_room_for_show() {
-        let names = |w: f32| figures(w).iter().map(|f| f.column).collect::<Vec<_>>();
+        let names = |w: f32| figures(w, false).iter().map(|f| f.column).collect::<Vec<_>>();
         assert_eq!(names(700.0), [Column::Cpu, Column::Memory, Column::Gpu, Column::Disk]);
         assert_eq!(names(520.0), [Column::Cpu, Column::Memory, Column::Gpu]);
         assert_eq!(names(420.0), [Column::Cpu, Column::Memory]);
         assert_eq!(names(200.0), []);
+        let apart = |w: f32| figures(w, true).iter().skip(3).map(|f| f.column).collect::<Vec<_>>();
+        assert_eq!((apart(700.0), apart(610.0)), (vec![Column::Read, Column::Written], vec![Column::Disk]));
     }
 
     #[test]

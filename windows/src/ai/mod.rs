@@ -10,27 +10,34 @@ pub struct Link {
     pub name: &'static str,
     pub url: &'static str,
     pub brand: Brand,
+    pub ask: Option<&'static str>,
+}
+
+impl Link {
+    const fn asks(self, at: &'static str) -> Link {
+        Link { id: self.id, name: self.name, url: self.url, brand: self.brand, ask: Some(at) }
+    }
 }
 
 const fn link(id: &'static str, name: &'static str, brand: Brand, url: &'static str) -> Link {
-    Link { id, name, url, brand }
+    Link { id, name, url, brand, ask: None }
 }
 
 pub const LINKS: [Link; 14] = [
-    link("chatgpt", "ChatGPT", Brand::ChatGpt, "https://chatgpt.com/"),
-    link("claude", "Claude", Brand::Claude, "https://claude.ai/"),
+    link("chatgpt", "ChatGPT", Brand::ChatGpt, "https://chatgpt.com/").asks("https://chatgpt.com/?q="),
+    link("claude", "Claude", Brand::Claude, "https://claude.ai/").asks("https://claude.ai/new?q="),
     link("gemini", "Gemini", Brand::Gemini, "https://gemini.google.com/"),
-    link("perplexity", "Perplexity", Brand::Perplexity, "https://www.perplexity.ai/"),
+    link("perplexity", "Perplexity", Brand::Perplexity, "https://www.perplexity.ai/").asks("https://www.perplexity.ai/search?q="),
     link("copilot", "Copilot", Brand::Copilot, "https://copilot.microsoft.com/"),
-    link("grok", "Grok", Brand::Grok, "https://grok.com/"),
+    link("grok", "Grok", Brand::Grok, "https://grok.com/").asks("https://grok.com/?q="),
     link("deepseek", "DeepSeek", Brand::DeepSeek, "https://chat.deepseek.com/"),
     link("meta", "Meta AI", Brand::MetaAi, "https://www.meta.ai/"),
-    link("mistral", "Mistral", Brand::Mistral, "https://chat.mistral.ai/"),
+    link("mistral", "Mistral", Brand::Mistral, "https://chat.mistral.ai/").asks("https://chat.mistral.ai/chat?q="),
     link("qwen", "Qwen", Brand::Qwen, "https://chat.qwen.ai/"),
     link("kimi", "Kimi", Brand::Kimi, "https://www.kimi.com/"),
     link("notebooklm", "NotebookLM", Brand::NotebookLm, "https://notebooklm.google.com/"),
     link("poe", "Poe", Brand::Poe, "https://poe.com/"),
-    link("huggingchat", "HuggingChat", Brand::HuggingFace, "https://huggingface.co/chat/"),
+    link("huggingchat", "HuggingChat", Brand::HuggingFace, "https://huggingface.co/chat/").asks("https://huggingface.co/chat/?q="),
 ];
 
 pub const MAX_TILES: usize = 21;
@@ -128,6 +135,13 @@ pub fn tiles(cfg: &AiCfg) -> Vec<Tile> {
         .collect()
 }
 
+const MOST_ADDRESS: usize = 2_000;
+
+pub fn asked(target: &str, words: &str) -> String {
+    let at = LINKS.iter().find(|l| l.url == target).and_then(|l| l.ask);
+    at.map(|a| format!("{a}{}", crate::net::url_encode(words))).filter(|a| a.len() <= MOST_ADDRESS).unwrap_or_else(|| target.into())
+}
+
 pub fn is_hidden(cfg: &AiCfg, id: &str) -> bool {
     cfg.hidden.iter().any(|h| h == id)
 }
@@ -156,7 +170,7 @@ const APPS_FOLDER: &str = r"shell:AppsFolder\";
 fn is_program_path(t: &str) -> bool {
     let b = t.as_bytes();
     let lower = t.to_ascii_lowercase();
-    b.len() > 3 && b[0].is_ascii_alphabetic() && &t[1..3] == ":\\" && (lower.ends_with(".exe") || lower.ends_with(".lnk")) && !t.contains('"')
+    b.len() > 3 && b[0].is_ascii_alphabetic() && b[1..3] == *b":\\" && (lower.ends_with(".exe") || lower.ends_with(".lnk")) && !t.contains('"')
 }
 
 fn site_host(url: &str) -> Option<&str> {
@@ -224,6 +238,19 @@ pub fn apps_toml(list: &[AiApp]) -> String {
 mod tests {
     use super::*;
 
+    #[test]
+    fn words_go_with_the_address_only_where_the_site_takes_them() {
+        assert_eq!(asked("https://chatgpt.com/", "kaç yıl & ne?"), format!("https://chatgpt.com/?q={}", crate::net::url_encode("kaç yıl & ne?")));
+        assert!(!asked("https://chatgpt.com/", "a&b=c").contains("&b"));
+        assert_eq!(asked("https://gemini.google.com/", "x"), "https://gemini.google.com/");
+        assert_eq!(asked("https://my.own.site/", "x"), "https://my.own.site/");
+        assert_eq!(asked("https://chatgpt.com/", &"ş".repeat(1_000)), "https://chatgpt.com/", "too long for an address");
+        for l in &LINKS {
+            let Some(at) = l.ask else { continue };
+            assert!(at.ends_with("?q=") && site_host(at) == site_host(l.url), "{}", l.id);
+        }
+    }
+
     fn app(name: &str, target: &str) -> AiApp {
         AiApp { name: name.into(), target: target.into(), ..AiApp::default() }
     }
@@ -252,7 +279,7 @@ mod tests {
 
     #[test]
     fn targets_that_are_not_a_page_an_app_or_a_program_are_left_out() {
-        for bad in ["javascript:alert(1)", "file:///C:/x.exe", "cmd /c del", r"C:\x.bat", "https://", "notepad.exe", r#"C:\a".exe"#] {
+        for bad in ["javascript:alert(1)", "file:///C:/x.exe", "cmd /c del", r"C:\x.bat", "https://", "notepad.exe", r#"C:\a".exe"#, "başlık", "Bağış.exe", "aşı.lnk"] {
             assert!(!opens(bad), "{bad}");
         }
         for good in ["https://claude.ai/", "http://localhost.test:8080/x", r"shell:AppsFolder\Microsoft.Copilot_8wekyb3d8bbwe!App", r"C:\Apps\LM Studio\LM Studio.exe", r"D:\x\Jan.lnk"] {

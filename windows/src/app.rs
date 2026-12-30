@@ -30,6 +30,7 @@ use crate::panels::{Ctx, Panel, PanelId, panel_order};
 use crate::popups::sources::{self, AudioWatch, BluetoothWatch, WifiWatch};
 use crate::popups::volume_keys::{self, VolumeKeys};
 use crate::setup::identity::Outcome;
+use crate::mode::Turn;
 use crate::popups::{self as popup, PopupKind, PopupQueue};
 use crate::preview::{Preview, Signal};
 use crate::presence::{HoverDwell, Presence, ToggleDecision, catch_zone, closed_click_through, hover_zone, opens_on_hover, out_of_the_way, presence, rest_size, toggle_action, unseen};
@@ -40,7 +41,7 @@ use crate::taskbar::{self, clock};
 use crate::tools::{self, News, capture, picker::{self, Picked, Picker}};
 use crate::ui::hit::{Action, HitRegion, drag_action, drag_out, hit_test, is_typing_box};
 use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
-use crate::ui::tabs::{NameStep, TAB_ROW_HEIGHT, TabNames, TabNews, TabSlide, TabWheel, draw_edge, draw_tabs, step_tab, tab_at};
+use crate::ui::tabs::{NameStep, TabNames, TabNews, TabSlide, TabWheel, draw_edge, draw_tabs, row_height, step_tab, tab_at};
 use crate::ui::touch::{self, Lift, TouchDrag};
 use crate::update;
 use crate::window::tray::{Tray, TrayCommand};
@@ -63,6 +64,7 @@ const TIMER_DAILY: usize = 7;
 const TIMER_PREVIEW: usize = 8;
 const TIMER_SHOT: usize = 9;
 const SHOT_WAIT_MS: u32 = 450;
+const GLYPH_CHARGER: char = '\u{E83E}';
 const GLYPH_BELL_OFF: char = '\u{E7ED}';
 const TIMER_SETTLE: usize = 11;
 const SETTLE_MS: u32 = 400;
@@ -166,6 +168,7 @@ pub struct App {
     tab_drag: Option<(PanelId, f32, bool)>,
     press: Option<(f32, f32, Action)>,
     tab_wheel: TabWheel,
+    sideways: crate::ui::pad::Sideways,
     tab_slide: TabSlide,
     tab_names: TabNames,
     tab_tip: taskbar::tip::Tip,
@@ -485,7 +488,11 @@ fn tab_on_open(popup: Option<&PopupKind>, ids: &[PanelId], active: usize) -> usi
 }
 
 fn popup_allowed(popup: &PopupKind, quiet: impl FnOnce() -> bool) -> bool {
-    !matches!(popup, PopupKind::Notification { .. }) || !quiet()
+    match popup {
+        PopupKind::Notification { .. } => !quiet(),
+        PopupKind::Saver => crate::power::on_battery() && crate::mode::now() != crate::mode::Mode::Saver,
+        _ => true,
+    }
 }
 
 fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
@@ -496,7 +503,7 @@ fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
 }
 
 fn takes_click(popup: Option<&PopupKind>) -> bool {
-    app_of_popup(popup).is_some() || matches!(popup, Some(PopupKind::Update { .. }))
+    app_of_popup(popup).is_some() || matches!(popup, Some(PopupKind::Update { .. } | PopupKind::Saver))
 }
 
 fn panel_ids(cfg: &Config) -> Vec<PanelId> {
@@ -544,7 +551,7 @@ impl App {
         crate::calendar::feeds::set_notes(cfg.calendar.notes);
         crate::music::session::set_player(&cfg.music.player);
         crate::screentime::watch::set_keep(cfg.screentime.keep.days());
-        crate::taskmgr::past::watch::set(cfg.taskmgr.history.days());
+        crate::taskmgr::past::watch::set(cfg.taskmgr.history);
         let panels = arrange_panels(&panel_ids(&cfg), Vec::new(), &tx);
         config::watch::spawn(config::data_dir(), tx.clone());
         crate::render::lost::tell(hwnd);
@@ -601,6 +608,7 @@ impl App {
             tab_drag: None,
             press: None,
             tab_wheel: TabWheel::default(),
+            sideways: Default::default(),
             tab_slide: TabSlide::default(),
             tab_names: TabNames::default(),
             tab_tip: Default::default(),
@@ -638,6 +646,8 @@ impl App {
         app.redraw();
         app.apply_visibility();
         app.sync_clocks();
+        crate::mode::start();
+        app.on_charger();
         app.sync_saver();
         app.update_sources();
         popup::osd::watch();
@@ -812,6 +822,29 @@ impl App {
 
     fn note(&mut self, glyph: char, title: &str, detail: &str) {
         self.push_popup(PopupKind::Note { glyph, title: title.into(), detail: detail.into() });
+    }
+
+    fn on_charger(&mut self) {
+        match crate::mode::on_power() {
+            Some(Turn::Ask) if self.cfg.current.popups.saver => self.push_popup(PopupKind::Saver),
+            Some(Turn::Back(mode)) => self.note(GLYPH_CHARGER, &trf("{} mode again", &[&mode.name()]), tr("The PC is at its charger")),
+            _ => {}
+        }
+        if self.popups.showing() == Some(&PopupKind::Saver) && !popup_allowed(&PopupKind::Saver, || false) {
+            self.end_popups();
+        }
+    }
+
+    fn end_popups(&mut self) {
+        self.waiting.extend(self.popups.clear());
+        unsafe {
+            let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
+        }
+        self.close_popup();
+    }
+
+    fn tabs_height(&self) -> f32 {
+        row_height(self.cfg.current.island.icons())
     }
 
     fn on_tool(&mut self, n: &News) {
@@ -1213,6 +1246,7 @@ impl App {
         let cfg = &self.cfg.current;
         let hanging = self.cfg.current.island.shape == crate::config::Shape::Hanging;
         let edge_radius = self.cfg.current.island.radius_expanded;
+        let icons = self.cfg.current.island.icons();
         let panels = &mut self.panels;
         let mut hits = Vec::new();
         let mut shapes = Vec::new();
@@ -1223,7 +1257,7 @@ impl App {
             match size {
                 SizeClass::Expanded => {
                     p.keep_shapes();
-                    let area = draw_tabs(p, full, &order, &news, order[active], marker, &mut hits);
+                    let area = draw_tabs(p, full, icons, &order, &news, order[active], marker, &mut hits);
                     panels[active].draw(p, area, &mut hits);
                     shapes = p.take_shapes();
                     if hanging {
@@ -1574,6 +1608,14 @@ impl App {
         if to != self.active {
             self.select_tab(self.panels[to].id());
         }
+    }
+
+    fn scroll_at_once(&mut self, delta: i32, x: f32, y: f32) -> bool {
+        let panel = &mut self.panels[self.active];
+        let list = self.scroll.filter(|i| i.bar && i.max() > 0.0 && i.over(x, y) && panel.smooth_wheel());
+        let Some(info) = list else { return panel.on_wheel(delta) };
+        panel.set_scroll(info.wheeled(delta));
+        true
     }
 
     fn select_tab(&mut self, id: PanelId) {
@@ -1944,7 +1986,7 @@ impl App {
         crate::calendar::feeds::set_notes(self.cfg.current.calendar.notes);
         crate::music::session::set_player(&self.cfg.current.music.player);
         crate::screentime::watch::set_keep(self.cfg.current.screentime.keep.days());
-        crate::taskmgr::past::watch::set(self.cfg.current.taskmgr.history.days());
+        crate::taskmgr::past::watch::set(self.cfg.current.taskmgr.history);
         self.tray.set_visible(tray_visible(&self.cfg.current));
         let cfg = &self.cfg.current;
         taskbar::sync(cfg, &self.dev, &self.tx);
@@ -2218,7 +2260,8 @@ impl App {
             let on = self.target_rect.contains(pt.x, pt.y);
             overlay::set_click_through(self.hwnd(), !(on && self.takes_clicks()));
         }
-        if opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
+        let asks = self.size.is_popup() && self.popups.showing() == Some(&PopupKind::Saver);
+        if !asks && opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
             self.open_from_closed();
             return;
         }
@@ -2337,6 +2380,7 @@ impl App {
 
     fn restart_with(&mut self, args: &[&str]) {
         crate::sensors::stop();
+        crate::mode::hand_over();
         unsafe {
             let _ = CloseHandle(self.mutex);
         }
@@ -2523,7 +2567,7 @@ impl App {
             }
             WM_LBUTTONDOWN => {
                 let (x, y) = self.dip_from_lparam(lparam);
-                if self.size == SizeClass::Expanded && y < TAB_ROW_HEIGHT && !touch::from_finger() {
+                if self.size == SizeClass::Expanded && y < self.tabs_height() && !touch::from_finger() {
                     if let Some(Action::SelectTab(id)) = hit_test(&self.hits, x, y).map(|h| h.action.clone()) {
                         self.hide_tab_name();
                         self.tab_drag = Some((id, x, false));
@@ -2553,7 +2597,7 @@ impl App {
                 self.touch = None;
                 if self.size == SizeClass::Expanded && self.dragging.is_none() && !self.pressed_in && touch::from_finger() {
                     self.press = None;
-                    self.touch = Some(TouchDrag::new(x, y, y < TAB_ROW_HEIGHT));
+                    self.touch = Some(TouchDrag::new(x, y, y < self.tabs_height()));
                     unsafe {
                         SetCapture(self.hwnd());
                     }
@@ -2756,7 +2800,8 @@ impl App {
             }
             WM_SYSKEYUP | WM_SYSCHAR if self.size == SizeClass::Expanded => Some(LRESULT(0)),
             WM_MOUSEHWHEEL if self.size == SizeClass::Expanded => {
-                self.turn_tabs(((wparam.0 >> 16) & 0xFFFF) as i16 as i32);
+                let right = self.sideways.along(((wparam.0 >> 16) & 0xFFFF) as i16 as i32, Self::now_ms());
+                self.turn_tabs(if crate::i18n::rtl() { -right } else { right });
                 Some(LRESULT(0))
             }
             WM_MOUSEWHEEL if self.size == SizeClass::Expanded => {
@@ -2764,7 +2809,7 @@ impl App {
                 let (sx, sy) = ((lparam.0 & 0xFFFF) as i16 as i32, ((lparam.0 >> 16) & 0xFFFF) as i16 as i32);
                 let s = self.monitor.scale;
                 let (x, y) = (self.from_left(sx) as f32 / s, (sy - self.target_rect.top) as f32 / s);
-                if y < TAB_ROW_HEIGHT {
+                if y < self.tabs_height() {
                     self.turn_tabs(-delta);
                     return Some(LRESULT(0));
                 }
@@ -2781,7 +2826,7 @@ impl App {
                     self.start_glide();
                     return Some(LRESULT(0));
                 }
-                if self.panels[self.active].on_wheel(delta) {
+                if self.scroll_at_once(delta, x, y) {
                     self.redraw();
                 }
                 Some(LRESULT(0))
@@ -2793,9 +2838,9 @@ impl App {
                 }
                 let (x, y) = self.dip_from_lparam(lparam);
                 let notches = self.touch.as_mut().map_or(0, |t| t.move_to(x, y));
-                if notches != 0 && y >= TAB_ROW_HEIGHT {
+                if notches != 0 && y >= self.tabs_height() {
                     self.panels[self.active].on_hover(x, y);
-                    if self.panels[self.active].on_wheel(notches) {
+                    if self.scroll_at_once(notches, x, y) {
                         self.redraw();
                     }
                 }
@@ -2903,6 +2948,7 @@ impl App {
                         crate::sensors::wake_phones();
                     }
                     PBT_APMPOWERSTATUSCHANGE => {
+                        self.on_charger();
                         self.update_tick();
                         self.update_bars();
                         self.redraw();
@@ -2935,6 +2981,15 @@ impl App {
                     self.dwell.block_until_leave();
                     self.close_popup();
                     self.install_update();
+                } else if matches!(popup, Some(PopupKind::Saver)) {
+                    let (x, y) = self.dip_from_lparam(lparam);
+                    if let Some(yes) = popup::answer_at(x, y) {
+                        self.dwell.block_until_leave();
+                        self.end_popups();
+                        if yes {
+                            crate::mode::save_on_battery();
+                        }
+                    }
                 }
                 Some(LRESULT(0))
             }
@@ -3124,29 +3179,20 @@ pub fn load_startup_config() -> (Config, Option<config::ConfigError>) {
     startup_config(&read_config_text())
 }
 
-fn unread_history(text: &str) -> config::PastTime {
-    let off = text.lines().filter_map(|l| l.split_once('=')).any(|(k, v)| k.trim() == "history" && v.trim().starts_with("\"off\""));
-    if off { config::PastTime::Off } else { config::PastTime::TwoYears }
-}
-
 fn startup_config(text: &str) -> (Config, Option<config::ConfigError>) {
     match config::parse_most(text) {
         Ok((mut c, left_out)) => {
             for e in &left_out {
                 log::debug(&format!("left out of the settings: {e}"));
             }
-            if !left_out.is_empty() && c.screentime.keep == config::KeepTime::TwoWeeks {
-                c.screentime.keep = config::KeepTime::TwoYears;
-            }
-            if !left_out.is_empty() && c.taskmgr.history == config::PastTime::OneYear {
-                c.taskmgr.history = unread_history(text);
+            if !left_out.is_empty() {
+                c.let_nothing_go(text);
             }
             (c, left_out.into_iter().find(config::ConfigError::is_slip))
         }
         Err(e) => {
             let mut c = Config::default();
-            c.screentime.keep = config::KeepTime::TwoYears;
-            c.taskmgr.history = unread_history(text);
+            c.let_nothing_go(text);
             (c, Some(e))
         }
     }
@@ -3215,6 +3261,8 @@ mod tests {
         assert_eq!(keep("[screentime]\nkeep = \"1 year\"\n[general]\nno_such_key = 1"), config::KeepTime::OneYear);
         assert_eq!(keep("[screentime]\nkeep = \"forever\""), config::KeepTime::TwoYears);
         assert_eq!(keep("[screentime"), config::KeepTime::TwoYears);
+        assert_eq!(keep("[screentime]\nkeep = \"2 weeks\"\n[general]\nchannel = \"beta\""), config::KeepTime::TwoWeeks);
+        assert_eq!(keep("[general]\nchannel = \"beta\""), config::KeepTime::TwoYears);
         let (cfg, e) = startup_config("");
         assert!(e.is_none() && cfg.screentime.keep == config::KeepTime::TwoWeeks);
     }
@@ -3223,9 +3271,11 @@ mod tests {
     fn a_config_with_a_mistake_keeps_the_pcs_past_and_never_starts_it() {
         let history = |text: &str| startup_config(text).0.taskmgr.history;
         assert_eq!(history(""), config::PastTime::OneYear);
-        assert_eq!(history("[taskmgr]\nhistory = \"forever\""), config::PastTime::TwoYears);
+        assert_eq!(history("[taskmgr]\nhistory = \"ages\""), config::PastTime::Forever);
         assert_eq!(history("[taskmgr]\nhistory = \"1 week\"\n[general]\nno_such_key = 1"), config::PastTime::OneWeek);
         assert_eq!(history("[taskmgr]\nhistory = \"off\"\n[general"), config::PastTime::Off);
+        assert_eq!(history("[taskmgr]\nhistory = \"1 year\"\n[general]\nchannel = \"beta\""), config::PastTime::OneYear);
+        assert_eq!(history("[general]\nchannel = \"beta\""), config::PastTime::Forever);
     }
 
     #[test]
@@ -3249,7 +3299,7 @@ mod tests {
         cfg.general.updates = false;
         cfg.general.show_tray_icon = false;
         cfg.popups = crate::config::PopupsCfg {
-            volume: false, mic: false, caps_lock: false, brightness: false, bluetooth: false, bluetooth_gone: false, notifications: false, wifi: false, heat: false, duration_ms: 1500,
+            volume: false, mic: false, caps_lock: false, brightness: false, bluetooth: false, bluetooth_gone: false, notifications: false, wifi: false, heat: false, saver: false, duration_ms: 1500,
         };
         println!("at first: {}", memory());
         let _queue = crate::ui_thread().unwrap();
@@ -3674,6 +3724,17 @@ mod tests {
         tab_tall("two-files-empty", PanelId::Tools, empty.open_extra(), |p, area, hits| empty.draw(p, area, hits));
         let extra = crate::shelf::panel::CARD_H + crate::panels::stack::GAP;
         tab_tall("two-files", PanelId::Tools, extra, |p, area, hits| files(crate::tools::panel::tests::filled(p), crate::shelf::panel::tests::filled(p)).draw(p, area, hits));
+    }
+
+    #[test]
+    #[ignore = "a picture to look at"]
+    fn picture_tab_icons() {
+        for icon in [16, 21, 26, 32] {
+            let mut island = Config::default().island;
+            island.tab_icon = icon as f32;
+            let mut c = crate::notes::panel::tests::filled(false);
+            crate::ui::painter::shot::tab_of(&format!("icons-{icon}"), PanelId::Notes, 0.0, &island, |p, area, hits| c.draw(p, area, hits));
+        }
     }
 
     #[test]

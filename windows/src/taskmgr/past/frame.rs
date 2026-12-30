@@ -4,6 +4,7 @@ pub const NONE: u8 = 0xFF;
 pub const APPS: usize = 8;
 const NAME_MOST: usize = 64;
 const MARK: [u8; 3] = [0xAD, 0xA5, 1];
+const WROTE: u8 = 1;
 const BLOCK_MOST: usize = 1 << 20;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -33,6 +34,7 @@ pub struct AppUse {
     pub mem: u32,
     pub gpu: u8,
     pub disk: u32,
+    pub wrote: Option<u32>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -47,6 +49,7 @@ pub struct Frame {
     pub cpu_top: u8,
     pub gpu_top: u8,
     pub disk: u32,
+    pub wrote: Option<u32>,
     pub down: u32,
     pub up: u32,
     pub apps: Vec<AppUse>,
@@ -54,7 +57,7 @@ pub struct Frame {
 
 impl Default for Frame {
     fn default() -> Frame {
-        Frame { at: 0, before: Before::Going, cpu: NONE, mem: NONE, gpu: NONE, cpu_temp: NONE, gpu_temp: NONE, cpu_top: NONE, gpu_top: NONE, disk: 0, down: 0, up: 0, apps: Vec::new() }
+        Frame { at: 0, before: Before::Going, cpu: NONE, mem: NONE, gpu: NONE, cpu_temp: NONE, gpu_temp: NONE, cpu_top: NONE, gpu_top: NONE, disk: 0, wrote: None, down: 0, up: 0, apps: Vec::new() }
     }
 }
 
@@ -181,6 +184,12 @@ pub fn write(frames: &[Frame], names: &Names) -> Vec<u8> {
             put(&mut b, a.disk.into());
         }
     }
+    b.push(WROTE);
+    for f in frames {
+        for v in std::iter::once(f.wrote).chain(f.apps.iter().take(255).map(|a| a.wrote)) {
+            put(&mut b, v.map_or(0, |v| u64::from(v) + 1));
+        }
+    }
     let mut out = Vec::with_capacity(b.len() + 11);
     out.extend(MARK);
     out.extend((b.len() as u32).to_le_bytes());
@@ -235,9 +244,14 @@ fn frames(body: &[u8], names: &mut Names) -> Option<Vec<Frame>> {
         let mut apps = Vec::with_capacity(APPS);
         for _ in 0..r.byte()? {
             let name = *here.get(r.num()? as usize)?;
-            apps.push(AppUse { name, cpu: r.num()?.try_into().ok()?, mem: r.small()?, gpu: r.byte()?, disk: r.small()? });
+            apps.push(AppUse { name, cpu: r.num()?.try_into().ok()?, mem: r.small()?, gpu: r.byte()?, disk: r.small()?, wrote: None });
         }
-        out.push(Frame { at, before: Before::from(flags), cpu, mem, gpu, cpu_temp, gpu_temp, cpu_top, gpu_top, disk, down, up, apps });
+        out.push(Frame { at, before: Before::from(flags), cpu, mem, gpu, cpu_temp, gpu_temp, cpu_top, gpu_top, disk, wrote: None, down, up, apps });
+    }
+    if r.byte() == Some(WROTE) {
+        for v in out.iter_mut().flat_map(|f| std::iter::once(&mut f.wrote).chain(f.apps.iter_mut().map(|a| &mut a.wrote))) {
+            *v = r.num()?.checked_sub(1).and_then(|n| n.try_into().ok());
+        }
     }
     Some(out)
 }
@@ -249,7 +263,25 @@ pub struct Fold {
     parts: [(u32, u32); 3],
     most: [Option<u8>; 4],
     rates: [u64; 3],
+    wrote: Wrote,
     apps: HashMap<u32, Taken>,
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+struct Wrote {
+    sum: u64,
+    untold: bool,
+}
+
+impl Wrote {
+    fn add(&mut self, disk: u32, wrote: Option<u32>) {
+        self.sum += u64::from(wrote.unwrap_or(0));
+        self.untold |= disk > 0 && wrote.is_none();
+    }
+
+    fn done(self, mean: impl Fn(u64) -> u64) -> Option<u32> {
+        (!self.untold).then(|| mean(self.sum) as u32)
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -259,6 +291,7 @@ struct Taken {
     gpu: u64,
     seen: u32,
     disk: u64,
+    wrote: Wrote,
 }
 
 impl Fold {
@@ -279,11 +312,13 @@ impl Fold {
         for (sum, v) in self.rates.iter_mut().zip([f.disk, f.down, f.up]) {
             *sum += u64::from(v);
         }
+        self.wrote.add(f.disk, f.wrote);
         for a in &f.apps {
             let t = self.apps.entry(a.name).or_default();
             t.cpu += u64::from(a.cpu);
             t.mem += u64::from(a.mem);
             t.disk += u64::from(a.disk);
+            t.wrote.add(a.disk, a.wrote);
             if a.gpu != NONE {
                 t.gpu += u64::from(a.gpu);
                 t.seen += 1;
@@ -305,12 +340,13 @@ impl Fold {
                 mem: ((t.mem + n / 2) / n) as u32,
                 gpu: if t.seen > 0 { ((t.gpu + n / 2) / n) as u8 } else { NONE },
                 disk: ((t.disk + n / 2) / n) as u32,
+                wrote: t.wrote.done(|sum| (sum + n / 2) / n),
             })
             .collect();
         apps.sort_by(|a, b| strain(b, memory).total_cmp(&strain(a, memory)).then(a.name.cmp(&b.name)));
         apps.truncate(APPS);
         let rate = |i: usize| (self.rates[i] / n) as u32;
-        Some(Frame { at, before, cpu: mean(0), mem: mean(1), gpu: mean(2), cpu_temp: most(0), gpu_temp: most(1), cpu_top: most(2), gpu_top: most(3), disk: rate(0), down: rate(1), up: rate(2), apps })
+        Some(Frame { at, before, cpu: mean(0), mem: mean(1), gpu: mean(2), cpu_temp: most(0), gpu_temp: most(1), cpu_top: most(2), gpu_top: most(3), disk: rate(0), wrote: self.wrote.done(|sum| sum / n), down: rate(1), up: rate(2), apps })
     }
 }
 
@@ -319,9 +355,9 @@ mod tests {
     use super::*;
 
     fn look(at: i64, names: &mut Names) -> Frame {
-        let app = |name: u32, cpu, mem, gpu| AppUse { name, cpu, mem, gpu, disk: 300 };
+        let app = |name: u32, cpu, mem, gpu| AppUse { name, cpu, mem, gpu, disk: 300, wrote: Some(100) };
         let (game, mail) = (names.of("Oyun"), names.of("Posta"));
-        Frame { at, cpu: 40, mem: 55, gpu: 90, cpu_temp: 61, gpu_temp: NONE, cpu_top: 40, gpu_top: 90, disk: 2048, down: 70_000, up: 3, apps: vec![app(game, 310, 6480, 88), app(mail, 4, 210, NONE)], ..Frame::default() }
+        Frame { at, cpu: 40, mem: 55, gpu: 90, cpu_temp: 61, gpu_temp: NONE, cpu_top: 40, gpu_top: 90, disk: 2048, wrote: Some(48), down: 70_000, up: 3, apps: vec![app(game, 310, 6480, 88), app(mail, 4, 210, NONE)], ..Frame::default() }
     }
 
     fn all(bytes: &[u8]) -> (Vec<Frame>, Names) {
@@ -337,6 +373,7 @@ mod tests {
         frames[3].before = Before::Slept;
         frames[4].cpu_top = 99;
         frames[5].apps.clear();
+        (frames[6].wrote, frames[6].apps[1].wrote) = (None, None);
         let bytes = write(&frames, &names);
         let (back, read) = all(&bytes);
         assert_eq!(back, frames);
@@ -345,12 +382,34 @@ mod tests {
     }
 
     #[test]
-    fn a_look_takes_about_ninety_bytes() {
+    fn a_look_takes_about_a_hundred_bytes() {
         let mut names = Names::default();
-        let apps: Vec<AppUse> = (0..8).map(|i| AppUse { name: names.of(&format!("Some app's name {i}")), cpu: 200, mem: 700, gpu: 3, disk: 900 }).collect();
-        let frames: Vec<Frame> = (0..12).map(|i| Frame { at: 1_798_000_000 + i * 5, disk: 9000, down: 9000, up: 900, apps: apps.clone(), ..Frame::default() }).collect();
+        let apps: Vec<AppUse> = (0..8).map(|i| AppUse { name: names.of(&format!("Some app's name {i}")), cpu: 200, mem: 700, gpu: 3, disk: 900, wrote: Some(200) }).collect();
+        let frames: Vec<Frame> = (0..12).map(|i| Frame { at: 1_798_000_000 + i * 5, disk: 9000, wrote: Some(900), down: 9000, up: 900, apps: apps.clone(), ..Frame::default() }).collect();
         let each = write(&frames, &names).len() / 12;
-        assert!(each <= 100, "{each} bytes");
+        assert!(each <= 118, "{each} bytes");
+    }
+
+    fn older(frames: &[Frame], names: &Names) -> Vec<u8> {
+        let block = write(frames, names);
+        let tail: usize = 1 + frames.iter().flat_map(|f| std::iter::once(f.wrote).chain(f.apps.iter().map(|a| a.wrote))).map(|v| { let mut b = Vec::new(); put(&mut b, v.map_or(0, |v| u64::from(v) + 1)); b.len() }).sum::<usize>();
+        let body = &block[MARK.len() + 8..block.len() - tail];
+        [&MARK[..], &(body.len() as u32).to_le_bytes(), &sum(body).to_le_bytes(), body].concat()
+    }
+
+    #[test]
+    fn what_was_noted_before_reads_and_is_only_not_told_apart() {
+        let mut names = Names::default();
+        let new = [look(1000, &mut names), look(1005, &mut names)];
+        let mut bytes = older(&new, &names);
+        bytes.extend(write(&[look(1060, &mut names)], &names));
+        let (back, _) = all(&bytes);
+        assert_eq!(back.iter().map(|f| (f.at, f.disk, f.wrote, f.apps[0].disk, f.apps[0].wrote)).collect::<Vec<_>>(), [(1000, 2048, None, 300, None), (1005, 2048, None, 300, None), (1060, 2048, Some(48), 300, Some(100))]);
+        let fold = |all: &[&Frame]| { let mut f = Fold::default(); all.iter().for_each(|l| f.add(l)); f.done(1000).unwrap() };
+        assert_eq!((fold(&[&back[1], &back[2]]).wrote, fold(&[&back[1], &back[2]]).apps[0].wrote), (None, None));
+        let still = Frame { disk: 0, wrote: None, apps: Vec::new(), ..back[1].clone() };
+        let one = fold(&[&still, &back[2]]);
+        assert_eq!((one.disk, one.wrote, one.apps[0].wrote), (1024, Some(24), Some(50)));
     }
 
     #[test]
@@ -408,7 +467,7 @@ mod tests {
 
     #[test]
     fn the_busiest_is_what_strains_the_pc_most() {
-        let app = |cpu, mem, gpu| AppUse { name: 0, cpu, mem, gpu, disk: 0 };
+        let app = |cpu, mem, gpu| AppUse { name: 0, cpu, mem, gpu, ..AppUse::default() };
         let (game, hoard, scan) = (app(150, 3000, 90), app(5, 9000, NONE), app(120, 200, 0));
         assert!(strain(&game, 16_000) > strain(&hoard, 16_000) && strain(&hoard, 16_000) > strain(&scan, 16_000));
     }

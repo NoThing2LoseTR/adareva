@@ -134,6 +134,7 @@ fn offers(files: &[String], formats: &[&'static Format], own: &[To], known: &dyn
         Some(with_filee(all, here))
     };
     let already = |to: &Format| formats.iter().all(|f| *f == to);
+    let by_ffmpeg = by_ffmpeg(formats, here);
     let several = files.len() > 1;
     let mut wanted: Vec<&'static Format> = Vec::new();
     for id in formats.iter().flat_map(|f| f.wanted()) {
@@ -147,7 +148,7 @@ fn offers(files: &[String], formats: &[&'static Format], own: &[To], known: &dyn
         }
         let by_own = own.iter().find(|o| format_of(**o) == Some(to));
         if let Some(o) = by_own {
-            let mut made = offer(What::Own(*o), to, is_wanted, Vec::new());
+            let mut made = offer(What::Own(*o), to, is_wanted, if *o == To::Mp4 { by_ffmpeg.clone() } else { Vec::new() });
             if several && *o == To::Pdf && !ending_of(&files[0]).is_empty() && convert::kind_of(&files[0]) == Some(convert::Kind::Picture) {
                 made.label = tr("One PDF").into();
             }
@@ -156,11 +157,11 @@ fn offers(files: &[String], formats: &[&'static Format], own: &[To], known: &dyn
             out.push(offer(What::Filee(How::To(to)), to, is_wanted, packs));
         }
         if to.id == "mp4" {
-            out.extend(sizes(own, to));
+            out.extend(sizes(own, to, &by_ffmpeg));
         }
     }
     if already_mp4(formats) {
-        out.splice(0..0, sizes(own, formats[0]));
+        out.splice(0..0, sizes(own, formats[0], &by_ffmpeg));
     }
     join(files, formats, &mut out);
     if !out.is_empty() {
@@ -169,8 +170,13 @@ fn offers(files: &[String], formats: &[&'static Format], own: &[To], known: &dyn
     out
 }
 
-fn sizes(own: &[To], mp4: &'static Format) -> Vec<Offer> {
-    let each = |o: &To| Offer { label: o.label().into(), ..offer(What::Own(*o), mp4, true, Vec::new()) };
+fn by_ffmpeg(formats: &[&'static Format], here: &dyn Fn(&Pack) -> bool) -> Vec<&'static Pack> {
+    let unsure = formats.iter().any(|f| f.id == "mpg");
+    packs::by_id(FFMPEG).filter(|p| unsure && !here(p)).into_iter().collect()
+}
+
+fn sizes(own: &[To], mp4: &'static Format, packs: &[&'static Pack]) -> Vec<Offer> {
+    let each = |o: &To| Offer { label: o.label().into(), ..offer(What::Own(*o), mp4, true, packs.to_vec()) };
     own.iter().filter(|o| matches!(o, To::Mp4At(_))).map(each).collect()
 }
 
@@ -181,7 +187,7 @@ fn to_do(t: &'static Task, files: &[String], formats: &[&'static Format], here: 
     }
     let missing = if t.id == EDIT { !film::can_edit() } else { !own };
     let packs = match (missing, own) {
-        (false, _) => Vec::new(),
+        (false, _) => by_ffmpeg(formats, here),
         (_, true) => packs::by_id(FFMPEG).into_iter().collect(),
         _ => with_filee(t.needs.iter().filter_map(|id| packs::by_id(id)).filter(|p| !here(p)).collect(), here),
     };
@@ -336,6 +342,16 @@ mod tests {
         assert_eq!(ffmpeg, ["MOV", "WEBM", "AVI", "GIF", "M4A"]);
         let o = usual(&[r"D:\a.mp4"], &film[1..]);
         assert_eq!(labels(&o)[..3], ["MP4 1080p", "MP4 720p", "MKV"]);
+        for (file, needs) in [(r"D:\a.mpg", vec!["ffmpeg"]), (r"D:\a.MPEG", vec!["ffmpeg"]), (r"D:\a.mkv", vec![])] {
+            let files = s(&[file]);
+            let o = offers(&files, &formats_of(&files), &film, &told, &|_| false);
+            for what in ["MP4", "MP4 720p", "For Discord"] {
+                assert_eq!(ids(o.iter().find(|o| o.label.starts_with(what)).unwrap()), needs, "{file} {what}");
+            }
+            let o = offers(&files, &formats_of(&files), &film, &told, &|p| p.id == FFMPEG);
+            assert!(ids(o.iter().find(|o| o.label == "MP4").unwrap()).is_empty(), "it is there");
+        }
+        let o = usual(&[r"D:\a.mp4"], &film[1..]);
         assert_eq!(labels(&o).iter().filter(|l| l.starts_with("MP4")).count(), 2);
     }
 

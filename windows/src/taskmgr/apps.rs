@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use super::calc::{AppRow, ProcId, adapter, match_score};
+use super::calc::{AppRow, Moved, ProcId, adapter, match_score};
 use crate::i18n::{tr, trf};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -82,7 +82,7 @@ pub struct Use {
 
 impl Use {
     pub fn of(row: &AppRow) -> Use {
-        Use { cpu: row.cpu, mem: row.mem, gpu: row.gpu, disk: row.disk }
+        Use { cpu: row.cpu, mem: row.mem, gpu: row.gpu, disk: row.disk.map(Moved::all) }
     }
 
     pub fn sum(all: impl Iterator<Item = Use>) -> Use {
@@ -141,15 +141,19 @@ pub fn gpu_of(procs: &[ProcId], engines: &HashMap<u32, Vec<(Engine<'_>, f64)>>) 
     sum.into_values().fold(0.0, f64::max).min(100.0) as f32
 }
 
-pub fn disk_of(procs: &[ProcId], before: &HashMap<ProcId, u64>, now: &HashMap<ProcId, u64>, secs: f64) -> Option<u64> {
+pub fn disk_of(procs: &[ProcId], before: &HashMap<ProcId, Moved>, now: &HashMap<ProcId, Moved>, secs: f64) -> Option<Moved> {
     let mut known = false;
-    let mut moved = 0;
+    let mut moved = Moved::default();
     for id in procs {
         let Some(n) = now.get(id) else { continue };
         known = true;
-        moved += before.get(id).map_or(0, |b| n.saturating_sub(*b));
+        if let Some(b) = before.get(id) {
+            moved.read += n.read.saturating_sub(b.read);
+            moved.wrote += n.wrote.saturating_sub(b.wrote);
+        }
     }
-    known.then(|| (moved as f64 / secs.max(0.001)) as u64)
+    let rate = |v: u64| (v as f64 / secs.max(0.001)) as u64;
+    known.then(|| Moved { read: rate(moved.read), wrote: rate(moved.wrote) })
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -160,6 +164,8 @@ pub enum Column {
     Memory,
     Gpu,
     Disk,
+    Read,
+    Written,
 }
 
 pub fn arrange(rows: &[AppRow], kind: Kind, typed: &str, by: Column, still: Option<&[String]>) -> Vec<usize> {
@@ -176,7 +182,7 @@ pub fn arrange(rows: &[AppRow], kind: Kind, typed: &str, by: Column, still: Opti
             Column::Cpu => b.cpu.total_cmp(&a.cpu),
             Column::Memory => b.mem.cmp(&a.mem),
             Column::Gpu => b.gpu.unwrap_or(0.0).total_cmp(&a.gpu.unwrap_or(0.0)),
-            Column::Disk => b.disk.cmp(&a.disk),
+            Column::Disk | Column::Read | Column::Written => b.disk.map(Moved::all).cmp(&a.disk.map(Moved::all)),
         };
         let then = if by == Column::Name { std::cmp::Ordering::Equal } else { b.mem.cmp(&a.mem) };
         first.then(then).then_with(|| name(a).cmp(&name(b))).then_with(|| a.key.cmp(&b.key))
@@ -257,10 +263,11 @@ mod tests {
 
     #[test]
     fn a_rate_needs_a_reading_before() {
-        let before = HashMap::from([(id(1), 1000), (id(2), 500)]);
-        let now = HashMap::from([(id(1), 3000), (id(2), 500), (id(3), 9000)]);
-        assert_eq!(disk_of(&[id(1), id(2)], &before, &now, 2.0), Some(1000));
-        assert_eq!(disk_of(&[id(3)], &before, &now, 2.0), Some(0), "it has only just begun");
+        let m = |read, wrote| Moved { read, wrote };
+        let before = HashMap::from([(id(1), m(1000, 0)), (id(2), m(400, 100))]);
+        let now = HashMap::from([(id(1), m(2600, 300)), (id(2), m(400, 200)), (id(3), m(9000, 0))]);
+        assert_eq!(disk_of(&[id(1), id(2)], &before, &now, 2.0), Some(Moved { read: 800, wrote: 200 }));
+        assert_eq!(disk_of(&[id(3)], &before, &now, 2.0), Some(Moved::default()), "it has only just begun");
         assert_eq!(disk_of(&[id(9)], &before, &now, 2.0), None, "Windows doesn't say");
     }
 

@@ -1,4 +1,5 @@
-use crate::config::{IslandCfg, Shape};
+use crate::config::{IslandCfg, Shape, TAB_ICON};
+use crate::ui::tabs::row_width;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct RectI {
@@ -108,7 +109,11 @@ pub fn island_size_with(cfg: &IslandCfg, size: SizeClass, open_extra: f32) -> (f
             let (w, h) = if size == SizeClass::Level { LEVEL_SIZE } else { POPUP_SIZE };
             ((w + 2.0 * shoulder_dip(cfg, size)).min(cfg.expanded_w), h)
         }
-        SizeClass::Expanded => (cfg.expanded_w.max(OPEN_WIDTH_MIN), cfg.expanded_h + open_extra.clamp(0.0, OPEN_EXTRA_MOST)),
+        SizeClass::Expanded => {
+            let icons = cfg.icons();
+            let row = if icons > TAB_ICON { row_width(icons, cfg.tabs) + 2.0 * shoulder_dip(cfg, size) } else { 0.0 };
+            (cfg.expanded_w.max(OPEN_WIDTH_MIN).max(row), cfg.expanded_h + icons - TAB_ICON + open_extra.clamp(0.0, OPEN_EXTRA_MOST))
+        }
     }
 }
 
@@ -213,6 +218,18 @@ mod tests {
                 assert_eq!(tall.bottom, open_tall.bottom, "{shape:?} {scale}");
             }
         }
+    }
+
+    #[test]
+    fn larger_tab_icons_make_the_island_larger_and_leave_the_tab_its_room() {
+        let open = |tab_icon, tabs| island_size_dip(&IslandCfg { tab_icon, tabs, ..IslandCfg::default() }, SizeClass::Expanded);
+        let usual = IslandCfg::default();
+        assert_eq!(open(TAB_ICON, 15), (usual.expanded_w, usual.expanded_h));
+        assert_eq!(open(TAB_ICON + 8.0, 5), (usual.expanded_w, usual.expanded_h + 8.0), "few of them have room");
+        let (w, h) = open(TAB_ICON + 8.0, 15);
+        assert!(w > usual.expanded_w && w < 800.0 && h == usual.expanded_h + 8.0, "{w}");
+        assert_eq!(open(16.0, 15), (usual.expanded_w, usual.expanded_h - 5.0));
+        assert_eq!(open(900.0, 15), open(crate::config::TAB_ICON_MAX, 15));
     }
 
     #[test]

@@ -268,7 +268,7 @@ pub fn is_open() -> bool {
 }
 
 pub fn at_work() -> bool {
-    let fetches = [Helper::Hwinfo, Helper::Adb, Helper::Ffmpeg].into_iter().any(|h| helpers::state(h) == Getting::Now);
+    let fetches = [Helper::Hwinfo, Helper::Adb].into_iter().any(|h| helpers::state(h) == Getting::Now);
     GUIDE.get() || fetches || matches!(arrange::state(), arrange::State::Now(_)) || backup::state() == backup::State::Choosing
 }
 
@@ -2089,7 +2089,7 @@ const NAME: TextStyle = TextStyle { size: 14.0, weight: 400, color: widgets::WHI
 const NAME_LINE: f32 = 18.0;
 const MOST_LINES: u32 = 5;
 const MOST_PACK_LINES: u32 = 12;
-const OF_THE_OPEN: [&str; 3] = ["expanded_w", "expanded_h", "radius_expanded"];
+const OF_THE_OPEN: [&str; 4] = ["expanded_w", "expanded_h", "tab_icon", "radius_expanded"];
 const SLIDER_W: f32 = 220.0;
 const VALUE_W: f32 = 80.0;
 
@@ -2608,7 +2608,7 @@ mod tests {
 
     fn extra_page(w: f32) -> View {
         use crate::tools::filee::packs::State;
-        let states = [State::Here, State::Getting(crate::tools::filee::Step::Getting("FFmpeg", 30), 0.42), State::Theirs, State::Getting(crate::tools::filee::Step::Unpacking, 0.7), State::Waiting, State::Away, State::Away, State::Removing];
+        let states = [State::Here, State::Getting(crate::tools::filee::Step::Getting("FFmpeg", 30), 0.42), State::Theirs, State::Getting(crate::tools::filee::Step::Unpacking, 0.7), State::Waiting, State::Away, State::Away, State::Leaving];
         let mut v = view("Extra packages", Pointer::default());
         v.packs = states.into_iter().map(|state| extra::Seen { state, asked: true, trouble: None }).collect();
         v.packs[6].trouble = Some(tr("The download didn't work. Check the internet connection and try again.").into());
@@ -2626,7 +2626,7 @@ mod tests {
         crate::ui::painter::shot::take("settings-any", MIN_W as u32, v.size.1 as u32, |p| v.draw(p, true, &mut hits));
         let said: Vec<_> = hits.iter().filter_map(|(r, h)| if let Hit::Pack(id, what) = h { Some((r, *id, *what)) } else { None }).collect();
         let what: Vec<_> = said.iter().map(|(_, id, what)| (*id, *what)).collect();
-        assert_eq!(what, [("filee", Do::Remove), ("ffmpeg", Do::Cancel), ("pandoc", Do::Cancel), ("calibre", Do::Cancel), ("tesseract", Do::Get), ("ghostscript", Do::Get)], "the user's own isn't ours to remove");
+        assert_eq!(what, [("filee", Do::Remove), ("ffmpeg", Do::Cancel), ("pandoc", Do::Cancel), ("calibre", Do::Cancel), ("tesseract", Do::Get), ("ghostscript", Do::Get), ("weasyprint", Do::Cancel)], "the user's own isn't ours to remove");
         assert!(said.iter().all(|(r, ..)| r.x + r.w <= MIN_W));
     }
 

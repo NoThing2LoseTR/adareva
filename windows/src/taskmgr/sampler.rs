@@ -3,7 +3,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use super::apps::{self, Role, Use};
-use super::calc::{AppRow, ProcId, ProcRaw, cpu_percent, display_fallback, find_rows, group, top_n};
+use super::calc::{AppRow, Moved, ProcId, ProcRaw, cpu_percent, display_fallback, find_rows, group, top_n};
 use super::look::{self, Roles, Windows};
 use super::sys::{self, Names, Pdh, ProcReader};
 use crate::config::SortBy;
@@ -22,6 +22,7 @@ pub struct SystemSample {
     pub gpu_temp_c: Option<u32>,
     pub npu: Option<f32>,
     pub disk_bps: u64,
+    pub wrote_bps: Option<u64>,
     pub down_bps: u64,
     pub up_bps: u64,
     pub sensors: Sensors,
@@ -228,7 +229,7 @@ struct State {
     npu_luids: Vec<u32>,
     nvidia: Option<windows::Win32::Foundation::LUID>,
     prev_cpu: HashMap<ProcId, u64>,
-    prev_disk: HashMap<ProcId, u64>,
+    prev_disk: HashMap<ProcId, Moved>,
     prev_sys: Option<(u64, u64)>,
     prev_net: (u64, u64),
     prev_at: Instant,
@@ -288,7 +289,7 @@ impl State {
         self.prev_at = now;
 
         let raw = self.procs.read();
-        let (inst, gpu, gpu_temp_c, npu, disk_bps) = self.gpu_and_disk();
+        let (inst, gpu, gpu_temp_c, npu, (disk_bps, wrote_bps)) = self.gpu_and_disk();
         self.share_out(&raw, &inst, gpu.is_some(), elapsed_100ns, secs);
 
         let sys_now = sys::system_times();
@@ -304,7 +305,7 @@ impl State {
         self.prev_net = net;
 
         let (mem_used, mem_total) = sys::memory();
-        self.last = SystemSample { cpu, mem_used, mem_total, gpu, gpu_temp_c, npu, disk_bps, down_bps, up_bps, sensors: if self.aside { Sensors::aside() } else { Sensors::read() }, wide: self.wide.is_some(), ..SystemSample::default() };
+        self.last = SystemSample { cpu, mem_used, mem_total, gpu, gpu_temp_c, npu, disk_bps, wrote_bps, down_bps, up_bps, sensors: if self.aside { Sensors::aside() } else { Sensors::read() }, wide: self.wide.is_some(), ..SystemSample::default() };
     }
 
     fn share_out(&mut self, raw: &[ProcRaw], inst: &[(String, f64)], counted: bool, elapsed_100ns: u64, secs: f64) {
@@ -321,7 +322,7 @@ impl State {
                 .map(|p| {
                     let one = [p.id];
                     let cpu = self.prev_cpu.get(&p.id).map_or(0.0, |before| cpu_percent(*before, p.cpu_100ns, elapsed_100ns, self.cpus));
-                    let uses = Use { cpu, mem: p.private_ws, gpu: counted.then(|| apps::gpu_of(&one, &engines)), disk: apps::disk_of(&one, &self.prev_disk, &disks, secs) };
+                    let uses = Use { cpu, mem: p.private_ws, gpu: counted.then(|| apps::gpu_of(&one, &engines)), disk: apps::disk_of(&one, &self.prev_disk, &disks, secs).map(Moved::all) };
                     (p.id, uses)
                 })
                 .collect();
@@ -370,8 +371,8 @@ impl State {
     }
 
     #[allow(clippy::type_complexity)]
-    fn gpu_and_disk(&mut self) -> (Vec<(String, f64)>, Option<f32>, Option<u32>, Option<f32>, u64) {
-        let Some(pdh) = &self.pdh else { return (Vec::new(), None, None, None, 0) };
+    fn gpu_and_disk(&mut self) -> (Vec<(String, f64)>, Option<f32>, Option<u32>, Option<f32>, (u64, Option<u64>)) {
+        let Some(pdh) = &self.pdh else { return (Vec::new(), None, None, None, (0, None)) };
         pdh.collect();
         let inst = pdh.gpu_instances();
         let disk = pdh.disk_bps();
@@ -383,7 +384,7 @@ impl State {
     }
 }
 
-fn disk_counts(raw: &[ProcRaw]) -> HashMap<ProcId, u64> {
+fn disk_counts(raw: &[ProcRaw]) -> HashMap<ProcId, Moved> {
     raw.iter().filter_map(|p| Some((p.id, p.disk?))).collect()
 }
 
@@ -434,7 +435,7 @@ mod tests {
     }
 
     fn full(n: u32, at: u64) -> (Vec<ProcRaw>, Vec<(String, f64)>) {
-        let raw = (0..n).map(|i| ProcRaw { id: ProcId { pid: i + 1, create_time: 1 }, image: format!("app{}.exe", i % 160), cpu_100ns: at * u64::from(i), private_ws: 1 << 20, disk: Some(at * 512) }).collect();
+        let raw = (0..n).map(|i| ProcRaw { id: ProcId { pid: i + 1, create_time: 1 }, image: format!("app{}.exe", i % 160), cpu_100ns: at * u64::from(i), private_ws: 1 << 20, disk: Some(Moved { read: at * 500, wrote: at * 12 }) }).collect();
         let inst = (0..n * 5).map(|i| (format!("pid_{}_luid_0x00000000_0x0000C0DE_phys_0_eng_{}_engtype_3D", i / 5 + 1, i % 5), f64::from(i % 7))).collect();
         (raw, inst)
     }
@@ -447,7 +448,7 @@ mod tests {
             st.share_out(&raw, &inst, true, 10_000_000, 2.0);
         }
         let row = st.all_rows.iter().find(|r| r.key == "app7.exe").unwrap();
-        assert_eq!((row.procs.len(), row.disk, row.gpu.is_some()), (3, Some(3 * 2000 * 512 / 2), true));
+        assert_eq!((row.procs.len(), row.disk, row.gpu.is_some()), (3, Some(Moved { read: 3 * 2000 * 500 / 2, wrote: 3 * 2000 * 12 / 2 }), true));
         let own: f32 = row.procs.iter().map(|p| st.wide.as_ref().unwrap().uses[p].cpu).sum();
         assert!((own - row.cpu).abs() < 0.001 && row.cpu > 0.0);
     }

@@ -14,7 +14,6 @@ use crate::log;
 pub enum Helper {
     Hwinfo,
     Adb,
-    Ffmpeg,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -30,14 +29,13 @@ const MOST: Duration = Duration::from_secs(20 * 60);
 const THERE_ALREADY: [i32; 2] = [0x8A15_002B_u32 as i32, 0x8A15_0061_u32 as i32];
 const REFUSED: [i32; 3] = [0x8A15_010C_u32 as i32, 1223, 1602];
 
-static STATES: Mutex<[Getting; 3]> = Mutex::new([Getting::No, Getting::No, Getting::No]);
+static STATES: Mutex<[Getting; 2]> = Mutex::new([Getting::No, Getting::No]);
 
 impl Helper {
     fn id(self) -> &'static str {
         match self {
             Helper::Hwinfo => "REALiX.HWiNFO",
             Helper::Adb => "Google.PlatformTools",
-            Helper::Ffmpeg => "Gyan.FFmpeg",
         }
     }
 
@@ -45,7 +43,6 @@ impl Helper {
         match self {
             Helper::Hwinfo => "https://www.hwinfo.com/download/",
             Helper::Adb => "https://developer.android.com/tools/releases/platform-tools",
-            Helper::Ffmpeg => "https://www.gyan.dev/ffmpeg/builds/",
         }
     }
 
@@ -53,7 +50,6 @@ impl Helper {
         match self {
             Helper::Hwinfo => hwinfo().is_some(),
             Helper::Adb => crate::sensors::usb::find_adb().is_some(),
-            Helper::Ffmpeg => crate::wallpaper::video::optimize::ffmpeg().is_some(),
         }
     }
 }
@@ -149,7 +145,7 @@ mod tests {
 
     #[test]
     fn each_is_asked_for_by_its_own_name_and_nothing_waits_for_an_answer() {
-        for (h, id) in [(Helper::Hwinfo, "REALiX.HWiNFO"), (Helper::Adb, "Google.PlatformTools"), (Helper::Ffmpeg, "Gyan.FFmpeg")] {
+        for (h, id) in [(Helper::Hwinfo, "REALiX.HWiNFO"), (Helper::Adb, "Google.PlatformTools")] {
             let w = words(h);
             assert_eq!(w[1..4], ["--id", id, "--exact"]);
             assert!(w.contains(&"--disable-interactivity") && w.contains(&"--accept-package-agreements"));

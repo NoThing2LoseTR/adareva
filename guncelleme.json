@@ -1,53 +1,75 @@
 {
   "windows": {
-    "version": "0.0.4",
-    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.4.zip",
-    "size": 9525139,
-    "sha256": "d99bb325bc50b138b1619efc30c40400078bceb689bca6f97db6afc714b906f6",
+    "version": "0.0.5",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.5.zip",
+    "size": 9676809,
+    "sha256": "1b64207666c270ddd47e381e8b6f07938a1f3d3ab7eefb8aa003e9dbdf343dcf",
     "notes": {
       "tr": [
-        "Ayarlarda arama: soldaki kutuya aradığını yaz, ayar bulunur ve satırı ışır. Kılavuzun ilgili sayfası da çıkar, tıklayınca o sayfada açılır.",
-        "Küçülttüğün dönüştürme işini geri büyütmek kolaylaştı: kutuda yukarı ok ve Büyüt düğmesi var, kutuya basmak da yeter.",
-        "Video düzenleyicide video oynayınca çalan müzik durur. Fareyi hangisinin penceresine götürürsen o çalar, öbürü bekler.",
-        "Video düzenleyicide sağda, seçeneklerin altında Dosya uzantısı: düzenlediğin video MKV, WEBM, GIF, MP3, PNG ve 80 kadar türde kaydedilir.",
-        "Bir pencereyi fareyle taşırken ada açılmaz, üstte ince bir çizgi olur. Pencereyi üst kenara bırakınca da açılmaz.",
-        "Ayarlarda Ek paketler: dosya çeviricinin kullandığı programlar ne işe yarar, kaç MB. İstediğini indir ya da kaldır; sen istemeden hiçbiri inmez.",
-        "Ayarlarda Güncelleme notları: her sürümde ne eklendi, ne düzeltildi, hepsi bir arada.",
-        "Düzeltildi: Ayarlardaki sekme listesinde uzun adlar okların üstüne biniyordu (CachyOS).",
-        "Düzeltildi: Resim ve videoda işe yaramayan Metin (TXT) seçeneği listeden kalktı.",
-        "Düzeltildi: Küçük Dönüştür kutusunda yüzde sığmayıp kesiliyordu (Windows).",
-        "Düzeltildi: Birkaç resimden tek PDF yapılırken okunamayan resim haber verilmeden atlanıyordu (Windows).",
-        "Düzeltildi: Güvenlik: bakım ve belge çevirme, başka bir programın araya girebileceği klasörleri artık kullanmıyor."
+        "Hızlı Denetimler'de Mod: Dengeli, Oyun, İş, Ekonomi. Güç, bildirimler ve videolar ona göre değişir, mod bitince eski hâline döner.",
+        "Dizüstü bilgisayar pile geçince Ekonomi modu açılsın mı diye sorar. Bu soru ayarlardan kapatılır.",
+        "Arama satırındaki yazı yapay zekâya da sorulur. Hangisine sorulacağını satırın kenarından seçersin.",
+        "Görev Yöneticisi'nin Geçmiş'inde diskten okunan ile diske yazılan ayrı görünür. Önceki günlerde yalnız toplamı vardır.",
+        "Adanın üstündeki simgelerin boyu ayarlardan büyütülüp küçültülür.",
+        "Canlı duvar kağıdı MPG, TS, VOB, FLV, 3GP ve OGV videoları da alır. Windows'un oynatamadığını kendisi çevirir.",
+        "Hızlı Denetimler'in altındaki kısayollarda Aygıt Yöneticisi de var.",
+        "Görev Yöneticisi'nin Geçmiş'i süresiz saklanabilir. Ayarda Kapalı'nın ne yaptığı da yazar: yenisi kaydedilmez, eskisi silinmez.",
+        "Düzeltildi: Geçmiş kapatılıp kendi düğmesiyle yeniden açılınca \"Süresiz\" seçimi 1 yıla dönebiliyordu.",
+        "Düzeltildi: Dokunmatik yüzeyle sağa sola kaydırınca sekmeler ters yöne ve çok hızlı gidiyordu.",
+        "Düzeltildi: Windows'un animasyonları kapalıyken dosya çevirme sekmesi aşağı yukarı kaymıyordu.",
+        "Düzeltildi: Bir video MP4 yapılamayınca ek paket gerektiği söylenmiyordu. Artık sorar, paket inince iş sürer.",
+        "Düzeltildi: Bir ek paket inerken Filee kaldırılamıyordu. Artık Kaldır'a basınca sıraya girer, inen bitince kendiliğinden kalkar.",
+        "Düzeltildi: Ayarlarda ve notlarda Türkçeye çevrilmemiş birkaç söz kalmıştı.",
+        "Düzeltildi: Bakım, tanınmayan USB aygıtı için sürücü aramayı öneriyordu; artık kabloya ve girişe bakmanı söyler.",
+        "Düzeltildi: Program güncellenmek için kapanırken Windows bunu bazen çökme sayıyordu (NVIDIA kartlarda, Windows).",
+        "Düzeltildi: Canlı duvar kağıdı yapılan DVD ve televizyon videolarında görüntü çizgili ya da basık çıkabiliyordu.",
+        "Düzeltildi: Ayarlarda yapay zekâ bağlantısı yapıştırırken panoda Türkçe harfli başka bir yazı varsa program kapanabiliyordu."
       ],
       "en": [
-        "Search in the settings: type what you need in the box on the left; the setting is found and its row lights up. Matching guide pages come up too.",
-        "A conversion you made small is easy to enlarge again: an arrow up and an Enlarge button, or press the card itself.",
-        "A film playing in the video editor stops your music. Whichever window the pointer is over plays, and the other waits.",
-        "The video editor has a File type section below the options: what you edited is saved as MKV, WEBM, GIF, MP3, PNG and some 80 others.",
-        "While you carry a window about, the island stays shut as a thin line, also when you let the window go at the top edge.",
-        "Extra packages in the settings: what each program the file converter uses is for, and its size. Get or remove any; none is downloaded unasked.",
-        "Release notes in the settings: what each version added and mended, all in one place.",
-        "Fixed: Long names ran over the arrows in the settings' list of tabs (CachyOS).",
-        "Fixed: Text (TXT), which never worked for pictures and videos, is no longer in their list.",
-        "Fixed: In the small Convert card the per cent was cut off (Windows).",
-        "Fixed: When several pictures became one PDF, one that couldn't be read was left out without a word (Windows).",
-        "Fixed: Security: maintenance and document conversion no longer use folders where another program could step in."
+        "Mode in Quick Controls: Balanced, Game, Work, Saver. Power, notifications and videos follow it and go back once it ends.",
+        "When a laptop goes on battery, it asks whether to turn Saver mode on. The question can be turned off in the settings.",
+        "What you type in the search row can be asked of an AI too. Choose which one at the end of the row.",
+        "The Task Manager's History shows what was read from disk and what was written to it apart. Earlier days have only the two together.",
+        "The icons at the top of the island can be made larger or smaller in the settings.",
+        "Live wallpapers take MPG, TS, VOB, FLV, 3GP and OGV videos too. What Windows can't play is converted by itself.",
+        "The shortcuts at the bottom of Quick Controls have Device Manager too.",
+        "The Task Manager's History can be kept for ever. The setting also says what Off does: nothing new is noted, what there is stays.",
+        "Fixed: Turned off and on again with its own button, the History could forget \"Forever\" and keep a year.",
+        "Fixed: Two fingers sideways on a touchpad took the tabs the wrong way, and too fast.",
+        "Fixed: With Windows' animations off, the file conversion tab didn't scroll up and down.",
+        "Fixed: When a video couldn't be made into MP4, nothing said that an extra package was needed. Now it asks, and carries on once it's there.",
+        "Fixed: Filee couldn't be removed while an extra package was downloading. Now it waits its turn and goes by itself once that is done.",
+        "Fixed: A few words in the settings and the notes had stayed untranslated in Turkish.",
+        "Fixed: Maintenance suggested looking for a driver for a USB device that isn't recognized; now it points to the cable and the port.",
+        "Fixed: As the program closed for an update, Windows sometimes counted that as a crash (NVIDIA cards, Windows).",
+        "Fixed: DVD and television videos made into live wallpapers could look combed or squeezed.",
+        "Fixed: Pasting an AI's link in the settings could close the program when the clipboard held other text with Turkish letters."
       ]
     }
   },
   "cachyos": {
-    "version": "0.0.4.2",
-    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.4.2.tar.gz",
-    "size": 7974470,
-    "sha256": "a2ac39a2865503050e831453e8df301526f237a3985fb9800dfcaa593f175b58",
+    "version": "0.0.5",
+    "url": "https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.5.tar.gz",
+    "size": 8108848,
+    "sha256": "062c8efd26509deb34912ab523c9b8eed32a213dc3f20da435d2c5857627ef3d",
     "notes": {
       "tr": [
-        "Virüs taraması sürerken işlemcinin sıcaklığı da yazar; ortalaması ve en yükseği raporda durur.",
-        "Düzeltildi: Virüs taraması işlemciyi 80 °C'ye çıkarabiliyordu. Artık tutumlu çekirdeklerde, hızını sıcaklığa göre ayarlayarak çalışır."
+        "Hızlı Denetimler'de Mod: Dengeli, Oyun, İş, Ekonomi. Güç, bildirimler ve videolar ona göre değişir, mod bitince eski hâline döner.",
+        "Dizüstü bilgisayar pile geçince Ekonomi modu açılsın mı diye sorar. Bu soru ayarlardan kapatılır.",
+        "Arama satırındaki yazı yapay zekâya da sorulur. Hangisine sorulacağını satırın kenarından seçersin.",
+        "Görev Yöneticisi'nin Geçmiş'inde diskten okunan ile diske yazılan ayrı görünür. Önceki günlerde yalnız toplamı vardır.",
+        "Düzeltildi: Geçmiş kapatılıp kendi düğmesiyle yeniden açılınca \"Süresiz\" seçimi 1 yıla dönebiliyordu.",
+        "Düzeltildi: Program güncellenmek için kapanırken Windows bunu bazen çökme sayıyordu (NVIDIA kartlarda, Windows).",
+        "Düzeltildi: Canlı duvar kağıdı yapılan DVD ve televizyon videolarında görüntü çizgili ya da basık çıkabiliyordu."
       ],
       "en": [
-        "The virus scan shows the processor's temperature as it goes; the report has the average and the highest.",
-        "Fixed: The virus scan could take the processor to 80 °C. It now works on the thriftiest cores and sets its speed by the heat."
+        "Mode in Quick Controls: Balanced, Game, Work, Saver. Power, notifications and videos follow it and go back once it ends.",
+        "When a laptop goes on battery, it asks whether to turn Saver mode on. The question can be turned off in the settings.",
+        "What you type in the search row can be asked of an AI too. Choose which one at the end of the row.",
+        "The Task Manager's History shows what was read from disk and what was written to it apart. Earlier days have only the two together.",
+        "Fixed: Turned off and on again with its own button, the History could forget \"Forever\" and keep a year.",
+        "Fixed: As the program closed for an update, Windows sometimes counted that as a crash (NVIDIA cards, Windows).",
+        "Fixed: DVD and television videos made into live wallpapers could look combed or squeezed."
       ]
     }
   }

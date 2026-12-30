@@ -32,7 +32,31 @@ pub struct Busy {
     pub cpu: f64,
     pub mem: u64,
     pub gpu: Option<f64>,
-    pub disk: u64,
+    pub disk: Moved,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Moved {
+    pub read: u64,
+    pub wrote: u64,
+}
+
+impl Moved {
+    pub fn all(self) -> u64 {
+        self.read + self.wrote
+    }
+
+    fn since(self, before: Moved) -> Moved {
+        Moved { read: self.read.saturating_sub(before.read), wrote: self.wrote.saturating_sub(before.wrote) }
+    }
+
+    fn each(self, f: impl Fn(u64) -> u64) -> Moved {
+        Moved { read: f(self.read), wrote: f(self.wrote) }
+    }
+}
+
+pub fn kb(bytes: u64) -> u32 {
+    (bytes / 1024).min(u32::MAX.into()) as u32
 }
 
 impl Busy {
@@ -42,7 +66,8 @@ impl Busy {
             cpu: (self.cpu * 10.0).round().clamp(0.0, 1000.0) as u16,
             mem: (self.mem / MIB) as u32,
             gpu: whole(self.gpu),
-            disk: (self.disk / 1024).min(u32::MAX.into()) as u32,
+            disk: kb(self.disk.all()),
+            wrote: Some(kb(self.disk.wrote)),
         }
     }
 }
@@ -55,7 +80,7 @@ pub struct Look {
     pub gpu: Option<f64>,
     pub cpu_temp: Option<f64>,
     pub gpu_temp: Option<f64>,
-    pub disk: u64,
+    pub disk: Moved,
     pub down: u64,
     pub up: u64,
     pub apps: Vec<Busy>,
@@ -66,7 +91,7 @@ struct Known {
     app: usize,
     ticks: u64,
     own: bool,
-    io: Option<u64>,
+    io: Option<Moved>,
 }
 
 #[derive(Default)]
@@ -90,7 +115,7 @@ pub struct Quiet {
     real: HashMap<String, bool>,
     at: f64,
     cpu: Option<(u64, u64)>,
-    disk: Option<u64>,
+    disk: Option<Moved>,
     net: Option<(u64, u64)>,
     sensor: Option<CpuSensor>,
     card: Card,
@@ -101,21 +126,21 @@ fn since(before: Option<u64>, now: u64) -> u64 {
     before.map_or(0, |b| now.saturating_sub(b))
 }
 
-fn sectors(stats: &str, mut real: impl FnMut(&str) -> bool) -> u64 {
+fn sectors(stats: &str, mut real: impl FnMut(&str) -> bool) -> Moved {
     stats
         .lines()
         .filter_map(|l| {
             let mut f = l.split_ascii_whitespace().skip(2);
             let name = f.next()?;
             let (read, written) = (f.nth(2)?.parse::<u64>().ok()?, f.nth(3)?.parse::<u64>().ok()?);
-            real(name).then_some(read + written)
+            real(name).then_some((read, written))
         })
-        .sum()
+        .fold(Moved::default(), |m, (read, written)| Moved { read: m.read + read, wrote: m.wrote + written })
 }
 
-fn moved(io: &str) -> Option<u64> {
+fn moved(io: &str) -> Option<Moved> {
     let of = |key: &str| io.lines().find_map(|l| l.strip_prefix(key)?.trim().parse::<u64>().ok());
-    Some(of("read_bytes:")? + of("write_bytes:")?)
+    Some(Moved { read: of("read_bytes:")?, wrote: of("write_bytes:")? })
 }
 
 fn memory(info: &str) -> Option<(u64, u64)> {
@@ -185,7 +210,7 @@ impl Quiet {
             *real.entry(key).or_insert_with_key(|k| sys.join(k).join("device").exists())
         };
         if let Some(n) = self.small.read(&proc.join("diskstats")).map(|t| sectors(t, |name| is_real("block", name))) {
-            out.disk = a_second(since(self.disk.replace(n), n) * SECTOR);
+            out.disk = self.disk.replace(n).map_or(Moved::default(), |b| n.since(b)).each(|v| a_second(v * SECTOR));
         }
         if let Some((down, up)) = self.small.read(&proc.join("net/dev")).map(|t| {
             let names: HashMap<&str, bool> = t.lines().filter_map(|l| l.split_once(':')).map(|(n, _)| (n.trim(), is_real("class/net", n.trim()))).collect();
@@ -213,13 +238,13 @@ impl Quiet {
             };
             let fresh = new && s.start as f64 >= begun && most > 0;
             let worked = if new && !fresh { 0 } else { s.ticks.saturating_sub(k.ticks) };
-            let mut disk = 0;
+            let mut disk = Moved::default();
             if k.own && (new || worked > 0) {
                 let io = self.small.read(&dir.join("io")).and_then(moved);
                 disk = match (k.io, io) {
-                    (Some(b), Some(n)) => n.saturating_sub(b),
+                    (Some(b), Some(n)) => n.since(b),
                     (None, Some(n)) if fresh => n,
-                    _ => 0,
+                    _ => Moved::default(),
                 };
                 k.io = io.or(k.io);
             }
@@ -227,7 +252,7 @@ impl Quiet {
             let t = took.entry(k.app).or_default();
             t.cpu += worked as f64 / ticks * 100.0;
             t.mem += s.rss;
-            t.disk += disk;
+            t.disk = Moved { read: t.disk.read + disk.read, wrote: t.disk.wrote + disk.wrote };
             if told {
                 *t.gpu.get_or_insert(0.0) += self.card.of(pid);
             }
@@ -237,7 +262,7 @@ impl Quiet {
         self.card.only(|pid| self.known.contains_key(&pid));
 
         let mb = (out.memory / MIB) as u32;
-        let mut apps: Vec<(usize, Busy)> = took.into_iter().map(|(i, b)| (i, Busy { gpu: b.gpu.map(|g| g.min(100.0)), disk: a_second(b.disk), ..b })).collect();
+        let mut apps: Vec<(usize, Busy)> = took.into_iter().map(|(i, b)| (i, Busy { gpu: b.gpu.map(|g| g.min(100.0)), disk: b.disk.each(a_second), ..b })).collect();
         apps.sort_by(|a, b| strain(&b.1.taken(0), mb).total_cmp(&strain(&a.1.taken(0), mb)));
         apps.truncate(most);
         out.apps = apps.into_iter().map(|(i, b)| Busy { name: self.apps[i].name.clone(), icon: self.apps[i].icon.clone(), ..b }).collect();
@@ -479,8 +504,8 @@ mod tests {
     #[test]
     fn only_real_disks_count_and_each_once() {
         let stats = " 259 0 nvme0n1 100 5 2000 9 50 6 1000 8 0 7 7\n 259 1 nvme0n1p1 100 5 2000 9 50 6 1000 8 0 7 7\n 7 0 loop0 9 0 900 0 0 0 0 0 0 0 0\n 8 0 sda 1 0 10 0 1 0 20 0 0 0 0\n";
-        assert_eq!(sectors(stats, |n| ["nvme0n1", "sda"].contains(&n)), 3030);
-        assert_eq!(moved("rchar: 9\nwchar: 9\nsyscr: 1\nsyscw: 1\nread_bytes: 4096\nwrite_bytes: 8192\ncancelled_write_bytes: 1\n"), Some(12288));
+        assert_eq!(sectors(stats, |n| ["nvme0n1", "sda"].contains(&n)), Moved { read: 2010, wrote: 1020 });
+        assert_eq!(moved("rchar: 9\nwchar: 9\nsyscr: 1\nsyscw: 1\nread_bytes: 4096\nwrite_bytes: 8192\ncancelled_write_bytes: 1\n"), Some(Moved { read: 4096, wrote: 8192 }));
         assert_eq!(memory("MemTotal:       1000 kB\nMemFree: 1 kB\nMemAvailable:   400 kB\n"), Some((1_024_000, 614_400)));
         assert_eq!((since(None, 9), since(Some(4), 9), since(Some(9), 4)), (0, 5, 0));
     }
@@ -600,7 +625,7 @@ mod tests {
         let one = 100.0 / quiet.cores;
         assert!(bash.cpu > one * 0.3 && bash.cpu < one * 1.6, "{} of {one}", bash.cpu);
         assert!(s.cpu.is_some_and(|c| c > one * 0.3) && s.memory > s.used && s.used > 0);
-        assert!(s.apps.iter().any(|a| a.disk > 0) || s.disk == 0, "a disk of its own is told of");
+        assert!(s.apps.iter().any(|a| a.disk.wrote > 0) || s.disk.all() == 0, "a disk of its own is told of");
         std::thread::sleep(Duration::from_millis(300));
         assert!(quiet.look(200).apps.iter().all(|a| !a.name.eq_ignore_ascii_case("bash") || a.cpu < one * 0.3));
     }

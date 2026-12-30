@@ -2,6 +2,7 @@ pub mod osd;
 pub mod sources;
 pub mod volume_keys;
 
+use std::cell::Cell;
 use std::collections::VecDeque;
 use std::mem::discriminant;
 
@@ -30,6 +31,7 @@ pub enum PopupKind {
     Note { glyph: char, title: String, detail: String },
     Update { version: String, by_itself: bool },
     Code { digits: Option<String>, device: String },
+    Saver,
 }
 
 const ERROR_MS: u64 = 5000;
@@ -37,6 +39,17 @@ const TIMER_MS: u64 = 8000;
 const REMINDER_MS: u64 = 12_000;
 const LONG_MS: u64 = 3000;
 const CODE_MS: u64 = 45_000;
+const ASK_MS: u64 = 25_000;
+const BUTTON_GAP: f32 = 6.0;
+
+thread_local! {
+    static ANSWERS: Cell<[RectF; 2]> = const { Cell::new([RectF { x: 0.0, y: 0.0, w: 0.0, h: 0.0 }; 2]) };
+}
+
+pub fn answer_at(x: f32, y: f32) -> Option<bool> {
+    let [yes, no] = ANSWERS.get();
+    if yes.contains(x, y) { Some(true) } else { no.contains(x, y).then_some(false) }
+}
 
 impl PopupKind {
     fn duration(&self, configured: u64) -> u64 {
@@ -45,6 +58,7 @@ impl PopupKind {
             PopupKind::Timer { .. } => TIMER_MS,
             PopupKind::Code { digits: Some(_), .. } => CODE_MS,
             PopupKind::Code { digits: None, .. } => TIMER_MS,
+            PopupKind::Saver => ASK_MS,
             PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Update { .. } => REMINDER_MS,
             PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Notification { .. } | PopupKind::Note { .. } => LONG_MS,
             _ => configured,
@@ -54,7 +68,7 @@ impl PopupKind {
     pub fn size(&self) -> SizeClass {
         match self {
             PopupKind::Volume { .. } | PopupKind::Brightness(_) | PopupKind::Mic(_) | PopupKind::Caps(_) => SizeClass::Level,
-            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } => {
+            PopupKind::Bluetooth { .. } | PopupKind::BluetoothGone { .. } | PopupKind::Wifi { .. } | PopupKind::Error(_) | PopupKind::Timer { .. } | PopupKind::Reminder { .. } | PopupKind::Notification { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } | PopupKind::Saver => {
                 SizeClass::Popup
             },
         }
@@ -65,7 +79,7 @@ impl PopupKind {
     }
 
     pub fn can_wait(&self) -> bool {
-        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Update { .. } | PopupKind::Code { .. })
+        matches!(self, PopupKind::Reminder { .. } | PopupKind::Upkeep { .. } | PopupKind::Heat { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } | PopupKind::Saver)
     }
 
     fn same_variant(&self, other: &PopupKind) -> bool {
@@ -200,6 +214,7 @@ pub fn popup_content(k: &PopupKind) -> PopupContent {
             ('\u{E7BA}', what, trf("Over its red limit ({} °C) for a minute", &[red]), None)
         }
         PopupKind::Code { digits: Some(_), device } => ('\u{E8EA}', tr("Code for the sensor screen").into(), trf("For {} on Wi-Fi", &[device]), None),
+        PopupKind::Saver => ('\u{EC0A}', tr("On the battery").into(), tr("Turn Saver mode on?").into(), None),
         PopupKind::Code { digits: None, device } => ('\u{E8EA}', tr("A new device sees the sensor screen").into(), device.clone(), None),
     };
     let muted = matches!(k, PopupKind::Volume { muted: true, .. });
@@ -217,6 +232,7 @@ fn line_icon(k: &PopupKind) -> Option<LineIcon> {
         PopupKind::Reminder { .. } => LineIcon::Calendar,
         PopupKind::Upkeep { .. } => LineIcon::Wrench,
         PopupKind::Notification { .. } => LineIcon::Bell,
+        PopupKind::Saver => LineIcon::Leaf,
         PopupKind::Caps(_) | PopupKind::Error(_) | PopupKind::Heat { .. } | PopupKind::Note { .. } | PopupKind::Update { .. } | PopupKind::Code { .. } => return None,
     })
 }
@@ -240,6 +256,18 @@ fn draw_small(p: &mut Painter, r: RectF, line: Option<LineIcon>, c: &PopupConten
         }
         None => p.text(&c.title, rest, &TextStyle { align: Align::Left, ..word }),
     }
+}
+
+fn draw_answers(p: &mut Painter, r: RectF, words: [&str; 2]) -> f32 {
+    let w = words.map(|t| kit::button_w(p, false, t));
+    let all = w[0] + BUTTON_GAP + w[1];
+    let yes = RectF { x: r.x + r.w - 14.0 - all, y: r.y + (r.h - kit::BUTTON_H) / 2.0, w: w[0], h: kit::BUTTON_H };
+    let no = RectF { x: yes.x + yes.w + BUTTON_GAP, w: w[1], ..yes };
+    kit::face(p, yes, true);
+    kit::face_words(p, yes, None, words[0]);
+    kit::button(p, no, None, words[1]);
+    ANSWERS.set([yes, no]);
+    all
 }
 
 pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
@@ -273,8 +301,12 @@ pub fn draw(p: &mut Painter, r: RectF, k: &PopupKind) {
         p.text(digits, RectF { x: r.x + r.w - 18.0 - w, y: r.y, w, h: r.h }, &big);
         text_w -= w + 14.0;
     }
+    if *k == PopupKind::Saver {
+        text_w -= draw_answers(p, r, [tr("Turn on"), tr("Not now")]) + 10.0;
+    }
     let title = TextStyle { size: 13.0, weight: 600, color: theme.text, ..TextStyle::default() };
     let sub = TextStyle { size: 12.0, weight: 400, color: theme.subtext, ..TextStyle::default() };
+    let (title, sub) = if *k == PopupKind::Saver { (kit::fitting(p, &c.title, title, text_w, 10.0), kit::fitting(p, &c.detail, sub, text_w, 10.0)) } else { (title, sub) };
     p.text(&c.title, RectF { x: text_x, y: r.y + 10.0, w: text_w, h: 20.0 }, &title);
     p.text(&c.detail, RectF { x: text_x, y: r.y + 30.0, w: text_w, h: 18.0 }, &sub);
 }
@@ -320,6 +352,28 @@ mod tests {
     }
 
     #[test]
+    fn the_question_waits_and_each_answer_has_its_button_in_every_language() {
+        let ask = PopupKind::Saver;
+        assert!(ask.can_wait() && ask.size() == SizeClass::Popup && ask.duration(0) == ASK_MS);
+        let r = RectF { x: 0.0, y: 0.0, w: 380.0, h: 60.0 };
+        for lang in crate::i18n::Lang::ALL {
+            crate::i18n::set(lang);
+            crate::ui::painter::shot::take("popup-saver", 380, 60, |p| {
+                draw(p, r, &ask);
+                let c = popup_content(&ask);
+                let [yes, no] = ANSWERS.get();
+                let room = yes.x - 10.0 - 64.0;
+                let wide = |t: &str, size, weight| p.text_width(t, &TextStyle { size, weight, ..TextStyle::default() });
+                assert!(wide(&c.title, 10.0, 600) <= room && wide(&c.detail, 10.0, 400) <= room, "{lang:?}: {room}, {}, {}", wide(&c.title, 10.0, 600), wide(&c.detail, 10.0, 400));
+                assert!(no.x + no.w <= r.w && yes.y >= 0.0);
+                assert_eq!((answer_at(yes.x + 3.0, yes.y + 3.0), answer_at(no.x + 3.0, no.y + 3.0)), (Some(true), Some(false)));
+                assert_eq!(answer_at(100.0, 30.0), None, "the words are no answer");
+            });
+        }
+        crate::i18n::set(crate::i18n::Lang::En);
+    }
+
+    #[test]
     #[ignore = "pictures to look at"]
     fn picture_update_popup() {
         use crate::i18n::Lang;
@@ -329,6 +383,7 @@ mod tests {
                 let k = PopupKind::Update { version: "9.0.0".into(), by_itself };
                 crate::ui::painter::shot::clear(&format!("popup-update-{which}-{lang:?}"), 380, 60, |p| draw(p, RectF { x: 0.0, y: 0.0, w: 380.0, h: 60.0 }, &k));
             }
+            crate::ui::painter::shot::clear(&format!("popup-saver-{lang:?}"), 380, 60, |p| draw(p, RectF { x: 0.0, y: 0.0, w: 380.0, h: 60.0 }, &PopupKind::Saver));
         }
         crate::i18n::set(Lang::En);
     }

@@ -56,11 +56,11 @@ fn changed(file: &Path) -> Option<(u64, SystemTime)> {
 }
 
 pub fn own(file: &Path) -> Result<Own, String> {
-    type Known = (PathBuf, (u64, SystemTime), Own);
+    type Known = (PathBuf, (u64, SystemTime), Own, bool);
     static LAST: Mutex<Option<Known>> = Mutex::new(None);
     let now = changed(file).ok_or_else(|| tr(UNREADABLE).to_string())?;
     let last = || LAST.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some((_, _, own)) = last().as_ref().filter(|(f, at, _)| f == file && *at == now) {
+    if let Some((_, _, own, _)) = last().as_ref().filter(|(f, at, _, probe)| f == file && *at == now && (*probe || !can_edit())) {
         return Ok(own.clone());
     }
     let by_ffprobe = || {
@@ -68,8 +68,9 @@ pub fn own(file: &Path) -> Result<Own, String> {
         let said = probe(&program, file, words(&plan::PROBE)).inspect_err(|e| log::debug(&format!("film: ffprobe: {e}"))).ok()?;
         plan::own(&serde_json::from_slice::<Value>(&said).ok()?)
     };
+    let probe = can_edit();
     let own = by_ffprobe().or_else(|| media::own(file)).filter(|o| o.w > 0 && o.h > 0).ok_or_else(|| tr(UNREADABLE).to_string())?;
-    *last() = Some((file.to_path_buf(), now, own.clone()));
+    *last() = Some((file.to_path_buf(), now, own.clone(), probe));
     Ok(own)
 }
 

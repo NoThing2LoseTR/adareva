@@ -82,6 +82,7 @@ All {}	सभी {}
 Allow USB debugging on the phone's screen	फ़ोन की स्क्रीन पर USB डीबगिंग की अनुमति दें
 Allow it in Windows Settings › Privacy & security › Notifications	इसे Windows सेटिंग्स › गोपनीयता और सुरक्षा › सूचनाएँ में अनुमति दें
 Already on this PC	इस PC पर पहले से है
+Already set: {}	पहले से ऐसा ही: {}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	हमेशा
@@ -103,9 +104,10 @@ Archives	आर्काइव
 Area	क्षेत्र
 As Windows ({})	Windows के समान ({})
 As it fits	जितना आ सके
-As it is	जैसा है
 As it was before	पहले जैसा
 As the panel shows them. An empty field keeps the name that was found.	जैसे पैनल दिखाता है। ख़ाली छोड़ने पर मिला हुआ नाम रहता है।
+Ask {}: “{}”	{} से पूछें: “{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	लैपटॉप चार्जर से हटते ही पूछता है। मोड त्वरित नियंत्रण में हैं: संतुलित, गेम, काम, बचत।
 Asleep	स्लीप में
 Assistants	असिस्टेंट
 Auto	स्वतः
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	अपने-आप
 Back	वापस
 Background	पृष्ठभूमि
 Backup	बैकअप
+Balanced	संतुलित
 Battery opens	बैटरी क्लिक पर खुले
 Begin	शुरू करें
 Behaviour	व्यवहार
@@ -328,6 +331,7 @@ Equaliser	इक्वलाइज़र
 Events from the calendars you use	आपके कैलेंडर के इवेंट
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva का हर हिस्सा तस्वीरों और तीरों के साथ। PDF में खुलती है
 Every screen	हर स्क्रीन
+Everything as you have set it yourself	सब कुछ जैसा आपने सेट किया है
 Export	निर्यात करें
 Extend	विस्तारित करें
 Extensions	एक्सटेंशन
@@ -374,7 +378,7 @@ For e-mail	ईमेल के लिए
 For one device, {} more	एक डिवाइस के लिए, {} बाकी
 For print jobs that are stuck	अटके हुए प्रिंट कामों के लिए
 For sites that don't open and icons that look wrong	न खुलने वाली साइटों और ग़लत दिखते आइकन के लिए
-For the Task Manager's History; it stays on this PC	टास्क मैनेजर के इतिहास के लिए; इसी PC पर रहता है
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	टास्क मैनेजर के इतिहास के लिए; इसी PC पर रहता है। बंद: नया कुछ दर्ज नहीं होता, पुराना बना रहता है।
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	लेखकों और प्रोग्रामरों के फ़ॉर्मैट के लिए: LaTeX, RST, Org, AsciiDoc आदि, और Word फ़ाइल से PowerPoint बनाने के लिए। PDF, Word और सादे टेक्स्ट को इसकी ज़रूरत नहीं।
 For the weather in the Widgets tab	विजेट टैब में मौसम के लिए
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	वीडियो और संगीत के लिए: वीडियो एडिटर, क्रॉप और काटना, YouTube या WhatsApp के लिए ज़्यादा साफ़ वीडियो, दूसरे वीडियो और आवाज़ फ़ॉर्मैट, और HEIC तस्वीरें। यह वे वीडियो भी पढ़ता है जो Windows नहीं पढ़ सकता, ताकि वे वॉलपेपर बन सकें।
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Wi-Fi पर {} के लिए
 For “{}”	“{}” के लिए
 Force end	ज़बरदस्ती बंद करें
 Forest	वन
+Forever	हमेशा
 Found 1 event in {} ✓	{} में 1 इवेंट मिला ✓
 Found by itself, now and whenever something changes	अपने-आप खोजा गया, अभी और हर बदलाव पर
 Found {} events in {} ✓	{1} में {0} इवेंट मिले ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	वॉलपे
 From the top	ऊपर से
 Full maintenance	पूरा रखरखाव
 Full over maximised windows	बड़ी विंडो पर पूरी चौड़ाई
+Full power and Windows' Game Mode; notifications and videos wait	पूरी ताकत और Windows गेम मोड; सूचनाएँ और वीडियो रुकते हैं
 Full width	पूरी चौड़ाई
 GPU scheduling	GPU शेड्यूलिंग
+Game	गेम
 Game Mode	गेम मोड
 Game Mode is turned on	गेम मोड चालू होता है
 Game Mode on	गेम मोड चालू
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	GitHub से पूछा नहीं जा सका
 Glass	ग्लास
 Go on measuring	मापना जारी रखें
+Goes as soon as what is running is done	चल रहा काम पूरा होते ही हटाया जाएगा
 Goes in once you are away for {} minutes. Click: now	{} मिनट दूर रहने पर इंस्टॉल। क्लिक: अभी
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook या Todoist, उनके गुप्त लिंक से
 Google's adb tool is needed for a phone on USB	USB से जुड़े फ़ोन के लिए Google का adb टूल चाहिए
@@ -471,6 +479,7 @@ Hover	होवर
 How everything is done, step by step	सब कुछ कैसे करें, कदम दर कदम
 How fast the dock moves	डॉक कितनी तेज़ी से चलता है
 How large the app icons are	ऐप आइकन कितने बड़े हों
+How large the icons at the top of the open island are. Larger ones make the island larger too.	खुले आइलैंड के ऊपर के आइकन कितने बड़े हों। बड़े आइकन से आइलैंड भी बड़ा होता है।
 How long the pointer rests before it opens	खुलने से पहले पॉइंटर कितनी देर रुके
 How long volume, caps lock… popups stay	वॉल्यूम, Caps Lock… पॉपअप कितनी देर दिखें
 How many Hz the screens run at	स्क्रीन कितने Hz पर चलती हैं
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK को 
 If Start's search doesn't find things; some results may be missing for a few hours	अगर स्टार्ट की खोज चीज़ें न ढूँढे; कुछ घंटे तक कुछ परिणाम कम हो सकते हैं
 If games stutter after a driver update; close the games first	अगर ड्राइवर अपडेट के बाद गेम अटकें; पहले गेम बंद करें
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	अगर इंटरनेट वापस न आए; हाथ से लिखे IP, DNS और कुछ VPN सेटिंग हटती हैं
+If the page opens empty, paste it with Ctrl+V	पेज खाली खुले तो Ctrl+V से चिपकाएँ
 If the same happens again, the next maintenance tells it with its date.	ऐसा फिर हुआ तो अगला रखरखाव तारीख़ के साथ बताएगा।
 If updates keep failing; takes a restart	अगर अपडेट बार-बार विफल हों; पुनः प्रारंभ करना होगा
 If you downloaded a newer one, open that file instead.	अगर आपने नया डाउनलोड किया है, तो वह फ़ाइल खोलें।
@@ -580,6 +590,7 @@ Last time: {}.	पिछली बार: {}।
 Last: {}	पिछला: {}
 Last: {} · {}	पिछला: {} · {}
 Latest records	नवीनतम रिकॉर्ड
+Least power; the videos and what only decorates rest	सबसे कम बिजली; वीडियो और सजावट रुकते हैं
 Leaves alone what was used in the last 24 hours	पिछले 24 घंटों में इस्तेमाल हुई चीज़ों को नहीं छूता
 Leaves your documents, passwords and browser history alone	आपके दस्तावेज़, पासवर्ड और ब्राउज़र इतिहास को नहीं छूता
 Left	बाएँ
@@ -653,6 +664,7 @@ Mirror	मिरर करें
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
 Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
+Mode	मोड
 Mono	मोनो
 Mono audio	मोनो ऑडियो
 Month	महीना
@@ -664,6 +676,7 @@ More accessibility settings	अधिक पहुँच-योग्यता �
 More apps	अधिक ऐप्स
 More display settings	अधिक डिस्प्ले सेटिंग्स
 More files	अधिक फ़ाइलें
+More power settings	और पावर सेटिंग
 More tools	और टूल
 Mostly clear	अधिकतर साफ़
 Mouse	माउस
@@ -738,6 +751,7 @@ Not connected	कनेक्ट नहीं है
 Not converted	कन्वर्ट नहीं हुआ
 Not converted: {}	कन्वर्ट नहीं हुआ: {}
 Not converted: {} and {} more	कन्वर्ट नहीं हुए: {} और {} अन्य
+Not now	अभी नहीं
 Not on this PC	इस PC पर नहीं
 Not read yet	अभी पढ़ा नहीं गया
 Not saved. Adareva can't write to its folder: {}	सहेजा नहीं गया। Adareva अपने फ़ोल्डर में नहीं लिख सकता: {}
@@ -792,6 +806,7 @@ Old update components	पुराने अपडेट घटक
 Older days go at the next start or the next day	इससे पुराने दिन अगली शुरुआत या अगले दिन हट जाते हैं
 On	चालू
 On average	औसतन
+On the battery	बैटरी पर
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
 On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर, “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
@@ -871,6 +886,7 @@ Paused	रुका हुआ
 Paused: a program is fullscreen	रुका है: एक प्रोग्राम पूरी स्क्रीन पर है
 Paused: a window is in front of it	रुका है: इसके आगे एक विंडो है
 Paused: the PC is on its battery	रुका है: PC बैटरी पर चल रहा है
+Paused: the videos rest in the mode you chose	रुका हुआ: आपके चुने मोड में वीडियो रुकते हैं
 Performance settings	प्रदर्शन सेटिंग
 Permission wasn't given	अनुमति नहीं दी गई
 Permission wasn't given; nothing was done.	अनुमति नहीं मिली; कुछ नहीं किया गया।
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	चुपचाप
 Quit	बाहर निकलें
 RAM,memory use,processor use,slow	RAM,मेमोरी का उपयोग,प्रोसेसर का उपयोग,धीमा
 Rain	बारिश
+Read	पढ़ा गया
+Read from disk	डिस्क से पढ़ा गया
 Reading text in pictures	तस्वीर का टेक्स्ट पढ़ना
 Reading the video…	वीडियो पढ़ा जा रहा है…
 Ready choices	तैयार विकल्प
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} पहले सहेजा गया
 Saved. Anyone who has the file can read the notes in it.	सहेजा गया। जिसके पास यह फ़ाइल है, वह इसके नोट्स पढ़ सकता है।
 Saved: {}	सेव हुआ: {}
+Saver	बचत
+Saver mode on the battery	बैटरी पर बचत मोड
 Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
 Scan again	फिर से स्कैन करें
 Scanned today	आज स्कैन हुआ
@@ -1040,7 +1060,8 @@ Settings error	सेटिंग्स त्रुटि
 Settings › Sensor screen › Set HWiNFO up	सेटिंग › सेंसर स्क्रीन › HWiNFO सेट करें
 Settings, notes, tasks and reminders in one file	सेटिंग्स, नोट्स, कार्य और रिमाइंडर एक ही फ़ाइल में
 Shape	आकृति
-Share of all the work; memory on average, disk in all	पूरे काम का हिस्सा; मेमोरी औसतन, डिस्क कुल
+Share of all the work; memory on average	पूरे काम में हिस्सा; मेमोरी औसत
+Share of all the work; memory on average, disk read and written together	पूरे काम का हिस्सा; मेमोरी औसतन, डिस्क पढ़ा और लिखा मिलाकर
 Show Windows taskbar	Windows टास्कबार दिखाएँ
 Show Windows' taskbar	Windows का टास्कबार दिखाएँ
 Show desktop	डेस्कटॉप दिखाएँ
@@ -1125,6 +1146,7 @@ System properties	सिस्टम गुण
 System repair	सिस्टम मरम्मत
 System sounds	सिस्टम ध्वनियाँ
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD के लिए TRIM; हार्ड डिस्क ज़रूरत पर डीफ़्रैग होती है
+Tab icons	टैब आइकन
 Tables and data	तालिकाएँ और डेटा
 Tabs	टैब
 Takes the PC back to a restore point	PC को किसी रिस्टोर पॉइंट पर वापस ले जाता है
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	व�
 That picture couldn't be written	वह चित्र लिखा नहीं जा सका
 That time is over	वह समय बीत चुका है
 The AI apps on this PC are all in the AI tab.	इस पीसी के सभी AI ऐप पहले से AI टैब में हैं।
+The PC is at its charger	PC चार्जर से जुड़ा है
 The PC is on for {}	PC {} से चालू है
 The PC needs it: it can't be ended	PC को इसकी ज़रूरत है: इसे बंद नहीं कर सकते
 The PC restarts in {}	PC {} में पुनः प्रारंभ होगा
@@ -1224,6 +1247,7 @@ The update is being fetched again	अपडेट फिर से लाया 
 The video can't be read	वीडियो पढ़ा नहीं जा सकता
 The video couldn't be saved	वीडियो सहेजा नहीं जा सका
 The video is fine already, send it as it is.	वीडियो पहले से ठीक है, ऐसे ही भेजें।
+The videos on the desktop rest; notifications come	डेस्कटॉप के वीडियो रुकते हैं; सूचनाएँ आती हैं
 The weather service didn't answer	मौसम सेवा ने जवाब नहीं दिया
 The window couldn't be opened.	विंडो खोली नहीं जा सकी।
 Their copies stay out of the history	इन ऐप से कॉपी की गई सामग्री इतिहास में नहीं दिखेगी।
@@ -1291,11 +1315,13 @@ Troubleshooting	समस्या निवारण
 Try again	फिर से प्रयास करें
 Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
 Try another word. The user guide shows how everything is done.	कोई और शब्द आज़माएँ। उपयोग गाइड दिखाती है कि सब कुछ कैसे होता है।
+Turn Saver mode on?	बचत मोड चालू करें?
 Turn auto-hide off	स्वतः छिपाना बंद करें
 Turn auto-hide on	स्वतः छिपाना चालू करें
 Turn into	इसमें बदलें
 Turn it on	चालू करें
 Turn left	बाएँ घुमाएँ
+Turn on	चालू करें
 Turn on Adareva's taskbar to choose them here.	इन्हें यहाँ चुनने के लिए Adareva का टास्कबार चालू करें।
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turn right	दाएँ घुमाएँ
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	पीछे की �
 Windows blocked a part of the converter	Windows ने कन्वर्टर के एक हिस्से को रोक दिया
 Windows blue	Windows नीला
 Windows can't read that picture	Windows वह चित्र नहीं पढ़ सकता
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows यह वीडियो नहीं पढ़ सकता, FFmpeg पढ़ सकता है। इसे इंस्टॉल करने के लिए यहाँ दबाएँ (एक बार, लगभग 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows यह वीडियो नहीं पढ़ सकता, FFmpeg पढ़ सकता है। इसे डाउनलोड करने के लिए यहाँ दबाएँ (एक बार, {} MB)
 Windows couldn't join {}	Windows {} से कनेक्ट नहीं हो सका
 Windows couldn't list Wi-Fi networks	Windows Wi-Fi नेटवर्क की सूची नहीं बना सका
 Windows couldn't make the video smaller	Windows वीडियो को छोटा नहीं कर सका
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	इसके बिन�
 Without it, the strip lights up only under the pointer	इसके बिना पट्टी सिर्फ़ पॉइंटर के नीचे चमकती है
 Without sound	बिना आवाज़
 Without the mouse or the keyboard	माउस या कीबोर्ड के बिना
+Work	काम
 Working on it…	काम चल रहा है…
 Write something down…	कुछ लिखें…
 Write the report	रिपोर्ट लिखें
 Writing formats	लेखन फ़ॉर्मैट
+Written	लिखा गया
+Written to disk	डिस्क पर लिखा गया
 W{}	सप्ताह {}
 Year	साल
 Yellow light from	पीली रोशनी यहाँ से
@@ -1499,6 +1528,7 @@ You're all caught up	आपने सब देख लिया
 Your calendars	आपके कैलेंडर
 Your info	आपकी जानकारी
 Your name, the PC's name, network addresses and the names of your files are left out.	आपका नाम, पीसी का नाम, नेटवर्क पते और आपकी फ़ाइलों के नाम हटा दिए जाते हैं।
+Your question is copied	आपका सवाल कॉपी हो गया
 Your video is ready	आपका वीडियो तैयार है
 Your {} minute timer	आपका {} मिनट का टाइमर
 Yours	आपका
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	अपने आप शुरू,�
 background picture	बैकग्राउंड की तस्वीर
 best quality	सबसे अच्छी क्वालिटी
 bigger clock,larger text	बड़ी घड़ी,बड़ा टेक्स्ट
+bigger icons,smaller icons,size of the icons	बड़े आइकन,छोटे आइकन,आइकन का आकार
 black and white	ब्लैक एंड व्हाइट
 bug,error,crash,records	बग,त्रुटि,क्रैश,रिकॉर्ड
 cable	केबल
@@ -1563,7 +1594,9 @@ pages	पेज
 permission wasn't given	अनुमति नहीं दी गई
 phone panel,temperatures on the phone,tablet	फ़ोन पैनल,फ़ोन पर तापमान,टैबलेट
 picture on the lock screen	लॉक स्क्रीन की तस्वीर
+power saving,economy mode,game mode,work mode,laptop	बिजली की बचत,बचत मोड,गेम मोड,काम मोड,लैपटॉप
 print screen,snipping tool,capture the screen,shortcut	प्रिंट स्क्रीन,स्निपिंग टूल,स्क्रीन कैप्चर,शॉर्टकट
+read or written, not noted which: {}	पढ़ा या लिखा, अलग से दर्ज नहीं: {}
 screensaver,when the PC is idle	स्क्रीनसेवर,जब पीसी खाली हो
 searchable	खोजने लायक
 second monitor,two screens,other monitor	दूसरा मॉनिटर,दो स्क्रीन,दूसरी स्क्रीन
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} items, {}	{} आइटम, {}
 {} min	{} मिनट
 {} min – {} h	{} मिनट – {} घंटे
+{} mode again	फिर से {} मोड
 {} months	{} महीने
 {} months ago	{} महीने पहले
 {} more, scroll here	{} और, यहाँ स्क्रॉल करें
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} of {} GB	{1} GB का {0}
 {} pictures	{} चित्र
 {} presentations	{} प्रस्तुतियाँ
+{} read, {} written	{} पढ़ा, {} लिखा
 {} rpm	{} rpm
 {} sound files	{} ध्वनि फ़ाइलें
 {} spreadsheets	{} स्प्रेडशीट

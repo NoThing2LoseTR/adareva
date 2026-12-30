@@ -89,6 +89,10 @@
       <label>The AI tiles' order: ids, and "site:address" for the user's own; the rest come after</label>
       <default></default>
     </entry>
+    <entry name="yzSor" type="String">
+      <label>Who is asked what is typed into the Search tab: an assistant's id or "site:" with its address; empty is Google</label>
+      <default></default>
+    </entry>
     <entry name="uygulamalar" type="StringList">
       <label>Apps (desktop file ids) shown next to the card's tabs</label>
       <default></default>

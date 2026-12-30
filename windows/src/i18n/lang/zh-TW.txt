@@ -82,6 +82,7 @@ All {}	全部 ({})
 Allow USB debugging on the phone's screen	請在手機螢幕上允許 USB 除錯
 Allow it in Windows Settings › Privacy & security › Notifications	請在 Windows 設定 › 隱私權與安全性 › 通知中允許
 Already on this PC	這台電腦上已有
+Already set: {}	已是如此：{}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	始終
@@ -103,9 +104,10 @@ Archives	壓縮包
 Area	區域
 As Windows ({})	與 Windows 相同 ({})
 As it fits	能放多大就多大
-As it is	保持原樣
 As it was before	恢復原樣
 As the panel shows them. An empty field keeps the name that was found.	與面板上顯示的一致。留空則使用找到的名稱。
+Ask {}: “{}”	問 {}：“{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	筆記型電腦拔掉充電器時詢問。模式在快速控制中：平衡、遊戲、工作、省電。
 Asleep	睡眠中
 Assistants	助手
 Auto	自動
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自動模式會讓�
 Back	返回
 Background	背景
 Backup	備份
+Balanced	平衡
 Battery opens	按一下電池時開啟
 Begin	開始
 Behaviour	行為
@@ -328,6 +331,7 @@ Equaliser	均衡器
 Events from the calendars you use	來自你所用行事曆的活動
 Every part of Adareva with pictures and arrows. It opens as a PDF	用圖片和箭頭介紹 Adareva 的每個部分。以 PDF 開啟
 Every screen	所有螢幕
+Everything as you have set it yourself	一切按您自己的設定
 Export	匯出
 Extend	延伸
 Extensions	擴充功能
@@ -374,7 +378,7 @@ For e-mail	用於郵件
 For one device, {} more	僅限一臺裝置，還剩 {}
 For print jobs that are stuck	用於卡住的列印任務
 For sites that don't open and icons that look wrong	用於打不開的網站和顯示錯誤的圖示
-For the Task Manager's History; it stays on this PC	用於工作管理員的歷程記錄；只留在這部電腦上
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	用於工作管理員的歷程記錄；只留在這部電腦上。關：不再記錄新的，已有的保留。
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	用於寫作者和程式設計師的格式：LaTeX、RST、Org、AsciiDoc 等，也用於把 Word 檔案做成 PowerPoint。PDF、Word 和純文字不需要它。
 For the weather in the Widgets tab	用於「小工具」索引標籤中的天氣
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	用於影片和音樂：影片編輯器、裁切和剪短、為 YouTube 或 WhatsApp 製作更清晰的影片、其他影片和聲音格式，以及 HEIC 圖片。它還能讀取 Windows 打不開的影片，讓它們可以當桌布。
@@ -382,6 +386,7 @@ For {} on Wi-Fi	用於 Wi-Fi 上的 {}
 For “{}”	「{}」的結果
 Force end	強制結束
 Forest	森林
+Forever	永久
 Found 1 event in {} ✓	在 {} 中找到 1 個活動 ✓
 Found by itself, now and whenever something changes	自動檢測，現在以及每次有變化時
 Found {} events in {} ✓	在 {1} 中找到 {0} 個活動 ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	來自你在“
 From the top	頂部
 Full maintenance	全面維護
 Full over maximised windows	有最大化視窗時全寬
+Full power and Windows' Game Mode; notifications and videos wait	全效能和 Windows 遊戲模式；通知和影片暫停
 Full width	全寬
 GPU scheduling	GPU 計劃
+Game	遊戲
 Game Mode	遊戲模式
 Game Mode is turned on	開啟遊戲模式
 Game Mode on	開啟遊戲模式
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	無法連線到 GitHub
 Glass	玻璃
 Go on measuring	繼續測量
+Goes as soon as what is running is done	正在進行的工作完成後移除
 Goes in once you are away for {} minutes. Click: now	您離開 {} 分鐘後安裝。按一下：立即安裝
 Google Calendar, Outlook or Todoist, by their secret link	透過私密連結新增 Google 日曆、Outlook 或 Todoist
 Google's adb tool is needed for a phone on USB	透過 USB 連線手機需要 Google 的 adb 工具
@@ -471,6 +479,7 @@ Hover	懸停
 How everything is done, step by step	一步一步說明每項操作
 How fast the dock moves	工作列的移動速度
 How large the app icons are	應用程式圖示的大小
+How large the icons at the top of the open island are. Larger ones make the island larger too.	展開的島嶼頂部圖示的大小。圖示變大，島嶼也會變大。
 How long the pointer rests before it opens	指標停留多久後開啟
 How long volume, caps lock… popups stay	音量、大寫鎖定等快顯視窗的顯示時長
 How many Hz the screens run at	螢幕以多少 Hz 執行
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	如果 CHKDSK 
 If Start's search doesn't find things; some results may be missing for a few hours	如果“開始”搜尋找不到內容；幾小時內結果可能不全
 If games stutter after a driver update; close the games first	如果更新驅動後遊戲卡頓；請先關閉遊戲
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	如果網路一直無法恢復；手動輸入的 IP、DNS 和部分 VPN 設定會刪除
+If the page opens empty, paste it with Ctrl+V	如果頁面開啟後是空的，請按 Ctrl+V 貼上
 If the same happens again, the next maintenance tells it with its date.	如果再次發生，下次維護會連同日期一起提示。
 If updates keep failing; takes a restart	如果更新一直失敗；需要重啟
 If you downloaded a newer one, open that file instead.	如果您下載了更新的版本，請開啟那個檔案。
@@ -580,6 +590,7 @@ Last time: {}.	上次：{}。
 Last: {}	上次：{}
 Last: {} · {}	上次：{} · {}
 Latest records	最新記錄
+Least power; the videos and what only decorates rest	最低耗電；影片和裝飾暫停
 Leaves alone what was used in the last 24 hours	不動最近 24 小時內用過的內容
 Leaves your documents, passwords and browser history alone	不動你的文件、密碼和瀏覽記錄
 Left	左側
@@ -653,6 +664,7 @@ Mirror	鏡像
 Mirror Windows notifications in the island	在靈動島中同步顯示 Windows 通知
 Mobile hotspot	行動熱點
 Mobile hotspot isn't available on this connection	此連線無法使用行動熱點
+Mode	模式
 Mono	黑白
 Mono audio	單聲道音訊
 Month	月
@@ -664,6 +676,7 @@ More accessibility settings	更多協助工具設定
 More apps	更多應用程式
 More display settings	更多顯示設定
 More files	更多檔案
+More power settings	更多電源設定
 More tools	更多工具
 Mostly clear	大致晴朗
 Mouse	滑鼠
@@ -738,6 +751,7 @@ Not connected	未連線
 Not converted	未轉換
 Not converted: {}	未轉換：{}
 Not converted: {} and {} more	未轉換：{} 及另外 {} 個
+Not now	暫不
 Not on this PC	這臺電腦上沒有
 Not read yet	尚未讀取
 Not saved. Adareva can't write to its folder: {}	未儲存。Adareva 無法寫入其資料夾：{}
@@ -792,6 +806,7 @@ Old update components	舊的更新元件
 Older days go at the next start or the next day	更早的記錄會在下次啟動時或隔天刪除
 On	開
 On average	平均
+On the battery	使用電池中
 On the closed island, between the cover and the bars	在收起的靈動島上，位於封面和音柱之間
 On the island, 10 minutes before each one starts	在每個活動開始前 10 分鐘顯示在靈動島上
 On the left, under “Settings for my calendars”, pick a calendar.	在左側的「我的日曆設定」下，選擇一個日曆。
@@ -871,6 +886,7 @@ Paused	已暫停
 Paused: a program is fullscreen	已暫停：有程式正在全屏執行
 Paused: a window is in front of it	已暫停：前面有視窗
 Paused: the PC is on its battery	已暫停：電腦正在使用電池
+Paused: the videos rest in the mode you chose	已暫停：所選模式下影片不播放
 Performance settings	效能設定
 Permission wasn't given	未取得權限
 Permission wasn't given; nothing was done.	未獲得許可；沒有執行任何操作。
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	靜默進行；更
 Quit	結束
 RAM,memory use,processor use,slow	RAM,記憶體用量,處理器用量,卡頓
 Rain	雨
+Read	讀取
+Read from disk	從磁碟讀取
 Reading text in pictures	辨識圖片中的文字
 Reading the video…	正在讀取影片…
 Ready choices	預設選擇
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{}前已儲存
 Saved. Anyone who has the file can read the notes in it.	已儲存。拿到這個檔案的人都能看到裡面的筆記。
 Saved: {}	已儲存：{}
+Saver	省電
+Saver mode on the battery	使用電池時的省電模式
 Say Yes when Windows asks	Windows 詢問時，請選擇“是”
 Scan again	重新掃描
 Scanned today	今天已掃描
@@ -1040,7 +1060,8 @@ Settings error	設定錯誤
 Settings › Sensor screen › Set HWiNFO up	設定 › 感測器螢幕 › 設定 HWiNFO
 Settings, notes, tasks and reminders in one file	設定、筆記、任務和提醒都在一個檔案裡
 Shape	形狀
-Share of all the work; memory on average, disk in all	占全部工作的比例；記憶體為平均值，磁碟為總量
+Share of all the work; memory on average	佔全部工作的比例；記憶體為平均值
+Share of all the work; memory on average, disk read and written together	占全部工作的比例；記憶體為平均值，磁碟為讀寫總量
 Show Windows taskbar	顯示 Windows 工作列
 Show Windows' taskbar	顯示 Windows 工作列
 Show desktop	顯示桌面
@@ -1125,6 +1146,7 @@ System properties	系統屬性
 System repair	系統修復
 System sounds	系統聲音
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD 執行 TRIM；機械硬碟在需要時整理碎片
+Tab icons	標籤圖示
 Tables and data	表格和資料
 Tabs	索引標籤
 Takes the PC back to a restore point	將電腦恢復到某個還原點
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	該�
 That picture couldn't be written	無法寫入該圖片
 That time is over	該時間已過
 The AI apps on this PC are all in the AI tab.	此電腦上的 AI 應用程式都已在 AI 索引標籤中。
+The PC is at its charger	電腦已接通電源
 The PC is on for {}	電腦已開機 {}
 The PC needs it: it can't be ended	電腦需要它：無法結束
 The PC restarts in {}	電腦將在 {} 後重啟
@@ -1224,6 +1247,7 @@ The update is being fetched again	正在重新下載更新
 The video can't be read	無法讀取該影片
 The video couldn't be saved	無法儲存該影片
 The video is fine already, send it as it is.	影片已經合適，直接傳送即可。
+The videos on the desktop rest; notifications come	桌面影片暫停；通知照常
 The weather service didn't answer	天氣服務沒有回應
 The window couldn't be opened.	無法開啟視窗。
 Their copies stay out of the history	從這些應用程式複製的內容不會儲存在歷程記錄中。
@@ -1291,11 +1315,13 @@ Troubleshooting	疑難解答
 Try again	重試
 Try another word, or another tab	換個詞，或換個索引標籤試試
 Try another word. The user guide shows how everything is done.	換個詞試試。使用指南裡有每項功能的操作方法。
+Turn Saver mode on?	開啟省電模式？
 Turn auto-hide off	關閉自動隱藏
 Turn auto-hide on	開啟自動隱藏
 Turn into	轉換成
 Turn it on	開啟
 Turn left	向左旋轉
+Turn on	開啟
 Turn on Adareva's taskbar to choose them here.	開啟 Adareva 的工作列後即可在此選擇。
 Turn on location for desktop apps to see networks	開啟桌面應用程式的位置存取權限以檢視網路
 Turn right	向右旋轉
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	後方視窗不會透�
 Windows blocked a part of the converter	Windows 阻止了轉換器的一部分
 Windows blue	Windows 藍色
 Windows can't read that picture	Windows 無法讀取該圖片
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows 無法讀取此影片，但 FFmpeg 可以。點選此處安裝（僅一次，約 100 MB）
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows 無法讀取此影片，但 FFmpeg 可以。點選此處下載（僅一次，{} MB）
 Windows couldn't join {}	Windows 無法連線到 {}
 Windows couldn't list Wi-Fi networks	Windows 無法列出 Wi-Fi 網路
 Windows couldn't make the video smaller	Windows 無法縮小該影片
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	關閉後，在靈動�
 Without it, the strip lights up only under the pointer	關閉後，該區域僅在指標經過時亮起
 Without sound	去除聲音
 Without the mouse or the keyboard	不使用滑鼠和鍵盤的時間
+Work	工作
 Working on it…	正在處理…
 Write something down…	寫點什麼…
 Write the report	撰寫報告
 Writing formats	寫作格式
+Written	寫入
+Written to disk	寫入磁碟
 W{}	第 {} 週
 Year	年
 Yellow light from	黃色起點
@@ -1499,6 +1528,7 @@ You're all caught up	已全部檢視
 Your calendars	你的行事曆
 Your info	帳戶資訊
 Your name, the PC's name, network addresses and the names of your files are left out.	你的名字、電腦名稱、網路地址和檔名都會被去掉。
+Your question is copied	您的問題已複製
 Your video is ready	影片已就緒
 Your {} minute timer	你的 {} 分鐘計時器
 Yours	你的
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	自動啟動,開機啟動,電腦啟
 background picture	背景圖片
 best quality	最佳畫質
 bigger clock,larger text	放大時鐘,更大的文字
+bigger icons,smaller icons,size of the icons	更大的圖示,更小的圖示,圖示大小
 black and white	黑白
 bug,error,crash,records	故障,錯誤,當機,記錄
 cable	傳輸線
@@ -1563,7 +1594,9 @@ pages	頁面
 permission wasn't given	未取得權限
 phone panel,temperatures on the phone,tablet	手機面板,手機上看溫度,平板
 picture on the lock screen	鎖定畫面圖片
+power saving,economy mode,game mode,work mode,laptop	節能,省電模式,遊戲模式,工作模式,筆記型電腦
 print screen,snipping tool,capture the screen,shortcut	螢幕截圖,剪取工具,截圖,快速鍵
+read or written, not noted which: {}	未區分讀取或寫入：{}
 screensaver,when the PC is idle	螢幕保護程式,電腦閒置時
 searchable	可搜尋
 second monitor,two screens,other monitor	第二個螢幕,雙螢幕,另一個螢幕
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} items, {}	{} 項，{}
 {} min	{} 分鐘
 {} min – {} h	{} 分鐘 – {} 小時
+{} mode again	已恢復{}模式
 {} months	{} 個月
 {} months ago	{} 個月前
 {} more, scroll here	還有 {} 項，在此捲動
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} of {} GB	{1} GB 的 {0}
 {} pictures	{} 張圖片
 {} presentations	{} 個簡報
+{} read, {} written	讀取 {}，寫入 {}
 {} rpm	{} 轉/分
 {} sound files	{} 個音訊檔案
 {} spreadsheets	{} 個試算表

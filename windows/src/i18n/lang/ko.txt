@@ -82,6 +82,7 @@ All {}	전체 ({})
 Allow USB debugging on the phone's screen	휴대폰 화면에서 USB 디버깅을 허용하세요
 Allow it in Windows Settings › Privacy & security › Notifications	Windows 설정 › 개인 정보 및 보안 › 알림에서 허용하세요
 Already on this PC	이 PC에 이미 있음
+Already set: {}	이미 설정됨: {}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	항상
@@ -103,9 +104,10 @@ Archives	압축 파일
 Area	영역
 As Windows ({})	Windows와 동일 ({})
 As it fits	맞는 만큼
-As it is	그대로
 As it was before	이전 상태로
 As the panel shows them. An empty field keeps the name that was found.	패널에 표시되는 이름입니다. 비워 두면 찾은 이름을 씁니다.
+Ask {}: “{}”	{}에게 묻기: “{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	노트북 충전기를 빼면 묻습니다. 모드는 빠른 컨트롤에 있습니다: 균형, 게임, 업무, 절전.
 Asleep	절전 상태
 Assistants	어시스턴트
 Auto	자동
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	자동이면 고성
 Back	뒤로
 Background	배경
 Backup	백업
+Balanced	균형
 Battery opens	배터리 클릭 시
 Begin	시작
 Behaviour	동작
@@ -328,6 +331,7 @@ Equaliser	이퀄라이저
 Events from the calendars you use	사용하는 캘린더의 일정
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva의 모든 부분을 그림과 화살표로 설명합니다. PDF로 열립니다
 Every screen	모든 화면
+Everything as you have set it yourself	모두 직접 설정한 그대로
 Export	내보내기
 Extend	확장
 Extensions	확장 프로그램
@@ -374,7 +378,7 @@ For e-mail	이메일용
 For one device, {} more	기기 한 대용, {} 남음
 For print jobs that are stuck	멈춘 인쇄 작업용
 For sites that don't open and icons that look wrong	열리지 않는 사이트와 잘못 보이는 아이콘용
-For the Task Manager's History; it stays on this PC	작업 관리자의 기록용이며 이 PC에만 남습니다
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	작업 관리자의 기록용이며 이 PC에만 남습니다. 끔: 새로 기록하지 않으며 기존 기록은 그대로 남습니다.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	글 쓰는 사람과 프로그래머의 형식(LaTeX, RST, Org, AsciiDoc 등)과 Word 파일로 PowerPoint를 만들 때 씁니다. PDF, Word, 일반 텍스트에는 필요 없습니다.
 For the weather in the Widgets tab	위젯 탭의 날씨에 사용
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	동영상과 음악용: 동영상 편집기, 자르기와 잘라내기, YouTube나 WhatsApp용 더 선명한 동영상, 다른 동영상·소리 형식, HEIC 사진. Windows가 읽지 못하는 동영상도 읽어서 배경 화면으로 쓸 수 있습니다.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Wi-Fi의 {}용
 For “{}”	“{}” 검색 결과
 Force end	강제 종료
 Forest	숲
+Forever	무기한
 Found 1 event in {} ✓	{}에서 일정 1개를 찾음 ✓
 Found by itself, now and whenever something changes	지금, 그리고 무언가 바뀔 때마다 스스로 찾습니다
 Found {} events in {} ✓	{1}에서 일정 {0}개를 찾음 ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	배경 화면 �
 From the top	위에서
 Full maintenance	전체 유지 관리
 Full over maximised windows	최대화된 창 위에서 전체 너비
+Full power and Windows' Game Mode; notifications and videos wait	최대 성능과 Windows 게임 모드, 알림과 동영상은 대기
 Full width	전체 너비
 GPU scheduling	GPU 일정 예약
+Game	게임
 Game Mode	게임 모드
 Game Mode is turned on	게임 모드를 켭니다
 Game Mode on	게임 모드 켜기
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	GitHub에 확인할 수 없습니다
 Glass	유리
 Go on measuring	측정 계속
+Goes as soon as what is running is done	진행 중인 작업이 끝나면 제거합니다
 Goes in once you are away for {} minutes. Click: now	{}분 자리를 비우면 설치합니다. 클릭: 지금
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook, Todoist의 비공개 링크로
 Google's adb tool is needed for a phone on USB	USB로 연결한 휴대폰에는 Google의 adb 도구가 필요합니다
@@ -471,6 +479,7 @@ Hover	마우스 올리기
 How everything is done, step by step	모든 사용법을 차근차근
 How fast the dock moves	독이 움직이는 속도
 How large the app icons are	앱 아이콘 크기
+How large the icons at the top of the open island are. Larger ones make the island larger too.	열린 아일랜드 위쪽 아이콘의 크기입니다. 크게 하면 아일랜드도 커집니다.
 How long the pointer rests before it opens	열리기 전 포인터를 올려 둘 시간
 How long volume, caps lock… popups stay	볼륨, Caps Lock… 팝업이 표시되는 시간
 How many Hz the screens run at	화면이 몇 Hz로 동작하는지
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK가 오�
 If Start's search doesn't find things; some results may be missing for a few hours	시작 검색에서 찾지 못할 때. 몇 시간 동안 일부 결과가 빠질 수 있습니다
 If games stutter after a driver update; close the games first	드라이버 업데이트 후 게임이 끊길 때. 먼저 게임을 닫으세요
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	인터넷이 돌아오지 않을 때. 직접 입력한 IP와 DNS, 일부 VPN 설정이 지워집니다
+If the page opens empty, paste it with Ctrl+V	페이지가 비어 있으면 Ctrl+V로 붙여 넣으세요
 If the same happens again, the next maintenance tells it with its date.	같은 일이 다시 생기면 다음 유지 관리에서 날짜와 함께 알려 줍니다.
 If updates keep failing; takes a restart	업데이트가 계속 실패할 때. 다시 시작해야 합니다
 If you downloaded a newer one, open that file instead.	더 새로운 버전을 내려받았다면 그 파일을 여세요.
@@ -580,6 +590,7 @@ Last time: {}.	마지막: {}.
 Last: {}	마지막: {}
 Last: {} · {}	마지막: {} · {}
 Latest records	최근 기록
+Least power; the videos and what only decorates rest	최소 전력, 동영상과 장식은 쉽니다
 Leaves alone what was used in the last 24 hours	최근 24시간 동안 쓴 것은 건드리지 않습니다
 Leaves your documents, passwords and browser history alone	문서, 암호, 브라우저 기록은 건드리지 않습니다
 Left	왼쪽
@@ -653,6 +664,7 @@ Mirror	좌우 반전
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시
 Mobile hotspot	모바일 핫스팟
 Mobile hotspot isn't available on this connection	이 연결에서는 모바일 핫스팟을 사용할 수 없습니다
+Mode	모드
 Mono	모노
 Mono audio	모노 오디오
 Month	월간
@@ -664,6 +676,7 @@ More accessibility settings	추가 접근성 설정
 More apps	앱 더 보기
 More display settings	추가 디스플레이 설정
 More files	파일 더 보기
+More power settings	추가 전원 설정
 More tools	추가 도구
 Mostly clear	대체로 맑음
 Mouse	마우스
@@ -738,6 +751,7 @@ Not connected	연결되지 않음
 Not converted	변환되지 않음
 Not converted: {}	변환되지 않음: {}
 Not converted: {} and {} more	변환되지 않음: {} 외 {}개
+Not now	나중에
 Not on this PC	이 PC에 없음
 Not read yet	아직 읽지 않음
 Not saved. Adareva can't write to its folder: {}	저장되지 않았습니다. Adareva 폴더에 쓸 수 없습니다: {}
@@ -792,6 +806,7 @@ Old update components	이전 업데이트 구성 요소
 Older days go at the next start or the next day	더 오래된 날은 다음 시작 때나 다음 날 삭제됩니다
 On	켬
 On average	평균
+On the battery	배터리 사용 중
 On the closed island, between the cover and the bars	닫힌 아일랜드에서 커버와 막대 사이에 표시
 On the island, 10 minutes before each one starts	각 일정 시작 10분 전에 아일랜드에 표시
 On the left, under “Settings for my calendars”, pick a calendar.	왼쪽의 “내 캘린더의 설정”에서 캘린더를 선택하세요.
@@ -871,6 +886,7 @@ Paused	일시 중지됨
 Paused: a program is fullscreen	일시 정지됨: 전체 화면 프로그램이 실행 중입니다
 Paused: a window is in front of it	일시 정지됨: 창이 앞에 있습니다
 Paused: the PC is on its battery	일시 정지됨: PC가 배터리로 작동 중입니다
+Paused: the videos rest in the mode you chose	일시 중지: 선택한 모드에서는 동영상이 쉽니다
 Performance settings	성능 설정
 Permission wasn't given	권한이 부여되지 않았습니다
 Permission wasn't given; nothing was done.	권한을 받지 못해 아무것도 하지 않았습니다.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	조용히 진행�
 Quit	종료
 RAM,memory use,processor use,slow	RAM,메모리 사용량,프로세서 사용량,느림
 Rain	비
+Read	읽음
+Read from disk	디스크에서 읽음
 Reading text in pictures	사진 속 글자 읽기
 Reading the video…	동영상 읽는 중…
 Ready choices	준비된 선택
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} 전에 저장됨
 Saved. Anyone who has the file can read the notes in it.	저장했습니다. 이 파일이 있는 사람은 안의 메모를 읽을 수 있습니다.
 Saved: {}	저장함: {}
+Saver	절전
+Saver mode on the battery	배터리 사용 시 절전 모드
 Say Yes when Windows asks	Windows에서 물으면 예를 선택하세요
 Scan again	다시 검사
 Scanned today	오늘 검사함
@@ -1040,7 +1060,8 @@ Settings error	설정 오류
 Settings › Sensor screen › Set HWiNFO up	설정 › 센서 화면 › HWiNFO 설정
 Settings, notes, tasks and reminders in one file	설정, 메모, 작업, 미리 알림을 파일 하나에
 Shape	모양
-Share of all the work; memory on average, disk in all	전체 작업에서 차지한 비율, 메모리는 평균, 디스크는 합계
+Share of all the work; memory on average	전체 작업에서 차지한 비율, 메모리는 평균
+Share of all the work; memory on average, disk read and written together	전체 작업에서 차지한 비율, 메모리는 평균, 디스크는 읽기와 쓰기 합계
 Show Windows taskbar	Windows 작업 표시줄 표시
 Show Windows' taskbar	Windows 작업 표시줄 표시
 Show desktop	바탕 화면 보기
@@ -1125,6 +1146,7 @@ System properties	시스템 속성
 System repair	시스템 복구
 System sounds	시스템 소리
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD는 TRIM, 하드 디스크는 필요하면 조각 모음
+Tab icons	탭 아이콘
 Tables and data	표와 데이터
 Tabs	탭
 Takes the PC back to a restore point	PC를 복원 지점으로 되돌립니다
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	이 
 That picture couldn't be written	이 사진을 저장할 수 없습니다
 That time is over	이미 지난 시간입니다
 The AI apps on this PC are all in the AI tab.	이 PC의 AI 앱이 모두 이미 AI 탭에 있습니다.
+The PC is at its charger	PC가 충전기에 연결되었습니다
 The PC is on for {}	PC 켜진 시간: {}
 The PC needs it: it can't be ended	PC에 필요해서 끝낼 수 없습니다
 The PC restarts in {}	{} 후 PC가 다시 시작됩니다
@@ -1224,6 +1247,7 @@ The update is being fetched again	업데이트를 다시 받는 중입니다
 The video can't be read	동영상을 읽을 수 없습니다
 The video couldn't be saved	동영상을 저장하지 못했습니다
 The video is fine already, send it as it is.	이미 알맞은 동영상입니다. 그대로 보내세요.
+The videos on the desktop rest; notifications come	바탕 화면 동영상은 쉬고 알림은 옵니다
 The weather service didn't answer	날씨 서비스가 응답하지 않습니다
 The window couldn't be opened.	창을 열 수 없습니다.
 Their copies stay out of the history	이 앱에서 복사한 내용은 기록에 남지 않습니다.
@@ -1291,11 +1315,13 @@ Troubleshooting	문제 해결
 Try again	다시 시도
 Try another word, or another tab	다른 단어나 다른 탭에서 찾아보세요
 Try another word. The user guide shows how everything is done.	다른 낱말로 찾아보세요. 사용 안내서에 모든 방법이 나와 있습니다.
+Turn Saver mode on?	절전 모드를 켤까요?
 Turn auto-hide off	자동 숨기기 끄기
 Turn auto-hide on	자동 숨기기 켜기
 Turn into	변환할 형식
 Turn it on	켜기
 Turn left	왼쪽으로 회전
+Turn on	켜기
 Turn on Adareva's taskbar to choose them here.	여기서 선택하려면 Adareva 작업 표시줄을 켜세요.
 Turn on location for desktop apps to see networks	네트워크를 보려면 데스크톱 앱의 위치 액세스를 켜세요
 Turn right	오른쪽으로 회전
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	뒤의 창은 비치�
 Windows blocked a part of the converter	Windows에서 변환기의 일부를 차단했습니다
 Windows blue	Windows 파란색
 Windows can't read that picture	Windows에서 이 사진을 읽을 수 없습니다
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows에서 이 동영상을 읽을 수 없지만 FFmpeg는 읽을 수 있습니다. 여기를 눌러 설치하세요(한 번만, 약 100MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows에서 이 동영상을 읽을 수 없지만 FFmpeg는 읽을 수 있습니다. 여기를 눌러 다운로드하세요(한 번만, {}MB)
 Windows couldn't join {}	Windows에서 {}에 연결할 수 없습니다
 Windows couldn't list Wi-Fi networks	Windows에서 Wi-Fi 네트워크 목록을 가져올 수 없습니다
 Windows couldn't make the video smaller	Windows에서 동영상을 줄이지 못했습니다
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	없으면 아일랜드�
 Without it, the strip lights up only under the pointer	끄면 포인터를 올렸을 때만 표시됩니다
 Without sound	소리 없이
 Without the mouse or the keyboard	마우스나 키보드를 쓰지 않은 시간
+Work	업무
 Working on it…	처리 중…
 Write something down…	메모를 입력하세요…
 Write the report	신고 작성
 Writing formats	글쓰기 형식
+Written	씀
+Written to disk	디스크에 씀
 W{}	{}주차
 Year	연간
 Yellow light from	노란색 기준
@@ -1499,6 +1528,7 @@ You're all caught up	모두 확인했습니다
 Your calendars	내 캘린더
 Your info	사용자 정보
 Your name, the PC's name, network addresses and the names of your files are left out.	사용자 이름, PC 이름, 네트워크 주소, 파일 이름은 제외됩니다.
+Your question is copied	질문을 복사했습니다
 Your video is ready	동영상이 준비되었습니다
 Your {} minute timer	{}분 타이머
 Yours	내 배경
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	자동 시작,시작할 때 열기,
 background picture	배경 사진
 best quality	최고 화질
 bigger clock,larger text	시계 크게,글자 크게
+bigger icons,smaller icons,size of the icons	아이콘 크게,아이콘 작게,아이콘 크기
 black and white	흑백
 bug,error,crash,records	버그,오류,멈춤,기록
 cable	케이블
@@ -1563,7 +1594,9 @@ pages	페이지
 permission wasn't given	권한이 부여되지 않음
 phone panel,temperatures on the phone,tablet	휴대폰 패널,휴대폰에서 온도 보기,태블릿
 picture on the lock screen	잠금 화면 사진
+power saving,economy mode,game mode,work mode,laptop	전력 절약,절전 모드,게임 모드,업무 모드,노트북
 print screen,snipping tool,capture the screen,shortcut	프린트 스크린,캡처 도구,화면 캡처,단축키
+read or written, not noted which: {}	읽기·쓰기 구분 없이 기록됨: {}
 screensaver,when the PC is idle	화면 보호기,PC를 쓰지 않을 때
 searchable	검색 가능
 second monitor,two screens,other monitor	두 번째 모니터,화면 두 개,다른 모니터
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget으로 �
 {} items, {}	항목 {}개, {}
 {} min	{}분
 {} min – {} h	{}분~{}시간
+{} mode again	다시 {} 모드
 {} months	{}개월
 {} months ago	{}개월 전
 {} more, scroll here	{}개 더 있음, 여기서 스크롤
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget으로 �
 {} of {} GB	{1}GB 중 {0}
 {} pictures	사진 {}개
 {} presentations	프레젠테이션 {}개
+{} read, {} written	읽기 {}, 쓰기 {}
 {} rpm	{}rpm
 {} sound files	오디오 파일 {}개
 {} spreadsheets	스프레드시트 {}개

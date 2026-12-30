@@ -21,6 +21,7 @@ mod gpu;
 mod guests;
 mod heat;
 mod isi;
+mod kip;
 mod pay;
 mod guncelle;
 mod kilavuz;
@@ -214,6 +215,7 @@ fn serve() {
     bakim::gecmis::watch_month();
     guncelle::start();
     isi::start(&cfg);
+    kip::start();
     past::watch::start(&cfg);
     son::start();
     let usb = (cfg.usb && at > 0).then(|| usb::start(at));
@@ -273,6 +275,17 @@ fn ask_island(tab: Option<&String>) {
     if ask_service("POST", "/api/ada", &serde_json::json!({"sekme": tab, "ekran": ada::active_screen()})).is_none() {
         eprintln!("{}", t!("Adareva servisine ulaşılamadı (systemctl --user status adareva-sensors)"));
         notify("dialog-warning", &t!("{} açılamadı", t!("Adareva")), t!("Adareva servisi çalışmıyor: systemctl --user restart adareva-sensors"));
+        std::process::exit(1);
+    }
+}
+
+fn ask_mode(mode: Option<&String>) {
+    if mode.and_then(|m| kip::Mode::from_id(m)).is_none() {
+        eprintln!("{}", t!("kullanım: adareva-sensors --mod dengeli|oyun|is|ekonomi"));
+        std::process::exit(2);
+    }
+    if ask_service("POST", "/api/mod", &serde_json::json!({"mod": mode})).is_none() {
+        eprintln!("{}", t!("Adareva servisine ulaşılamadı (systemctl --user status adareva-sensors)"));
         std::process::exit(1);
     }
 }
@@ -349,6 +362,7 @@ fn main() {
         Some("--video-hazirla") => prepare_for_installer(&args[2..]),
         Some("--depolar") => std::process::exit(bakim::depo::main(&args[2..])),
         Some("--ada") => ask_island(args.get(2)),
+        Some("--mod") => ask_mode(args.get(2)),
         Some("--kayitlar") => print_records(),
         Some("--ayar-penceresi") => {
             let why = pencere::run(args.get(2).map_or("", String::as_str), args.get(3).map_or("8642", String::as_str), args.get(4).map(String::as_str));

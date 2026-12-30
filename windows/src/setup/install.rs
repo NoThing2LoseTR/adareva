@@ -684,6 +684,7 @@ pub fn uninstall(dir: &Path, data: bool) -> Result<(), String> {
     }
     identity::unregister();
     crate::sensors::arrange::forget();
+    crate::mode::put_back(dir);
     crate::wallpaper::video::saver::forget(dir);
     crate::wallpaper::frames::leave(dir);
     crate::wallpaper::video::lock::leave(dir);

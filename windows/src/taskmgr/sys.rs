@@ -21,7 +21,7 @@ use windows::Win32::System::Threading::{
 };
 use windows::core::{HSTRING, PCWSTR, PWSTR, w};
 
-use super::calc::{ProcId, ProcRaw};
+use super::calc::{Moved, ProcId, ProcRaw};
 
 #[repr(C)]
 struct SpiHead {
@@ -45,11 +45,11 @@ const THREADS_AT: usize = 0x100;
 const THREAD: usize = 0x50;
 const DISK: usize = 0x30;
 
-fn disk_bytes(entry: &[u8], threads: u32, name_at: usize) -> Option<u64> {
+fn disk_bytes(entry: &[u8], threads: u32, name_at: usize) -> Option<Moved> {
     let at = THREADS_AT + threads as usize * THREAD;
     let block = entry.get(at..at + DISK).filter(|_| name_at >= at + DISK)?;
     let count = |i: usize| u64::from_ne_bytes(block[i..i + 8].try_into().unwrap());
-    Some(count(0).saturating_add(count(8)))
+    Some(Moved { read: count(0), wrote: count(8) })
 }
 
 #[derive(Default)]
@@ -169,6 +169,7 @@ pub struct Pdh {
     query: PDH_HQUERY,
     gpu: Option<PDH_HCOUNTER>,
     disk: Option<PDH_HCOUNTER>,
+    wrote: Option<PDH_HCOUNTER>,
 }
 
 impl Pdh {
@@ -183,20 +184,22 @@ impl Pdh {
         };
         let gpu = add(w!("\\GPU Engine(*)\\Utilization Percentage"));
         let disk = add(w!("\\PhysicalDisk(_Total)\\Disk Bytes/sec"));
-        Some(Pdh { query, gpu, disk })
+        let wrote = add(w!("\\PhysicalDisk(_Total)\\Disk Write Bytes/sec"));
+        Some(Pdh { query, gpu, disk, wrote })
     }
 
     pub fn collect(&self) {
         unsafe { PdhCollectQueryData(self.query) };
     }
 
-    pub fn disk_bps(&self) -> u64 {
-        let Some(c) = self.disk else { return 0 };
-        let mut v = PDH_FMT_COUNTERVALUE::default();
-        if unsafe { PdhGetFormattedCounterValue(c, PDH_FMT_DOUBLE, None, &mut v) } != 0 {
-            return 0;
-        }
-        unsafe { v.Anonymous.doubleValue }.max(0.0) as u64
+    pub fn disk_bps(&self) -> (u64, Option<u64>) {
+        let of = |c: Option<PDH_HCOUNTER>| {
+            let mut v = PDH_FMT_COUNTERVALUE::default();
+            let told = unsafe { PdhGetFormattedCounterValue(c?, PDH_FMT_DOUBLE, None, &mut v) } == 0;
+            told.then(|| unsafe { v.Anonymous.doubleValue }.max(0.0) as u64)
+        };
+        let all = of(self.disk).unwrap_or(0);
+        (all, of(self.wrote).map(|w| w.min(all)))
     }
 
     pub fn gpu_instances(&self) -> Vec<(String, f64)> {
@@ -447,7 +450,7 @@ mod tests {
         let mut entry = vec![0u8; at + DISK + 200];
         entry[at..at + 8].copy_from_slice(&5000u64.to_ne_bytes());
         entry[at + 8..at + 16].copy_from_slice(&70u64.to_ne_bytes());
-        assert_eq!(disk_bytes(&entry, 3, at + DISK + 100), Some(5070));
+        assert_eq!(disk_bytes(&entry, 3, at + DISK + 100), Some(Moved { read: 5000, wrote: 70 }));
         assert_eq!(disk_bytes(&entry, 3, at), None);
         assert_eq!(disk_bytes(&entry, 40, at + DISK + 100), None);
     }

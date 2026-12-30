@@ -82,6 +82,7 @@ All {}	全部 ({})
 Allow USB debugging on the phone's screen	请在手机屏幕上允许 USB 调试
 Allow it in Windows Settings › Privacy & security › Notifications	请在 Windows 设置 › 隐私和安全性 › 通知中允许
 Already on this PC	这台电脑上已有
+Already set: {}	已是如此：{}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	始终
@@ -103,9 +104,10 @@ Archives	压缩包
 Area	区域
 As Windows ({})	与 Windows 相同 ({})
 As it fits	能放多大就多大
-As it is	保持原样
 As it was before	恢复原样
 As the panel shows them. An empty field keeps the name that was found.	与面板上显示的一致。留空则使用找到的名称。
+Ask {}: “{}”	问 {}：“{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	笔记本电脑拔掉充电器时询问。模式在快捷控制中：平衡、游戏、工作、省电。
 Asleep	睡眠中
 Assistants	助手
 Auto	自动
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自动模式会让�
 Back	上一步
 Background	背景
 Backup	备份
+Balanced	平衡
 Battery opens	单击电池时打开
 Begin	开始
 Behaviour	行为
@@ -328,6 +331,7 @@ Equaliser	均衡器
 Events from the calendars you use	来自你所用日历的日程
 Every part of Adareva with pictures and arrows. It opens as a PDF	用图片和箭头介绍 Adareva 的每个部分。以 PDF 打开
 Every screen	所有屏幕
+Everything as you have set it yourself	一切按您自己的设置
 Export	导出
 Extend	扩展
 Extensions	扩展程序
@@ -374,7 +378,7 @@ For e-mail	用于邮件
 For one device, {} more	仅限一台设备，还剩 {}
 For print jobs that are stuck	用于卡住的打印任务
 For sites that don't open and icons that look wrong	用于打不开的网站和显示错误的图标
-For the Task Manager's History; it stays on this PC	用于任务管理器的历史记录；只留在这台电脑上
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	用于任务管理器的历史记录；只留在这台电脑上。关：不再记录新的，已有的保留。
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	用于写作者和程序员的格式：LaTeX、RST、Org、AsciiDoc 等，也用于把 Word 文件做成 PowerPoint。PDF、Word 和纯文本不需要它。
 For the weather in the Widgets tab	用于“小组件”标签页中的天气
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	用于视频和音乐：视频编辑器、裁剪和剪切、为 YouTube 或 WhatsApp 制作更清晰的视频、其他视频和声音格式，以及 HEIC 图片。它还能读取 Windows 打不开的视频，让它们可以当壁纸。
@@ -382,6 +386,7 @@ For {} on Wi-Fi	用于 Wi-Fi 上的 {}
 For “{}”	“{}”的结果
 Force end	强制结束
 Forest	森林
+Forever	永久
 Found 1 event in {} ✓	在 {} 中找到 1 个日程 ✓
 Found by itself, now and whenever something changes	自动检测，现在以及每次有变化时
 Found {} events in {} ✓	在 {1} 中找到 {0} 个日程 ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	来自你在“
 From the top	顶部
 Full maintenance	全面维护
 Full over maximised windows	有最大化窗口时全宽
+Full power and Windows' Game Mode; notifications and videos wait	全性能和 Windows 游戏模式；通知和视频暂停
 Full width	全宽
 GPU scheduling	GPU 计划
+Game	游戏
 Game Mode	游戏模式
 Game Mode is turned on	开启游戏模式
 Game Mode on	开启游戏模式
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	无法连接 GitHub
 Glass	玻璃
 Go on measuring	继续测量
+Goes as soon as what is running is done	正在进行的任务完成后移除
 Goes in once you are away for {} minutes. Click: now	您离开 {} 分钟后安装。点击：立即安装
 Google Calendar, Outlook or Todoist, by their secret link	通过私密链接添加 Google 日历、Outlook 或 Todoist
 Google's adb tool is needed for a phone on USB	通过 USB 连接手机需要 Google 的 adb 工具
@@ -471,6 +479,7 @@ Hover	悬停
 How everything is done, step by step	一步一步说明每项操作
 How fast the dock moves	程序坞的移动速度
 How large the app icons are	应用图标的大小
+How large the icons at the top of the open island are. Larger ones make the island larger too.	展开的岛屿顶部图标的大小。图标变大，岛屿也会变大。
 How long the pointer rests before it opens	指针停留多久后打开
 How long volume, caps lock… popups stay	音量、大写锁定等弹窗的显示时长
 How many Hz the screens run at	屏幕以多少 Hz 运行
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	如果 CHKDSK 
 If Start's search doesn't find things; some results may be missing for a few hours	如果“开始”搜索找不到内容；几小时内结果可能不全
 If games stutter after a driver update; close the games first	如果更新驱动后游戏卡顿；请先关闭游戏
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	如果网络一直无法恢复；手动输入的 IP、DNS 和部分 VPN 设置会删除
+If the page opens empty, paste it with Ctrl+V	如果页面打开后是空的，请按 Ctrl+V 粘贴
 If the same happens again, the next maintenance tells it with its date.	如果再次发生，下次维护会连同日期一起提示。
 If updates keep failing; takes a restart	如果更新一直失败；需要重启
 If you downloaded a newer one, open that file instead.	如果您下载了更新的版本，请打开那个文件。
@@ -580,6 +590,7 @@ Last time: {}.	上次：{}。
 Last: {}	上次：{}
 Last: {} · {}	上次：{} · {}
 Latest records	最新记录
+Least power; the videos and what only decorates rest	最低耗电；视频和装饰暂停
 Leaves alone what was used in the last 24 hours	不动最近 24 小时内用过的内容
 Leaves your documents, passwords and browser history alone	不动你的文档、密码和浏览记录
 Left	左侧
@@ -653,6 +664,7 @@ Mirror	镜像
 Mirror Windows notifications in the island	在灵动岛中同步显示 Windows 通知
 Mobile hotspot	移动热点
 Mobile hotspot isn't available on this connection	此连接无法使用移动热点
+Mode	模式
 Mono	黑白
 Mono audio	单声道音频
 Month	月
@@ -664,6 +676,7 @@ More accessibility settings	更多辅助功能设置
 More apps	更多应用
 More display settings	更多显示设置
 More files	更多文件
+More power settings	更多电源设置
 More tools	更多工具
 Mostly clear	大部晴朗
 Mouse	鼠标
@@ -738,6 +751,7 @@ Not connected	未连接
 Not converted	未转换
 Not converted: {}	未转换：{}
 Not converted: {} and {} more	未转换：{} 及另外 {} 个
+Not now	暂不
 Not on this PC	这台电脑上没有
 Not read yet	尚未读取
 Not saved. Adareva can't write to its folder: {}	未保存。Adareva 无法写入其文件夹：{}
@@ -792,6 +806,7 @@ Old update components	旧的更新组件
 Older days go at the next start or the next day	更早的记录会在下次启动时或第二天删除
 On	开
 On average	平均
+On the battery	使用电池中
 On the closed island, between the cover and the bars	在收起的灵动岛上，位于封面和音柱之间
 On the island, 10 minutes before each one starts	在每个日程开始前 10 分钟显示在灵动岛上
 On the left, under “Settings for my calendars”, pick a calendar.	在左侧“我的日历的设置”下，选择一个日历。
@@ -871,6 +886,7 @@ Paused	已暂停
 Paused: a program is fullscreen	已暂停：有程序正在全屏运行
 Paused: a window is in front of it	已暂停：前面有窗口
 Paused: the PC is on its battery	已暂停：电脑正在使用电池
+Paused: the videos rest in the mode you chose	已暂停：所选模式下视频不播放
 Performance settings	性能设置
 Permission wasn't given	未获得许可
 Permission wasn't given; nothing was done.	未获得许可；没有执行任何操作。
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	静默进行；更
 Quit	退出
 RAM,memory use,processor use,slow	RAM,内存占用,处理器占用,卡顿
 Rain	雨
+Read	读取
+Read from disk	从磁盘读取
 Reading text in pictures	识别图片中的文字
 Reading the video…	正在读取视频…
 Ready choices	预设选择
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{}前已保存
 Saved. Anyone who has the file can read the notes in it.	已保存。拿到这个文件的人都能看到里面的笔记。
 Saved: {}	已保存：{}
+Saver	省电
+Saver mode on the battery	使用电池时的省电模式
 Say Yes when Windows asks	Windows 询问时，请选择“是”
 Scan again	重新扫描
 Scanned today	今天已扫描
@@ -1040,7 +1060,8 @@ Settings error	设置错误
 Settings › Sensor screen › Set HWiNFO up	设置 › 传感器屏幕 › 设置 HWiNFO
 Settings, notes, tasks and reminders in one file	设置、笔记、任务和提醒都在一个文件里
 Shape	形状
-Share of all the work; memory on average, disk in all	占全部工作的比例；内存为平均值，磁盘为总量
+Share of all the work; memory on average	占全部工作的比例；内存为平均值
+Share of all the work; memory on average, disk read and written together	占全部工作的比例；内存为平均值，磁盘为读写总量
 Show Windows taskbar	显示 Windows 任务栏
 Show Windows' taskbar	显示 Windows 任务栏
 Show desktop	显示桌面
@@ -1125,6 +1146,7 @@ System properties	系统属性
 System repair	系统修复
 System sounds	系统声音
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD 执行 TRIM；机械硬盘在需要时整理碎片
+Tab icons	标签图标
 Tables and data	表格和数据
 Tabs	标签页
 Takes the PC back to a restore point	将电脑恢复到某个还原点
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	该�
 That picture couldn't be written	无法写入该图片
 That time is over	该时间已过
 The AI apps on this PC are all in the AI tab.	此电脑上的 AI 应用都已在 AI 标签页中。
+The PC is at its charger	电脑已接通电源
 The PC is on for {}	电脑已开机 {}
 The PC needs it: it can't be ended	电脑需要它：不能结束
 The PC restarts in {}	电脑将在 {} 后重启
@@ -1224,6 +1247,7 @@ The update is being fetched again	正在重新下载更新
 The video can't be read	无法读取该视频
 The video couldn't be saved	无法保存该视频
 The video is fine already, send it as it is.	视频已经合适，直接发送即可。
+The videos on the desktop rest; notifications come	桌面视频暂停；通知照常
 The weather service didn't answer	天气服务无响应
 The window couldn't be opened.	无法打开窗口。
 Their copies stay out of the history	从这些应用复制的内容不会保存在历史记录中。
@@ -1291,11 +1315,13 @@ Troubleshooting	疑难解答
 Try again	重试
 Try another word, or another tab	换个词，或换个标签页试试
 Try another word. The user guide shows how everything is done.	换个词试试。使用指南里有每项功能的操作方法。
+Turn Saver mode on?	开启省电模式？
 Turn auto-hide off	关闭自动隐藏
 Turn auto-hide on	开启自动隐藏
 Turn into	转换为
 Turn it on	打开
 Turn left	向左旋转
+Turn on	开启
 Turn on Adareva's taskbar to choose them here.	打开 Adareva 的任务栏后即可在此选择。
 Turn on location for desktop apps to see networks	开启桌面应用的位置访问权限以查看网络
 Turn right	向右旋转
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	后方窗口不会透�
 Windows blocked a part of the converter	Windows 阻止了转换器的一部分
 Windows blue	Windows 蓝色
 Windows can't read that picture	Windows 无法读取该图片
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows 无法读取此视频，但 FFmpeg 可以。点击此处安装（仅一次，约 100 MB）
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows 无法读取此视频，但 FFmpeg 可以。点击此处下载（仅一次，{} MB）
 Windows couldn't join {}	Windows 无法连接到 {}
 Windows couldn't list Wi-Fi networks	Windows 无法列出 WLAN 网络
 Windows couldn't make the video smaller	Windows 无法缩小该视频
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	关闭后，右键单�
 Without it, the strip lights up only under the pointer	关闭后，该区域仅在指针经过时亮起
 Without sound	去掉声音
 Without the mouse or the keyboard	不使用鼠标和键盘的时间
+Work	工作
 Working on it…	正在处理…
 Write something down…	写点什么…
 Write the report	撰写报告
 Writing formats	写作格式
+Written	写入
+Written to disk	写入磁盘
 W{}	第 {} 周
 Year	年
 Yellow light from	黄色起点
@@ -1499,6 +1528,7 @@ You're all caught up	已全部查看
 Your calendars	你的日历
 Your info	帐户信息
 Your name, the PC's name, network addresses and the names of your files are left out.	你的名字、电脑名称、网络地址和文件名都会被去掉。
+Your question is copied	您的问题已复制
 Your video is ready	视频已就绪
 Your {} minute timer	你的 {} 分钟计时器
 Yours	你的
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	自动启动,开机启动,电脑启
 background picture	背景图片
 best quality	最佳画质
 bigger clock,larger text	放大时钟,更大的文字
+bigger icons,smaller icons,size of the icons	更大的图标,更小的图标,图标大小
 black and white	黑白
 bug,error,crash,records	故障,错误,崩溃,日志
 cable	数据线
@@ -1563,7 +1594,9 @@ pages	页面
 permission wasn't given	未获得许可
 phone panel,temperatures on the phone,tablet	手机面板,手机上看温度,平板
 picture on the lock screen	锁屏图片
+power saving,economy mode,game mode,work mode,laptop	节能,省电模式,游戏模式,工作模式,笔记本电脑
 print screen,snipping tool,capture the screen,shortcut	截屏,截图工具,截图,快捷键
+read or written, not noted which: {}	未区分读取或写入：{}
 screensaver,when the PC is idle	屏保,电脑空闲时
 searchable	可搜索
 second monitor,two screens,other monitor	第二个显示器,双屏,另一个显示器
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 无法�
 {} items, {}	{} 项，{}
 {} min	{} 分钟
 {} min – {} h	{} 分钟 – {} 小时
+{} mode again	已恢复{}模式
 {} months	{} 个月
 {} months ago	{} 个月前
 {} more, scroll here	还有 {} 项，在此滚动
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget 无法�
 {} of {} GB	{1} GB 的 {0}
 {} pictures	{} 张图片
 {} presentations	{} 个演示文稿
+{} read, {} written	读取 {}，写入 {}
 {} rpm	{} 转/分
 {} sound files	{} 个音频文件
 {} spreadsheets	{} 个电子表格

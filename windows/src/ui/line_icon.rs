@@ -92,6 +92,9 @@ pub enum LineIcon {
     Phone,
     PlayBox,
     Mirror,
+    Balance,
+    Gamepad,
+    Briefcase,
 }
 
 impl LineIcon {
@@ -191,6 +194,9 @@ impl LineIcon {
             LineIcon::Phone => "M8.5 3.5h7a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z M11 17.6h2",
             LineIcon::PlayBox => "M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z M10.2 9.2l4.8 2.8-4.8 2.8z",
             LineIcon::Mirror => "M12 3.5v17 M9 7L3.5 17H9z M15 7l5.5 10H15z",
+            LineIcon::Balance => "M12 4v16 M8 20h8 M5 7h14 M5 7l-2.5 6.5h5z M19 7l-2.5 6.5h5z",
+            LineIcon::Gamepad => "M8 7h8a5 5 0 0 1 4.9 4l.9 4.6a2.4 2.4 0 0 1-4.1 2.1L15.5 15.5h-7L6.3 17.7a2.4 2.4 0 0 1-4.1-2.1L3.1 11A5 5 0 0 1 8 7z M8 9.8v3 M6.5 11.3h3 M15 10.3h.01 M17 12.3h.01",
+            LineIcon::Briefcase => "M6 7.5h12a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17v-7A2.5 2.5 0 0 1 6 7.5z M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5 M3.5 12.5h17 M12 11.5v2",
             LineIcon::Pin => "M9 4h6 M10 4v5.5L7 13.5h10l-3-4V4 M12 13.5V20",
         }
     }
@@ -401,7 +407,7 @@ impl Painter<'_> {
 mod tests {
     use super::*;
 
-    const ALL: [LineIcon; 73] = [
+    const ALL: [LineIcon; 76] = [
         LineIcon::Shrink, LineIcon::Half, LineIcon::Join, LineIcon::TurnLeft, LineIcon::TurnRight, LineIcon::NoPlace, LineIcon::Cut, LineIcon::Chat, LineIcon::Mail,
         LineIcon::Music, LineIcon::Search, LineIcon::Calendar, LineIcon::Tasks, LineIcon::Notes, LineIcon::Widgets, LineIcon::Picture, LineIcon::Folder,
         LineIcon::Apps, LineIcon::Screenshot, LineIcon::Convert, LineIcon::Shelf, LineIcon::Pulse, LineIcon::Hourglass, LineIcon::Clipboard, LineIcon::Bell,
@@ -410,7 +416,7 @@ mod tests {
         LineIcon::Leaf, LineIcon::Captions, LineIcon::Hotspot, LineIcon::Share, LineIcon::Cast, LineIcon::Screens, LineIcon::Screen, LineIcon::Globe,
         LineIcon::Printer, LineIcon::Power, LineIcon::Refresh, LineIcon::Plus, LineIcon::Close, LineIcon::Area, LineIcon::Trash, LineIcon::Open,
         LineIcon::Check, LineIcon::Left, LineIcon::Right, LineIcon::Down, LineIcon::Up, LineIcon::Back, LineIcon::Pin, LineIcon::Pencil, LineIcon::Play, LineIcon::Pause, LineIcon::Download, LineIcon::Film,
-        LineIcon::Crop, LineIcon::Phone, LineIcon::PlayBox, LineIcon::Mirror,
+        LineIcon::Crop, LineIcon::Phone, LineIcon::PlayBox, LineIcon::Mirror, LineIcon::Balance, LineIcon::Gamepad, LineIcon::Briefcase,
     ];
 
     fn ends(f: &Figure) -> impl Iterator<Item = Vector2> + '_ {

@@ -690,17 +690,21 @@ pub mod shot {
     }
 
     pub fn tab_tall(name: &str, id: PanelId, extra: f32, f: impl FnOnce(&mut Painter, RectF, &mut Vec<HitRegion>)) {
+        tab_of(name, id, extra, &crate::config::Config::default().island, f);
+    }
+
+    pub fn tab_of(name: &str, id: PanelId, extra: f32, island: &crate::config::IslandCfg, f: impl FnOnce(&mut Painter, RectF, &mut Vec<HitRegion>)) {
         speak();
         let order = crate::panels::panel_order(&crate::config::Config::default().panels);
-        let island = crate::config::IslandCfg::default();
-        let shoulders = 2.0 * crate::layout::shoulder_dip(&island, crate::layout::SizeClass::Expanded);
-        let w = std::env::var("NP_WIDTH").ok().and_then(|w| w.parse().ok()).unwrap_or(island.expanded_w) - shoulders;
-        let h = island.expanded_h + extra;
+        let shoulders = 2.0 * crate::layout::shoulder_dip(island, crate::layout::SizeClass::Expanded);
+        let (wide, tall) = crate::layout::island_size_with(island, crate::layout::SizeClass::Expanded, extra);
+        let w = std::env::var("NP_WIDTH").ok().and_then(|w| w.parse().ok()).unwrap_or(wide) - shoulders;
+        let h = tall;
         let back = theme().tint;
         keep(name, w as u32, h as u32, back, |p| {
             let mut hits = Vec::new();
             let full = RectF { x: 0.0, y: 0.0, w, h };
-            let area = crate::ui::tabs::draw_tabs(p, full, &order, &[], id, None, &mut hits);
+            let area = crate::ui::tabs::draw_tabs(p, full, island.icons(), &order, &[], id, None, &mut hits);
             f(p, area, &mut hits);
             crate::ui::tabs::draw_edge(p, full, island.radius_expanded, shoulders / 2.0);
         });

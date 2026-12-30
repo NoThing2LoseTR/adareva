@@ -175,13 +175,19 @@ pub struct IslandCfg {
     pub music_title: bool,
     pub reserve: bool,
     pub clock_size: f32,
+    pub tab_icon: f32,
     pub every_screen: bool,
     #[serde(skip)]
     pub music_clock: bool,
+    #[serde(skip)]
+    pub tabs: usize,
 }
 
 pub const CLOCK_SIZE_MIN: f32 = 100.0;
 pub const CLOCK_SIZE_MAX: f32 = 150.0;
+pub const TAB_ICON: f32 = 21.0;
+pub const TAB_ICON_MIN: f32 = 16.0;
+pub const TAB_ICON_MAX: f32 = 32.0;
 
 impl IslandCfg {
     pub fn with(&self, key: &str, v: f32) -> Option<IslandCfg> {
@@ -195,6 +201,7 @@ impl IslandCfg {
             "radius_expanded" => &mut i.radius_expanded,
             "top_offset" => &mut i.top_offset,
             "clock_size" => &mut i.clock_size,
+            "tab_icon" => &mut i.tab_icon,
             "slim_h" => &mut i.slim_h,
             _ => return None,
         };
@@ -204,6 +211,10 @@ impl IslandCfg {
 
     pub fn clock_scale(&self) -> f32 {
         self.clock_size.clamp(CLOCK_SIZE_MIN, CLOCK_SIZE_MAX) / 100.0
+    }
+
+    pub fn icons(&self) -> f32 {
+        self.tab_icon.clamp(TAB_ICON_MIN, TAB_ICON_MAX)
     }
 }
 
@@ -235,8 +246,10 @@ impl Default for IslandCfg {
             music_title: false,
             reserve: false,
             clock_size: CLOCK_SIZE_MIN,
+            tab_icon: TAB_ICON,
             every_screen: true,
             music_clock: MusicCfg::default().clock,
+            tabs: 0,
         }
     }
 }
@@ -394,12 +407,13 @@ pub struct PopupsCfg {
     pub notifications: bool,
     pub wifi: bool,
     pub heat: bool,
+    pub saver: bool,
     pub duration_ms: u32,
 }
 
 impl Default for PopupsCfg {
     fn default() -> Self {
-        Self { volume: true, mic: true, caps_lock: true, brightness: true, bluetooth: true, bluetooth_gone: false, notifications: true, wifi: false, heat: true, duration_ms: 1500 }
+        Self { volume: true, mic: true, caps_lock: true, brightness: true, bluetooth: true, bluetooth_gone: false, notifications: true, wifi: false, heat: true, saver: true, duration_ms: 1500 }
     }
 }
 
@@ -860,9 +874,13 @@ pub enum PastTime {
     OneYear,
     #[serde(rename = "2 years")]
     TwoYears,
+    #[serde(rename = "forever")]
+    Forever,
 }
 
 impl PastTime {
+    pub const ALL: [PastTime; 6] = [PastTime::Off, PastTime::OneWeek, PastTime::ThreeMonths, PastTime::OneYear, PastTime::TwoYears, PastTime::Forever];
+
     pub fn name(self) -> &'static str {
         match self {
             PastTime::Off => "off",
@@ -870,6 +888,7 @@ impl PastTime {
             PastTime::ThreeMonths => "3 months",
             PastTime::OneYear => "1 year",
             PastTime::TwoYears => "2 years",
+            PastTime::Forever => "forever",
         }
     }
 
@@ -880,6 +899,7 @@ impl PastTime {
             PastTime::ThreeMonths => Some(92),
             PastTime::OneYear => Some(366),
             PastTime::TwoYears => Some(731),
+            PastTime::Forever => Some(i64::MAX),
         }
     }
 }
@@ -1049,12 +1069,13 @@ impl Default for PreviewCfg {
 #[serde(default, deny_unknown_fields)]
 pub struct SearchCfg {
     pub key: Hotkey,
+    pub ask: String,
     pub new_window: Vec<String>,
 }
 
 impl Default for SearchCfg {
     fn default() -> Self {
-        Self { key: Hotkey::parse("alt+space").unwrap_or_default(), new_window: Vec::new() }
+        Self { key: Hotkey::parse("alt+space").unwrap_or_default(), ask: String::new(), new_window: Vec::new() }
     }
 }
 
@@ -1130,6 +1151,7 @@ impl Default for Config {
             sensors: SensorsCfg::default(),
             upkeep: UpkeepCfg::default(),
         };
+        c.island.tabs = crate::panels::panel_order(&c.panels).len();
         c.add_builtin_themes();
         c
     }
@@ -1210,6 +1232,7 @@ pub fn parse(text: &str) -> Result<Config, ConfigError> {
     }
     cfg.add_later_panels();
     cfg.island.music_clock = cfg.music.clock;
+    cfg.island.tabs = crate::panels::panel_order(&cfg.panels).len();
     if !cfg.island.every_screen && cfg.general.follow == FollowMode::All && !says(text, "general", "follow") {
         cfg.general.follow = FollowMode::Follow;
     }
@@ -1252,6 +1275,21 @@ fn slips_of(left_out: &[ConfigError]) -> Vec<String> {
     left_out.iter().filter(|e| e.is_slip()).map(|e| e.message.clone()).collect()
 }
 
+impl Config {
+    pub fn let_nothing_go(&mut self, text: &str) {
+        let chosen = |table: &str, key: &str, now: &str| {
+            text.parse::<toml::Table>().is_ok_and(|t| t.get(table).and_then(|t| t.get(key)).and_then(|v| v.as_str()) == Some(now))
+        };
+        if self.screentime.keep == KeepTime::TwoWeeks && !chosen("screentime", "keep", self.screentime.keep.name()) {
+            self.screentime.keep = KeepTime::TwoYears;
+        }
+        if self.taskmgr.history == PastTime::OneYear && !chosen("taskmgr", "history", self.taskmgr.history.name()) {
+            let off = text.lines().filter_map(|l| l.split_once('=')).any(|(k, v)| k.trim() == "history" && v.trim().starts_with("\"off\""));
+            self.taskmgr.history = if off { PastTime::Off } else { PastTime::Forever };
+        }
+    }
+}
+
 fn says(text: &str, table: &str, key: &str) -> bool {
     text.parse::<toml::Table>().is_ok_and(|t| t.get(table).is_some_and(|t| t.get(key).is_some()))
 }
@@ -1277,7 +1315,10 @@ pub struct ConfigHolder {
 
 impl ConfigHolder {
     pub fn reload(&mut self, text: &str) -> Result<(), ConfigError> {
-        let (cfg, left_out) = parse_most(text)?;
+        let (mut cfg, left_out) = parse_most(text)?;
+        if !left_out.is_empty() {
+            cfg.let_nothing_go(text);
+        }
         let slips = slips_of(&left_out);
         if let Some(e) = left_out.into_iter().find(|e| slips.contains(&e.message) && !self.slips.contains(&e.message)) {
             return Err(e);
@@ -1401,7 +1442,7 @@ mod tests {
     fn what_the_pc_did_is_kept_for_a_year_until_chosen() {
         assert_eq!(parse("").unwrap().taskmgr.history, PastTime::OneYear);
         assert_eq!(parse("[taskmgr]\nrows = 9").unwrap().taskmgr.history, PastTime::OneYear);
-        for k in [PastTime::Off, PastTime::OneWeek, PastTime::ThreeMonths, PastTime::OneYear, PastTime::TwoYears] {
+        for k in [PastTime::Off, PastTime::OneWeek, PastTime::ThreeMonths, PastTime::OneYear, PastTime::TwoYears, PastTime::Forever] {
             assert_eq!(parse(&format!("[taskmgr]\nhistory = \"{}\"", k.name())).unwrap().taskmgr.history, k);
         }
     }
@@ -1654,6 +1695,7 @@ speed = \"quick\"
         let mut h = ConfigHolder::new(c, text);
         assert!(h.reload(&text.replace("gap = 4", "gap = 5")).is_ok());
         assert_eq!(h.current.taskbar.gap, 5.0);
+        assert_eq!((h.current.screentime.keep, h.current.taskmgr.history), (KeepTime::TwoYears, PastTime::Forever), "nothing goes at a change either");
         assert!(h.reload(&text.replace("gap = 4", "gap = \"wide\"")).is_err());
         assert_eq!(h.current.taskbar.gap, 5.0, "a new one: the last good value stays");
     }

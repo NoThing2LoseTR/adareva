@@ -22,7 +22,7 @@ pub enum Kind {
 
 const KINDS: [(Kind, &str, &[&str]); 7] = [
     (Kind::Picture, tn!("resim"), &PICTURE_ENDINGS),
-    (Kind::Video, tn!("video"), &["3gp", "avi", "m4v", "mkv", "mov", "mp4", "mpg", "mts", "webm", "wmv"]),
+    (Kind::Video, tn!("video"), &["3gp", "avi", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "mts", "webm", "wmv"]),
     (Kind::Sound, tn!("ses dosyası"), &["aac", "amr", "flac", "m4a", "mp3", "ogg", "opus", "wav", "wma"]),
     (Kind::Pdf, tn!("PDF"), &["pdf"]),
     (Kind::Document, tn!("belge"), &["doc", "docm", "docx", "dotx", "odt", "rtf", "txt"]),

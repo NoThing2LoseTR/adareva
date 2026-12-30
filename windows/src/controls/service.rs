@@ -60,6 +60,7 @@ pub enum DetailKind {
     Accessibility,
     Project,
     Cast,
+    Mode,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -221,6 +222,7 @@ impl Devices {
         match self.detail {
             Some(DetailKind::Accessibility) => self.access = access::read(&mut self.procs),
             Some(DetailKind::Project) => self.project = project::current(),
+            Some(DetailKind::Mode) => {}
             Some(kind) => {
                 if let Some(list) = self.ask(kind, force) {
                     self.take(list);
@@ -278,7 +280,7 @@ impl Devices {
                 List::Bluetooth(bluetooth::devices())
             })),
             DetailKind::Cast => Some(Box::new(|| List::Cast(network::cast_targets()))),
-            DetailKind::Accessibility | DetailKind::Project => None,
+            DetailKind::Accessibility | DetailKind::Project | DetailKind::Mode => None,
         }
     }
 
@@ -428,7 +430,7 @@ fn apply(d: &mut Devices, a: &ControlAction) -> Result<(), String> {
             Ok(())
         }
         ControlAction::Open(target) => {
-            system::open(target);
+            system::open(&crate::search::pages::tool_path(target).unwrap_or_else(|| target.to_string()));
             Ok(())
         }
         ControlAction::Keys(keys) => {

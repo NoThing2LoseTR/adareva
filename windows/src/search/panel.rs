@@ -1,3 +1,4 @@
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 
 use windows::Win32::Graphics::Direct2D::ID2D1Bitmap1;
@@ -9,22 +10,27 @@ use super::recent::Recent;
 use super::shell::{Shell, show_in_folder};
 use super::running::{Open, Opening, app_keys, launch_in_background, opening, windows_of};
 use super::{AppItem, Found, News, Target, pages, rank, with_windows};
+use crate::ai::{self, Face, Tile};
 use crate::clipboard::watch::{Payload, write};
 use crate::config::{Rgba, data_dir};
 use crate::controls::system;
 use crate::events::AppEvent;
-use crate::i18n::tr;
+use crate::i18n::{tr, trf};
 use crate::layout::RectF;
 use crate::log;
 use crate::net::url_encode;
 use crate::panels::{Ctx, Panel, PanelId};
+use crate::popups::PopupKind;
 use crate::render::image::upload_pbgra;
 use crate::taskbar::{pins, winwatch};
+use crate::ui::app_icons;
+use crate::ui::brand::Brands;
 use crate::ui::field::Field;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::kit;
 use crate::ui::line_icon::LineIcon;
 use crate::ui::painter::{Align, Painter, TextStyle};
+use crate::ui::tabs::TabWheel;
 
 const FIELD_H: f32 = 34.0;
 const FIELD_GAP: f32 = 8.0;
@@ -41,6 +47,11 @@ const DETAIL_W: f32 = 190.0;
 const SHOW_W: f32 = 26.0;
 const MOST_TYPED: usize = 1024;
 const WEB: &str = "https://www.google.com/search?q=";
+const WEB_NAME: &str = "Google";
+const ASKED_ICON: f32 = 16.0;
+const ASKED_NAME: f32 = 92.0;
+const CHOICES: usize = 5;
+const CHOICE_H: f32 = 34.0;
 
 const GLYPH_APP: char = '\u{ECAA}';
 const GLYPH_SETTINGS: char = '\u{E713}';
@@ -50,6 +61,7 @@ const GLYPH_FORGET: char = '\u{E711}';
 const GLYPH_FOLDER: char = '\u{E838}';
 const GLYPH_SUM: char = '\u{E8EF}';
 const GLYPH_WINDOW: char = '\u{E737}';
+const GLYPH_COPIED: char = '\u{E8C8}';
 const GLYPH_NEW: char = '\u{E710}';
 const WINDOW_IN: f32 = 28.0;
 
@@ -60,6 +72,8 @@ pub enum SearchAction {
     Show(usize),
     Forget(usize),
     ForgetAll,
+    Choices,
+    Ask(usize),
 }
 
 #[derive(Default)]
@@ -77,6 +91,7 @@ pub struct SearchPanel {
     scroll: f32,
     room: f32,
     seen: usize,
+    wheel: TabWheel,
     rows: usize,
     icons: HashMap<String, ID2D1Bitmap1>,
     icons_asked: HashSet<String>,
@@ -85,6 +100,11 @@ pub struct SearchPanel {
     many: Vec<String>,
     shell: Option<Shell>,
     index: Option<Files>,
+    assistants: Vec<Tile>,
+    ask: String,
+    choosing: bool,
+    brands: RefCell<Brands>,
+    popups: Vec<PopupKind>,
 }
 
 fn faint(c: Rgba, a: u8) -> Rgba {
@@ -138,7 +158,7 @@ fn icon_of(t: &Target) -> Option<String> {
     match t {
         Target::App(id) => Some(format!("shell:AppsFolder\\{id}")),
         Target::File(path) => Some(path.clone()),
-        Target::Page(_) | Target::Web(_) | Target::Answer(_) | Target::Window(_) => None,
+        Target::Page(_) | Target::Web(_) | Target::Ask(_) | Target::Answer(_) | Target::Window(_) => None,
     }
 }
 
@@ -147,7 +167,7 @@ fn glyph_of(t: &Target) -> char {
         Target::App(_) => GLYPH_APP,
         Target::Page(_) => GLYPH_SETTINGS,
         Target::File(_) => GLYPH_FILE,
-        Target::Web(_) => GLYPH_WEB,
+        Target::Web(_) | Target::Ask(_) => GLYPH_WEB,
         Target::Answer(_) => GLYPH_SUM,
         Target::Window(_) => GLYPH_WINDOW,
     }
@@ -184,7 +204,7 @@ fn open(t: &Target, name: &str, new: bool, many: &[String]) -> bool {
         Target::Page(pages::GUIDE) => crate::guides::open(),
         Target::Page(address) => system::open(&pages::tool_path(address).unwrap_or_else(|| address.to_string())),
         Target::Web(words) => system::open(&format!("{WEB}{}", url_encode(words))),
-        Target::Answer(_) => return false,
+        Target::Answer(_) | Target::Ask(_) => return false,
     }
     true
 }
@@ -220,6 +240,12 @@ impl SearchPanel {
         self.failed = false;
         let was = self.found.get(self.selected).filter(|_| self.selected > 0).cloned();
         self.found = if self.shows_recent() { self.recent.list().to_vec() } else { with_windows(rank(&self.apps, &self.files, &self.field.text), &self.windows) };
+        let web = matches!(self.found.last(), Some(f) if matches!(f.target, Target::Web(_)));
+        if let Some(who) = self.asked_one().filter(|_| web && !self.shows_recent()) {
+            let words = self.field.text.trim();
+            let row = Found { name: trf("Ask {}: “{}”", &[&who.name, &words]), detail: String::new(), target: Target::Ask(words.into()) };
+            self.found.insert(self.found.len() - 1, row);
+        }
         self.selected = was.and_then(|w| self.found.iter().position(|f| *f == w)).unwrap_or(0);
         self.seen = usize::MAX;
         self.want_windows();
@@ -267,14 +293,51 @@ impl SearchPanel {
         }
     }
 
+    fn asked_one(&self) -> Option<&Tile> {
+        self.assistants.iter().find(|t| t.key == self.ask)
+    }
+
+    fn put(&self, words: &str) -> bool {
+        let Some(who) = self.asked_one() else { return false };
+        unsafe {
+            let _ = AllowSetForegroundWindow(ASFW_ANY);
+        }
+        if ai::is_site(&who.target) {
+            system::open(&ai::asked(&who.target, words));
+            return true;
+        }
+        ai::opens(&who.target) && pins::invoke_item(&who.target)
+    }
+
+    fn choose(&mut self, i: usize, ctx: &Ctx) {
+        self.ask = i.checked_sub(1).and_then(|i| self.assistants.get(i)).map(|t| t.key.clone()).unwrap_or_default();
+        self.choosing = false;
+        self.selected = 0;
+        self.web_meant = false;
+        self.refresh();
+        self.field.focus(ctx.hwnd);
+        match crate::settings::edit::save_key("search", "ask", &crate::settings::edit::toml_string(&self.ask)) {
+            Ok(_) => {
+                crate::settings::window::reread();
+                ctx.tx.send(AppEvent::ConfigChanged);
+            }
+            Err(e) => log::debug(&e.to_string()),
+        }
+    }
+
     fn run(&mut self, i: usize, show: bool, ctx: &Ctx) {
         let Some(f) = self.found.get(i).cloned() else { return };
+        let mut copied = false;
         let opened = match &f.target {
             Target::File(path) if show => {
                 show_in_folder(path);
                 true
             }
             Target::Answer(answer) => copy_answer(answer, ctx.hwnd),
+            Target::Ask(words) => {
+                copied = copy_answer(words, ctx.hwnd);
+                self.put(words)
+            }
             Target::Page(pages::DISK) => {
                 crate::upkeep::window::open_disk(ctx.dev, ctx.cfg, ctx.tx);
                 true
@@ -289,6 +352,9 @@ impl SearchPanel {
             }
             self.field.let_go();
             ctx.tx.send(AppEvent::CloseIsland);
+            if copied {
+                ctx.tx.send(AppEvent::Search(News::Asked));
+            }
         }
     }
 
@@ -301,7 +367,7 @@ impl SearchPanel {
     }
 
     fn waits_for_word(&self) -> bool {
-        !self.web_meant && self.found.get(self.selected).is_some_and(|f| matches!(f.target, Target::Web(_)))
+        !self.web_meant && self.found.get(self.selected).is_some_and(|f| matches!(f.target, Target::Web(_) | Target::Ask(_)))
     }
 
     fn draw_row(&self, p: &mut Painter, r: RectF, i: usize, hits: &mut Vec<HitRegion>) {
@@ -375,11 +441,67 @@ impl SearchPanel {
     fn draw_icon(&self, p: &mut Painter, r: RectF, f: &Found) -> f32 {
         let icon = RectF { x: r.x + 9.0, y: r.y + (r.h - ICON) / 2.0, w: ICON, h: ICON };
         let color = p.theme.subtext;
+        if let (Target::Ask(_), Some(who)) = (&f.target, self.asked_one()) {
+            self.draw_face(p, Some(who), icon);
+            return icon.x + ICON + 10.0;
+        }
         match icon_of(&f.target).and_then(|of| self.icons.get(&of)) {
             Some(bmp) => p.scaled_image(bmp, icon),
             None => p.icon(glyph_of(&f.target), icon, 14.0, color),
         }
         icon.x + ICON + 10.0
+    }
+
+    fn draw_face(&self, p: &mut Painter, who: Option<&Tile>, r: RectF) {
+        let color = p.theme.subtext;
+        match who.map(|t| &t.face) {
+            Some(Face::Brand(b)) => self.brands.borrow_mut().draw(p, *b, r),
+            Some(Face::App(source)) => match app_icons::get(source) {
+                Some(bmp) => p.scaled_image(&bmp, r),
+                None => p.icon(GLYPH_APP, r, r.h * 0.8, color),
+            },
+            Some(Face::Site) | None => p.icon(GLYPH_WEB, r, r.h * 0.85, color),
+        }
+    }
+
+    fn draw_asked(&self, p: &mut Painter, bar: RectF, hits: &mut Vec<HitRegion>) -> f32 {
+        let theme = p.theme.clone();
+        let who = self.asked_one();
+        let name = who.map_or(WEB_NAME, |t| t.name.as_str());
+        let st = TextStyle { size: 12.0, weight: 600, color: theme.text, ..TextStyle::default() };
+        let text_w = (p.text_width(name, &st).ceil() + 1.0).min(ASKED_NAME);
+        let w = 8.0 + ASKED_ICON + 6.0 + text_w + 4.0 + 12.0 + 8.0;
+        let b = RectF { x: bar.x + bar.w - w - 3.0, y: bar.y + 3.0, w, h: bar.h - 6.0 };
+        p.round_rect(b, kit::BUTTON_R - 2.0, faint(theme.text, if self.choosing { 0x24 } else { 0x12 }));
+        p.light_as(b, kit::BUTTON_R - 2.0);
+        self.draw_face(p, who, RectF { x: b.x + 8.0, y: b.y + (b.h - ASKED_ICON) / 2.0, w: ASKED_ICON, h: ASKED_ICON });
+        p.text(name, RectF { x: b.x + 14.0 + ASKED_ICON, w: text_w, ..b }, &st);
+        let arrow = if self.choosing { LineIcon::Up } else { LineIcon::Down };
+        p.line_icon(arrow, RectF { x: b.x + b.w - 20.0, w: 12.0, ..b }, 12.0, theme.subtext);
+        hits.push(HitRegion { rect: b, action: Action::Search(SearchAction::Choices), drag: false });
+        w + 3.0
+    }
+
+    fn draw_choices(&self, p: &mut Painter, list: RectF, hits: &mut Vec<HitRegion>) {
+        let theme = p.theme.clone();
+        let count = self.assistants.len() + 1;
+        let rows = count.div_ceil(CHOICES);
+        let (w, h) = (list.w / CHOICES as f32, (list.h / rows as f32).min(CHOICE_H));
+        let now = self.assistants.iter().position(|t| t.key == self.ask).map_or(0, |i| i + 1);
+        for i in 0..count {
+            let r = RectF { x: list.x + (i % CHOICES) as f32 * w, y: list.y + (i / CHOICES) as f32 * h, w, h }.inset(1.0);
+            let who = i.checked_sub(1).and_then(|i| self.assistants.get(i));
+            if i == now {
+                p.round_rect(r, kit::ROW_R, faint(theme.accent, 0x2E));
+            }
+            p.light_as(r, kit::ROW_R);
+            self.draw_face(p, who, RectF { x: r.x + 8.0, y: r.y + (r.h - ICON) / 2.0, w: ICON, h: ICON });
+            let st = TextStyle { size: 12.5, weight: if i == now { 600 } else { 400 }, color: theme.text, ..TextStyle::default() };
+            let (name, room) = (who.map_or(WEB_NAME, |t| t.name.as_str()), r.w - 16.0 - ICON);
+            let st = kit::fitting(p, name, st, room, 10.0);
+            p.text(name, RectF { x: r.x + 14.0 + ICON, w: room, ..r }, &st);
+            hits.push(HitRegion { rect: r, action: Action::Search(SearchAction::Ask(i)), drag: false });
+        }
     }
 
     fn draw_hint(&self, p: &mut Painter, r: RectF) {
@@ -401,6 +523,9 @@ impl Panel for SearchPanel {
         let shell = self.shell.get_or_insert_with(|| Shell::start(ctx.tx.clone()));
         shell.apps();
         self.many = ctx.cfg.search.new_window.clone();
+        self.assistants = ai::tiles(&ctx.cfg.ai);
+        self.ask = ctx.cfg.search.ask.clone();
+        self.choosing = false;
         self.forget_windows();
         self.index.get_or_insert_with(|| Files::start(ctx.tx.clone()));
         if !self.recent.is_loaded() {
@@ -426,9 +551,14 @@ impl Panel for SearchPanel {
         let bar = RectF { h: FIELD_H, ..area };
         kit::field(p, bar, self.field.active());
         p.line_icon(LineIcon::Search, RectF { x: bar.x + 6.0, w: 26.0, ..bar }, 17.0, theme.subtext);
-        self.field.draw(p, RectF { x: bar.x + 38.0, w: bar.w - 50.0, ..bar }, tr("App, file, setting or sum (e.g. 12*7+3)"), 13.5);
         hits.push(HitRegion { rect: bar, action: Action::Search(SearchAction::Focus), drag: false });
+        let taken = if self.assistants.is_empty() { 0.0 } else { self.draw_asked(p, bar, hits) };
+        self.field.draw(p, RectF { x: bar.x + 38.0, w: bar.w - 50.0 - taken, ..bar }, tr("App, file, setting or sum (e.g. 12*7+3)"), 13.5);
         let list = RectF { y: area.y + FIELD_H + FIELD_GAP, h: area.h - FIELD_H - FIELD_GAP, ..area };
+        if self.choosing {
+            self.draw_choices(p, list, hits);
+            return;
+        }
         if self.shows_recent() && !self.found.is_empty() {
             self.rows = recent_fit(list.h - RECENT_HEAD).0;
             self.draw_recent(p, list, hits);
@@ -478,6 +608,11 @@ impl Panel for SearchPanel {
                 self.recent.clear();
                 self.refresh();
             }
+            SearchAction::Choices => {
+                self.choosing = !self.choosing;
+                self.field.focus(ctx.hwnd);
+            }
+            SearchAction::Ask(i) => self.choose(*i, ctx),
         }
         true
     }
@@ -487,6 +622,10 @@ impl Panel for SearchPanel {
     }
 
     fn on_char(&mut self, c: char, ctx: &mut Ctx) -> bool {
+        let chose = std::mem::take(&mut self.choosing);
+        if chose && matches!(c, '\r' | '\n' | '\u{1b}') {
+            return true;
+        }
         match c {
             '\r' => self.enter(false, ctx),
             '\n' => self.enter(true, ctx),
@@ -495,7 +634,7 @@ impl Panel for SearchPanel {
                 let (before, chosen) = (self.field.text.clone(), self.field.all_selected());
                 self.field.on_char(c, ctx.hwnd);
                 if self.field.text == before {
-                    return self.field.all_selected() != chosen;
+                    return chose || self.field.all_selected() != chosen;
                 }
                 self.look();
             }
@@ -504,6 +643,9 @@ impl Panel for SearchPanel {
     }
 
     fn on_key(&mut self, key: VIRTUAL_KEY, _ctx: &mut Ctx) -> bool {
+        if self.choosing {
+            return false;
+        }
         let key = match key {
             VK_LEFT if crate::i18n::rtl() => VK_RIGHT,
             VK_RIGHT if crate::i18n::rtl() => VK_LEFT,
@@ -534,11 +676,21 @@ impl Panel for SearchPanel {
         self.seen = self.selected;
     }
 
+    fn take_popups(&mut self) -> Vec<PopupKind> {
+        std::mem::take(&mut self.popups)
+    }
+
     fn on_wheel(&mut self, delta: i32) -> bool {
-        let key = if delta > 0 { VK_UP } else { VK_DOWN };
-        let to = moved(self.selected, key, self.rows, self.found.len());
-        let changed = to.is_some_and(|t| t != self.selected);
-        self.selected = to.unwrap_or(self.selected);
+        if self.choosing {
+            return false;
+        }
+        let rows = self.wheel.turn(delta);
+        let key = if rows > 0 { VK_UP } else { VK_DOWN };
+        let was = self.selected;
+        for _ in 0..rows.unsigned_abs() {
+            self.selected = moved(self.selected, key, self.rows, self.found.len()).unwrap_or(self.selected);
+        }
+        let changed = self.selected != was;
         if changed {
             (self.web_meant, self.failed) = (true, false);
         }
@@ -552,6 +704,11 @@ impl Panel for SearchPanel {
     fn on_event(&mut self, e: &AppEvent, ctx: &mut Ctx) -> bool {
         let AppEvent::Search(news) = e else { return false };
         match news {
+            News::Asked => {
+                let detail = tr("If the page opens empty, paste it with Ctrl+V").into();
+                self.popups.push(PopupKind::Note { glyph: GLYPH_COPIED, title: tr("Your question is copied").into(), detail });
+                return false;
+            }
             News::Apps(list) => {
                 self.apps = list.clone();
                 self.refresh();
@@ -632,6 +789,7 @@ pub(crate) mod tests {
 
     pub(crate) fn opened(names: &[&str]) -> SearchPanel {
         let mut s = SearchPanel::new();
+        s.assistants = ai::tiles(&Default::default());
         for n in names.iter().rev() {
             s.recent.add(&Found { name: n.to_string(), detail: String::new(), target: Target::File(format!("D:\\{n}")) });
         }
@@ -675,6 +833,58 @@ pub(crate) mod tests {
         s.files = vec!["D:\\my salary.xlsx".into()];
         s.refresh();
         assert!(!s.waits_for_word());
+    }
+
+    #[test]
+    fn the_assistant_chosen_on_the_field_can_be_asked() {
+        let mut s = SearchPanel::new();
+        s.assistants = ai::tiles(&Default::default());
+        s.field.text = " how far is the moon ".into();
+        s.look();
+        assert!(matches!(s.found.as_slice(), [Found { target: Target::Web(_), .. }]), "the web alone, as it comes");
+        s.ask = "claude".into();
+        s.look();
+        let [ask, web] = s.found.as_slice() else { panic!("{:?}", s.found) };
+        assert_eq!((&ask.target, &web.target), (&Target::Ask("how far is the moon".into()), &Target::Web("how far is the moon".into())));
+        assert!(ask.name.contains("Claude") && s.waits_for_word(), "nothing goes out at the first Enter");
+        let area = RectF { x: 0.0, y: 0.0, w: 528.0, h: 198.0 };
+        let mut hits = Vec::new();
+        crate::ui::painter::shot::take("search-ask", 528, 198, |p| s.draw(p, area, &mut hits));
+        let at = |hits: &[HitRegion], a: SearchAction| hits.iter().position(|h| h.action == Action::Search(a.clone()));
+        assert!(at(&hits, SearchAction::Choices) > at(&hits, SearchAction::Focus), "the button is on top of the field");
+        s.choosing = true;
+        hits.clear();
+        crate::ui::painter::shot::take("search-choices", 528, 198, |p| s.draw(p, area, &mut hits));
+        for i in 0..=s.assistants.len() {
+            let r = hits[at(&hits, SearchAction::Ask(i)).unwrap()].rect;
+            assert!(r.x + r.w <= area.w && r.y + r.h <= area.h && r.h > 24.0, "{i}");
+        }
+        s.choosing = false;
+        s.field.text = "D:\\salary.pdf".into();
+        s.look();
+        assert!(s.found.is_empty(), "{:?}", s.found);
+        s.files = vec!["D:\\salary.pdf".into()];
+        s.refresh();
+        assert!(matches!(s.found.as_slice(), [Found { target: Target::File(_), .. }]), "{:?}", s.found);
+        s.field.text = "x".into();
+        s.assistants.retain(|t| t.key != "claude");
+        s.look();
+        assert_eq!(s.found.len(), 1);
+        s.recent.add(&Found { name: "x".into(), detail: String::new(), target: Target::Ask("x".into()) });
+        assert!(s.recent.list().is_empty(), "questions aren't kept");
+    }
+
+    #[test]
+    fn a_touchpads_small_steps_add_up_to_a_row() {
+        let mut s = opened(&["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"]);
+        s.rows = 1;
+        for _ in 0..8 {
+            assert!(!s.on_wheel(-14));
+        }
+        assert!(s.on_wheel(-14) && s.selected == 1);
+        assert!(s.on_wheel(-240) && s.selected == 3, "a mouse's wheel, two notches");
+        assert!(!s.on_wheel(30), "the other way begins anew");
+        assert!(s.on_wheel(90) && s.selected == 2);
     }
 
     #[test]

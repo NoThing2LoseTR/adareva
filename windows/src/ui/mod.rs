@@ -7,6 +7,7 @@ pub mod hover;
 pub mod kit;
 pub mod line_icon;
 pub mod scroll;
+pub mod pad;
 pub mod painter;
 pub mod reorder;
 pub mod tabs;

@@ -22,7 +22,7 @@ const KEEP_PART: f32 = 0.27;
 const KEEP_LEAST: f32 = 128.0;
 const FOOT_H: f32 = 18.0;
 const CHIP_GAP: f32 = 6.0;
-const WHEEL_STEP: f32 = 48.0;
+pub(super) const WHEEL_STEP: f32 = 48.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Zone {

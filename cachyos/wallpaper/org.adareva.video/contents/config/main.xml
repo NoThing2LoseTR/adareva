@@ -21,6 +21,10 @@
       <label>When the user last asked for the video (picked it, or let it go on), in milliseconds since 1970</label>
       <default></default>
     </entry>
+    <entry name="Dinlen" type="String">
+      <label>Since when a mode of the island (Game, Work, Saver) lets the videos rest, in milliseconds since 1970; empty: none does</label>
+      <default></default>
+    </entry>
     <entry name="PildeDur" type="Bool">
       <label>The desktop's video stops while a laptop runs on its battery</label>
       <default>true</default>

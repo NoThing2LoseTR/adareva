@@ -2,7 +2,7 @@ use std::cell::Cell;
 use std::ops::Range;
 use std::sync::Mutex;
 
-use crate::config::{Backdrop, Gpu, Rgba, BarApps, BatteryOpens, QuickButton, StartLogo, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, ClockDate, Config, Dodge, FollowMode, Idle, OpenOn, PANELS, Shape, SortBy, TaskbarCfg, VerticalAlign, with_panel};
+use crate::config::{Backdrop, Gpu, Rgba, BarApps, BatteryOpens, QuickButton, StartLogo, BarEdge, BarHide, BarMonitors, BarShape, BarSpeed, BarWidth, ClockDate, Config, Dodge, FollowMode, Idle, OpenOn, PANELS, Shape, SortBy, TAB_ICON_MAX, TAB_ICON_MIN, TaskbarCfg, VerticalAlign, with_panel};
 use crate::i18n::{Lang, trf};
 use crate::layout::{OPEN_WIDTH_MIN, SLIM_H_MAX, SLIM_H_MIN};
 use crate::monitors::ScreenName;
@@ -273,7 +273,7 @@ pub fn pages() -> Vec<Page> {
                     Control::Choice {
                         table: "island",
                         key: "dodge",
-                        options: &[("slim", k!("Thin line")), ("off", k!("As it is")), ("room", k!("They begin below"))],
+                        options: &[("slim", k!("Thin line")), ("off", k!("The island")), ("room", k!("They begin below"))],
                         get: |c| match (c.island.reserve, c.island.dodge) {
                             (true, _) => "room",
                             (_, Dodge::Slim) => "slim",
@@ -385,6 +385,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Clock size"), k!("Of the time on the small island"), slider("island", "clock_size", crate::config::CLOCK_SIZE_MIN, crate::config::CLOCK_SIZE_MAX, 5.0, "%", |c| c.island.clock_size)),
                 row(k!("Open width"), k!("The large island that opens under the pointer. It opens as you move this, to show what changes."), slider("island", "expanded_w", OPEN_WIDTH_MIN, 800.0, 10.0, "", |c| c.island.expanded_w)).apart(),
                 row(k!("Open height"), "", slider("island", "expanded_h", 200.0, 400.0, 10.0, "", |c| c.island.expanded_h)),
+                row(k!("Tab icons"), k!("How large the icons at the top of the open island are. Larger ones make the island larger too."), slider("island", "tab_icon", TAB_ICON_MIN, TAB_ICON_MAX, 1.0, "", |c| c.island.icons())),
                 row(k!("Open corners"), k!("How round the corners of the large island are. It opens as you move this."), slider("island", "radius_expanded", 12.0, 40.0, 1.0, "", |c| c.island.radius_expanded)),
             ],
         },
@@ -437,6 +438,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Wi-Fi"), k!("When a network connects or disconnects"), toggle("popups", "wifi", |c| c.popups.wifi)),
                 row(k!("Notifications"), k!("New notifications drop down from the island"), toggle("popups", "notifications", |c| c.popups.notifications)),
                 row(k!("Heat warning"), k!("When the processor or the graphics card stays over its red limit for a minute"), toggle("popups", "heat", |c| c.popups.heat)),
+                row(k!("Saver mode on the battery"), k!("Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver."), toggle("popups", "saver", |c| c.popups.saver)).when(|_| crate::power::portable()),
             ],
         },
         Page {
@@ -715,11 +717,11 @@ pub fn pages() -> Vec<Page> {
                     .apart(),
                     row(
                         k!("Keep what the PC was busy with"),
-                        k!("For the Task Manager's History; it stays on this PC"),
+                        k!("For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays."),
                         Control::Choice {
                             table: "taskmgr",
                             key: "history",
-                            options: &[("off", k!("Off")), ("1 week", k!("1 week")), ("3 months", k!("3 months")), ("1 year", k!("1 year")), ("2 years", k!("2 years"))],
+                            options: &[("off", k!("Off")), ("1 week", k!("1 week")), ("3 months", k!("3 months")), ("1 year", k!("1 year")), ("2 years", k!("2 years")), ("forever", k!("Forever"))],
                             get: |c| c.taskmgr.history.name(),
                         },
                     )
@@ -1064,7 +1066,7 @@ mod tests {
         assert_eq!(with(|c| c.island.dodge = Dodge::Slim), all + 2, "how thick the thin line is");
         assert_eq!(with(|c| c.island.reserve = true), all + 1);
         assert_eq!(cards_of("Sensor screen"), [0..3, 3..4, 4..5, 5..6, 6..7, 7..8]);
-        assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..10, 10..13]);
+        assert_eq!(cards_of("Appearance"), [0..1, 1..6, 6..10, 10..14]);
         let behaviour = cards_of("Behaviour");
         assert_eq!((behaviour.len(), behaviour[0].clone()), (1, 0..5));
         let about: &[std::ops::Range<usize>] = if crate::update::has_feed() { &[0..1, 1..2, 2..3, 3..4, 4..5, 5..6] } else { &[0..1, 1..2, 2..3, 3..4, 4..5] };

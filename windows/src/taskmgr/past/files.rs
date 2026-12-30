@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 
 use super::chart::DAY;
 use super::frame::{self, Fold, Frame, Names};
+use crate::config::PastTime;
 
 pub const EVERY: i64 = 5;
 pub const MEAN: i64 = 300;
@@ -148,6 +149,23 @@ impl Files {
         all.flatten().map(|e| e.path()).fold(true, |ok, p| ok & (std::fs::remove_file(&p).is_ok() || std::fs::write(&p, []).is_ok()))
     }
 
+    pub fn remember(&self, name: &str) {
+        let path = self.dir.with_extension("kept");
+        if self.kept().as_deref() != Some(name) && std::fs::create_dir_all(&self.dir).is_ok() {
+            let _ = std::fs::write(path, name);
+        }
+    }
+
+    fn kept(&self) -> Option<String> {
+        std::fs::read_to_string(self.dir.with_extension("kept")).ok().map(|k| k.trim().to_string())
+    }
+
+    pub fn again(&self, now: i64) -> PastTime {
+        let before = self.kept().and_then(|k| PastTime::ALL.into_iter().find(|p| *p != PastTime::Off && p.name() == k));
+        let long = self.first().is_some_and(|f| now - f > 365 * DAY);
+        before.unwrap_or(if long { PastTime::Forever } else { PastTime::OneYear })
+    }
+
     pub fn size(&self) -> u64 {
         std::fs::read_dir(&self.dir).into_iter().flatten().flatten().filter_map(|e| e.metadata().ok()).map(|m| m.len()).sum()
     }
@@ -177,6 +195,7 @@ mod tests {
     impl Drop for Here {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0.dir);
+            let _ = std::fs::remove_file(self.0.dir.with_extension("kept"));
         }
     }
 
@@ -228,10 +247,31 @@ mod tests {
     }
 
     #[test]
+    fn turned_on_again_it_is_kept_as_long_as_before() {
+        let here = Here::new("again");
+        let mut names = Names::default();
+        let now = 20_400 * DAY;
+        assert_eq!(here.0.again(now), PastTime::OneYear);
+        here.0.add(&looks(20_000 * DAY, 2, &mut names), &names).unwrap();
+        assert_eq!(here.0.again(now), PastTime::Forever, "what is older than a year would go");
+        for (p, name) in [(PastTime::TwoYears, "2 years"), (PastTime::Forever, "forever")] {
+            here.0.remember(p.name());
+            assert_eq!((here.0.again(now), p.name()), (p, name));
+        }
+        here.0.remember("off");
+        assert_eq!(here.0.again(20_010 * DAY), PastTime::OneYear, "nothing that makes sense");
+        here.0.remember("forever");
+        assert!(here.0.clear() && here.0.again(now) == PastTime::Forever, "it is no part of what is thrown away");
+        assert_eq!(here.0.size(), 0);
+    }
+
+    #[test]
     fn a_wrong_date_throws_nothing_away() {
         let days: BTreeSet<i64> = (100..200).collect();
         assert_eq!(too_old(&days, 199, 30).len(), 70);
         assert!(too_old(&days, 9000, 366).is_empty());
         assert!(too_old(&days, 50, 366).is_empty());
+        let ever = PastTime::Forever.days().unwrap();
+        assert!(too_old(&days, 199, ever).is_empty() && too_old(&days, 50, ever).is_empty());
     }
 }

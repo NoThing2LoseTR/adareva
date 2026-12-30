@@ -115,6 +115,7 @@ Item {
         readAudio();
         readBluetoothDevices();
         readNetworks(false);
+        readMode();
     }
     Timer {
         interval: 4000
@@ -146,6 +147,33 @@ Item {
         property int no: -1
         property real value: 0
         onTriggered: page.island.run("pactl set-sink-input-volume " + no + " " + Math.round(value * 100) + "%")
+    }
+
+    readonly property var modes: [
+        {id: "dengeli", ad: Ui.Dil.t("Dengeli"), simge: "battery-profile-balanced", ne: Ui.Dil.t("Her şey sizin ayarladığınız gibi")},
+        {id: "oyun", ad: Ui.Dil.t("Oyun"), simge: "battery-profile-performance", ne: Ui.Dil.t("Tam güç; bildirimler ve videolar bekler")},
+        {id: "is", ad: Ui.Dil.t("İş"), simge: "applications-office", ne: Ui.Dil.t("Masaüstündeki videolar durur, bildirimler gelir")},
+        {id: "ekonomi", ad: Ui.Dil.t("Ekonomi"), simge: "battery-profile-powersave", ne: Ui.Dil.t("En az güç; videolar ve yalnız süs olanlar durur")}
+    ]
+    property string mode: ""
+    property bool changing: false
+    readonly property var modeNow: modes.find(m => m.id === mode) || modes[0]
+    function readMode() {
+        if (!changing) {
+            island.api("GET", "/api/mod", null, v => {
+                if (!page.changing) {
+                    page.mode = v && v.mod ? v.mod : "";
+                }
+            });
+        }
+    }
+    function setMode(id) {
+        changing = true;
+        mode = id;
+        island.api("POST", "/api/mod", {mod: id}, () => {
+            page.changing = false;
+            page.readMode();
+        });
     }
 
     property string listed: ""
@@ -335,10 +363,11 @@ Item {
         property bool available: true
         property bool folds: false
         property bool unfolded: false
+        property bool foldsOff: false
         signal clicked
         signal fold
         readonly property bool tight: width < Kirigami.Units.gridUnit * 8
-        readonly property bool arrow: folds && on
+        readonly property bool arrow: folds && (on || foldsOff)
         Layout.fillWidth: true
         Layout.preferredHeight: Math.round(Kirigami.Units.gridUnit * 2.5)
         radius: Kirigami.Units.cornerRadius * 2
@@ -748,6 +777,19 @@ Item {
                             onClicked: page.island.setDoNotDisturb(!page.island.doNotDisturb)
                         }
                         Tile {
+                            Layout.columnSpan: 2
+                            icon: page.modeNow.simge
+                            title: Ui.Dil.t("Mod")
+                            note: page.mode === "" ? "" : page.modeNow.ad
+                            on: page.mode !== "" && page.mode !== "dengeli"
+                            available: page.mode !== ""
+                            folds: available
+                            foldsOff: true
+                            unfolded: page.listed === "mod"
+                            onFold: page.unfold("mod")
+                            onClicked: page.unfold("mod")
+                        }
+                        Tile {
                             icon: "system-lock-screen"
                             title: Ui.Dil.t("Ekranı kilitle")
                             note: Ui.Dil.t("Kilitler")
@@ -763,6 +805,68 @@ Item {
                             onClicked: {
                                 page.island.expanded = false;
                                 page.island.run("systemctl suspend");
+                            }
+                        }
+                    }
+
+                    Repeater {
+                        model: page.listed === "mod" && page.mode !== "" ? page.modes : []
+                        Rectangle {
+                            id: modeRow
+                            required property var modelData
+                            readonly property bool here: modelData.id === page.mode
+                            Layout.fillWidth: true
+                            implicitHeight: modeLine.implicitHeight + Kirigami.Units.smallSpacing * 2
+                            radius: Kirigami.Units.cornerRadius * 2
+                            color: here ? Qt.rgba(0.18, 0.9, 0.9, 0.16) : Qt.alpha(Kirigami.Theme.textColor, overMode.hovered ? 0.12 : 0.04)
+                            Accessible.role: Accessible.RadioButton
+                            Accessible.name: modelData.ad
+                            Accessible.checked: here
+                            RowLayout {
+                                id: modeLine
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.leftMargin: Kirigami.Units.largeSpacing
+                                anchors.rightMargin: Kirigami.Units.smallSpacing
+                                spacing: Kirigami.Units.largeSpacing
+                                Kirigami.Icon {
+                                    source: modeRow.modelData.simge
+                                    Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+                                    Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+                                }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 0
+                                    PlasmaComponents.Label {
+                                        textFormat: Text.PlainText
+                                        Layout.fillWidth: true
+                                        text: modeRow.modelData.ad
+                                        font.weight: Font.Bold
+                                        elide: Text.ElideRight
+                                    }
+                                    PlasmaComponents.Label {
+                                        textFormat: Text.PlainText
+                                        Layout.fillWidth: true
+                                        text: modeRow.modelData.ne
+                                        wrapMode: Text.Wrap
+                                        opacity: 0.7
+                                        font.pixelSize: Math.round(Kirigami.Units.gridUnit * 0.7)
+                                    }
+                                }
+                                Kirigami.Icon {
+                                    visible: modeRow.here
+                                    source: "checkmark"
+                                    Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                                    Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                                }
+                            }
+                            HoverHandler {
+                                id: overMode
+                                cursorShape: Qt.PointingHandCursor
+                            }
+                            TapHandler {
+                                onTapped: page.setMode(modeRow.modelData.id)
                             }
                         }
                     }

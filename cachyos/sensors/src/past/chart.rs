@@ -175,6 +175,14 @@ pub struct Total {
     pub gpu: f64,
     pub mem: u64,
     pub disk: u64,
+    pub wrote: u64,
+    pub untold: u64,
+}
+
+impl Total {
+    pub fn read(&self) -> u64 {
+        self.disk.saturating_sub(self.wrote + self.untold)
+    }
 }
 
 #[derive(Default)]
@@ -197,6 +205,10 @@ impl Totals {
             t.gpu += part(a.gpu);
             t.mem += u64::from(a.mem) * stands as u64;
             t.disk += u64::from(a.disk) * stands as u64;
+            match a.wrote {
+                Some(w) => t.wrote += u64::from(w) * stands as u64,
+                None => t.untold += u64::from(a.disk) * stands as u64,
+            }
         }
     }
 
@@ -226,7 +238,7 @@ impl Own {
         let a = f.apps.iter().find(|a| a.name == self.name).copied().unwrap_or(AppUse { name: self.name, gpu: if f.gpu == NONE { NONE } else { 0 }, ..AppUse::default() });
         let cpu = ((a.cpu + 5) / 10).min(100) as u8;
         let mem = (u64::from(a.mem) * 100 / u64::from(self.memory.max(1))).min(100) as u8;
-        let own = Frame { at: f.at, cpu, cpu_top: cpu, gpu: a.gpu, gpu_top: a.gpu, mem, disk: a.disk, apps: vec![a], ..Frame::default() };
+        let own = Frame { at: f.at, cpu, cpu_top: cpu, gpu: a.gpu, gpu_top: a.gpu, mem, disk: a.disk, wrote: a.wrote, apps: vec![a], ..Frame::default() };
         put(&mut self.cols, self.span, &own, stands);
     }
 
@@ -257,14 +269,15 @@ mod tests {
 
     #[test]
     fn what_the_apps_took_adds_up() {
-        let app = |name, cpu, gpu, mem, disk| AppUse { name, cpu, mem, gpu, disk };
+        let app = |name, cpu, gpu, mem, disk, wrote| AppUse { name, cpu, mem, gpu, disk, wrote };
         let f = |apps: Vec<AppUse>, cpu, gpu| Frame { cpu, gpu, apps, ..Frame::default() };
         let mut t = Totals::default();
-        t.add(&f(vec![app(1, 500, 80, 4000, 10), app(2, 100, 0, 1000, 0)], 70, 90), 100);
-        t.add(&f(vec![app(2, 300, NONE, 3000, 5)], 20, NONE), 100);
+        t.add(&f(vec![app(1, 500, 80, 4000, 10, Some(4)), app(2, 100, 0, 1000, 0, None)], 70, 90), 100);
+        t.add(&f(vec![app(2, 300, NONE, 3000, 5, None), app(1, 0, NONE, 4000, 1, Some(1))], 20, NONE), 100);
         let (apps, cpu, gpu) = t.done(10);
-        assert_eq!(apps[0], Total { name: 1, seen: 100, cpu: 50.0, gpu: 80.0, mem: 4000, disk: 1000 });
-        assert_eq!(apps[1], Total { name: 2, seen: 200, cpu: 40.0, gpu: 0.0, mem: 2000, disk: 500 });
+        assert_eq!(apps[0], Total { name: 1, seen: 200, cpu: 50.0, gpu: 80.0, mem: 4000, disk: 1100, wrote: 500, untold: 0 });
+        assert_eq!(apps[1], Total { name: 2, seen: 200, cpu: 40.0, gpu: 0.0, mem: 2000, disk: 500, wrote: 0, untold: 500 });
+        assert_eq!((apps[0].read(), apps[1].read()), (600, 0));
         assert!((cpu - 90.0).abs() < 1e-9 && (gpu - 90.0).abs() < 1e-9);
         assert_eq!(Totals::default().done(3), (Vec::new(), 0.0, 0.0));
     }
@@ -273,12 +286,12 @@ mod tests {
     fn one_apps_columns_are_empty_where_it_did_nothing() {
         let span = Span { from: 0, to: COLS as i64 * 10 };
         let mut own = Own::new(span, 7, 1000);
-        let with = Frame { at: 0, cpu: 90, gpu: 50, apps: vec![AppUse { name: 7, cpu: 254, mem: 500, gpu: 30, disk: 9 }], ..Frame::default() };
+        let with = Frame { at: 0, cpu: 90, gpu: 50, apps: vec![AppUse { name: 7, cpu: 254, mem: 500, gpu: 30, disk: 9, wrote: Some(2) }], ..Frame::default() };
         own.add(&with, 10);
         own.add(&Frame { at: 10, apps: Vec::new(), ..with.clone() }, 10);
         let cols = own.done();
         let f = cols[0].as_ref().unwrap();
-        assert_eq!((f.cpu, f.gpu, f.mem, f.disk, f.cpu_temp, f.apps[0].mem), (25, 30, 50, 9, NONE, 500));
+        assert_eq!((f.cpu, f.gpu, f.mem, f.disk, f.wrote, f.cpu_temp, f.apps[0].mem), (25, 30, 50, 9, Some(2), NONE, 500));
         let f = cols[1].as_ref().unwrap();
         assert_eq!((f.cpu, f.gpu, f.mem), (0, 0, 0));
         assert!(cols[2].is_none());
@@ -341,7 +354,7 @@ mod tests {
 
     #[test]
     fn a_moment_names_what_took_the_most() {
-        let app = |name, cpu, gpu, mem| AppUse { name, cpu, gpu, mem, disk: 0 };
+        let app = |name, cpu, gpu, mem| AppUse { name, cpu, gpu, mem, ..AppUse::default() };
         let looks = (0..80).map(|i| Frame { gpu: 98, cpu: 93, cpu_temp: 88, mem: 95, apps: vec![app(0, 300, 95, 2000), app(1, 500, NONE, 900), app(2, 1, 0, 9000)], ..look(i * 5, 0) });
         let d = of(Span { from: 0, to: HOUR }, looks);
         let by = |w: What| d.moments.iter().find(|m| m.what == w).map(|m| (m.app, m.most));

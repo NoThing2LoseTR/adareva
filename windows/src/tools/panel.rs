@@ -10,7 +10,7 @@ use super::filee::packs::Pack;
 use super::filee::run::How;
 use super::filee::{self, Step};
 use super::offers::{Lot, What};
-use super::window::{Zone, step_text};
+use super::window::{WHEEL_STEP, Zone, step_text};
 use super::filee::tasks::EDIT;
 use super::{News, choose, edit, film};
 use crate::controls::system;
@@ -249,12 +249,18 @@ impl ToolsPanel {
                 (false, true) => tr("Not all of them worked"),
             };
             self.popups.push(note(GLYPH_DONE, title, made_text(&o.made)));
+            if let Some(lot) = (!o.missing.is_empty() && !o.stopped).then(|| Lot::of(&o.failed)).flatten() {
+                self.window = true;
+                self.work = Work::Asking { lot, what, packs: o.missing.clone() };
+                return true;
+            }
             self.work = Work::Done { lot, out: o.clone() };
             return true;
         }
         lot.look_again();
-        if !o.missing.is_empty() {
+        if !o.missing.is_empty() && !o.stopped {
             self.popups.push(note(GLYPH_TROUBLE, unmade, trf("{} is needed for it", &[&o.missing[0].name])));
+            self.window = true;
             self.work = Work::Asking { lot, what, packs: o.missing.clone() };
             return true;
         }
@@ -581,6 +587,11 @@ impl Panel for ToolsPanel {
         self.scroll = v;
     }
 
+    fn on_wheel(&mut self, delta: i32) -> bool {
+        self.scroll -= delta as f32 / 120.0 * WHEEL_STEP;
+        self.is_open()
+    }
+
     fn takes_over(&self) -> bool {
         self.over.is_some() || self.is_open()
     }
@@ -674,6 +685,14 @@ pub(crate) mod tests {
         let mut t = running();
         t.on_converted(4, &Outcome { failed: s(&["D:\\a.wav"]), missing: vec![packs::by_id("libreoffice").unwrap()], ..Default::default() });
         assert!(matches!(&t.work, Work::Asking { packs, .. } if packs.len() == 1));
+        let missing = vec![packs::by_id("ffmpeg").unwrap()];
+        let mut t = running();
+        t.on_converted(4, &Outcome { failed: s(&["D:\\a.wav"]), missing: missing.clone(), stopped: true, ..Default::default() });
+        assert!(matches!(t.work, Work::Ready(_)) && t.popups.is_empty());
+        let mut t = running();
+        t.on_converted(4, &Outcome { made: s(&["D:\\a.mp3"]), failed: s(&["D:\\b.wav"]), missing, ..Default::default() });
+        assert!(matches!(&t.work, Work::Asking { lot, packs, .. } if packs.len() == 1 && lot.files == ["D:\\b.wav"]));
+        assert_eq!(t.popups.len(), 1);
     }
 
     #[test]
@@ -729,6 +748,9 @@ pub(crate) mod tests {
         let last = t_offers(&t).last().unwrap().what;
         let has = |hits: &[HitRegion], w: What| hits.iter().any(|h| h.action == Action::Tool(ToolAction::Convert(w)));
         assert!(!has(&hits, last));
+        assert!(t.smooth_wheel() && t.on_wheel(-120));
+        drawn(&mut t);
+        assert_eq!(t.scroll, WHEEL_STEP);
         t.set_scroll(10_000.0);
         assert!(has(&drawn(&mut t), last) || t.scroll > 0.0 && { let h = drawn(&mut t); has(&h, last) });
     }

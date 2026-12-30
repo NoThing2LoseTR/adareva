@@ -3037,8 +3037,13 @@ function SaglikRaporu {
     $r.Add('')
     $r.Add(('SORUNLU AYGITLAR ({0})' -f $sorunlu.Count))
     foreach ($aygit in $sorunlu) { $r.Add(('  - {0} (hata kodu {1})' -f $aygit.Name, $aygit.ConfigManagerErrorCode)) }
-    if ($sorunlu.Count -gt 0) {
-        Uyari ('{0} aygıtta sürücü sorunu var (ayrıntılar raporda).' -f $sorunlu.Count)
+    $taninmayan = @($sorunlu | Where-Object { "$($_.PNPDeviceID)" -like 'USB\VID_0000*' })
+    if ($taninmayan.Count -gt 0) {
+        Uyari ('{0} USB aygıtı tanınmıyor (ayrıntılar raporda).' -f $taninmayan.Count)
+        Oner 'Tanınmayan USB aygıtı için: çıkarıp yeniden tak; düzelmezse başka bir girişe ya da başka bir kabloyla tak. Sürücü aramak gerekmez.'
+    }
+    if ($sorunlu.Count -gt $taninmayan.Count) {
+        Uyari ('{0} aygıtta sürücü sorunu var (ayrıntılar raporda).' -f ($sorunlu.Count - $taninmayan.Count))
         Oner 'Aygıt Yöneticisinde sarı ünlemli aygıtlar için: Ayarlar > Windows Update > Gelişmiş seçenekler > İsteğe bağlı güncellemeler (Bakım penceresinde Araçlar > Sürücü güncellemeleri).'
     }
 

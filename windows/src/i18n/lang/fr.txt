@@ -82,6 +82,7 @@ All {}	Tous ({})
 Allow USB debugging on the phone's screen	Autorisez le débogage USB sur l'écran du téléphone
 Allow it in Windows Settings › Privacy & security › Notifications	Autorisez-le dans Paramètres Windows › Confidentialité et sécurité › Notifications
 Already on this PC	Déjà sur ce PC
+Already set: {}	Déjà ainsi : {}
 Alt+Space	Alt+Espace
 Alt+`	Alt+`
 Always	Toujours
@@ -103,9 +104,10 @@ Archives	Archives
 Area	Zone
 As Windows ({})	Comme Windows ({})
 As it fits	Selon la place
-As it is	Tel quel
 As it was before	Comme avant
 As the panel shows them. An empty field keeps the name that was found.	Tels que le panneau les montre. Un champ vide garde le nom trouvé.
+Ask {}: “{}”	Demander à {} : « {} »
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Demande quand le portable quitte son chargeur. Les modes sont dans les Contrôles rapides : Équilibré, Jeu, Travail, Économie.
 Asleep	En veille
 Assistants	Assistants
 Auto	Auto
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Automatique laisse 
 Back	Retour
 Background	Arrière-plan
 Backup	Sauvegarde
+Balanced	Équilibré
 Battery opens	La batterie ouvre
 Begin	Commencer
 Behaviour	Comportement
@@ -328,6 +331,7 @@ Equaliser	Égaliseur
 Events from the calendars you use	Événements de vos calendriers
 Every part of Adareva with pictures and arrows. It opens as a PDF	Chaque partie d'Adareva avec des images et des flèches. S'ouvre en PDF
 Every screen	Tous les écrans
+Everything as you have set it yourself	Tout comme vous l’avez réglé
 Export	Exporter
 Extend	Étendre
 Extensions	Extensions
@@ -374,7 +378,7 @@ For e-mail	Pour e-mail
 For one device, {} more	Pour un appareil, encore {}
 For print jobs that are stuck	Pour les impressions bloquées
 For sites that don't open and icons that look wrong	Pour les sites qui ne s'ouvrent pas et les icônes abîmées
-For the Task Manager's History; it stays on this PC	Pour l'historique du Gestionnaire des tâches ; reste sur ce PC
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	Pour l'historique du Gestionnaire des tâches ; reste sur ce PC. Désactivé : rien de nouveau n'est noté, ce qui existe est gardé.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Pour les formats des auteurs et des programmeurs : LaTeX, RST, Org, AsciiDoc et semblables, et pour faire un PowerPoint d'un fichier Word. PDF, Word et le texte brut n'en ont pas besoin.
 For the weather in the Widgets tab	Pour la météo de l'onglet Widgets
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Pour la vidéo et la musique : l'éditeur vidéo, recadrer et couper, des vidéos plus nettes pour YouTube ou WhatsApp, d'autres formats vidéo et son, et les images HEIC. Lit aussi les vidéos que Windows ne sait pas lire, pour en faire un fond d'écran.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Pour {} en Wi-Fi
 For “{}”	Pour « {} »
 Force end	Forcer l'arrêt
 Forest	Forêt
+Forever	Sans limite
 Found 1 event in {} ✓	1 événement trouvé dans {} ✓
 Found by itself, now and whenever something changes	Trouvé tout seul, maintenant et à chaque changement
 Found {} events in {} ✓	{} événements trouvés dans {} ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	De la section o
 From the top	En haut
 Full maintenance	Maintenance complète
 Full over maximised windows	Pleine largeur sur les fenêtres agrandies
+Full power and Windows' Game Mode; notifications and videos wait	Pleine puissance et Mode Jeu de Windows ; notifications et vidéos attendent
 Full width	Pleine largeur
 GPU scheduling	Planification du GPU
+Game	Jeu
 Game Mode	Mode Jeu
 Game Mode is turned on	Le Mode Jeu est activé
 Game Mode on	Mode Jeu activé
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	Impossible de contacter GitHub
 Glass	Verre
 Go on measuring	Reprendre la mesure
+Goes as soon as what is running is done	Sera supprimé dès que la tâche en cours sera finie
 Goes in once you are away for {} minutes. Click: now	Après {} min d'absence. Clic : maintenant
 Google Calendar, Outlook or Todoist, by their secret link	Google Agenda, Outlook ou Todoist, via leur lien secret
 Google's adb tool is needed for a phone on USB	Pour un téléphone en USB, il faut l'outil adb de Google
@@ -471,6 +479,7 @@ Hover	Survoler
 How everything is done, step by step	Comment tout faire, étape par étape
 How fast the dock moves	Vitesse de déplacement du dock
 How large the app icons are	Taille des icônes d'application
+How large the icons at the top of the open island are. Larger ones make the island larger too.	La taille des icônes en haut de l’île ouverte. Plus grandes, elles agrandissent aussi l’île.
 How long the pointer rests before it opens	Durée de survol avant l'ouverture
 How long volume, caps lock… popups stay	Durée d'affichage des popups (volume, Verr. Maj…)
 How many Hz the screens run at	À combien de Hz tournent les écrans
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	Si CHKDSK trou
 If Start's search doesn't find things; some results may be missing for a few hours	Si la recherche de Démarrer ne trouve pas ; des résultats peuvent manquer quelques heures
 If games stutter after a driver update; close the games first	Si les jeux saccadent après une mise à jour du pilote ; fermez d'abord les jeux
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	Si internet ne revient pas ; l'IP et le DNS saisis à la main et certains réglages VPN sont supprimés
+If the page opens empty, paste it with Ctrl+V	Si la page s’ouvre vide, collez-la avec Ctrl+V
 If the same happens again, the next maintenance tells it with its date.	Si cela se reproduit, la prochaine maintenance le dira avec la date.
 If updates keep failing; takes a restart	Si les mises à jour échouent sans cesse ; demande un redémarrage
 If you downloaded a newer one, open that file instead.	Si vous en avez téléchargé une plus récente, ouvrez ce fichier-là.
@@ -580,6 +590,7 @@ Last time: {}.	Dernière fois : {}.
 Last: {}	Dernier : {}
 Last: {} · {}	Dernier : {} · {}
 Latest records	Derniers journaux
+Least power; the videos and what only decorates rest	Consommation minimale ; vidéos et décorations se reposent
 Leaves alone what was used in the last 24 hours	Ne touche pas à ce qui a servi ces dernières 24 heures
 Leaves your documents, passwords and browser history alone	Ne touche pas à vos documents, mots de passe et historique
 Left	Gauche
@@ -653,6 +664,7 @@ Mirror	Miroir
 Mirror Windows notifications in the island	Reproduire les notifications Windows dans l'îlot
 Mobile hotspot	Point d'accès mobile
 Mobile hotspot isn't available on this connection	Point d'accès mobile indisponible sur cette connexion
+Mode	Mode
 Mono	Gris
 Mono audio	Audio mono
 Month	Mois
@@ -664,6 +676,7 @@ More accessibility settings	Plus de paramètres d'accessibilité
 More apps	Plus d'applications
 More display settings	Plus de paramètres d'affichage
 More files	Plus de fichiers
+More power settings	Plus de paramètres d’alimentation
 More tools	Autres outils
 Mostly clear	Plutôt dégagé
 Mouse	Souris
@@ -738,6 +751,7 @@ Not connected	Non connecté
 Not converted	Non converti
 Not converted: {}	Non converti : {}
 Not converted: {} and {} more	Non convertis : {} et {} autres
+Not now	Plus tard
 Not on this PC	Pas sur ce PC
 Not read yet	Pas encore lu
 Not saved. Adareva can't write to its folder: {}	Non enregistré. Adareva ne peut pas écrire dans son dossier : {}
@@ -792,6 +806,7 @@ Old update components	Anciens composants de mise à jour
 Older days go at the next start or the next day	Le reste est supprimé au redémarrage ou le lendemain
 On	Activé
 On average	En moyenne
+On the battery	Sur batterie
 On the closed island, between the cover and the bars	Sur l'île fermée, entre la pochette et les barres
 On the island, 10 minutes before each one starts	Sur l'îlot, 10 minutes avant chaque début
 On the left, under “Settings for my calendars”, pick a calendar.	À gauche, sous « Paramètres de mes agendas », choisissez un agenda.
@@ -871,6 +886,7 @@ Paused	En pause
 Paused: a program is fullscreen	En pause : un programme est en plein écran
 Paused: a window is in front of it	En pause : une fenêtre la cache
 Paused: the PC is on its battery	En pause : le PC est sur batterie
+Paused: the videos rest in the mode you chose	En pause : les vidéos se reposent dans ce mode
 Performance settings	Réglages de performances
 Permission wasn't given	Autorisation refusée
 Permission wasn't given; nothing was done.	L'autorisation n'a pas été donnée ; rien n'a été fait.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	En silence ; un pr
 Quit	Quitter
 RAM,memory use,processor use,slow	RAM,mémoire utilisée,processeur utilisé,lent
 Rain	Pluie
+Read	Lu
+Read from disk	Lu sur le disque
 Reading text in pictures	Lire le texte des images
 Reading the video…	Lecture de la vidéo…
 Ready choices	Choix tout prêts
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Enregistré il y a {}
 Saved. Anyone who has the file can read the notes in it.	Enregistré. Toute personne qui a le fichier peut lire les notes qu’il contient.
 Saved: {}	Enregistré : {}
+Saver	Économie
+Saver mode on the battery	Mode Économie sur batterie
 Say Yes when Windows asks	Répondez Oui quand Windows le demande
 Scan again	Analyser à nouveau
 Scanned today	Analysé aujourd'hui
@@ -1040,7 +1060,8 @@ Settings error	Erreur de paramètres
 Settings › Sensor screen › Set HWiNFO up	Paramètres › Écran des capteurs › Configurer HWiNFO
 Settings, notes, tasks and reminders in one file	Paramètres, notes, tâches et rappels dans un seul fichier
 Shape	Forme
-Share of all the work; memory on average, disk in all	Part de tout le travail ; mémoire en moyenne, disque au total
+Share of all the work; memory on average	Part de tout le travail ; mémoire en moyenne
+Share of all the work; memory on average, disk read and written together	Part de tout le travail ; mémoire en moyenne, disque lu et écrit au total
 Show Windows taskbar	Afficher la barre des tâches Windows
 Show Windows' taskbar	Afficher la barre des tâches Windows
 Show desktop	Afficher le Bureau
@@ -1125,6 +1146,7 @@ System properties	Propriétés système
 System repair	Réparation du système
 System sounds	Sons système
 TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM pour un SSD ; un disque dur est défragmenté s'il en a besoin
+Tab icons	Icônes des onglets
 Tables and data	Tableaux et données
 Tabs	Onglets
 Takes the PC back to a restore point	Ramène le PC à un point de restauration
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Ce l
 That picture couldn't be written	Impossible d'écrire cette image
 That time is over	Cette heure est passée
 The AI apps on this PC are all in the AI tab.	Toutes les apps d'IA de ce PC sont déjà dans l’onglet IA.
+The PC is at its charger	Le PC est branché
 The PC is on for {}	PC allumé depuis {}
 The PC needs it: it can't be ended	Le PC en a besoin : impossible de l'arrêter
 The PC restarts in {}	Le PC redémarre dans {}
@@ -1224,6 +1247,7 @@ The update is being fetched again	La mise à jour est à nouveau téléchargée
 The video can't be read	La vidéo est illisible
 The video couldn't be saved	La vidéo n'a pas pu être enregistrée
 The video is fine already, send it as it is.	La vidéo convient déjà, envoyez-la telle quelle.
+The videos on the desktop rest; notifications come	Les vidéos du bureau se reposent ; les notifications arrivent
 The weather service didn't answer	Le service météo ne répond pas
 The window couldn't be opened.	Impossible d'ouvrir la fenêtre.
 Their copies stay out of the history	Le contenu copié depuis ces applications ne figure pas dans l’historique.
@@ -1291,11 +1315,13 @@ Troubleshooting	Dépannage
 Try again	Réessayer
 Try another word, or another tab	Essayez un autre mot ou un autre onglet
 Try another word. The user guide shows how everything is done.	Essayez un autre mot. Le guide d'utilisation montre comment tout faire.
+Turn Saver mode on?	Activer Économie ?
 Turn auto-hide off	Désactiver le masquage auto
 Turn auto-hide on	Activer le masquage auto
 Turn into	Convertir en
 Turn it on	Activer
 Turn left	Pivoter à gauche
+Turn on	Activer
 Turn on Adareva's taskbar to choose them here.	Activez la barre des tâches d'Adareva pour les choisir ici.
 Turn on location for desktop apps to see networks	Activez la localisation pour les applications de bureau afin de voir les réseaux
 Turn right	Pivoter à droite
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	Les fenêtres derrièr
 Windows blocked a part of the converter	Windows a bloqué une partie du convertisseur
 Windows blue	Bleu Windows
 Windows can't read that picture	Windows ne peut pas lire cette image
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows ne peut pas lire cette vidéo. Appuyez ici pour installer FFmpeg, qui le peut (une seule fois, environ 100 Mo)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows ne peut pas lire cette vidéo. Appuyez ici pour télécharger FFmpeg, qui le peut (une seule fois, {} Mo)
 Windows couldn't join {}	Windows n'a pas pu se connecter à {}
 Windows couldn't list Wi-Fi networks	Windows n'a pas pu lister les réseaux Wi-Fi
 Windows couldn't make the video smaller	Windows n'a pas pu réduire la vidéo
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	Sans elle, clic droit s
 Without it, the strip lights up only under the pointer	Sans elle, la bande ne s'allume que sous le pointeur
 Without sound	Sans le son
 Without the mouse or the keyboard	Sans souris ni clavier
+Work	Travail
 Working on it…	En cours…
 Write something down…	Notez quelque chose…
 Write the report	Écrire le rapport
 Writing formats	Formats d'écriture
+Written	Écrit
+Written to disk	Écrit sur le disque
 W{}	S{}
 Year	Année
 Yellow light from	Lumière jaune dès
@@ -1499,6 +1528,7 @@ You're all caught up	Vous êtes à jour
 Your calendars	Vos calendriers
 Your info	Vos informations
 Your name, the PC's name, network addresses and the names of your files are left out.	Votre nom, le nom du PC, les adresses réseau et les noms de vos fichiers sont retirés.
+Your question is copied	Votre question est copiée
 Your video is ready	Votre vidéo est prête
 Your {} minute timer	Votre minuteur de {} minutes
 Yours	Le vôtre
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	démarrage automatique,ouvrir au d�
 background picture	image d'arrière-plan
 best quality	meilleure qualité
 bigger clock,larger text	horloge plus grande,texte plus grand
+bigger icons,smaller icons,size of the icons	icônes plus grandes,icônes plus petites,taille des icônes
 black and white	noir et blanc
 bug,error,crash,records	bug,erreur,plantage,journaux
 cable	câble
@@ -1563,7 +1594,9 @@ pages	pages
 permission wasn't given	autorisation refusée
 phone panel,temperatures on the phone,tablet	panneau du téléphone,températures sur le téléphone,tablette
 picture on the lock screen	image de l'écran de verrouillage
+power saving,economy mode,game mode,work mode,laptop	économie d’énergie,mode éco,mode jeu,mode travail,portable
 print screen,snipping tool,capture the screen,shortcut	impression écran,outil capture,capturer l'écran,raccourci
+read or written, not noted which: {}	lu ou écrit, non distingué : {}
 screensaver,when the PC is idle	économiseur d'écran,quand le PC est inactif
 searchable	cherchable
 second monitor,two screens,other monitor	deuxième écran,deux écrans,autre moniteur
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget n'a pas
 {} items, {}	{} éléments, {}
 {} min	{} min
 {} min – {} h	{} min – {} h
+{} mode again	De nouveau en mode {}
 {} months	{} mois
 {} months ago	il y a {} mois
 {} more, scroll here	{} de plus, faites défiler ici
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget n'a pas
 {} of {} GB	{} de {} Go
 {} pictures	{} images
 {} presentations	{} présentations
+{} read, {} written	{} lus, {} écrits
 {} rpm	{} tr/min
 {} sound files	{} fichiers audio
 {} spreadsheets	{} feuilles de calcul

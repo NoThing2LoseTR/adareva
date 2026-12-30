@@ -13,7 +13,7 @@ fn measured(v: u8) -> Value {
 }
 
 fn column(f: &Frame) -> Value {
-    let mut all = vec![measured(f.cpu), measured(f.cpu_top), measured(f.mem), measured(f.gpu), measured(f.gpu_top), measured(f.cpu_temp), measured(f.gpu_temp), json!(f.disk), json!(f.down), json!(f.up)];
+    let mut all = vec![measured(f.cpu), measured(f.cpu_top), measured(f.mem), measured(f.gpu), measured(f.gpu_top), measured(f.cpu_temp), measured(f.gpu_temp), json!(f.disk), json!(f.down), json!(f.up), json!(f.wrote)];
     if let Some(a) = f.apps.first() {
         all.extend([json!(a.cpu), json!(a.mem)]);
     }
@@ -54,13 +54,13 @@ pub fn seen(query: &str) -> Value {
         "kendi": s.own.as_ref().map(|(name, cols)| json!({"ad": name, "sutunlar": columns(cols)})),
         "bosluklar": s.drawn.gaps.iter().map(|g| json!({"aralik": pair(g.span), "neden": why(g.why)})).collect::<Vec<_>>(),
         "anlar": s.drawn.moments.iter().zip(&s.names).map(|(m, app)| json!({"ne": what(m.what), "aralik": pair(m.span), "en": m.most, "ad": app})).collect::<Vec<_>>(),
-        "alanlar": s.takers.iter().map(|t| json!({"ad": t.name, "simge": t.icon, "sure": t.took.seen, "islemci": t.took.cpu, "ekran": t.took.gpu, "bellek": t.took.mem, "disk": t.took.disk})).collect::<Vec<_>>(),
+        "alanlar": s.takers.iter().map(|t| json!({"ad": t.name, "simge": t.icon, "sure": t.took.seen, "islemci": t.took.cpu, "ekran": t.took.gpu, "bellek": t.took.mem, "disk": t.took.disk, "okunan": t.took.read(), "yazilan": t.took.wrote, "ayrisiz": t.took.untold})).collect::<Vec<_>>(),
     })
 }
 
 pub fn then(query: &str) -> Option<Value> {
     let t = watch::see_then(span(query)?);
-    let app = |name: &str, icon: &str, a: &AppUse| json!({"ad": name, "simge": icon, "islemci": a.cpu, "bellek": a.mem, "ekran": measured(a.gpu), "disk": a.disk});
+    let app = |name: &str, icon: &str, a: &AppUse| json!({"ad": name, "simge": icon, "islemci": a.cpu, "bellek": a.mem, "ekran": measured(a.gpu), "disk": a.disk, "yazilan": a.wrote});
     Some(json!({"aralik": pair(t.span), "bellek": t.memory, "kare": t.frame.as_ref().map(column), "uygulamalar": t.apps.iter().map(|b| app(&b.name, &b.icon, &b.took)).collect::<Vec<_>>()}))
 }
 

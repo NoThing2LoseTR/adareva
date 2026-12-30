@@ -19,15 +19,15 @@ use windows::core::HSTRING;
 
 use super::frames::{self, Want};
 use crate::events::{AppEvent, EventSender};
-use crate::helpers::{self, Getting, Helper};
 use crate::i18n::{either, tr};
 use crate::layout::RectI;
 use crate::log;
 use crate::monitors::{self, Front, is_desktop, is_fullscreen};
+use crate::tools::filee::packs;
 use crate::window::foreground::{self, AppWindow};
 
 const EDD_GET_DEVICE_INTERFACE_NAME: u32 = 1;
-const KINDS: &str = "*.mp4;*.m4v;*.mov;*.mkv;*.webm;*.avi;*.wmv";
+const KINDS: &str = "*.mp4;*.m4v;*.mov;*.mkv;*.webm;*.avi;*.wmv;*.mpg;*.mpeg;*.ts;*.mts;*.m2ts;*.vob;*.flv;*.3gp;*.ogv";
 const END_WAIT: Duration = Duration::from_millis(800);
 const ANEW_WAIT: Duration = Duration::from_millis(400);
 const ANEW: u32 = 2;
@@ -92,6 +92,7 @@ pub enum Why {
     Covered,
     Fullscreen,
     Battery,
+    Mode,
     Away,
 }
 
@@ -101,6 +102,7 @@ impl Why {
             Why::Covered => Some(tr("Paused: a window is in front of it")),
             Why::Fullscreen => Some(tr("Paused: a program is fullscreen")),
             Why::Battery => Some(tr("Paused: the PC is on its battery")),
+            Why::Mode => Some(tr("Paused: the videos rest in the mode you chose")),
             Why::Away => None,
         }
     }
@@ -153,6 +155,7 @@ struct Here {
     progress: HashMap<String, f32>,
     trouble: HashMap<String, String>,
     unread: HashMap<String, String>,
+    fetching: bool,
     before: HashMap<String, Film>,
     told: Option<Instant>,
     stuck: HashMap<String, u32>,
@@ -553,25 +556,36 @@ fn on_states(list: &[(String, State)]) -> bool {
 }
 
 pub fn get_ffmpeg() {
-    let Some(tx) = HERE.with_borrow(|h| h.tx.clone()) else { return };
-    helpers::get(Helper::Ffmpeg, move |how| tx.send(AppEvent::Video(News::Ffmpeg(how))));
-    if helpers::state(Helper::Ffmpeg) == Getting::Now {
-        HERE.with_borrow_mut(|h| {
-            for screen in h.unread.keys() {
-                h.trouble.insert(screen.clone(), tr("Installing FFmpeg…").to_string());
-            }
-        });
-    }
+    let Some(pack) = packs::by_id(packs::FFMPEG) else { return };
+    let tx = HERE.with_borrow_mut(|h| {
+        if h.fetching {
+            return None;
+        }
+        for screen in h.unread.keys() {
+            h.trouble.insert(screen.clone(), tr("Installing FFmpeg…").to_string());
+        }
+        h.fetching = h.tx.is_some();
+        h.tx.clone()
+    });
+    let Some(tx) = tx else { return };
+    crate::net::spawn("video-ffmpeg", move || {
+        let how = packs::get(pack, &AtomicBool::new(false), &|_, _| {});
+        tx.send(AppEvent::Video(News::Ffmpeg(how)));
+        tx.send(AppEvent::Tool(crate::tools::News::Known));
+    });
 }
 
 fn on_ffmpeg(how: &Result<(), String>) {
-    let waiting: Vec<(String, String)> = HERE.with_borrow_mut(|h| match how {
-        Ok(()) => h.unread.drain().collect(),
-        Err(why) => {
-            for screen in h.unread.keys() {
-                h.trouble.insert(screen.clone(), why.clone());
+    let waiting: Vec<(String, String)> = HERE.with_borrow_mut(|h| {
+        h.fetching = false;
+        match how {
+            Ok(()) => h.unread.drain().collect(),
+            Err(why) => {
+                for screen in h.unread.keys() {
+                    h.trouble.insert(screen.clone(), why.clone());
+                }
+                Vec::new()
             }
-            Vec::new()
         }
     });
     for (screen, path) in waiting {
@@ -673,7 +687,7 @@ fn on_prepared(screen: &str, job: u64, source: &str, result: &Result<optimize::M
                 true
             }
             Err(why) => {
-                let unread = why == tr(optimize::GET_FFMPEG);
+                let unread = *why == optimize::ask_for_ffmpeg();
                 let plays = !unread && h.states.get(screen) != Some(&State::Failed);
                 match up {
                     Some(i) if plays => {
@@ -762,7 +776,7 @@ pub fn view() -> View {
                     raw: film.is_some_and(|f| f.raw),
                     progress: h.progress.get(&s.id).copied(),
                     trouble: h.trouble.get(&s.id).cloned(),
-                    ffmpeg: h.unread.contains_key(&s.id) && helpers::state(Helper::Ffmpeg) != Getting::Now,
+                    ffmpeg: h.unread.contains_key(&s.id) && !h.fetching,
                     state: film.and_then(|_| h.states.get(&s.id).copied()),
                     shrunk: h.shrunk.get(&s.id).copied(),
                 }
@@ -1034,7 +1048,7 @@ mod tests {
         known(3);
         on_news(&News::States(vec![("main".into(), State::Failed)]));
         assert_eq!(main_screen().2.trouble, None, "it isn't lost yet: its copy may play");
-        not(3, tr(optimize::GET_FFMPEG));
+        not(3, &optimize::ask_for_ffmpeg());
         let (film, _, card) = main_screen();
         assert_eq!(film, Some(film_of("main", "old.mp4", r"C:\n\old-1920x1080.mp4", false)));
         assert!(card.trouble.is_some() && card.ffmpeg);

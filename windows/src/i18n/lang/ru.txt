@@ -82,6 +82,7 @@ All {}	Все ({})
 Allow USB debugging on the phone's screen	Разрешите отладку по USB на экране телефона
 Allow it in Windows Settings › Privacy & security › Notifications	Разрешите в разделе Параметры Windows › Конфиденциальность и защита › Уведомления
 Already on this PC	Уже есть на этом ПК
+Already set: {}	Уже так: {}
 Alt+Space	Alt+Пробел
 Alt+`	Alt+`
 Always	Всегда
@@ -103,9 +104,10 @@ Archives	Архивы
 Area	Область
 As Windows ({})	Как в Windows ({})
 As it fits	Сколько поместится
-As it is	Как есть
 As it was before	Как было раньше
 As the panel shows them. An empty field keeps the name that was found.	Как их показывает панель. Пустое поле оставляет найденное имя.
+Ask {}: “{}”	Спросить {}: «{}»
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Спрашивает, когда ноутбук отключают от зарядки. Режимы находятся в «Быстром управлении»: Сбалансированный, Игра, Работа, Экономия.
 Asleep	Сон
 Assistants	Ассистенты
 Auto	Авто
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	В режиме «�
 Back	Назад
 Background	Фон
 Backup	Резервная копия
+Balanced	Сбалансированный
 Battery opens	Щелчок по батарее открывает
 Begin	Начать
 Behaviour	Поведение
@@ -328,6 +331,7 @@ Equaliser	Эквалайзер
 Events from the calendars you use	События из ваших календарей
 Every part of Adareva with pictures and arrows. It opens as a PDF	Все части Adareva с картинками и стрелками. Открывается как PDF
 Every screen	Все экраны
+Everything as you have set it yourself	Всё так, как вы настроили
 Export	Экспорт
 Extend	Расширить
 Extensions	Расширения
@@ -374,7 +378,7 @@ For e-mail	Для почты
 For one device, {} more	Для одного устройства, осталось {}
 For print jobs that are stuck	Для застрявших заданий печати
 For sites that don't open and icons that look wrong	Для сайтов, которые не открываются, и неправильных значков
-For the Task Manager's History; it stays on this PC	Для истории в диспетчере задач; остаётся на этом ПК
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	Для истории в диспетчере задач; остаётся на этом ПК. Откл.: новое не записывается, старое сохраняется.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Для форматов писателей и программистов: LaTeX, RST, Org, AsciiDoc и подобных, а также чтобы сделать PowerPoint из файла Word. PDF, Word и простому тексту он не нужен.
 For the weather in the Widgets tab	Для погоды на вкладке «Виджеты»
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Для видео и музыки: видеоредактор, кадрирование и обрезка, более чёткие видео для YouTube или WhatsApp, другие форматы видео и звука, картинки HEIC. Читает и видео, которые не открывает Windows, чтобы они могли стать обоями.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Для {} в Wi-Fi
 For “{}”	По запросу «{}»
 Force end	Завершить принудительно
 Forest	Лес
+Forever	Бессрочно
 Found 1 event in {} ✓	Найдено 1 событие в «{}» ✓
 Found by itself, now and whenever something changes	Находится само, сейчас и при каждом изменении
 Found {} events in {} ✓	Событий в «{1}»: {0} ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	Из разде
 From the top	Сверху
 Full maintenance	Полное обслуживание
 Full over maximised windows	Во всю ширину над развёрнутыми окнами
+Full power and Windows' Game Mode; notifications and videos wait	Полная мощность и игровой режим Windows; уведомления и видео ждут
 Full width	Во всю ширину
 GPU scheduling	Планирование GPU
+Game	Игра
 Game Mode	Игровой режим
 Game Mode is turned on	Включается игровой режим
 Game Mode on	Игровой режим включён
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	Не удалось связаться с GitHub
 Glass	Стекло
 Go on measuring	Продолжить измерение
+Goes as soon as what is running is done	Будет удалён, как только закончится текущая работа
 Goes in once you are away for {} minutes. Click: now	После {} мин простоя. Клик: сразу
 Google Calendar, Outlook or Todoist, by their secret link	Google Календарь, Outlook или Todoist по секретной ссылке
 Google's adb tool is needed for a phone on USB	Для телефона по USB нужна программа adb от Google
@@ -471,6 +479,7 @@ Hover	Наведение
 How everything is done, step by step	Как всё делается, шаг за шагом
 How fast the dock moves	Как быстро движется док
 How large the app icons are	Размер значков приложений
+How large the icons at the top of the open island are. Larger ones make the island larger too.	Размер значков вверху открытого островка. С крупными значками увеличивается и сам островок.
 How long the pointer rests before it opens	Сколько держать указатель до открытия
 How long volume, caps lock… popups stay	Сколько видны окна громкости, Caps Lock…
 How many Hz the screens run at	С какой частотой в Гц работают экраны
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	Если CHKDS
 If Start's search doesn't find things; some results may be missing for a few hours	Если поиск в «Пуске» ничего не находит; несколько часов результатов может не хватать
 If games stutter after a driver update; close the games first	Если игры дёргаются после обновления драйвера; сначала закройте игры
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	Если интернет не возвращается; IP и DNS, введённые вручную, и часть настроек VPN удаляются
+If the page opens empty, paste it with Ctrl+V	Если страница откроется пустой, вставьте его клавишами Ctrl+V
 If the same happens again, the next maintenance tells it with its date.	Если это повторится, следующее обслуживание сообщит об этом с датой.
 If updates keep failing; takes a restart	Если обновления всё время не ставятся; требует перезапуска
 If you downloaded a newer one, open that file instead.	Если вы скачали более новую, откройте тот файл.
@@ -580,6 +590,7 @@ Last time: {}.	В последний раз: {}.
 Last: {}	Последнее: {}
 Last: {} · {}	Последнее: {} · {}
 Latest records	Последние записи
+Least power; the videos and what only decorates rest	Минимум энергии; видео и украшения отдыхают
 Leaves alone what was used in the last 24 hours	Не трогает то, чем пользовались за последние 24 часа
 Leaves your documents, passwords and browser history alone	Не трогает ваши документы, пароли и историю браузера
 Left	Слева
@@ -653,6 +664,7 @@ Mirror	Отразить
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
 Mobile hotspot	Мобильный хот-спот
 Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
+Mode	Режим
 Mono	Серый
 Mono audio	Монозвук
 Month	Месяц
@@ -664,6 +676,7 @@ More accessibility settings	Другие специальные возможно
 More apps	Другие приложения
 More display settings	Другие параметры дисплея
 More files	Другие файлы
+More power settings	Другие параметры питания
 More tools	Другие средства
 Mostly clear	Преимущественно ясно
 Mouse	Мышь
@@ -738,6 +751,7 @@ Not connected	Нет подключения
 Not converted	Не преобразовано
 Not converted: {}	Не преобразовано: {}
 Not converted: {} and {} more	Не преобразовано: {} и еще {}
+Not now	Не сейчас
 Not on this PC	Нет на этом ПК
 Not read yet	Еще не прочитано
 Not saved. Adareva can't write to its folder: {}	Не сохранено. Adareva не может записать в свою папку: {}
@@ -792,6 +806,7 @@ Old update components	Старые компоненты обновлений
 Older days go at the next start or the next day	Старое удаляется при запуске или с новым днём
 On	Вкл.
 On average	В среднем
+On the battery	От батареи
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
@@ -871,6 +886,7 @@ Paused	Пауза
 Paused: a program is fullscreen	На паузе: программа во весь экран
 Paused: a window is in front of it	На паузе: его закрывает окно
 Paused: the PC is on its battery	На паузе: компьютер работает от батареи
+Paused: the videos rest in the mode you chose	Пауза: в выбранном режиме видео отдыхают
 Performance settings	Настройки производительности
 Permission wasn't given	Разрешение не получено
 Permission wasn't given; nothing was done.	Разрешение не дано; ничего не сделано.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	Тихо; прог
 Quit	Выход
 RAM,memory use,processor use,slow	RAM,сколько занимает памяти,нагрузка на процессор,тормозит
 Rain	Дождь
+Read	Прочитано
+Read from disk	Прочитано с диска
 Reading text in pictures	Чтение текста на картинках
 Reading the video…	Читаю видео…
 Ready choices	Готовые наборы
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Сохранено {} назад
 Saved. Anyone who has the file can read the notes in it.	Сохранено. Любой, у кого есть этот файл, может прочитать заметки в нём.
 Saved: {}	Сохранено: {}
+Saver	Экономия
+Saver mode on the battery	Режим экономии от батареи
 Say Yes when Windows asks	Нажмите «Да», когда Windows спросит
 Scan again	Просканировать снова
 Scanned today	Проверено сегодня
@@ -1040,7 +1060,8 @@ Settings error	Ошибка параметров
 Settings › Sensor screen › Set HWiNFO up	Настройки › Экран датчиков › Настроить HWiNFO
 Settings, notes, tasks and reminders in one file	Параметры, заметки, задачи и напоминания в одном файле
 Shape	Форма
-Share of all the work; memory on average, disk in all	Доля всей работы; память в среднем, диск всего
+Share of all the work; memory on average	Доля всей работы; память в среднем
+Share of all the work; memory on average, disk read and written together	Доля всей работы; память в среднем, диск: чтение и запись вместе
 Show Windows taskbar	Показать панель задач Windows
 Show Windows' taskbar	Показать панель задач Windows
 Show desktop	Показать рабочий стол
@@ -1125,6 +1146,7 @@ System properties	Свойства системы
 System repair	Восстановление системы и файлов
 System sounds	Системные звуки
 TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM для SSD; жёсткий диск дефрагментируется, если нужно
+Tab icons	Значки вкладок
 Tables and data	Таблицы и данные
 Tabs	Вкладки
 Takes the PC back to a restore point	Возвращает ПК к точке восстановления
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Эт
 That picture couldn't be written	Не удалось записать изображение
 That time is over	Это время уже прошло
 The AI apps on this PC are all in the AI tab.	Все ИИ-приложения на этом ПК уже на вкладке ИИ.
+The PC is at its charger	ПК подключён к зарядке
 The PC is on for {}	Компьютер включён {}
 The PC needs it: it can't be ended	Он нужен компьютеру: завершить нельзя
 The PC restarts in {}	ПК перезапустится через {}
@@ -1224,6 +1247,7 @@ The update is being fetched again	Обновление загружается п
 The video can't be read	Не удаётся прочитать видео
 The video couldn't be saved	Не удалось сохранить видео
 The video is fine already, send it as it is.	Видео уже подходит, отправляйте как есть.
+The videos on the desktop rest; notifications come	Видео на рабочем столе отдыхают; уведомления приходят
 The weather service didn't answer	Сервис погоды не ответил
 The window couldn't be opened.	Не удалось открыть окно.
 Their copies stay out of the history	Содержимое, скопированное из этих приложений, не попадает в журнал.
@@ -1291,11 +1315,13 @@ Troubleshooting	Устранение неполадок
 Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
 Try another word. The user guide shows how everything is done.	Попробуйте другое слово. В руководстве показано, как всё делается.
+Turn Saver mode on?	Включить экономию?
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
 Turn into	Превратить в
 Turn it on	Включить
 Turn left	Повернуть влево
+Turn on	Включить
 Turn on Adareva's taskbar to choose them here.	Включите панель задач Adareva, чтобы выбрать их здесь.
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
 Turn right	Повернуть вправо
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	Окна позади 
 Windows blocked a part of the converter	Windows заблокировала часть конвертера
 Windows blue	Синий Windows
 Windows can't read that picture	Windows не удается прочитать это изображение
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows не может прочитать это видео, а FFmpeg может. Нажмите здесь, чтобы установить его (один раз, около 100 МБ)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows не может прочитать это видео, а FFmpeg может. Нажмите здесь, чтобы скачать его (один раз, {} МБ)
 Windows couldn't join {}	Windows не удалось подключиться к {}
 Windows couldn't list Wi-Fi networks	Windows не удалось получить список сетей Wi-Fi
 Windows couldn't make the video smaller	Windows не удалось уменьшить видео
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	Без него щёл�
 Without it, the strip lights up only under the pointer	Без неё полоса подсвечивается только под указателем
 Without sound	Без звука
 Without the mouse or the keyboard	Без мыши и клавиатуры
+Work	Работа
 Working on it…	Выполняется…
 Write something down…	Запишите что-нибудь…
 Write the report	Написать сообщение
 Writing formats	Форматы для текстов
+Written	Записано
+Written to disk	Записано на диск
 W{}	Нед. {}
 Year	Год
 Yellow light from	Жёлтый свет с
@@ -1499,6 +1528,7 @@ You're all caught up	Новых уведомлений нет
 Your calendars	Ваши календари
 Your info	Ваши данные
 Your name, the PC's name, network addresses and the names of your files are left out.	Ваше имя, имя компьютера, сетевые адреса и имена ваших файлов убираются.
+Your question is copied	Ваш вопрос скопирован
 Your video is ready	Видео готово
 Your {} minute timer	Таймер на {} мин
 Yours	Ваши
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	автозапуск,открыва
 background picture	фоновая картинка
 best quality	лучшее качество
 bigger clock,larger text	часы крупнее,крупный текст
+bigger icons,smaller icons,size of the icons	крупные значки,мелкие значки,размер значков
 black and white	чёрно-белое
 bug,error,crash,records	ошибка,сбой,вылетает,журналы
 cable	кабель
@@ -1563,7 +1594,9 @@ pages	страницы
 permission wasn't given	разрешение не получено
 phone panel,temperatures on the phone,tablet	панель на телефоне,температура на телефоне,планшет
 picture on the lock screen	картинка на экране блокировки
+power saving,economy mode,game mode,work mode,laptop	энергосбережение,режим экономии,игровой режим,рабочий режим,ноутбук
 print screen,snipping tool,capture the screen,shortcut	print screen,ножницы,снимок экрана,сочетание клавиш
+read or written, not noted which: {}	чтение или запись, не различалось: {}
 screensaver,when the PC is idle	заставка,когда компьютер простаивает
 searchable	с поиском
 second monitor,two screens,other monitor	второй монитор,два экрана,другой монитор
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} items, {}	Объектов: {}, {}
 {} min	{} мин
 {} min – {} h	{} мин – {} ч
+{} mode again	Снова режим «{}»
 {} months	{} мес.
 {} months ago	{} мес. назад
 {} more, scroll here	Еще {}, прокрутите
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} of {} GB	{} из {} ГБ
 {} pictures	Изображений: {}
 {} presentations	Презентаций: {}
+{} read, {} written	прочитано {}, записано {}
 {} rpm	{} об/мин
 {} sound files	Аудиофайлов: {}
 {} spreadsheets	Таблиц: {}

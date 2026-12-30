@@ -856,7 +856,7 @@ impl Engine {
         }
         let rests = !self.films.is_empty() && resting(crate::power::videos_rest(), &mut self.asked);
         if rests != self.rests {
-            note(if rests { either("bilgisayar pille çalışıyor, videolar durdu", "the PC is on its battery, the videos rest") } else { either("videolar sürüyor", "the videos go on") });
+            note(if rests { either("bilgisayar pille ya da seçilen modda çalışıyor, videolar durdu", "the PC is on its battery or in a mode, the videos rest") } else { either("videolar sürüyor", "the videos go on") });
             self.rests = rests;
         }
         let full = if self.shown.is_empty() || saver { None } else { super::fullscreen_anywhere(&self.screens) };
@@ -874,6 +874,7 @@ impl Engine {
         }
         self.quiet = quiet;
         self.why = match () {
+            _ if rests && crate::mode::videos_rest() => Why::Mode,
             _ if rests => Why::Battery,
             _ if self.full => Why::Fullscreen,
             _ if quiet => Why::Away,

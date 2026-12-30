@@ -46,6 +46,10 @@ impl ScrollInfo {
         (self.content - self.len()).max(0.0)
     }
 
+    pub fn wheeled(&self, delta: i32) -> f32 {
+        (self.offset - delta as f32 / 120.0 * self.step).clamp(0.0, self.max())
+    }
+
     fn track(&self) -> (f32, f32) {
         let (start, len) = if self.horizontal { (self.view.x, self.view.w) } else { (self.view.y, self.view.h) };
         (start + EDGE, (len - 2.0 * EDGE).max(1.0))
@@ -123,6 +127,14 @@ mod tests {
         assert!((back - 120.0).abs() < 0.01, "{back}");
         assert_eq!(i.offset_for(-100.0), 0.0);
         assert_eq!(i.offset_for(1000.0), 300.0);
+    }
+
+    #[test]
+    fn a_wheel_without_animations_goes_as_far_as_it_is_turned() {
+        assert_eq!(info(60.0).wheeled(-120), 108.0);
+        let end = (0..12).fold(60.0, |at, _| info(at).wheeled(-10));
+        assert!((end - 108.0).abs() < 0.01, "{end}");
+        assert_eq!((info(20.0).wheeled(1200), info(290.0).wheeled(-1200)), (0.0, 300.0));
     }
 
     #[test]

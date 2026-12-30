@@ -205,16 +205,20 @@ fn enabled(unit: &str) -> Option<bool> {
     }
 }
 
+fn already(how: &str) -> Now {
+    Already(t!("Zaten böyle: {}", how))
+}
+
 fn settings() -> Answers {
     let timer = |unit: &str| match enabled(unit) {
         None => Absent,
-        Some(true) => Already(t!("Açık").into()),
+        Some(true) => already(t!("Açık")),
         Some(false) => Says(t!("Kapalı").into()),
     };
     let profile = which("powerprofilesctl").and_then(|_| said("powerprofilesctl", &["get"])).map(|t| t.trim().to_string()).unwrap_or_default();
     let power = match profile.as_str() {
         "" => Absent,
-        "performance" => Already(t!("Performans").into()),
+        "performance" => already(t!("Performans")),
         "balanced" => Says(t!("Dengeli").into()),
         "power-saver" => Says(t!("Güç tasarrufu").into()),
         other => Says(other.into()),
@@ -224,7 +228,7 @@ fn settings() -> Answers {
 
 fn mouse() -> Answers {
     let mice = kisi::mice();
-    vec![("fare", if mice.is_empty() { Absent } else if mice.iter().all(|(.., flat)| *flat) { Already(t!("Kapalı").into()) } else { Says(t!("Açık").into()) })]
+    vec![("fare", if mice.is_empty() { Absent } else if mice.iter().all(|(.., flat)| *flat) { already(t!("Kapalı")) } else { Says(t!("Açık").into()) })]
 }
 
 fn trouble() -> Answers {

@@ -105,7 +105,7 @@ KCM.SimpleKCM {
     FileDialog {
         id: videoPicker
         title: Ui.Dil.t("Duvar kağıdı videosu")
-        nameFilters: [Ui.Dil.t("Videolar") + " (*.mp4 *.mkv *.webm *.mov *.m4v *.avi *.wmv *.mpg *.gif)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
+        nameFilters: [Ui.Dil.t("Videolar") + " (*.mp4 *.mkv *.webm *.mov *.m4v *.avi *.wmv *.mpg *.mpeg *.ts *.mts *.m2ts *.vob *.flv *.3gp *.ogv *.gif)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
         onAccepted: {
             const path = decodeURIComponent(selectedFile.toString().replace(/^file:\/\//, ""));
             root.applyVideo(path, root.forScreen < 0 ? root.screens : root.screens.filter(s => s.id === root.forScreen));

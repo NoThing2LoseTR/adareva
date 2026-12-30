@@ -82,6 +82,7 @@ All {}	הכול ({})
 Allow USB debugging on the phone's screen	אשר ניפוי באגים ב-USB במסך הטלפון
 Allow it in Windows Settings › Privacy & security › Notifications	אפשר זאת בהגדרות Windows › פרטיות ואבטחה › הודעות
 Already on this PC	כבר נמצא במחשב הזה
+Already set: {}	כבר כך: {}
 Alt+Space	Alt+רווח
 Alt+`	Alt+`
 Always	תמיד
@@ -103,9 +104,10 @@ Archives	ארכיונים
 Area	אזור
 As Windows ({})	כמו ב-Windows ({})
 As it fits	כמה שנכנס
-As it is	כמו שהוא
 As it was before	כפי שהיה
 As the panel shows them. An empty field keeps the name that was found.	כפי שהלוח מציג אותם. שדה ריק משאיר את השם שנמצא.
+Ask {}: “{}”	לשאול את {}: „{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	שואל כשהמחשב הנייד מתנתק מהמטען. המצבים נמצאים בפקדים המהירים: מאוזן, משחק, עבודה, חיסכון.
 Asleep	במצב שינה
 Assistants	עוזרים
 Auto	אוטומטי
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	במצב אוטומ
 Back	הקודם
 Background	רקע
 Backup	גיבוי
+Balanced	מאוזן
 Battery opens	לחיצה על הסוללה פותחת
 Begin	התחל
 Behaviour	התנהגות
@@ -328,6 +331,7 @@ Equaliser	אקולייזר
 Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
 Every part of Adareva with pictures and arrows. It opens as a PDF	כל חלק של Adareva בתמונות ובחצים. נפתח כ-PDF
 Every screen	כל המסכים
+Everything as you have set it yourself	הכול כפי שהגדרת
 Export	ייצוא
 Extend	הרחב
 Extensions	תוספים
@@ -374,7 +378,7 @@ For e-mail	לאימייל
 For one device, {} more	למכשיר אחד, נותרו {}
 For print jobs that are stuck	להדפסות תקועות
 For sites that don't open and icons that look wrong	לאתרים שלא נפתחים ולסמלים שנראים לא נכון
-For the Task Manager's History; it stays on this PC	בשביל ההיסטוריה של מנהל המשימות; נשאר במחשב הזה
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	בשביל ההיסטוריה של מנהל המשימות; נשאר במחשב הזה. כבוי: לא נרשם דבר חדש, ומה שיש נשאר.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	לתבניות של כותבים ומתכנתים: LaTeX,‏ RST,‏ Org,‏ AsciiDoc ודומיהן, וכדי להפוך קובץ Word ל-PowerPoint. PDF,‏ Word וטקסט פשוט לא צריכים אותו.
 For the weather in the Widgets tab	למזג האוויר בכרטיסיית הווידג'טים
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	לסרטונים ולמוזיקה: עורך הסרטונים, חיתוך וקיצור, סרטונים חדים יותר ל-YouTube או ל-WhatsApp, תבניות וידאו וצליל אחרות ותמונות HEIC. קורא גם סרטונים ש-Windows לא יכול, כדי שיוכלו להיות טפט.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	עבור {} ב-Wi-Fi
 For “{}”	עבור ”{}“
 Force end	סיים בכוח
 Forest	יער
+Forever	ללא הגבלה
 Found 1 event in {} ✓	נמצא אירוע אחד ב-{} ✓
 Found by itself, now and whenever something changes	נמצא מעצמו, עכשיו ובכל פעם שמשהו משתנה
 Found {} events in {} ✓	נמצאו {} אירועים ב-{} ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	מהקטגור�
 From the top	מלמעלה
 Full maintenance	תחזוקה מלאה
 Full over maximised windows	מלא מעל חלונות מוגדלים
+Full power and Windows' Game Mode; notifications and videos wait	עוצמה מלאה ומצב המשחק של Windows; התראות וסרטונים ממתינים
 Full width	רוחב מלא
 GPU scheduling	תזמון GPU
+Game	משחק
 Game Mode	מצב משחק
 Game Mode is turned on	מצב משחק מופעל
 Game Mode on	מצב משחק פעיל
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	לא ניתן היה לפנות ל-GitHub
 Glass	זכוכית
 Go on measuring	המשך מדידה
+Goes as soon as what is running is done	יוסר ברגע שמה שפועל עכשיו יסתיים
 Goes in once you are away for {} minutes. Click: now	תותקן אחרי {} דק' היעדרות. לחיצה: עכשיו
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, ‏Outlook או Todoist, לפי הקישור הסודי שלהם
 Google's adb tool is needed for a phone on USB	לטלפון בחיבור USB נדרש הכלי adb של Google
@@ -471,6 +479,7 @@ Hover	ריחוף
 How everything is done, step by step	איך עושים הכול, צעד אחר צעד
 How fast the dock moves	באיזו מהירות תחנת העגינה זזה
 How large the app icons are	גודל סמלי היישומים
+How large the icons at the top of the open island are. Larger ones make the island larger too.	גודל הסמלים בראש האי הפתוח. סמלים גדולים יותר מגדילים גם את האי.
 How long the pointer rests before it opens	כמה זמן המצביע צריך להישאר לפני שהאי נפתח
 How long volume, caps lock… popups stay	כמה זמן נשארים חלונות כמו עוצמת קול ו-Caps Lock
 How many Hz the screens run at	בכמה Hz פועלים המסכים
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	אם CHKDSK מ
 If Start's search doesn't find things; some results may be missing for a few hours	אם החיפוש ב'התחל' לא מוצא דברים; כמה שעות ייתכן שיחסרו תוצאות
 If games stutter after a driver update; close the games first	אם משחקים מגמגמים אחרי עדכון מנהל התקן; סגור קודם את המשחקים
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	אם האינטרנט לא חוזר; IP ו-DNS שהוקלדו ידנית וחלק מהגדרות ה-VPN נמחקים
+If the page opens empty, paste it with Ctrl+V	אם הדף נפתח ריק, אפשר להדביק עם Ctrl+V
 If the same happens again, the next maintenance tells it with its date.	אם זה יקרה שוב, התחזוקה הבאה תודיע עם התאריך.
 If updates keep failing; takes a restart	אם עדכונים נכשלים שוב ושוב; דורש הפעלה מחדש
 If you downloaded a newer one, open that file instead.	אם הורדת גרסה חדשה יותר, פתח את הקובץ שלה.
@@ -580,6 +590,7 @@ Last time: {}.	פעם אחרונה: {}.
 Last: {}	אחרון: {}
 Last: {} · {}	אחרון: {} · {}
 Latest records	רישומים אחרונים
+Least power; the videos and what only decorates rest	צריכה מזערית; הסרטונים והקישוטים נחים
 Leaves alone what was used in the last 24 hours	לא נוגע במה שהיה בשימוש ב-24 השעות האחרונות
 Leaves your documents, passwords and browser history alone	לא נוגע במסמכים, בסיסמאות ובהיסטוריית הדפדפן שלך
 Left	שמאל
@@ -653,6 +664,7 @@ Mirror	היפוך מראה
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי
 Mobile hotspot	נקודה חמה לנייד
 Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
+Mode	מצב
 Mono	מונוכרום
 Mono audio	שמע מונו
 Month	חודש
@@ -664,6 +676,7 @@ More accessibility settings	הגדרות נגישות נוספות
 More apps	יישומים נוספים
 More display settings	הגדרות תצוגה נוספות
 More files	קבצים נוספים
+More power settings	הגדרות צריכת חשמל נוספות
 More tools	כלים נוספים
 Mostly clear	בהיר ברובו
 Mouse	עכבר
@@ -738,6 +751,7 @@ Not connected	לא מחובר
 Not converted	לא הומר
 Not converted: {}	לא הומר: {}
 Not converted: {} and {} more	לא הומרו: {} ועוד {}
+Not now	לא עכשיו
 Not on this PC	לא במחשב הזה
 Not read yet	עדיין לא נקרא
 Not saved. Adareva can't write to its folder: {}	לא נשמר. Adareva לא יכול לכתוב לתיקייה שלו: {}
@@ -792,6 +806,7 @@ Old update components	רכיבי עדכון ישנים
 Older days go at the next start or the next day	ימים ישנים יותר נמחקים בהפעלה הבאה או למחרת
 On	מופעל
 On average	בממוצע
+On the battery	עבודה על סוללה
 On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
 On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
 On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
@@ -871,6 +886,7 @@ Paused	מושהה
 Paused: a program is fullscreen	מושהה: תוכנה פועלת במסך מלא
 Paused: a window is in front of it	מושהה: חלון מסתיר אותו
 Paused: the PC is on its battery	מושהה: המחשב פועל על סוללה
+Paused: the videos rest in the mode you chose	מושהה: הסרטונים נחים במצב שבחרת
 Performance settings	הגדרות ביצועים
 Permission wasn't given	ההרשאה לא ניתנה
 Permission wasn't given; nothing was done.	ההרשאה לא ניתנה; לא נעשה דבר.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	בשקט; תוכנ
 Quit	יציאה
 RAM,memory use,processor use,slow	RAM,שימוש בזיכרון,שימוש במעבד,איטי
 Rain	גשם
+Read	נקרא
+Read from disk	נקרא מהדיסק
 Reading text in pictures	קריאת טקסט בתמונות
 Reading the video…	קורא את הסרטון…
 Ready choices	בחירות מוכנות
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	נשמר לפני {}
 Saved. Anyone who has the file can read the notes in it.	נשמר. כל מי שהקובץ אצלו יכול לקרוא את הפתקים שבו.
 Saved: {}	נשמר: {}
+Saver	חיסכון
+Saver mode on the battery	מצב חיסכון בסוללה
 Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
 Scan again	סריקה מחדש
 Scanned today	נסרק היום
@@ -1040,7 +1060,8 @@ Settings error	שגיאה בהגדרות
 Settings › Sensor screen › Set HWiNFO up	הגדרות › מסך החיישנים › הגדרת HWiNFO
 Settings, notes, tasks and reminders in one file	הגדרות, פתקים, משימות ותזכורות בקובץ אחד
 Shape	צורה
-Share of all the work; memory on average, disk in all	החלק מכל העבודה; זיכרון בממוצע, דיסק בסך הכול
+Share of all the work; memory on average	החלק מכל העבודה; זיכרון בממוצע
+Share of all the work; memory on average, disk read and written together	החלק מכל העבודה; זיכרון בממוצע, דיסק: קריאה וכתיבה יחד
 Show Windows taskbar	הצג את שורת המשימות של Windows
 Show Windows' taskbar	הצג את שורת המשימות של Windows
 Show desktop	הצג את שולחן העבודה
@@ -1125,6 +1146,7 @@ System properties	מאפייני מערכת
 System repair	תיקון המערכת
 System sounds	צלילי מערכת
 TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM ל-SSD; דיסק קשיח עובר איחוי אם צריך
+Tab icons	סמלי הכרטיסיות
 Tables and data	טבלאות ונתונים
 Tabs	כרטיסיות
 Takes the PC back to a restore point	מחזיר את המחשב לנקודת שחזור
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	הק
 That picture couldn't be written	לא ניתן היה לשמור את התמונה
 That time is over	הזמן הזה כבר עבר
 The AI apps on this PC are all in the AI tab.	כל יישומי הבינה המלאכותית במחשב זה כבר נמצאים בכרטיסיית הבינה המלאכותית.
+The PC is at its charger	המחשב מחובר למטען
 The PC is on for {}	המחשב דולק כבר {}
 The PC needs it: it can't be ended	המחשב צריך את זה: אי אפשר לסיים
 The PC restarts in {}	המחשב יופעל מחדש בעוד {}
@@ -1224,6 +1247,7 @@ The update is being fetched again	העדכון מורד שוב
 The video can't be read	לא ניתן לקרוא את הסרטון
 The video couldn't be saved	לא ניתן היה לשמור את הסרטון
 The video is fine already, send it as it is.	הסרטון כבר מתאים, אפשר לשלוח אותו כמו שהוא.
+The videos on the desktop rest; notifications come	הסרטונים בשולחן העבודה נחים; ההתראות מגיעות
 The weather service didn't answer	שירות מזג האוויר לא הגיב
 The window couldn't be opened.	לא ניתן היה לפתוח את החלון.
 Their copies stay out of the history	ההעתקות שלהם לא נשמרות בהיסטוריה
@@ -1291,11 +1315,13 @@ Troubleshooting	פתרון בעיות
 Try again	נסה שוב
 Try another word, or another tab	נסה מילה אחרת, או כרטיסייה אחרת
 Try another word. The user guide shows how everything is done.	נסו מילה אחרת. המדריך למשתמש מראה איך עושים הכול.
+Turn Saver mode on?	להפעיל מצב חיסכון?
 Turn auto-hide off	בטל הסתרה אוטומטית
 Turn auto-hide on	הפעל הסתרה אוטומטית
 Turn into	המרה אל
 Turn it on	להפעיל
 Turn left	סיבוב שמאלה
+Turn on	הפעלה
 Turn on Adareva's taskbar to choose them here.	הפעל את שורת המשימות של Adareva כדי לבחור אותם כאן.
 Turn on location for desktop apps to see networks	הפעל מיקום עבור יישומי שולחן עבודה כדי לראות רשתות
 Turn right	סיבוב ימינה
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	חלונות מאחו�
 Windows blocked a part of the converter	Windows חסם חלק מהממיר
 Windows blue	כחול של Windows
 Windows can't read that picture	Windows לא יכול לקרוא את התמונה
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows לא יכול לקרוא את הסרטון הזה. לחץ כאן כדי להתקין את FFmpeg, שיכול (פעם אחת, בערך 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows לא יכול לקרוא את הסרטון הזה. לחץ כאן כדי להוריד את FFmpeg, שיכול (פעם אחת, {} MB)
 Windows couldn't join {}	Windows לא הצליח להתחבר אל {}
 Windows couldn't list Wi-Fi networks	Windows לא הצליח להציג רשתות Wi-Fi
 Windows couldn't make the video smaller	Windows לא הצליח להקטין את הסרטון
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	בלעדיו, לחץ ל
 Without it, the strip lights up only under the pointer	בלעדיו, הפס מואר רק מתחת למצביע
 Without sound	ללא קול
 Without the mouse or the keyboard	בלי עכבר ומקלדת
+Work	עבודה
 Working on it…	עובד על זה…
 Write something down…	רשום משהו…
 Write the report	כתוב את הדיווח
 Writing formats	תבניות כתיבה
+Written	נכתב
+Written to disk	נכתב לדיסק
 W{}	שבוע {}
 Year	שנה
 Yellow light from	אור צהוב מ-
@@ -1499,6 +1528,7 @@ You're all caught up	אין הודעות חדשות
 Your calendars	לוחות השנה שלך
 Your info	המידע שלך
 Your name, the PC's name, network addresses and the names of your files are left out.	השם שלך, שם המחשב, כתובות רשת ושמות הקבצים שלך מושמטים.
+Your question is copied	השאלה הועתקה
 Your video is ready	הסרטון מוכן
 Your {} minute timer	הטיימר שלך ל-{} דקות
 Yours	שלך
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	הפעלה אוטומטית,פתי�
 background picture	תמונת רקע
 best quality	האיכות הטובה ביותר
 bigger clock,larger text	שעון גדול יותר,טקסט גדול
+bigger icons,smaller icons,size of the icons	סמלים גדולים,סמלים קטנים,גודל הסמלים
 black and white	שחור-לבן
 bug,error,crash,records	באג,שגיאה,קריסה,יומנים
 cable	כבל
@@ -1563,7 +1594,9 @@ pages	עמודים
 permission wasn't given	ההרשאה לא ניתנה
 phone panel,temperatures on the phone,tablet	לוח בטלפון,טמפרטורות בטלפון,טאבלט
 picture on the lock screen	תמונה במסך הנעילה
+power saving,economy mode,game mode,work mode,laptop	חיסכון בחשמל,מצב חיסכון,מצב משחק,מצב עבודה,מחשב נייד
 print screen,snipping tool,capture the screen,shortcut	print screen,כלי החיתוך,לצלם את המסך,קיצור דרך
+read or written, not noted which: {}	נקרא או נכתב, לא נרשם מה: {}
 screensaver,when the PC is idle	שומר מסך,כשהמחשב לא בשימוש
 searchable	ניתן לחיפוש
 second monitor,two screens,other monitor	מסך שני,שני מסכים,מסך אחר
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget לא ה
 {} items, {}	{} פריטים, {}
 {} min	{} דק'
 {} min – {} h	{} דק' – {} שע'
+{} mode again	שוב במצב {}
 {} months	{} חודשים
 {} months ago	לפני {} חודשים
 {} more, scroll here	עוד {}, גלול כאן
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget לא ה
 {} of {} GB	{} מתוך {} GB
 {} pictures	{} תמונות
 {} presentations	{} מצגות
+{} read, {} written	{} נקראו, {} נכתבו
 {} rpm	{} סל"ד
 {} sound files	{} קובצי שמע
 {} spreadsheets	{} גיליונות אלקטרוניים

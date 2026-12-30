@@ -30,7 +30,7 @@ Item {
     FileDialog {
         id: picker
         title: Ui.Dil.t("Duvar kağıdı videosu")
-        nameFilters: [Ui.Dil.t("Videolar") + " (*.mp4 *.mkv *.webm *.mov *.m4v *.avi *.wmv *.mpg *.gif)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
+        nameFilters: [Ui.Dil.t("Videolar") + " (*.mp4 *.mkv *.webm *.mov *.m4v *.avi *.wmv *.mpg *.mpeg *.ts *.mts *.m2ts *.vob *.flv *.3gp *.ogv *.gif)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
         onAccepted: {
             page.island.dialogUp = false;
             page.island.expanded = true;
@@ -302,7 +302,7 @@ Item {
                         text: film.wrong || (film.job && film.job.oran >= 0 ? Ui.Dil.t("Ekrana göre hazırlanıyor: %1").arg(Ui.Dil.yuzde(Math.round(film.job.oran * 100)))
                             : !film.has ? film.modelData.piksel[0] + " × " + film.modelData.piksel[1]
                             : page.walls.videosStopped ? Ui.Dil.t("Durdu: Oynat'ı açınca oynar")
-                            : page.walls.videosRest ? Ui.Dil.t("Pilde durdu") : film.modelData.piksel[0] + " × " + film.modelData.piksel[1])
+                            : page.walls.videosRest === "pil" ? Ui.Dil.t("Pilde durdu") : page.walls.videosRest === "mod" ? Ui.Dil.t("Seçilen modda durur") : film.modelData.piksel[0] + " × " + film.modelData.piksel[1])
                         elide: Text.ElideRight
                         color: film.wrong !== "" ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
                         opacity: film.wrong !== "" ? 1 : 0.65

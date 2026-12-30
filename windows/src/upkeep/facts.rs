@@ -176,7 +176,7 @@ impl Facts {
         if !self.known {
             return if matches!(job.id, "windows-old" | "gorsel") { Absent } else { Plain };
         }
-        let setting = |fine: bool, words: String| if fine { Already(words) } else { Says(words) };
+        let setting = |fine: bool, words: String| if fine { Already(trf("Already set: {}", &[&words])) } else { Says(words) };
         match job.id {
             "gecici" => self.temp.map_or(Looking, |b| Says(size(b))),
             "tarayici" => running(&self.browsers),
@@ -209,7 +209,7 @@ impl Facts {
             "hizli-baslangic" => setting(!self.fast_start, if self.fast_start { tr("On") } else { tr("Off") }.into()),
             "oneriler" => {
                 let on: Vec<&str> = [(self.ad_id || self.ads > 0, tr("suggestions")), (self.web_results, tr("web results")), (self.telemetry, tr("telemetry"))].iter().filter(|(on, _)| *on).map(|(_, n)| *n).collect();
-                if on.is_empty() { Already(tr("All off").into()) } else { Says(trf("On: {}", &[&on.join(", ")])) }
+                if on.is_empty() { setting(true, tr("All off").into()) } else { Says(trf("On: {}", &[&on.join(", ")])) }
             }
             "depolama" => setting(self.storage_sense, if self.storage_sense { tr("On") } else { tr("Off") }.into()),
             "dokum" => setting(self.dumps, if self.dumps { tr("On") } else { tr("Off") }.into()),

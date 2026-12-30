@@ -23,6 +23,7 @@ pub enum Target {
     Page(&'static str),
     File(String),
     Web(String),
+    Ask(String),
     Answer(String),
     Window(isize),
 }
@@ -53,6 +54,7 @@ impl Found {
 
 #[derive(Debug)]
 pub enum News {
+    Asked,
     Apps(Vec<AppItem>),
     Files { asked: u64, paths: Option<Vec<String>> },
     Windows(Vec<(String, running::Open)>),

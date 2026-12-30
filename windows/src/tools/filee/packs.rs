@@ -114,6 +114,10 @@ impl Pack {
         kit::of(self.id).map_or(self.size.1, |k| (k.open as f64 / 1e6).round() as u32)
     }
 
+    fn needs_filee(&self) -> bool {
+        !matches!(self.id, FILEE | FFMPEG)
+    }
+
     fn folder(&self) -> PathBuf {
         engine::own_data().join("engines").join(if self.id == DVDS { FFMPEG } else { self.id })
     }
@@ -158,6 +162,7 @@ pub enum State {
     Theirs,
     Waiting,
     Getting(Step, f32),
+    Leaving,
     Removing,
 }
 
@@ -171,10 +176,11 @@ struct Work {
     now: Option<(&'static str, Step, f32)>,
     asked: Vec<Asked>,
     going: Vec<&'static str>,
+    leaving: Vec<Asked>,
     trouble: Vec<(&'static str, String)>,
 }
 
-static WORK: Mutex<Work> = Mutex::new(Work { now: None, asked: Vec::new(), going: Vec::new(), trouble: Vec::new() });
+static WORK: Mutex<Work> = Mutex::new(Work { now: None, asked: Vec::new(), going: Vec::new(), leaving: Vec::new(), trouble: Vec::new() });
 
 fn work() -> MutexGuard<'static, Work> {
     WORK.lock().unwrap_or_else(|e| e.into_inner())
@@ -185,6 +191,9 @@ pub fn state(p: &Pack) -> State {
         let w = work();
         if w.going.contains(&p.id) {
             return State::Removing;
+        }
+        if w.leaving.iter().any(|a| a.id == p.id) {
+            return State::Leaving;
         }
         if let Some((_, step, part)) = w.now.filter(|(id, ..)| *id == p.id) {
             return State::Getting(step, part);
@@ -226,7 +235,7 @@ fn turn(stop: &AtomicBool, say: &dyn Fn(Step, f32)) -> Result<MutexGuard<'static
 
 pub fn get(p: &'static Pack, stop: &AtomicBool, say: &dyn Fn(Step, f32)) -> Result<(), String> {
     let _mine = turn(stop, say)?;
-    let first = by_id(FILEE).filter(|f| !matches!(p.id, FILEE | FFMPEG) && !f.is_here());
+    let first = by_id(FILEE).filter(|f| p.needs_filee() && !f.is_here());
     for p in first.into_iter().chain([p]).filter(|p| !p.is_here()) {
         fetch(p, stop, say)?;
     }
@@ -258,8 +267,11 @@ pub fn begin(p: &'static Pack, tx: EventSender) {
     let stop = Arc::new(AtomicBool::new(false));
     {
         let mut w = work();
-        if w.asked.iter().any(|a| a.id == p.id) || w.going.contains(&p.id) {
+        if w.asked.iter().chain(&w.leaving).any(|a| a.id == p.id) || w.going.contains(&p.id) {
             return;
+        }
+        if p.needs_filee() && let Some(a) = w.leaving.iter().find(|a| a.id == FILEE) {
+            a.stop.store(true, Ordering::Relaxed);
         }
         w.trouble.retain(|(id, _)| *id != p.id);
         w.asked.push(Asked { id: p.id, stop: stop.clone() });
@@ -282,26 +294,44 @@ pub fn is_asked(p: &Pack) -> bool {
 }
 
 pub fn cancel(p: &Pack) {
-    if let Some(a) = work().asked.iter().find(|a| a.id == p.id) {
+    let w = work();
+    if let Some(a) = w.asked.iter().chain(&w.leaving).find(|a| a.id == p.id) {
         a.stop.store(true, Ordering::Relaxed);
     }
 }
 
+fn is_needed(w: &Work, p: &Pack) -> bool {
+    let through_filee = |id: &str| by_id(id).is_some_and(|p| p.needs_filee());
+    super::super::convert::busy() || p.id == FILEE && w.now.iter().map(|(id, ..)| *id).chain(w.asked.iter().map(|a| a.id)).any(through_filee)
+}
+
 pub fn remove(p: &'static Pack, tx: EventSender) {
+    let stop = Arc::new(AtomicBool::new(false));
     {
         let mut w = work();
-        if w.asked.iter().any(|a| a.id == p.id) || w.going.contains(&p.id) {
+        if w.asked.iter().chain(&w.leaving).any(|a| a.id == p.id) || w.going.contains(&p.id) {
             return;
         }
         w.trouble.retain(|(id, _)| *id != p.id);
-        if super::super::convert::busy() {
-            w.trouble.push((p.id, in_use(p)));
-            return;
+        if is_needed(&w, p) {
+            w.leaving.push(Asked { id: p.id, stop: stop.clone() });
+        } else {
+            w.going.push(p.id);
         }
-        w.going.push(p.id);
     }
     net::spawn("pack-remove", move || {
-        let done = take_away(&p.places(), &|from, to| std::fs::rename(from, to));
+        if !wait_until_free(p, &stop) {
+            tx.send(AppEvent::Tool(News::Known));
+            return;
+        }
+        let mut done = take_away(&p.places(), &|from, to| std::fs::rename(from, to));
+        for _ in 0..10 {
+            if done.is_ok() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(400));
+            done = take_away(&p.places(), &|from, to| std::fs::rename(from, to));
+        }
         let mut w = work();
         w.going.retain(|id| *id != p.id);
         if let Err(e) = done {
@@ -312,6 +342,26 @@ pub fn remove(p: &'static Pack, tx: EventSender) {
         run::forget();
         tx.send(AppEvent::Tool(News::Known));
     });
+}
+
+fn wait_until_free(p: &Pack, stop: &AtomicBool) -> bool {
+    loop {
+        let mut w = work();
+        if w.going.contains(&p.id) {
+            return true;
+        }
+        let stays = stop.load(Ordering::Relaxed);
+        if stays || !is_needed(&w, p) {
+            w.leaving.retain(|a| a.id != p.id);
+            if stays {
+                return false;
+            }
+            w.going.push(p.id);
+            return true;
+        }
+        drop(w);
+        std::thread::sleep(Duration::from_millis(200));
+    }
 }
 
 fn in_use(p: &Pack) -> String {
@@ -363,6 +413,7 @@ pub fn words(p: &Pack, state: State) -> String {
         State::Waiting => tr("Waiting for its turn").into(),
         State::Getting(Step::Unpacking, _) => tr("Unpacking…").into(),
         State::Getting(..) => trf("Downloading… ({} MB)", &[&p.mb()]),
+        State::Leaving => tr("Goes as soon as what is running is done").into(),
         State::Removing => tr("Removing…").into(),
     }
 }
@@ -423,6 +474,44 @@ pub mod tests {
         drop(w);
         assert_eq!(state(p), State::Removing);
         work().going.clear();
+    }
+
+    #[test]
+    fn filee_goes_once_the_others_it_fetches_are_here() {
+        let (filee, office) = (by_id(FILEE).unwrap(), by_id("libreoffice").unwrap());
+        let mut w = Work { asked: vec![Asked { id: FFMPEG, stop: Arc::default() }], ..Work::default() };
+        assert!(!is_needed(&w, filee), "FFmpeg comes without it");
+        w.now = Some(("libreoffice", Step::Getting("LibreOffice", 423), 0.8));
+        assert!(is_needed(&w, filee) && !is_needed(&w, by_id("pandoc").unwrap()), "only Filee is at work");
+        (w.now, w.asked) = (None, vec![Asked { id: "calibre", stop: Arc::default() }]);
+        assert!(is_needed(&w, filee), "one that waits needs it, too");
+        let mine = Arc::new(AtomicBool::new(false));
+        {
+            let mut w = work();
+            w.now = Some((office.id, Step::Getting("LibreOffice", 423), 0.8));
+            w.leaving.push(Asked { id: FILEE, stop: mine.clone() });
+        }
+        assert_eq!(state(filee), State::Leaving);
+        let waits = std::thread::spawn({
+            let mine = mine.clone();
+            move || wait_until_free(by_id(FILEE).unwrap(), &mine)
+        });
+        std::thread::sleep(Duration::from_millis(300));
+        assert!(!waits.is_finished());
+        work().now = None;
+        assert!(waits.join().unwrap());
+        assert_eq!(state(filee), State::Removing);
+        {
+            let mut w = work();
+            w.going.clear();
+            w.now = Some((office.id, Step::Unpacking, 0.1));
+            w.leaving.push(Asked { id: FILEE, stop: mine.clone() });
+        }
+        cancel(filee);
+        assert!(!wait_until_free(filee, &mine));
+        let mut w = work();
+        assert!(w.leaving.is_empty() && w.going.is_empty());
+        w.now = None;
     }
 
     #[test]

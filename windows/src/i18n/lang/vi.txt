@@ -82,6 +82,7 @@ All {}	Tất cả ({})
 Allow USB debugging on the phone's screen	Hãy cho phép gỡ lỗi USB trên màn hình điện thoại
 Allow it in Windows Settings › Privacy & security › Notifications	Cho phép trong Cài đặt Windows › Quyền riêng tư & bảo mật › Thông báo
 Already on this PC	Đã có trên máy này
+Already set: {}	Đã sẵn như vậy: {}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	Luôn luôn
@@ -103,9 +104,10 @@ Archives	Tệp nén
 Area	Vùng
 As Windows ({})	Giống Windows ({})
 As it fits	Vừa bao nhiêu thì bấy nhiêu
-As it is	Như cũ
 As it was before	Như trước đây
 As the panel shows them. An empty field keeps the name that was found.	Như bảng hiển thị. Để trống thì giữ tên tìm được.
+Ask {}: “{}”	Hỏi {}: “{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Hỏi khi rút sạc máy tính xách tay. Các chế độ ở Điều khiển nhanh: Cân bằng, Chơi game, Làm việc, Tiết kiệm.
 Asleep	Đang ngủ
 Assistants	Trợ lý
 Auto	Tự động
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Tự động để 
 Back	Quay lại
 Background	Nền
 Backup	Bản sao lưu
+Balanced	Cân bằng
 Battery opens	Nhấp vào pin để mở
 Begin	Bắt đầu
 Behaviour	Hành vi
@@ -328,6 +331,7 @@ Equaliser	Bộ cân bằng âm
 Events from the calendars you use	Sự kiện từ các lịch bạn dùng
 Every part of Adareva with pictures and arrows. It opens as a PDF	Mọi phần của Adareva với hình ảnh và mũi tên. Mở dưới dạng PDF
 Every screen	Mọi màn hình
+Everything as you have set it yourself	Mọi thứ như bạn đã đặt
 Export	Xuất
 Extend	Mở rộng
 Extensions	Tiện ích mở rộng
@@ -374,7 +378,7 @@ For e-mail	Cho email
 For one device, {} more	Cho một thiết bị, còn {}
 For print jobs that are stuck	Cho các lệnh in bị kẹt
 For sites that don't open and icons that look wrong	Cho các trang không mở được và biểu tượng hiển thị sai
-For the Task Manager's History; it stays on this PC	Dùng cho Lịch sử trong Trình quản lý tác vụ; chỉ nằm trên máy này
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	Dùng cho Lịch sử trong Trình quản lý tác vụ; chỉ nằm trên máy này. Tắt: không ghi thêm, những gì đã có vẫn còn.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	Dành cho định dạng của người viết và lập trình viên: LaTeX, RST, Org, AsciiDoc và tương tự, và để làm PowerPoint từ tệp Word. PDF, Word và văn bản thuần không cần nó.
 For the weather in the Widgets tab	Dùng để xem thời tiết trong tab Tiện ích
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	Dành cho video và nhạc: trình chỉnh sửa video, cắt khung và cắt đoạn, video sắc nét hơn cho YouTube hay WhatsApp, các định dạng video và âm thanh khác, và ảnh HEIC. Nó cũng đọc được video mà Windows không đọc được, để làm hình nền.
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Cho {} trên Wi-Fi
 For “{}”	Cho “{}”
 Force end	Buộc kết thúc
 Forest	Rừng
+Forever	Mãi mãi
 Found 1 event in {} ✓	Tìm thấy 1 sự kiện trong {} ✓
 Found by itself, now and whenever something changes	Tự tìm, ngay bây giờ và mỗi khi có thay đổi
 Found {} events in {} ✓	Tìm thấy {} sự kiện trong {} ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạ
 From the top	Từ trên xuống
 Full maintenance	Bảo trì toàn bộ
 Full over maximised windows	Toàn bộ khi có cửa sổ phóng to
+Full power and Windows' Game Mode; notifications and videos wait	Toàn bộ sức mạnh và Chế độ trò chơi của Windows; thông báo và video chờ
 Full width	Toàn chiều rộng
 GPU scheduling	Lập lịch GPU
+Game	Chơi game
 Game Mode	Chế độ trò chơi
 Game Mode is turned on	Bật Chế độ trò chơi
 Game Mode on	Bật Chế độ trò chơi
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	Không thể kết nối với GitHub
 Glass	Kính
 Go on measuring	Tiếp tục đo
+Goes as soon as what is running is done	Sẽ gỡ ngay khi việc đang chạy xong
 Goes in once you are away for {} minutes. Click: now	Tự cài khi bạn rời máy {} phút. Bấm: ngay
 Google Calendar, Outlook or Todoist, by their secret link	Google Calendar, Outlook hoặc Todoist, qua liên kết bí mật của chúng
 Google's adb tool is needed for a phone on USB	Điện thoại nối qua USB cần công cụ adb của Google
@@ -471,6 +479,7 @@ Hover	Di chuột
 How everything is done, step by step	Cách làm mọi thứ, từng bước một
 How fast the dock moves	Tốc độ di chuyển của dock
 How large the app icons are	Kích thước biểu tượng ứng dụng
+How large the icons at the top of the open island are. Larger ones make the island larger too.	Kích thước các biểu tượng ở đầu đảo khi mở. Biểu tượng lớn hơn thì đảo cũng lớn hơn.
 How long the pointer rests before it opens	Thời gian con trỏ dừng trước khi mở
 How long volume, caps lock… popups stay	Thời gian hiện các popup âm lượng, caps lock…
 How many Hz the screens run at	Màn hình chạy ở bao nhiêu Hz
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	Nếu CHKDSK t
 If Start's search doesn't find things; some results may be missing for a few hours	Khi tìm kiếm trong Start không ra kết quả; vài giờ đầu có thể thiếu kết quả
 If games stutter after a driver update; close the games first	Khi trò chơi bị giật sau khi cập nhật trình điều khiển; hãy đóng trò chơi trước
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	Khi internet mãi không có lại; IP, DNS nhập tay và một số cài đặt VPN bị xóa
+If the page opens empty, paste it with Ctrl+V	Nếu trang mở ra trống, hãy dán bằng Ctrl+V
 If the same happens again, the next maintenance tells it with its date.	Nếu điều đó lại xảy ra, lần bảo trì tới sẽ báo kèm ngày.
 If updates keep failing; takes a restart	Khi cập nhật liên tục thất bại; phải khởi động lại
 If you downloaded a newer one, open that file instead.	Nếu bạn đã tải bản mới hơn, hãy mở tệp đó.
@@ -580,6 +590,7 @@ Last time: {}.	Lần gần nhất: {}.
 Last: {}	Gần nhất: {}
 Last: {} · {}	Gần nhất: {} · {}
 Latest records	Bản ghi mới nhất
+Least power; the videos and what only decorates rest	Ít điện nhất; video và phần trang trí nghỉ
 Leaves alone what was used in the last 24 hours	Không động đến những gì dùng trong 24 giờ qua
 Leaves your documents, passwords and browser history alone	Không động đến tài liệu, mật khẩu và lịch sử trình duyệt
 Left	Trái
@@ -653,6 +664,7 @@ Mirror	Lật gương
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
 Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
+Mode	Chế độ
 Mono	Đơn sắc
 Mono audio	Âm thanh đơn âm
 Month	Tháng
@@ -664,6 +676,7 @@ More accessibility settings	Thêm cài đặt hỗ trợ tiếp cận
 More apps	Thêm ứng dụng
 More display settings	Thêm cài đặt hiển thị
 More files	Thêm tệp
+More power settings	Cài đặt nguồn khác
 More tools	Công cụ khác
 Mostly clear	Phần lớn trời quang
 Mouse	Chuột
@@ -738,6 +751,7 @@ Not connected	Chưa kết nối
 Not converted	Chưa chuyển đổi
 Not converted: {}	Chưa chuyển đổi: {}
 Not converted: {} and {} more	Chưa chuyển đổi: {} và {} tệp khác
+Not now	Để sau
 Not on this PC	Không có trên PC này
 Not read yet	Chưa đọc
 Not saved. Adareva can't write to its folder: {}	Chưa lưu. Adareva không thể ghi vào thư mục của nó: {}
@@ -792,6 +806,7 @@ Old update components	Thành phần cập nhật cũ
 Older days go at the next start or the next day	Ngày cũ hơn bị xóa khi khởi động lại hoặc sang ngày mới
 On	Bật
 On average	Trung bình
+On the battery	Đang dùng pin
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
 On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
@@ -871,6 +886,7 @@ Paused	Đã tạm dừng
 Paused: a program is fullscreen	Đã tạm dừng: có chương trình đang toàn màn hình
 Paused: a window is in front of it	Đã tạm dừng: có cửa sổ che phía trước
 Paused: the PC is on its battery	Đã tạm dừng: máy tính đang dùng pin
+Paused: the videos rest in the mode you chose	Tạm dừng: video nghỉ ở chế độ bạn chọn
 Performance settings	Cài đặt hiệu suất
 Permission wasn't given	Chưa được cấp quyền
 Permission wasn't given; nothing was done.	Chưa được cấp quyền; chưa làm gì cả.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	Âm thầm; chươ
 Quit	Thoát
 RAM,memory use,processor use,slow	RAM,dùng bộ nhớ,dùng bộ xử lý,chậm
 Rain	Mưa
+Read	Đã đọc
+Read from disk	Đã đọc từ đĩa
 Reading text in pictures	Đọc chữ trong ảnh
 Reading the video…	Đang đọc video…
 Ready choices	Lựa chọn có sẵn
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Đã lưu {} trước
 Saved. Anyone who has the file can read the notes in it.	Đã lưu. Ai có tệp này cũng đọc được ghi chú bên trong.
 Saved: {}	Đã lưu: {}
+Saver	Tiết kiệm
+Saver mode on the battery	Chế độ Tiết kiệm khi dùng pin
 Say Yes when Windows asks	Chọn Có khi Windows hỏi
 Scan again	Quét lại
 Scanned today	Đã quét hôm nay
@@ -1040,7 +1060,8 @@ Settings error	Lỗi cài đặt
 Settings › Sensor screen › Set HWiNFO up	Cài đặt › Màn hình cảm biến › Thiết lập HWiNFO
 Settings, notes, tasks and reminders in one file	Cài đặt, ghi chú, tác vụ và lời nhắc trong một tệp
 Shape	Hình dạng
-Share of all the work; memory on average, disk in all	Phần trong toàn bộ công việc; bộ nhớ trung bình, đĩa tổng cộng
+Share of all the work; memory on average	Phần trong toàn bộ công việc; bộ nhớ trung bình
+Share of all the work; memory on average, disk read and written together	Phần trong toàn bộ công việc; bộ nhớ trung bình, đĩa đọc và ghi tổng cộng
 Show Windows taskbar	Hiện thanh tác vụ Windows
 Show Windows' taskbar	Hiện thanh tác vụ của Windows
 Show desktop	Hiện màn hình nền
@@ -1125,6 +1146,7 @@ System properties	Thuộc tính hệ thống
 System repair	Sửa hệ thống
 System sounds	Âm thanh hệ thống
 TRIM for an SSD; a hard disk is defragmented if it needs it	TRIM cho SSD; ổ cứng được chống phân mảnh nếu cần
+Tab icons	Biểu tượng thẻ
 Tables and data	Bảng và dữ liệu
 Tabs	Tab
 Takes the PC back to a restore point	Đưa PC về một điểm khôi phục
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Liê
 That picture couldn't be written	Không thể ghi ảnh đó
 That time is over	Thời điểm đó đã qua
 The AI apps on this PC are all in the AI tab.	Mọi ứng dụng AI trên máy này đã có trong thẻ AI.
+The PC is at its charger	Máy tính đang cắm sạc
 The PC is on for {}	Máy đã bật được {}
 The PC needs it: it can't be ended	Máy cần nó: không thể kết thúc
 The PC restarts in {}	PC khởi động lại sau {}
@@ -1224,6 +1247,7 @@ The update is being fetched again	Bản cập nhật đang được tải lại
 The video can't be read	Không đọc được video
 The video couldn't be saved	Không lưu được video
 The video is fine already, send it as it is.	Video đã phù hợp, cứ gửi nguyên như vậy.
+The videos on the desktop rest; notifications come	Video trên màn hình nền nghỉ; thông báo vẫn đến
 The weather service didn't answer	Dịch vụ thời tiết không phản hồi
 The window couldn't be opened.	Không thể mở cửa sổ.
 Their copies stay out of the history	Nội dung sao chép từ các ứng dụng này sẽ không được lưu vào lịch sử.
@@ -1291,11 +1315,13 @@ Troubleshooting	Khắc phục sự cố
 Try again	Thử lại
 Try another word, or another tab	Thử từ khác, hoặc tab khác
 Try another word. The user guide shows how everything is done.	Hãy thử từ khác. Hướng dẫn sử dụng chỉ cách làm mọi thứ.
+Turn Saver mode on?	Bật Tiết kiệm?
 Turn auto-hide off	Tắt tự động ẩn
 Turn auto-hide on	Bật tự động ẩn
 Turn into	Chuyển thành
 Turn it on	Bật
 Turn left	Xoay trái
+Turn on	Bật
 Turn on Adareva's taskbar to choose them here.	Bật thanh tác vụ của Adareva để chọn chúng tại đây.
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turn right	Xoay phải
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	Ẩn các cửa sổ p
 Windows blocked a part of the converter	Windows đã chặn một phần của bộ chuyển đổi
 Windows blue	Xanh Windows
 Windows can't read that picture	Windows không đọc được ảnh đó
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows không đọc được video này nhưng FFmpeg đọc được. Bấm vào đây để cài đặt (một lần, khoảng 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows không đọc được video này nhưng FFmpeg đọc được. Bấm vào đây để tải về (một lần, {} MB)
 Windows couldn't join {}	Windows không thể kết nối với {}
 Windows couldn't list Wi-Fi networks	Windows không thể liệt kê các mạng Wi-Fi
 Windows couldn't make the video smaller	Windows không thu nhỏ được video
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chu�
 Without it, the strip lights up only under the pointer	Nếu không bật, dải chỉ sáng lên dưới con trỏ
 Without sound	Không tiếng
 Without the mouse or the keyboard	Không dùng chuột hay bàn phím
+Work	Làm việc
 Working on it…	Đang xử lý…
 Write something down…	Ghi gì đó xuống…
 Write the report	Viết báo cáo
 Writing formats	Định dạng soạn thảo
+Written	Đã ghi
+Written to disk	Đã ghi vào đĩa
 W{}	Tuần {}
 Year	Năm
 Yellow light from	Đèn vàng từ
@@ -1499,6 +1528,7 @@ You're all caught up	Bạn đã xem hết rồi
 Your calendars	Lịch của bạn
 Your info	Thông tin của bạn
 Your name, the PC's name, network addresses and the names of your files are left out.	Tên của bạn, tên máy tính, địa chỉ mạng và tên các tệp của bạn được bỏ đi.
+Your question is copied	Đã sao chép câu hỏi của bạn
 Your video is ready	Video của bạn đã xong
 Your {} minute timer	Hẹn giờ {} phút của bạn
 Yours	Của bạn
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	tự khởi động,mở khi khởi
 background picture	ảnh nền
 best quality	chất lượng tốt nhất
 bigger clock,larger text	đồng hồ lớn hơn,chữ to hơn
+bigger icons,smaller icons,size of the icons	biểu tượng lớn hơn,biểu tượng nhỏ hơn,kích thước biểu tượng
 black and white	đen trắng
 bug,error,crash,records	lỗi,sự cố,treo,nhật ký
 cable	cáp
@@ -1563,7 +1594,9 @@ pages	trang
 permission wasn't given	chưa được cấp quyền
 phone panel,temperatures on the phone,tablet	bảng trên điện thoại,nhiệt độ trên điện thoại,máy tính bảng
 picture on the lock screen	ảnh trên màn hình khóa
+power saving,economy mode,game mode,work mode,laptop	tiết kiệm điện,chế độ tiết kiệm,chế độ chơi game,chế độ làm việc,máy tính xách tay
 print screen,snipping tool,capture the screen,shortcut	print screen,công cụ cắt,chụp màn hình,phím tắt
+read or written, not noted which: {}	đọc hay ghi, không ghi rõ: {}
 screensaver,when the PC is idle	bảo vệ màn hình,khi máy tính không dùng
 searchable	tìm được
 second monitor,two screens,other monitor	màn hình thứ hai,hai màn hình,màn hình khác
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} items, {}	{} mục, {}
 {} min	{} phút
 {} min – {} h	{} phút – {} giờ
+{} mode again	Lại ở chế độ {}
 {} months	{} tháng
 {} months ago	{} tháng trước
 {} more, scroll here	{} mục nữa, cuộn ở đây
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} of {} GB	{} của {} GB
 {} pictures	{} ảnh
 {} presentations	{} bản trình chiếu
+{} read, {} written	đọc {}, ghi {}
 {} rpm	{} vòng/phút
 {} sound files	{} tệp âm thanh
 {} spreadsheets	{} bảng tính

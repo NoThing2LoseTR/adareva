@@ -22,7 +22,7 @@ pub fn look() -> Vec<Seen> {
 }
 
 pub fn busy(all: &[Seen]) -> bool {
-    all.iter().any(|s| matches!(s.state, State::Waiting | State::Getting(..) | State::Removing))
+    all.iter().any(|s| matches!(s.state, State::Waiting | State::Getting(..) | State::Leaving | State::Removing))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -36,6 +36,7 @@ fn button(s: &Seen) -> Option<(Do, &'static str)> {
     match s.state {
         State::Away => Some((Do::Get, tr("Download"))),
         State::Waiting | State::Getting(..) if s.asked => Some((Do::Cancel, tr("Cancel"))),
+        State::Leaving => Some((Do::Cancel, tr("Cancel"))),
         State::Here => Some((Do::Remove, tr("Remove"))),
         _ => None,
     }

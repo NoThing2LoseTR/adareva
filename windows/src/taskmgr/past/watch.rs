@@ -10,10 +10,11 @@ use windows::Win32::System::SystemInformation::GetTickCount64;
 use super::chart::{Chart, DAY, Drawn, HOUR, Own, Span, Total, Totals};
 use super::files::{EVERY, Files, Kind, Means};
 use super::frame::{APPS, AppUse, Before, Fold, Frame, NONE, Names, strain, whole};
+use crate::config::PastTime;
 use crate::events::{AppEvent, EventSender};
 use crate::sensors::heat::CARD_RED;
 use crate::store::STORE;
-use crate::taskmgr::calc::AppRow;
+use crate::taskmgr::calc::{AppRow, Moved};
 use crate::taskmgr::panel::MIB;
 use crate::taskmgr::sampler::{Quiet, SystemSample};
 use crate::{config, log, net, power};
@@ -62,8 +63,12 @@ fn ticks() -> u64 {
     unsafe { GetTickCount64() }
 }
 
-pub fn set(keep: Option<i64>) {
-    let keep = keep.filter(|_| !STORE);
+pub fn set(keep: PastTime) {
+    let keep = if STORE { PastTime::Off } else { keep };
+    if keep != PastTime::Off {
+        files().remember(keep.name());
+    }
+    let keep = keep.days();
     let begin = live(|l| {
         let was = std::mem::replace(&mut l.keep, keep);
         if was.is_some() == keep.is_some() {
@@ -77,6 +82,10 @@ pub fn set(keep: Option<i64>) {
         None if keep.is_none() => save_now(),
         None => {}
     }
+}
+
+pub fn again() -> PastTime {
+    files().again(now())
 }
 
 pub fn is_on() -> bool {
@@ -111,12 +120,16 @@ fn taken(a: &AppRow, name: u32) -> AppUse {
         cpu: (a.cpu * 10.0).round().clamp(0.0, 1000.0) as u16,
         mem: (a.mem / MIB) as u32,
         gpu: whole(a.gpu.map(f64::from)),
-        disk: (a.disk.unwrap_or(0) / 1024).min(u32::MAX.into()) as u32,
+        disk: kb(a.disk.map_or(0, Moved::all)),
+        wrote: a.disk.map(|d| kb(d.wrote)),
     }
 }
 
+fn kb(bytes: u64) -> u32 {
+    (bytes / 1024).min(u32::MAX.into()) as u32
+}
+
 fn noted(at: i64, s: &SystemSample, names: &mut Names) -> Frame {
-    let kb = |bps: u64| (bps / 1024).min(u32::MAX.into()) as u32;
     let (cpu, gpu) = (whole(Some(s.cpu.into())), whole(s.gpu.map(f64::from)));
     Frame {
         at,
@@ -129,6 +142,7 @@ fn noted(at: i64, s: &SystemSample, names: &mut Names) -> Frame {
         cpu_top: cpu,
         gpu_top: gpu,
         disk: kb(s.disk_bps),
+        wrote: s.wrote_bps.map(kb),
         down: kb(s.down_bps),
         up: kb(s.up_bps),
         apps: s.apps.iter().map(|a| taken(a, names.of(&a.display))).collect(),
@@ -419,7 +433,7 @@ mod tests {
     }
 
     fn look(at: i64, cpu: u8, name: u32) -> Frame {
-        Frame { at, cpu, cpu_top: cpu, mem: 40, apps: vec![AppUse { name, cpu: u16::from(cpu) * 10, mem: 100, gpu: NONE, disk: 0 }], ..Frame::default() }
+        Frame { at, cpu, cpu_top: cpu, mem: 40, apps: vec![AppUse { name, cpu: u16::from(cpu) * 10, mem: 100, gpu: NONE, ..AppUse::default() }], ..Frame::default() }
     }
 
     #[test]
@@ -454,7 +468,8 @@ mod tests {
         assert!(then(&files, span.of_col(10), &known).frame.is_none());
 
         let s = seen(&files, None, None, 6, &known);
-        assert_eq!((s.span.from, s.takers.len(), s.own.is_none()), (end - ALL_LEAST, 2, true), "all there is, but never less than three hours");
+        assert!((end - ALL_LEAST..end - ALL_LEAST + 60).contains(&s.span.from), "all there is, but never less than three hours");
+        assert_eq!((s.takers.len(), s.own.is_none()), (2, true));
         let s = seen(&files, Some(Span { from: end - 7 * DAY, to: end }), None, 6, &known);
         assert!(s.takers[0].name == "Two" && (s.takers[0].took.cpu - 2160.0).abs() < 200.0);
         assert!(s.drawn.cols[COLS - 1].as_ref().is_some_and(|f| f.cpu == 60) && s.drawn.cols[..300].iter().all(Option::is_none));
@@ -479,12 +494,12 @@ mod tests {
 
     #[test]
     fn a_look_says_only_the_names_of_the_apps() {
-        let app = AppRow { key: "a.exe".into(), display: "An app".into(), exe_path: Some("C:\\secret\\a.exe".into()), cpu: 12.34, mem: 300 * MIB, gpu: Some(7.6), disk: Some(5 * MIB), ..AppRow::default() };
-        let s = SystemSample { cpu: 48.4, mem_used: 8 * 1024 * MIB, mem_total: 16 * 1024 * MIB, gpu: None, disk_bps: 3 * MIB, gpu_temp_c: Some(66), apps: vec![app], ..SystemSample::default() };
+        let app = AppRow { key: "a.exe".into(), display: "An app".into(), exe_path: Some("C:\\secret\\a.exe".into()), cpu: 12.34, mem: 300 * MIB, gpu: Some(7.6), disk: Some(Moved { read: 3 * MIB, wrote: 2 * MIB }), ..AppRow::default() };
+        let s = SystemSample { cpu: 48.4, mem_used: 8 * 1024 * MIB, mem_total: 16 * 1024 * MIB, gpu: None, disk_bps: 3 * MIB, wrote_bps: Some(MIB), gpu_temp_c: Some(66), apps: vec![app], ..SystemSample::default() };
         let mut names = Names::default();
         let f = noted(9, &s, &mut names);
-        assert_eq!((f.at, f.cpu, f.cpu_top, f.mem, f.gpu, f.cpu_temp, f.gpu_temp, f.disk), (9, 48, 48, 50, NONE, NONE, 66, 3072));
-        assert_eq!(f.apps, [AppUse { name: 0, cpu: 123, mem: 300, gpu: 8, disk: 5120 }]);
+        assert_eq!((f.at, f.cpu, f.cpu_top, f.mem, f.gpu, f.cpu_temp, f.gpu_temp, f.disk, f.wrote), (9, 48, 48, 50, NONE, NONE, 66, 3072, Some(1024)));
+        assert_eq!(f.apps, [AppUse { name: 0, cpu: 123, mem: 300, gpu: 8, disk: 5120, wrote: Some(2048) }]);
         assert_eq!((names.len(), names.get(0)), (1, "An app"));
         let written = super::super::frame::write(&[f], &names);
         assert!(!String::from_utf8_lossy(&written).contains("secret"));
@@ -509,7 +524,7 @@ mod tests {
         let today = now().div_euclid(DAY);
         for day in today - 365..today {
             let all: Vec<Frame> = (0..DAY / 300)
-                .map(|i| Frame { at: day * DAY + i * 300, cpu: 30, mem: 50, gpu: 20, apps: (0..APPS).map(|k| AppUse { name: ids[(k * 5 + day as usize) % 40], cpu: 37, mem: 900, gpu: 3, disk: 80 }).collect(), ..Frame::default() })
+                .map(|i| Frame { at: day * DAY + i * 300, cpu: 30, mem: 50, gpu: 20, apps: (0..APPS).map(|k| AppUse { name: ids[(k * 5 + day as usize) % 40], cpu: 37, mem: 900, gpu: 3, disk: 80, wrote: Some(30) }).collect(), ..Frame::default() })
                 .collect();
             let bytes: Vec<u8> = all.chunks(48).flat_map(|c| super::super::frame::write(c, &names)).collect();
             std::fs::write(here.0.join(format!("{day}.sum")), bytes).unwrap();

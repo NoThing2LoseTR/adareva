@@ -360,7 +360,7 @@ impl Past {
                 let again = self.app.as_ref() == Some(&app);
                 self.choose((!again).then_some(app));
             }
-            Hit::TurnOn => match crate::settings::edit::save_key("taskmgr", "history", "\"1 year\"") {
+            Hit::TurnOn => match crate::settings::edit::save_key("taskmgr", "history", &format!("\"{}\"", watch::again().name())) {
                 Ok(_) => self.on = true,
                 Err(e) => crate::log::debug(&format!("history: {e}")),
             },
@@ -570,6 +570,14 @@ impl Past {
         }
     }
 
+    fn apart(&self, s: &Seen) -> bool {
+        if self.of_moment {
+            return self.then.as_ref().is_none_or(|t| t.apps.iter().all(|b| b.took.disk == 0 || b.took.wrote.is_some()));
+        }
+        let (disk, untold) = s.takers.iter().fold((0, 0), |(d, u), t| (d + t.took.disk, u + t.took.untold));
+        disk == 0 || untold < disk
+    }
+
     fn table(&self, s: &Seen, figures: &[Figure]) -> Vec<Row> {
         if self.of_moment {
             let Some(t) = &self.then else { return Vec::new() };
@@ -581,6 +589,8 @@ impl Past {
                 Column::Memory => all.sort_by_key(|b| std::cmp::Reverse(b.took.mem)),
                 Column::Gpu => all.sort_by_key(|b| std::cmp::Reverse(gpu(&b.took))),
                 Column::Disk => all.sort_by_key(|b| std::cmp::Reverse(b.took.disk)),
+                Column::Read => all.sort_by_key(|b| std::cmp::Reverse(read(b.took.disk, b.took.wrote))),
+                Column::Written => all.sort_by_key(|b| std::cmp::Reverse(b.took.wrote)),
             }
             return all.into_iter().map(|b| Row { name: b.name.clone(), path: b.path.clone(), time: String::new(), cells: figures.iter().map(|f| figure(&b.took, f.column, t.memory)).collect() }).collect();
         }
@@ -591,9 +601,12 @@ impl Past {
             Column::Memory => all.sort_by_key(|b| std::cmp::Reverse(b.took.mem)),
             Column::Gpu => all.sort_by(|a, b| b.took.gpu.total_cmp(&a.took.gpu)),
             Column::Disk => all.sort_by_key(|b| std::cmp::Reverse(b.took.disk)),
+            Column::Read => all.sort_by_key(|b| std::cmp::Reverse(b.took.read())),
+            Column::Written => all.sort_by_key(|b| std::cmp::Reverse(b.took.wrote)),
         }
         let most = |of: fn(&Total) -> u64| all.iter().map(|t| of(&t.took)).max().unwrap_or(0).max(1) as f32;
         let (mem, disk) = (most(|t| t.mem), most(|t| t.disk));
+        let way = most(|t| t.read().max(t.wrote));
         let share = |v: f64, all: f64, c| {
             let part = if all > 0.0 { v / all } else { 0.0 };
             (percent(decimal(part * 100.0, 1)), part as f32, c)
@@ -602,6 +615,9 @@ impl Past {
             Column::Cpu => share(t.cpu, s.all.0, CPU),
             Column::Gpu => share(t.gpu, s.all.1, GRAPHICS),
             Column::Memory => (fmt_mem(t.mem * MIB), t.mem as f32 / mem * 0.4, MEMORY),
+            Column::Read | Column::Written if t.untold > 0 && t.untold == t.disk => ("\u{2013}".into(), 0.0, DISK),
+            Column::Read => (moved(t.read()), t.read() as f32 / way * 0.4, DISK),
+            Column::Written => (moved(t.wrote), t.wrote as f32 / way * 0.4, DISK),
             _ => (moved(t.disk), t.disk as f32 / disk * 0.4, DISK),
         };
         all.into_iter().map(|t| Row { name: t.name.clone(), path: t.path.clone(), time: lasted(t.took.seen as i64), cells: figures.iter().map(|f| cell(&t.took, f.column)).collect() }).collect()
@@ -634,17 +650,26 @@ impl Past {
         let line = RectF { x: a.x + 16.0, y: a.y + 5.0, w: right - a.x - 16.0, h: 20.0 };
         p.text(&title, line, &head);
         let then = self.then.as_ref();
+        let figures = figures(a.w, self.apart(s));
         let below = if !self.of_moment {
-            tr("Share of all the work; memory on average, disk in all").to_string()
+            let untold: u64 = s.takers.iter().map(|t| t.took.untold).sum();
+            let apart = figures.iter().any(|f| f.column == Column::Read);
+            match apart {
+                false => tr("Share of all the work; memory on average, disk read and written together").to_string(),
+                true if untold == 0 => tr("Share of all the work; memory on average").to_string(),
+                true => format!("{} \u{00B7} {}", tr("Share of all the work; memory on average"), trf("read or written, not noted which: {}", &[&moved(untold)])),
+            }
         } else if let Some(f) = then.and_then(|t| t.frame.as_ref()) {
             let kb = |v: u32| fmt_rate(u64::from(v) * 1024);
-            format!("{}: {} \u{00B7} {}: \u{2193} {} \u{2191} {}", tr("Disk"), kb(f.disk), tr("Network"), kb(f.down), kb(f.up))
+            let disk = f.wrote.map_or_else(|| kb(f.disk), |w| trf("{} read, {} written", &[&kb(f.disk.saturating_sub(w)), &kb(w)]));
+            let net = format!("\u{2193} {} \u{2191} {}", kb(f.down), kb(f.up));
+            let whole = format!("{}: {disk} \u{00B7} {}: {net}", tr("Disk"), tr("Network"));
+            if p.text_width(&whole, &small) < line.w { whole } else { format!("{disk} \u{00B7} {net}") }
         } else {
             String::new()
         };
-        p.text(&below, RectF { y: a.y + 24.0, h: 17.0, ..line }, &small);
+        p.text(&below, RectF { y: a.y + 24.0, h: 17.0, ..line }, &crate::ui::kit::fitting(p, &below, small, line.w, 10.5));
 
-        let figures = figures(a.w);
         let names = RectF { x: a.x, y: a.y + HEAD_H, w: a.w - figures.iter().map(|f| f.w).sum::<f32>(), h: 24.0 };
         let list = RectF { y: names.y + names.h, h: a.h - HEAD_H - names.h - 4.0, ..a };
         let rows = self.table(s, &figures);
@@ -791,7 +816,20 @@ fn middle(s: Span) -> i64 {
 fn average(cols: &[Option<Frame>]) -> Option<Frame> {
     let mut all = Fold::default();
     cols.iter().flatten().for_each(|c| all.add(c));
-    all.done(1)
+    let mut one = all.done(1)?;
+    if apart(cols) {
+        let mut told = Fold::default();
+        cols.iter().flatten().filter(|c| c.wrote.is_some()).for_each(|c| told.add(c));
+        if let Some(t) = told.done(1) {
+            (one.disk, one.wrote) = (t.disk, t.wrote);
+        }
+    }
+    Some(one)
+}
+
+fn apart(cols: &[Option<Frame>]) -> bool {
+    let sum = |told: bool| cols.iter().flatten().filter(|c| c.wrote.is_some() == told).map(|c| u64::from(c.disk)).sum::<u64>();
+    sum(true) >= sum(false)
 }
 
 fn nothing(why: Before) -> &'static str {
@@ -858,19 +896,20 @@ fn strips(cols: &[Option<Frame>]) -> Vec<Strip> {
             also: (cpu.is_some() && gpu.is_some()).then(|| (GRAPHICS, Box::new(|f: &Frame| heat(f.gpu_temp)) as Box<dyn Fn(&Frame) -> Option<f32>>)),
         });
     } else {
-        let most = cols.iter().flatten().map(|f| f.disk).max().unwrap_or(0);
-        let full = most.max(1024) as f32;
         let rate = |kb: u32| fmt_rate(u64::from(kb) * 1024);
-        out.push(Strip {
-            name: k!("Disk"),
-            colour: DISK,
-            mean: Box::new(move |f| Some(f.disk as f32 / full)),
-            top: Box::new(move |f| Some(f.disk as f32 / full)),
-            say: Box::new(move |f| Some(rate(f.disk))),
-            most: rate(most),
-            also: None,
-            hot: false,
-        });
+        let mut one = |name, of: fn(&Frame) -> Option<u32>, full: u32| {
+            let most = cols.iter().flatten().filter_map(of).max().unwrap_or(0);
+            let part = move |f: &Frame| of(f).map(|v| v as f32 / full.max(1024) as f32);
+            out.push(Strip { name, colour: DISK, mean: Box::new(part), top: Box::new(part), say: Box::new(move |f| of(f).map(rate)), most: rate(most), also: None, hot: false });
+        };
+        let way = cols.iter().flatten().filter_map(|f| Some(f.wrote?.max(read(f.disk, f.wrote)?))).max().filter(|_| apart(cols));
+        match way {
+            Some(full) => {
+                one(k!("Read from disk"), |f| read(f.disk, f.wrote), full);
+                one(k!("Written to disk"), |f| f.wrote, full);
+            }
+            None => one(k!("Disk"), |f| Some(f.disk), cols.iter().flatten().map(|f| f.disk).max().unwrap_or(0)),
+        }
     }
     out
 }
@@ -969,13 +1008,20 @@ fn hatch(p: &mut Painter, r: RectF) {
     p.pop_clip();
 }
 
+fn read(disk: u32, wrote: Option<u32>) -> Option<u32> {
+    wrote.map(|w| disk.saturating_sub(w))
+}
+
 fn figure(a: &AppUse, by: Column, memory: u32) -> (String, f32, Rgba) {
+    let rate = |kb: Option<u32>| kb.map_or(("\u{2013}".into(), 0.0, DISK), |kb| (fmt_rate(u64::from(kb) * 1024), kb as f32 * 1024.0 / DISK_FULL, DISK));
     match by {
         Column::Cpu => (percent(decimal(f64::from(a.cpu) / 10.0, 1)), f32::from(a.cpu) / 1000.0, CPU),
         Column::Memory => (fmt_mem(u64::from(a.mem) * MIB), a.mem as f32 / memory.max(1) as f32, MEMORY),
         Column::Gpu if a.gpu == NONE => ("\u{2013}".into(), 0.0, GRAPHICS),
         Column::Gpu => (percent(a.gpu), f32::from(a.gpu) / 100.0, GRAPHICS),
-        _ => (fmt_rate(u64::from(a.disk) * 1024), a.disk as f32 * 1024.0 / DISK_FULL, DISK),
+        Column::Read => rate(read(a.disk, a.wrote)),
+        Column::Written => rate(a.wrote),
+        _ => rate(Some(a.disk)),
     }
 }
 
@@ -1096,7 +1142,7 @@ pub mod tests {
                 (_, true) => (w(0.05, 96.0, 3.0), w(0.05, 34.0, 8.0)),
                 _ => (w(0.021, 9.0, 8.0), w(0.027, 4.0, 5.0)),
             };
-            let app = |n: usize, cpu: f32, mem: u32, gpu: f32, disk: u32| AppUse { name: ids[n], cpu: (cpu * 10.0) as u16, mem, gpu: gpu as u8, disk };
+            let app = |n: usize, cpu: f32, mem: u32, gpu: f32, disk: u32| AppUse { name: ids[n], cpu: (cpu * 10.0) as u16, mem, gpu: gpu as u8, disk, wrote: Some(disk / 5) };
             let mut apps = vec![app(1, 3.1, 2560, 2.0, 420), app(3, 0.8, 612, 0.0, 30), app(4, 0.6, 318, 0.0, 0), app(5, 0.1, 84, 0.0, 0)];
             if game {
                 apps.push(app(0, cpu * 0.8, 6480, gpu * 0.96, 2150));
@@ -1114,6 +1160,7 @@ pub mod tests {
                 cpu_top: (cpu + 9.0 + w(0.3, 4.0, 6.0)).min(100.0) as u8,
                 gpu_top: (gpu + 3.0).min(100.0) as u8,
                 disk: if film { 50_000 } else { 2600 },
+                wrote: Some(if film { 9_700 } else { 520 }),
                 down: 900,
                 up: 110,
                 apps,
@@ -1235,12 +1282,23 @@ pub mod tests {
         let all = Frame { cpu: 1, cpu_top: 2, mem: 3, gpu: 4, gpu_top: 5, cpu_temp: 50, gpu_temp: 60, ..Frame::default() };
         assert_eq!(names(all.clone()), ["Processor", "Graphics card", "Memory", "Temperature"]);
         assert_eq!(names(Frame { gpu_top: NONE, cpu_temp: NONE, ..all.clone() }), ["Processor", "Memory", "Temperature"]);
-        assert_eq!(names(Frame { cpu_temp: NONE, gpu_temp: NONE, ..all }), ["Processor", "Graphics card", "Memory", "Disk"]);
+        assert_eq!(names(Frame { cpu_temp: NONE, gpu_temp: NONE, ..all.clone() }), ["Processor", "Graphics card", "Memory", "Disk"]);
+        let told = Frame { cpu_temp: NONE, gpu_temp: NONE, disk: 50, wrote: Some(20), ..all };
+        assert_eq!(names(told.clone())[3..], ["Read from disk", "Written to disk"]);
+        assert_eq!((read(told.disk, told.wrote), read(50, None)), (Some(30), None));
+        let old = |disk| Some(Frame { disk, wrote: (disk == 0).then_some(0), ..told.clone() });
+        let charts = |cols: &[Option<Frame>]| strips(cols)[3..].iter().map(|s| s.name).collect::<Vec<_>>();
+        assert_eq!(charts(&[old(900), old(0), None]), ["Disk"]);
+        let mixed = [old(20), None, Some(told.clone())];
+        assert_eq!(charts(&mixed).len(), 2);
+        let mean = average(&mixed).unwrap();
+        assert_eq!((mean.disk, mean.wrote), (50, Some(20)), "only of those told apart");
+        assert_eq!(average(&[old(900), old(0)]).unwrap().disk, 450);
     }
 
     #[test]
     fn who_took_the_most_is_told_for_all_of_it_and_for_a_moment() {
-        let all = figures(900.0);
+        let all = figures(900.0, true);
         let names = |p: &Past| p.table(p.seen.as_ref().unwrap(), &all).into_iter().map(|r| r.name).collect::<Vec<_>>();
         let mut p = lived(NOW, None, None);
         assert_eq!(names(&p)[0], made_up("Game"), "at that moment");

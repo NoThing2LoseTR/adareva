@@ -10,13 +10,25 @@ pub struct ProcId {
     pub create_time: u64,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Moved {
+    pub read: u64,
+    pub wrote: u64,
+}
+
+impl Moved {
+    pub fn all(self) -> u64 {
+        self.read.saturating_add(self.wrote)
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct ProcRaw {
     pub id: ProcId,
     pub image: String,
     pub cpu_100ns: u64,
     pub private_ws: u64,
-    pub disk: Option<u64>,
+    pub disk: Option<Moved>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -30,7 +42,7 @@ pub struct AppRow {
     pub protected: bool,
     pub admin: bool,
     pub gpu: Option<f32>,
-    pub disk: Option<u64>,
+    pub disk: Option<Moved>,
     pub kind: Kind,
     pub hung: bool,
     pub parts: Vec<Part>,

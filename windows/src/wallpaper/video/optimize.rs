@@ -15,9 +15,10 @@ use windows::core::HSTRING;
 
 use super::{News, note};
 use crate::events::{AppEvent, EventSender};
-use crate::i18n::{either, tr};
+use crate::i18n::{either, tr, trf};
 use crate::log;
 use crate::net;
+use crate::tools::filee::packs;
 
 const BITS_PER_POINT: f64 = 0.1;
 const LEAST_RATE: f64 = 2_000_000.0;
@@ -28,7 +29,11 @@ const THUMB_PX: i32 = 360;
 const ENCODERS: [&str; 4] = ["h264_nvenc", "h264_amf", "h264_qsv", "libx264"];
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const NO_CODEC: &str = k!("Windows has no support for this file's format");
-pub const GET_FFMPEG: &str = k!("Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)");
+const GET_FFMPEG: &str = k!("Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)");
+
+pub fn ask_for_ffmpeg() -> String {
+    trf(GET_FFMPEG, &[&packs::by_id(packs::FFMPEG).map_or(0, |p| p.mb())])
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Facts {
@@ -178,10 +183,19 @@ fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f
                 Err(e) => match ffmpeg() {
                     Some(ff) => {
                         log::debug(&format!("video: Windows' transcoder failed ({e}); ffmpeg goes on"));
-                        let seconds = facts_ffprobe(&ff, source).map_or(0.0, |(_, s)| s);
+                        let (g, out, seconds) = match facts_ffprobe(&ff, source) {
+                            Some((p, s)) if (p.w, p.h) != (f.w, f.h) => {
+                                let g = goal(&Facts { w: p.w, h: p.h, ..f }, size);
+                                (g, super::films_dir().join(copy_name(source, &g, stamp)), s)
+                            }
+                            said => (g, out, said.map_or(0.0, |(_, s)| s)),
+                        };
+                        if let Some(made) = kept(&out, before) {
+                            return Ok(made);
+                        }
                         with_ffmpeg(&ff, source, &out, &g, seconds, stop, progress).and_then(|()| finish(&out, &g, before))
                     }
-                    None if e == tr(NO_CODEC) => Err(tr(GET_FFMPEG).into()),
+                    None if e == tr(NO_CODEC) || f.codec.to_uppercase().starts_with("MPEG") => Err(ask_for_ffmpeg()),
                     None => Err(e),
                 },
             }
@@ -189,7 +203,7 @@ fn make(source: &Path, size: (u32, u32), stop: &AtomicBool, progress: &(dyn Fn(f
         None => {
             note(either("video seçildi: Windows bu biçimi okuyamıyor", "a video was picked: Windows can't read its format"));
             let Some(ff) = ffmpeg() else {
-                return Err(tr(GET_FFMPEG).into());
+                return Err(ask_for_ffmpeg());
             };
             let Some((f, seconds)) = facts_ffprobe(&ff, source) else {
                 return Err(tr("The video can't be read").into());
@@ -373,7 +387,7 @@ pub fn hidden(program: &Path) -> Command {
 fn facts_ffprobe(ffmpeg: &Path, film: &Path) -> Option<(Facts, f64)> {
     let probe = ffmpeg.with_file_name("ffprobe.exe");
     let out = hidden(&probe)
-        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate,bit_rate,codec_name:format=duration,bit_rate", "-of", "json"])
+        .args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate,bit_rate,codec_name,sample_aspect_ratio:stream_side_data=rotation:stream_tags=rotate:format=duration,bit_rate", "-of", "json"])
         .arg(film)
         .stdin(Stdio::null())
         .stderr(Stdio::null())
@@ -387,15 +401,23 @@ pub fn read_probe(bytes: &[u8]) -> Option<(Facts, f64)> {
     let s = v.get("streams")?.get(0)?;
     let number = |x: &serde_json::Value| x.as_str().and_then(|t| t.parse::<f64>().ok()).or_else(|| x.as_f64());
     let ratio = |x: &serde_json::Value| -> Option<(u32, u32)> {
-        let (n, d) = x.as_str()?.split_once('/')?;
+        let (n, d) = x.as_str()?.split_once(['/', ':'])?;
         let r = (n.trim().parse().ok()?, d.trim().parse().ok()?);
         (r.0 > 0 && r.1 > 0).then_some(r)
     };
     let fps = ratio(&s["avg_frame_rate"]).or_else(|| ratio(&s["r_frame_rate"])).unwrap_or((30, 1));
     let rate = number(&s["bit_rate"]).or_else(|| number(&v["format"]["bit_rate"])).unwrap_or(0.0);
+    let mut size = (u32::try_from(s.get("width")?.as_u64()?).ok()?, u32::try_from(s.get("height")?.as_u64()?).ok()?);
+    if let Some((n, d)) = ratio(&s["sample_aspect_ratio"]).filter(|(n, d)| n != d) {
+        size.0 = u32::try_from(u64::from(size.0) * u64::from(n) / u64::from(d)).ok()?;
+    }
+    let turned = s["side_data_list"].as_array().into_iter().flatten().map(|d| &d["rotation"]).chain([&s["tags"]["rotate"]]).filter_map(number);
+    if turned.into_iter().any(|r| (r.abs() % 180.0 - 90.0).abs() < 1.0) {
+        size = (size.1, size.0);
+    }
     let facts = Facts {
-        w: u32::try_from(s.get("width")?.as_u64()?).ok()?,
-        h: u32::try_from(s.get("height")?.as_u64()?).ok()?,
+        w: size.0,
+        h: size.1,
         fps,
         rate: rate.clamp(0.0, f64::from(u32::MAX)) as u32,
         codec: s["codec_name"].as_str().unwrap_or_default().to_uppercase(),
@@ -408,7 +430,7 @@ pub fn ffmpeg_args(from: &Path, out: &Path, g: &Goal, encoder: &str) -> Vec<OsSt
     let r = g.rate;
     let mut a: Vec<OsString> = ["-hide_banner", "-nostdin", "-y", "-i"].iter().map(OsString::from).collect();
     a.push(from.as_os_str().to_owned());
-    let filters = format!("scale={}:{}:flags=lanczos,fps={}/{},format=yuv420p", g.w, g.h, g.fps.0, g.fps.1.max(1));
+    let filters = format!("bwdif=mode=send_frame:deint=interlaced,scale={}:{}:flags=lanczos,setsar=1,fps={}/{},format=yuv420p", g.w, g.h, g.fps.0, g.fps.1.max(1));
     let common = ["-map", "0:v:0", "-an", "-sn", "-dn", "-vf", &filters, "-movflags", "+faststart"];
     a.extend(common.iter().map(OsString::from));
     let (most, room) = ((u64::from(r) * 3 / 2).to_string(), (u64::from(r) * 2).to_string());
@@ -589,6 +611,11 @@ mod tests {
         let (f, _) = read_probe(webm).unwrap();
         assert_eq!((f.fps, f.rate), ((30, 1), 9_000_000));
         assert!(read_probe(b"{}").is_none());
+        let size = |said: &str| read_probe(format!(r#"{{"streams":[{{"codec_name":"x",{said}}}],"format":{{}}}}"#).as_bytes()).map(|(f, _)| (f.w, f.h));
+        assert_eq!(size(r#""width":720,"height":576,"sample_aspect_ratio":"64:45""#), Some((1024, 576)));
+        assert_eq!(size(r#""width":720,"height":576,"sample_aspect_ratio":"0:1""#), Some((720, 576)));
+        assert_eq!(size(r#""width":1920,"height":1080,"sample_aspect_ratio":"1:1","side_data_list":[{"rotation":-90}]"#), Some((1080, 1920)));
+        assert_eq!(size(r#""width":1920,"height":1080,"tags":{"rotate":"180"}"#), Some((1920, 1080)));
     }
 
     #[test]
@@ -597,7 +624,7 @@ mod tests {
         let a: Vec<String> = ffmpeg_args(Path::new(r"C:\in.mkv"), Path::new(r"C:\out.part"), &g, "h264_nvenc").into_iter().map(|s| s.to_string_lossy().into_owned()).collect();
         let at = |w: &str| a.iter().position(|x| x == w).unwrap();
         assert_eq!(a[at("-i") + 1], r"C:\in.mkv");
-        assert_eq!(a[at("-vf") + 1], "scale=2560:1440:flags=lanczos,fps=60/1,format=yuv420p");
+        assert_eq!(a[at("-vf") + 1], "bwdif=mode=send_frame:deint=interlaced,scale=2560:1440:flags=lanczos,setsar=1,fps=60/1,format=yuv420p");
         assert_eq!(a[at("-c:v") + 1], "h264_nvenc");
         assert_eq!(a[at("-maxrate") + 1], "30000000");
         assert!(a.contains(&"-an".to_string()) && a.last().unwrap() == r"C:\out.part" && a[a.len() - 2] == "mp4");

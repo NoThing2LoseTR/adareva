@@ -24,7 +24,8 @@ WallpaperItem {
     readonly property bool onBattery: battery.item ? battery.item.onBattery : false
     readonly property double askedAt: Number(root.configuration.Istendi || 0)
     property bool asked: false
-    readonly property bool resting: onBattery && !asked
+    readonly property double restSince: Number(root.configuration.Dinlen || 0)
+    readonly property bool resting: onBattery && !asked || restSince > askedAt
     function ask() {
         asked = onBattery && Date.now() - askedAt < 60000;
     }

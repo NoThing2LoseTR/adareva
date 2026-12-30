@@ -483,6 +483,8 @@
 'Son 7 günde {0} donanım (WHEA) hatası kaydedilmiş.'	'Hardware (WHEA) errors in the last 7 days: {0}.'
 'Son 7 günde çökme, ani kapanma ya da donanım hatası kayıtları var: olası nedenlerini ve yapman gerekenleri görmek için Bakım penceresinde Çökme analizi işini çalıştır.'	'There are crashes, sudden shutdowns or hardware errors in the logs of the last 7 days: to see the likely causes and what to do, run Crash analysis in the Maintenance window.'
 'Son tam açılış {0} saniye sürmüş. Başlangıç uygulamalarını azaltmak açılışı en çok hızlandıran adımdır (Bakım penceresinde Araçlar > Başlangıç uygulamaları).'	'The last full start took {0} seconds. Fewer startup apps speed it up most (in the Maintenance window, Tools > Startup apps).'
+'{0} USB aygıtı tanınmıyor (ayrıntılar raporda).'	'USB devices that are not recognized: {0} (details in the report).'
+'Tanınmayan USB aygıtı için: çıkarıp yeniden tak; düzelmezse başka bir girişe ya da başka bir kabloyla tak. Sürücü aramak gerekmez.'	'For the USB device that is not recognized: unplug it and plug it in again; if that does not help, use another port or another cable. It needs no driver.'
 '{0} aygıtta sürücü sorunu var (ayrıntılar raporda).'	'Devices with a driver problem: {0} (details in the report).'
 'Aygıt Yöneticisinde sarı ünlemli aygıtlar için: Ayarlar > Windows Update > Gelişmiş seçenekler > İsteğe bağlı güncellemeler (Bakım penceresinde Araçlar > Sürücü güncellemeleri).'	'For devices with a yellow mark in Device Manager: Settings > Windows Update > Advanced options > Optional updates (in the Maintenance window, Tools > Driver updates).'
 'AÇILIŞTA ÇALIŞAN PROGRAMLAR ({0})'	'PROGRAMS THAT START WITH THE PC ({0})'

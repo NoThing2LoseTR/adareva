@@ -82,6 +82,7 @@ All {}
 Allow USB debugging on the phone's screen
 Allow it in Windows Settings › Privacy & security › Notifications
 Already on this PC
+Already set: {}
 Alt+Space
 Alt+`
 Always
@@ -103,9 +104,10 @@ Archives
 Area
 As Windows ({})
 As it fits
-As it is
 As it was before
 As the panel shows them. An empty field keeps the name that was found.
+Ask {}: “{}”
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.
 Asleep
 Assistants
 Auto
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.
 Back
 Background
 Backup
+Balanced
 Battery opens
 Begin
 Behaviour
@@ -328,6 +331,7 @@ Equaliser
 Events from the calendars you use
 Every part of Adareva with pictures and arrows. It opens as a PDF
 Every screen
+Everything as you have set it yourself
 Export
 Extend
 Extensions
@@ -374,7 +378,7 @@ For e-mail
 For one device, {} more
 For print jobs that are stuck
 For sites that don't open and icons that look wrong
-For the Task Manager's History; it stays on this PC
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.
 For the weather in the Widgets tab
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.
@@ -382,6 +386,7 @@ For {} on Wi-Fi
 For “{}”
 Force end
 Forest
+Forever
 Found 1 event in {} ✓
 Found by itself, now and whenever something changes
 Found {} events in {} ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab
 From the top
 Full maintenance
 Full over maximised windows
+Full power and Windows' Game Mode; notifications and videos wait
 Full width
 GPU scheduling
+Game
 Game Mode
 Game Mode is turned on
 Game Mode on
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked
 Glass
 Go on measuring
+Goes as soon as what is running is done
 Goes in once you are away for {} minutes. Click: now
 Google Calendar, Outlook or Todoist, by their secret link
 Google's adb tool is needed for a phone on USB
@@ -471,6 +479,7 @@ Hover
 How everything is done, step by step
 How fast the dock moves
 How large the app icons are
+How large the icons at the top of the open island are. Larger ones make the island larger too.
 How long the pointer rests before it opens
 How long volume, caps lock… popups stay
 How many Hz the screens run at
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next
 If Start's search doesn't find things; some results may be missing for a few hours
 If games stutter after a driver update; close the games first
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted
+If the page opens empty, paste it with Ctrl+V
 If the same happens again, the next maintenance tells it with its date.
 If updates keep failing; takes a restart
 If you downloaded a newer one, open that file instead.
@@ -580,6 +590,7 @@ Last time: {}.
 Last: {}
 Last: {} · {}
 Latest records
+Least power; the videos and what only decorates rest
 Leaves alone what was used in the last 24 hours
 Leaves your documents, passwords and browser history alone
 Left
@@ -653,6 +664,7 @@ Mirror
 Mirror Windows notifications in the island
 Mobile hotspot
 Mobile hotspot isn't available on this connection
+Mode
 Mono
 Mono audio
 Month
@@ -664,6 +676,7 @@ More accessibility settings
 More apps
 More display settings
 More files
+More power settings
 More tools
 Mostly clear
 Mouse
@@ -738,6 +751,7 @@ Not connected
 Not converted
 Not converted: {}
 Not converted: {} and {} more
+Not now
 Not on this PC
 Not read yet
 Not saved. Adareva can't write to its folder: {}
@@ -792,6 +806,7 @@ Old update components
 Older days go at the next start or the next day
 On
 On average
+On the battery
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
 On the left, under “Settings for my calendars”, pick a calendar.
@@ -871,6 +886,7 @@ Paused
 Paused: a program is fullscreen
 Paused: a window is in front of it
 Paused: the PC is on its battery
+Paused: the videos rest in the mode you chose
 Performance settings
 Permission wasn't given
 Permission wasn't given; nothing was done.
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated
 Quit
 RAM,memory use,processor use,slow
 Rain
+Read
+Read from disk
 Reading text in pictures
 Reading the video…
 Ready choices
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
 Saved: {}
+Saver
+Saver mode on the battery
 Say Yes when Windows asks
 Scan again
 Scanned today
@@ -1040,7 +1060,8 @@ Settings error
 Settings › Sensor screen › Set HWiNFO up
 Settings, notes, tasks and reminders in one file
 Shape
-Share of all the work; memory on average, disk in all
+Share of all the work; memory on average
+Share of all the work; memory on average, disk read and written together
 Show Windows taskbar
 Show Windows' taskbar
 Show desktop
@@ -1125,6 +1146,7 @@ System properties
 System repair
 System sounds
 TRIM for an SSD; a hard disk is defragmented if it needs it
+Tab icons
 Tables and data
 Tabs
 Takes the PC back to a restore point
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
 The AI apps on this PC are all in the AI tab.
+The PC is at its charger
 The PC is on for {}
 The PC needs it: it can't be ended
 The PC restarts in {}
@@ -1224,6 +1247,7 @@ The update is being fetched again
 The video can't be read
 The video couldn't be saved
 The video is fine already, send it as it is.
+The videos on the desktop rest; notifications come
 The weather service didn't answer
 The window couldn't be opened.
 Their copies stay out of the history
@@ -1291,11 +1315,13 @@ Troubleshooting
 Try again
 Try another word, or another tab
 Try another word. The user guide shows how everything is done.
+Turn Saver mode on?
 Turn auto-hide off
 Turn auto-hide on
 Turn into
 Turn it on
 Turn left
+Turn on
 Turn on Adareva's taskbar to choose them here.
 Turn on location for desktop apps to see networks
 Turn right
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do
 Windows blocked a part of the converter
 Windows blue
 Windows can't read that picture
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)
 Windows couldn't join {}
 Windows couldn't list Wi-Fi networks
 Windows couldn't make the video smaller
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
 Without sound
 Without the mouse or the keyboard
+Work
 Working on it…
 Write something down…
 Write the report
 Writing formats
+Written
+Written to disk
 W{}
 Year
 Yellow light from
@@ -1499,6 +1528,7 @@ You're all caught up
 Your calendars
 Your info
 Your name, the PC's name, network addresses and the names of your files are left out.
+Your question is copied
 Your video is ready
 Your {} minute timer
 Yours
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts
 background picture
 best quality
 bigger clock,larger text
+bigger icons,smaller icons,size of the icons
 black and white
 bug,error,crash,records
 cable
@@ -1563,7 +1594,9 @@ pages
 permission wasn't given
 phone panel,temperatures on the phone,tablet
 picture on the lock screen
+power saving,economy mode,game mode,work mode,laptop
 print screen,snipping tool,capture the screen,shortcut
+read or written, not noted which: {}
 screensaver,when the PC is idle
 searchable
 second monitor,two screens,other monitor
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?
 {} items, {}
 {} min
 {} min – {} h
+{} mode again
 {} months
 {} months ago
 {} more, scroll here
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?
 {} of {} GB
 {} pictures
 {} presentations
+{} read, {} written
 {} rpm
 {} sound files
 {} spreadsheets

@@ -82,6 +82,7 @@ All {}	すべて ({})
 Allow USB debugging on the phone's screen	スマートフォンの画面で USB デバッグを許可してください
 Allow it in Windows Settings › Privacy & security › Notifications	Windows の設定 › プライバシーとセキュリティ › 通知 で許可してください
 Already on this PC	この PC にすでにあります
+Already set: {}	設定済み: {}
 Alt+Space	Alt+Space
 Alt+`	Alt+`
 Always	常に
@@ -103,9 +104,10 @@ Archives	アーカイブ
 Area	範囲
 As Windows ({})	Windows と同じ ({})
 As it fits	収まる大きさ
-As it is	そのまま
 As it was before	元に戻す
 As the panel shows them. An empty field keeps the name that was found.	パネルに表示される名前です。空欄なら見つかった名前のままです。
+Ask {}: “{}”	{} に聞く:「{}」
+Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	ノートPCの充電器が外れると確認します。モードはクイック コントロールにあります: バランス、ゲーム、仕事、節電。
 Asleep	スリープ中
 Assistants	アシスタント
 Auto	自動
@@ -114,6 +116,7 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自動では高性�
 Back	戻る
 Background	背景
 Backup	バックアップ
+Balanced	バランス
 Battery opens	バッテリーのクリックで開く
 Begin	開始
 Behaviour	動作
@@ -328,6 +331,7 @@ Equaliser	イコライザー
 Events from the calendars you use	使っているカレンダーの予定
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva の各部を画像と矢印で説明します。PDF で開きます
 Every screen	すべての画面
+Everything as you have set it yourself	すべてご自身の設定のまま
 Export	エクスポート
 Extend	拡張
 Extensions	拡張機能
@@ -374,7 +378,7 @@ For e-mail	メール用
 For one device, {} more	1 台用、残り {}
 For print jobs that are stuck	止まった印刷ジョブのため
 For sites that don't open and icons that look wrong	開かないサイトや表示のおかしいアイコンのため
-For the Task Manager's History; it stays on this PC	タスク マネージャーの履歴用。この PC の外には出ません
+For the Task Manager's History; it stays on this PC. Off: nothing new is noted, and what there is stays.	タスク マネージャーの履歴用。この PC の外には出ません。オフ: 新しい記録は止まり、これまでの分は残ります。
 For the formats of writers and programmers: LaTeX, RST, Org, AsciiDoc and the like, and to make a PowerPoint out of a Word file. PDF, Word and plain text don't need it.	執筆者やプログラマーの形式（LaTeX、RST、Org、AsciiDoc など）と、Word ファイルから PowerPoint を作るために使います。PDF、Word、プレーンテキストには不要です。
 For the weather in the Widgets tab	ウィジェット タブの天気用
 For video and music: the video editor, cropping and cutting, sharper videos for YouTube or WhatsApp, other video and sound formats, and HEIC pictures. It also reads videos that Windows can't, so they can be a wallpaper.	動画と音楽のために：動画エディター、切り抜きとカット、YouTube や WhatsApp 向けのよりきれいな動画、ほかの動画・音声形式、HEIC 画像。Windows が読めない動画も読むので、壁紙にできます。
@@ -382,6 +386,7 @@ For {} on Wi-Fi	Wi-Fi の {} 用
 For “{}”	「{}」の検索結果
 Force end	強制終了
 Forest	フォレスト
+Forever	無期限
 Found 1 event in {} ✓	{} で 1 件の予定が見つかりました ✓
 Found by itself, now and whenever something changes	今も、何かが変わったときも、自動で見つけます
 Found {} events in {} ✓	{1} で {0} 件の予定が見つかりました ✓
@@ -392,8 +397,10 @@ From the section you switch "Daily" on for in the Wallpapers tab	壁紙タブで
 From the top	上から
 Full maintenance	フル メンテナンス
 Full over maximised windows	最大化ウィンドウ上で全幅
+Full power and Windows' Game Mode; notifications and videos wait	最大性能と Windows のゲームモード。通知と動画は待機
 Full width	全幅
 GPU scheduling	GPU スケジューリング
+Game	ゲーム
 Game Mode	ゲーム モード
 Game Mode is turned on	ゲーム モードをオンにします
 Game Mode on	ゲーム モードをオン
@@ -414,6 +421,7 @@ GitHub asks you to sign in; an account is free. Don't write anything private: ev
 GitHub couldn't be asked	GitHub に問い合わせできませんでした
 Glass	ガラス
 Go on measuring	計測を再開
+Goes as soon as what is running is done	実行中の処理が終わりしだい削除します
 Goes in once you are away for {} minutes. Click: now	{} 分離れるとインストール。クリックで今すぐ
 Google Calendar, Outlook or Todoist, by their secret link	Google カレンダー、Outlook、Todoist を非公開リンクで追加
 Google's adb tool is needed for a phone on USB	USB でつなぐスマートフォンには Google の adb ツールが必要です
@@ -471,6 +479,7 @@ Hover	ホバー
 How everything is done, step by step	すべての使い方を順番に説明します
 How fast the dock moves	ドックが動く速さ
 How large the app icons are	アプリ アイコンの大きさ
+How large the icons at the top of the open island are. Larger ones make the island larger too.	開いたアイランドの上部にあるアイコンの大きさです。大きくするとアイランドも大きくなります。
 How long the pointer rests before it opens	開くまでポインターを置いておく時間
 How long volume, caps lock… popups stay	音量や Caps Lock などのポップアップの表示時間
 How many Hz the screens run at	画面が何 Hz で動いているか
@@ -491,6 +500,7 @@ If CHKDSK finds errors, they are repaired when the PC starts next	CHKDSK がエ�
 If Start's search doesn't find things; some results may be missing for a few hours	スタートの検索で見つからないとき。数時間は結果が欠けることがあります
 If games stutter after a driver update; close the games first	ドライバーの更新後にゲームがカクつくとき。先にゲームを閉じてください
 If the internet won't come back; IP and DNS typed by hand and some VPN settings are deleted	インターネットが戻らないとき。手入力した IP と DNS、一部の VPN 設定が消えます
+If the page opens empty, paste it with Ctrl+V	ページが空で開いたら Ctrl+V で貼り付けてください
 If the same happens again, the next maintenance tells it with its date.	同じことがまた起きたら、次のメンテナンスが日付とともに知らせます。
 If updates keep failing; takes a restart	更新が何度も失敗するとき。再起動が必要です
 If you downloaded a newer one, open that file instead.	新しいものをダウンロードした場合は、そのファイルを開いてください。
@@ -580,6 +590,7 @@ Last time: {}.	前回: {}。
 Last: {}	前回：{}
 Last: {} · {}	前回：{} · {}
 Latest records	最新の記録
+Least power; the videos and what only decorates rest	最小の電力。動画と飾りは停止
 Leaves alone what was used in the last 24 hours	過去 24 時間に使ったものには触れません
 Leaves your documents, passwords and browser history alone	ドキュメント、パスワード、閲覧履歴には触れません
 Left	左
@@ -653,6 +664,7 @@ Mirror	左右反転
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
 Mobile hotspot	モバイル ホットスポット
 Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
+Mode	モード
 Mono	モノクロ
 Mono audio	モノラル オーディオ
 Month	月
@@ -664,6 +676,7 @@ More accessibility settings	その他のアクセシビリティ設定
 More apps	その他のアプリ
 More display settings	その他のディスプレイ設定
 More files	その他のファイル
+More power settings	その他の電源設定
 More tools	その他のツール
 Mostly clear	おおむね晴れ
 Mouse	マウス
@@ -738,6 +751,7 @@ Not connected	接続されていません
 Not converted	変換できませんでした
 Not converted: {}	変換できませんでした：{}
 Not converted: {} and {} more	変換できませんでした：{} ほか {} 件
+Not now	後で
 Not on this PC	この PC にありません
 Not read yet	まだ読み込まれていません
 Not saved. Adareva can't write to its folder: {}	保存できませんでした。Adareva のフォルダーに書き込めません: {}
@@ -792,6 +806,7 @@ Old update components	古い更新コンポーネント
 Older days go at the next start or the next day	それより古い日は、次の起動時か翌日に削除されます
 On	オン
 On average	平均
+On the battery	バッテリー駆動
 On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
 On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
 On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
@@ -871,6 +886,7 @@ Paused	一時停止中
 Paused: a program is fullscreen	一時停止中：全画面のプログラムがあります
 Paused: a window is in front of it	一時停止中：ウィンドウが前にあります
 Paused: the PC is on its battery	一時停止中：PC はバッテリーで動作しています
+Paused: the videos rest in the mode you chose	一時停止: 選んだモードでは動画は止まります
 Performance settings	パフォーマンスの設定
 Permission wasn't given	許可されませんでした
 Permission wasn't given; nothing was done.	許可されなかったため、何もしていません。
@@ -938,6 +954,8 @@ Quietly; a program may close for a moment while it is updated	静かに行いま
 Quit	終了
 RAM,memory use,processor use,slow	RAM,メモリ使用量,CPU使用率,重い
 Rain	雨
+Read	読み取り
+Read from disk	ディスクから読み取り
 Reading text in pictures	画像の文字を読む
 Reading the video…	動画を読み込み中…
 Ready choices	用意された選択
@@ -1003,6 +1021,8 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{}前に保存しました
 Saved. Anyone who has the file can read the notes in it.	保存しました。このファイルを持っている人は中のメモを読めます。
 Saved: {}	保存しました: {}
+Saver	節電
+Saver mode on the battery	バッテリー駆動時の節電モード
 Say Yes when Windows asks	Windows から確認されたら [はい] を選んでください
 Scan again	再スキャン
 Scanned today	今日スキャン済み
@@ -1040,7 +1060,8 @@ Settings error	設定エラー
 Settings › Sensor screen › Set HWiNFO up	設定 › センサー画面 › HWiNFO を設定
 Settings, notes, tasks and reminders in one file	設定、メモ、タスク、リマインダーを 1 つのファイルに
 Shape	形状
-Share of all the work; memory on average, disk in all	全体の作業に占める割合。メモリは平均、ディスクは合計
+Share of all the work; memory on average	全体の作業に占める割合。メモリは平均
+Share of all the work; memory on average, disk read and written together	全体の作業に占める割合。メモリは平均、ディスクは読み書きの合計
 Show Windows taskbar	Windows タスクバーを表示
 Show Windows' taskbar	Windows のタスクバーを表示
 Show desktop	デスクトップの表示
@@ -1125,6 +1146,7 @@ System properties	システムのプロパティ
 System repair	システムの修復
 System sounds	システム音
 TRIM for an SSD; a hard disk is defragmented if it needs it	SSD には TRIM、ハード ディスクは必要なら最適化します
+Tab icons	タブのアイコン
 Tables and data	表とデータ
 Tabs	タブ
 Takes the PC back to a restore point	PC を復元ポイントに戻します
@@ -1157,6 +1179,7 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	そ�
 That picture couldn't be written	その画像を書き込めませんでした
 That time is over	その時刻は過ぎています
 The AI apps on this PC are all in the AI tab.	この PC の AI アプリはすべて AI タブに追加済みです。
+The PC is at its charger	PC は充電器につながっています
 The PC is on for {}	PC の起動時間: {}
 The PC needs it: it can't be ended	PC に必要なため終了できません
 The PC restarts in {}	{} 後に PC が再起動します
@@ -1224,6 +1247,7 @@ The update is being fetched again	更新を再取得しています
 The video can't be read	動画を読み込めません
 The video couldn't be saved	動画を保存できませんでした
 The video is fine already, send it as it is.	この動画はそのまま送れます。
+The videos on the desktop rest; notifications come	デスクトップの動画は停止、通知は届きます
 The weather service didn't answer	天気サービスから応答がありません
 The window couldn't be opened.	ウィンドウを開けませんでした。
 Their copies stay out of the history	これらのアプリからコピーした内容は履歴に残りません。
@@ -1291,11 +1315,13 @@ Troubleshooting	トラブルシューティング
 Try again	再試行
 Try another word, or another tab	別の言葉か、別のタブで試してください
 Try another word. The user guide shows how everything is done.	別の言葉で試してください。使い方ガイドで操作方法をすべて確認できます。
+Turn Saver mode on?	節電モードにする？
 Turn auto-hide off	自動的に隠すをオフ
 Turn auto-hide on	自動的に隠すをオン
 Turn into	変換先
 Turn it on	オンにする
 Turn left	左に回転
+Turn on	オン
 Turn on Adareva's taskbar to choose them here.	ここで選ぶには Adareva のタスクバーをオンにしてください。
 Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
 Turn right	右に回転
@@ -1435,7 +1461,7 @@ Windows behind don't show through; music colours still do	背後のウィンド�
 Windows blocked a part of the converter	Windows がコンバーターの一部をブロックしました
 Windows blue	Windows の青
 Windows can't read that picture	Windows でその画像を読み取れません
-Windows can't read this video. Press here to install FFmpeg, which can (once, about 100 MB)	Windows はこの動画を読み込めません。ここを押すと、読み込める FFmpeg をインストールします (1 回だけ、約 100 MB)
+Windows can't read this video. Press here to download FFmpeg, which can (once, {} MB)	Windows はこの動画を読み込めません。ここを押すと、読み込める FFmpeg をダウンロードします (1 回だけ、{} MB)
 Windows couldn't join {}	Windows は {} に接続できませんでした
 Windows couldn't list Wi-Fi networks	Windows で Wi-Fi ネットワークを一覧表示できませんでした
 Windows couldn't make the video smaller	Windows は動画を小さくできませんでした
@@ -1482,10 +1508,13 @@ Without it, right-click the island for Settings and Quit	オフのときは、�
 Without it, the strip lights up only under the pointer	オフにすると、ポインターを合わせたときだけ光ります
 Without sound	音声なし
 Without the mouse or the keyboard	マウスとキーボードを使わない時間
+Work	仕事
 Working on it…	処理中…
 Write something down…	何か書き留めましょう…
 Write the report	報告を書く
 Writing formats	執筆用の形式
+Written	書き込み
+Written to disk	ディスクへ書き込み
 W{}	第 {} 週
 Year	年
 Yellow light from	黄色になる値
@@ -1499,6 +1528,7 @@ You're all caught up	すべて確認済みです
 Your calendars	カレンダー
 Your info	ユーザーの情報
 Your name, the PC's name, network addresses and the names of your files are left out.	あなたの名前、PC の名前、ネットワークアドレス、ファイル名は取り除かれます。
+Your question is copied	質問をコピーしました
 Your video is ready	動画ができました
 Your {} minute timer	{} 分のタイマー
 Yours	自分の
@@ -1511,6 +1541,7 @@ autostart,open at startup,when the PC starts	自動起動,スタートアップ�
 background picture	背景画像
 best quality	最高画質
 bigger clock,larger text	時計を大きく,文字を大きく
+bigger icons,smaller icons,size of the icons	アイコンを大きく,アイコンを小さく,アイコンの大きさ
 black and white	白黒
 bug,error,crash,records	バグ,エラー,落ちる,記録
 cable	ケーブル
@@ -1563,7 +1594,9 @@ pages	ページ
 permission wasn't given	許可されませんでした
 phone panel,temperatures on the phone,tablet	スマホのパネル,スマホで温度,タブレット
 picture on the lock screen	ロック画面の画像
+power saving,economy mode,game mode,work mode,laptop	省電力,節電モード,ゲームモード,仕事モード,ノートパソコン
 print screen,snipping tool,capture the screen,shortcut	プリントスクリーン,切り取りツール,画面キャプチャ,スクショ
+read or written, not noted which: {}	読み書きの区別が記録されていない分: {}
 screensaver,when the PC is idle	スクリーンセーバー,PCを使っていないとき
 searchable	検索可能
 second monitor,two screens,other monitor	2台目のモニター,デュアルディスプレイ,別の画面
@@ -1635,6 +1668,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} items, {}	{} 項目、{}
 {} min	{} 分
 {} min – {} h	{} 分～{} 時間
+{} mode again	{}モードに戻りました
 {} months	{} か月
 {} months ago	{} か月前
 {} more, scroll here	あと {} 件、ここでスクロール
@@ -1644,6 +1678,7 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} of {} GB	{1} GB の {0}
 {} pictures	{} 枚の画像
 {} presentations	{} 個のプレゼンテーション
+{} read, {} written	読み取り {}、書き込み {}
 {} rpm	{} rpm
 {} sound files	{} 個のサウンド ファイル
 {} spreadsheets	{} 個のスプレッドシート

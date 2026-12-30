@@ -13,7 +13,7 @@ const LEAST_RATE: f64 = 2_000_000.0;
 const MOST_RATE: f64 = 40_000_000.0;
 const MOST_FPS: f64 = 60.0;
 
-pub const VIDEO_ENDINGS: [&str; 12] = ["mp4", "mkv", "webm", "mov", "m4v", "avi", "wmv", "mpg", "mpeg", "ogv", "gif", "ts"];
+pub const VIDEO_ENDINGS: [&str; 17] = ["mp4", "mkv", "webm", "mov", "m4v", "avi", "wmv", "mpg", "mpeg", "ts", "mts", "m2ts", "vob", "flv", "3gp", "ogv", "gif"];
 pub const PICTURE_ENDINGS: [&str; 12] = ["png", "jpg", "jpeg", "jfif", "bmp", "gif", "tif", "tiff", "webp", "heic", "heif", "avif"];
 
 pub fn ending(path: &Path) -> String {
@@ -38,10 +38,11 @@ pub struct Facts {
     pub h: u32,
     pub fps: f64,
     pub seconds: Option<f64>,
+    pub wide: bool,
 }
 
 fn ratio(s: &str) -> Option<f64> {
-    let (a, b) = s.split_once('/').unwrap_or((s, "1"));
+    let (a, b) = s.split_once(['/', ':']).unwrap_or((s, "1"));
     let (a, b): (f64, f64) = (a.trim().parse().ok()?, b.trim().parse().ok()?);
     (a > 0.0 && b > 0.0).then_some(a / b)
 }
@@ -49,6 +50,11 @@ fn ratio(s: &str) -> Option<f64> {
 pub fn parse_facts(v: &Value) -> Option<Facts> {
     let s = v.get("streams")?.as_array()?.first()?;
     let (mut w, mut h) = (s.get("width")?.as_u64()? as u32, s.get("height")?.as_u64()? as u32);
+    let points = s.get("sample_aspect_ratio").and_then(Value::as_str).and_then(ratio).unwrap_or(1.0);
+    let wide = (points - 1.0).abs() >= 0.01;
+    if wide {
+        w = even(f64::from(w) * points);
+    }
     let turned = s
         .get("side_data_list")
         .and_then(Value::as_array)
@@ -62,13 +68,13 @@ pub fn parse_facts(v: &Value) -> Option<Facts> {
     }
     let fps = s.get("avg_frame_rate").and_then(Value::as_str).and_then(ratio).or_else(|| s.get("r_frame_rate").and_then(Value::as_str).and_then(ratio)).unwrap_or(30.0);
     let seconds = v.pointer("/format/duration").and_then(Value::as_str).and_then(|d| d.parse::<f64>().ok()).filter(|d| *d > 0.0);
-    (w > 0 && h > 0).then_some(Facts { w, h, fps, seconds })
+    (w > 0 && h > 0).then_some(Facts { w, h, fps, seconds, wide })
 }
 
 pub fn facts(path: &Path) -> Result<Facts, String> {
     let exe = jobs::which("ffprobe").ok_or(t!("ffmpeg kurulu değil"))?;
     let mut cmd = Command::new(exe);
-    cmd.args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate:stream_side_data=rotation:stream_tags=rotate:format=duration", "-of", "json"]).arg(path);
+    cmd.args(["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate,r_frame_rate,sample_aspect_ratio:stream_side_data=rotation:stream_tags=rotate:format=duration", "-of", "json"]).arg(path);
     let out = jobs::run(cmd, &Progress::quiet(), Duration::from_secs(30)).map_err(|e| t!("Film okunamadı: {}", e))?;
     let v: Value = serde_json::from_str(&out).map_err(|_| t!("Film okunamadı").to_string())?;
     parse_facts(&v).ok_or_else(|| t!("Bu dosyada görüntü yok").into())
@@ -132,8 +138,9 @@ pub fn prepare_video(source: &Path, screen: (u32, u32), progress: &Progress) -> 
         return Ok(out.to_string_lossy().into_owned());
     }
     let tmp = dir.join(format!(".{}.yapiliyor.mp4", std::process::id()));
+    let shown = if f.wide { format!("scale={}:{},setsar=1,", f.w & !1, f.h & !1) } else { String::new() };
     let filters = format!(
-        "crop={}:{},scale={}:{}:flags=lanczos{},format=yuv420p",
+        "bwdif=mode=send_frame:deint=interlaced,{shown}crop={}:{},scale={}:{}:flags=lanczos{},format=yuv420p",
         p.cut.0,
         p.cut.1,
         p.size.0,
@@ -300,24 +307,26 @@ mod tests {
     #[test]
     fn a_film_is_read_turned_as_it_is_shown() {
         let v = json!({"streams":[{"width":3840,"height":2160,"avg_frame_rate":"60000/1001","r_frame_rate":"60/1"}],"format":{"duration":"12.5"}});
-        assert_eq!(parse_facts(&v), Some(Facts { w: 3840, h: 2160, fps: 60000.0 / 1001.0, seconds: Some(12.5) }));
+        assert_eq!(parse_facts(&v), Some(Facts { w: 3840, h: 2160, fps: 60000.0 / 1001.0, seconds: Some(12.5), wide: false }));
         let phone = json!({"streams":[{"width":1920,"height":1080,"avg_frame_rate":"30/1","side_data_list":[{"rotation":-90}]}],"format":{}});
         let f = parse_facts(&phone).unwrap();
-        assert_eq!((f.w, f.h, f.seconds), (1080, 1920, None));
+        assert_eq!((f.w, f.h, f.seconds, f.wide), (1080, 1920, None, false));
+        let dvd = |points: &str| parse_facts(&json!({"streams":[{"width":720,"height":576,"avg_frame_rate":"25/1","sample_aspect_ratio":points}],"format":{}})).map(|f| (f.w, f.h, f.wide));
+        assert_eq!((dvd("64:45"), dvd("1:1"), dvd("0:1")), (Some((1024, 576, true)), Some((720, 576, false)), Some((720, 576, false))));
         assert_eq!(parse_facts(&json!({"streams":[]})), None);
     }
 
     #[test]
     fn a_film_is_cut_to_its_screen_and_never_made_bigger() {
-        let uhd = Facts { w: 3840, h: 2160, fps: 60.0, seconds: None };
+        let uhd = Facts { w: 3840, h: 2160, fps: 60.0, seconds: None, wide: false };
         let p = plan(&uhd, (3840, 2160));
         assert_eq!((p.cut, p.size, p.fps), ((3840, 2160), (3840, 2160), None));
         assert_eq!(p.rate, 40_000_000);
         let side = plan(&uhd, (1080, 1920));
         assert_eq!((side.cut, side.size), ((1216, 2160), (1080, 1920)));
-        let small = plan(&Facts { w: 1280, h: 720, fps: 120.0, seconds: None }, (3840, 2160));
+        let small = plan(&Facts { w: 1280, h: 720, fps: 120.0, seconds: None, wide: false }, (3840, 2160));
         assert_eq!((small.cut, small.size, small.fps), ((1280, 720), (1280, 720), Some(60.0)));
-        assert_eq!(plan(&Facts { w: 1280, h: 720, fps: 30.0, seconds: None }, (1080, 1920)).size, (406, 720));
+        assert_eq!(plan(&Facts { w: 1280, h: 720, fps: 30.0, seconds: None, wide: false }, (1080, 1920)).size, (406, 720));
     }
 
     #[test]

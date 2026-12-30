@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 
 use crate::jobs;
 use crate::filee::packs;
-use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kablosuz, kisayol, media, offers, paket, past, pencere, procs, resimler, tasima, yedek, t};
+use crate::{ada, anahtar, apps, ariza, bakim, config, convert, dil, disk, drives, duvar, film, guests, guncelle, kablosuz, kip, kisayol, media, offers, paket, past, pencere, procs, resimler, tasima, yedek, t};
 
 pub struct Request<'a> {
     pub method: &'a str,
@@ -194,7 +194,7 @@ pub fn settings_json() -> Value {
     let kind = |of: &str| if of.contains("fan") { "fan" } else if of.starts_with("dimm") { "bellek" } else { "disk" };
     names.extend(rest.into_iter().filter(|(_, name)| !name.is_empty()).map(|(of, name)| json!({"ne": of, "asil": of, "simdi": "", "ad": name, "tur": kind(of), "yer": true, "sigmadi": false})));
     json!({
-        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "isi": c.heat, "gecmis": c.past.name(), "adlar": names, "dosya": config::file().to_string_lossy(),
+        "port": c.port, "kapi": crate::panel_port(), "wifi": c.wifi, "usb": c.usb, "isi": c.heat, "pil_sor": c.ask_saver, "gecmis": c.past.name(), "adlar": names, "dosya": config::file().to_string_lossy(),
         "guc": c.own.psu, "islemci": c.own.cpu_max, "ekran": c.own.gpu_max, "bellek": memory_speed(&c.own.ram), "isik": c.own.light, "olagan": LIGHT,
         "dil": c.language.name(), "bulunan": crate::parts_json(), "pil": crate::pil::now().portable,
     })
@@ -225,7 +225,11 @@ pub fn save_settings(v: &Value) -> Result<(), String> {
     if let Some(b) = v.get("isi").and_then(Value::as_bool) {
         c.heat = b;
     }
-    if let Some(p) = v.get("gecmis").and_then(Value::as_str).and_then(config::PastTime::from_name) {
+    if let Some(b) = v.get("pil_sor").and_then(Value::as_bool) {
+        c.ask_saver = b;
+    }
+    let again = |n: &str| if n == "ac" { Some(past::watch::again()) } else { config::PastTime::from_name(n) };
+    if let Some(p) = v.get("gecmis").and_then(Value::as_str).and_then(again) {
         c.past = p;
     }
     if let Some(all) = v.get("adlar").and_then(Value::as_array) {
@@ -513,6 +517,14 @@ pub fn handle(r: &Request) -> Reply {
         ("GET", "/api/disk") => json_reply(disk::json(r.query)),
         ("POST", "/api/disk") => disk::press(&body).map_or_else(|e| problem("400 Bad Request", &e), |()| json_reply(disk::json(body.get("sor").and_then(Value::as_str).unwrap_or("")))),
         ("GET", "/api/guncelleme") => json_reply(guncelle::json()),
+        ("GET", "/api/mod") => json_reply(json!({"mod": kip::now().id()})),
+        ("POST", "/api/mod") => match body.get("mod").and_then(Value::as_str).and_then(kip::Mode::from_id) {
+            Some(mode) => {
+                kip::take(mode);
+                json_reply(json!({"tamam": true, "mod": kip::now().id()}))
+            }
+            None => problem("400 Bad Request", t!("Bilinmeyen veri")),
+        },
         ("GET", "/api/yenilikler") => json_reply(guncelle::news_json()),
         ("GET", "/api/surum-notlari") => json_reply(guncelle::notes_json()),
         ("POST", "/api/yenilikler") => {

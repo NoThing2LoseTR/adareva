@@ -3,19 +3,26 @@ use crate::panels::PanelId;
 use crate::ui::hit::{Action, HitRegion};
 use crate::ui::kit;
 use crate::ui::line_icon::LineIcon;
-use crate::config::{IslandCfg, Rgba};
+use crate::config::{IslandCfg, Rgba, TAB_ICON};
 use crate::ui::painter::{Align, Painter, TextStyle};
 
-pub const TAB_ROW_HEIGHT: f32 = 46.0;
-const TAB_W: f32 = 37.0;
-const TAB_SIZE: f32 = 32.0;
-const TAB_ICON: f32 = 21.0;
+const BESIDE: f32 = 16.0;
+const AROUND: f32 = 11.0;
+const OVER_AND_UNDER: f32 = 25.0;
 const TAB_R: f32 = 10.0;
 const PANEL_INSET: f32 = 14.0;
 const UNDER_TABS: f32 = 9.0;
 
 const SIDE: f32 = 12.0;
 const GEAR_GAP: f32 = 6.0;
+
+pub fn row_height(icon: f32) -> f32 {
+    icon + OVER_AND_UNDER
+}
+
+pub fn row_width(icon: f32, tabs: usize) -> f32 {
+    2.0 * SIDE + GEAR_GAP + (tabs + 1) as f32 * (icon + BESIDE)
+}
 
 const INK: Rgba = Rgba(0x10, 0x10, 0x12, 0xFF);
 
@@ -61,9 +68,10 @@ fn draw_news(p: &mut Painter, icon: RectF, news: &TabNews) {
     }
 }
 
-fn row(full: RectF, tabs: usize) -> (f32, f32) {
+fn row(full: RectF, tabs: usize, icon: f32) -> (f32, f32) {
     let n = tabs.max(1) as f32;
-    let step = ((full.w - 2.0 * SIDE - TAB_W - GEAR_GAP) / n).min(TAB_W);
+    let cell = icon + BESIDE;
+    let step = ((full.w - 2.0 * SIDE - cell - GEAR_GAP) / n).min(cell);
     (full.x + SIDE, step)
 }
 
@@ -112,7 +120,7 @@ impl TabSlide {
 }
 
 pub fn content_height(full: f32) -> f32 {
-    full - TAB_ROW_HEIGHT - UNDER_TABS - PANEL_INSET
+    full - row_height(TAB_ICON) - UNDER_TABS - PANEL_INSET
 }
 
 pub fn content_width(island: &IslandCfg) -> f32 {
@@ -120,14 +128,16 @@ pub fn content_width(island: &IslandCfg) -> f32 {
     island_size_dip(island, open).0 - 2.0 * (shoulder_dip(island, open) + PANEL_INSET)
 }
 
-pub fn draw_tabs(p: &mut Painter, full: RectF, order: &[PanelId], news: &[Option<TabNews>], active: PanelId, marker: Option<Marker>, hits: &mut Vec<HitRegion>) -> RectF {
-    let (mut x, step) = row(full, order.len());
-    let y = full.y + (TAB_ROW_HEIGHT - 1.0 - TAB_SIZE) / 2.0;
+#[allow(clippy::too_many_arguments)]
+pub fn draw_tabs(p: &mut Painter, full: RectF, icon: f32, order: &[PanelId], news: &[Option<TabNews>], active: PanelId, marker: Option<Marker>, hits: &mut Vec<HitRegion>) -> RectF {
+    let (mut x, step) = row(full, order.len(), icon);
+    let (all, tall) = (row_height(icon), icon + AROUND);
+    let y = full.y + (all - 1.0 - tall) / 2.0;
     let theme = p.theme.clone();
-    let size = TAB_ICON.min(step - 8.0);
+    let size = icon.min(step - 8.0);
     if let Some(at) = order.iter().position(|id| *id == active) {
         let m = marker.unwrap_or_else(|| Marker::resting(at));
-        let cell = RectF { x: x + m.slot * step + 1.0, y, w: step - 2.0, h: TAB_SIZE };
+        let cell = RectF { x: x + m.slot * step + 1.0, y, w: step - 2.0, h: tall };
         let own = active.colour_on(&theme);
         p.round_rect(cell, TAB_R, kit::fade(own, 0x30));
         let w = 11.0 + 10.0 * m.stretch;
@@ -135,28 +145,29 @@ pub fn draw_tabs(p: &mut Painter, full: RectF, order: &[PanelId], news: &[Option
     }
     let quiet = kit::fade(theme.text, 0xBC);
     for (index, &id) in order.iter().enumerate() {
-        let r = RectF { x, y, w: step, h: TAB_SIZE };
+        let r = RectF { x, y, w: step, h: tall };
         let selected = id == active;
         let fresh = news.get(index).and_then(Option::as_ref).filter(|_| !selected);
         let own = id.colour_on(&theme);
         let color = if selected { own } else { kit::fade(own, 0xDC) };
-        let icon = if selected { RectF { y: r.y - 1.0, ..r } } else { r };
-        p.line_icon(LineIcon::of(id), icon, size, color);
+        let place = if selected { RectF { y: r.y - 1.0, ..r } } else { r };
+        p.line_icon(LineIcon::of(id), place, size, color);
         if !selected {
             p.light_as(RectF { x: r.x + 1.0, w: r.w - 2.0, ..r }, TAB_R);
         }
         if let Some(n) = fresh {
             draw_news(p, r, n);
         }
-        hits.push(HitRegion { rect: RectF { y: full.y, h: TAB_ROW_HEIGHT, ..r }, action: Action::SelectTab(id), drag: false });
+        hits.push(HitRegion { rect: RectF { y: full.y, h: all, ..r }, action: Action::SelectTab(id), drag: false });
         x += step;
     }
-    let gear = RectF { x: full.x + full.w - SIDE - TAB_W, y, w: TAB_W, h: TAB_SIZE };
-    p.line_icon(LineIcon::Gear, gear, TAB_ICON, quiet);
+    let cell = icon + BESIDE;
+    let gear = RectF { x: full.x + full.w - SIDE - cell, y, w: cell, h: tall };
+    p.line_icon(LineIcon::Gear, gear, icon, quiet);
     p.light_as(RectF { x: gear.x + 1.0, w: gear.w - 2.0, ..gear }, TAB_R);
-    hits.push(HitRegion { rect: RectF { y: full.y, h: TAB_ROW_HEIGHT, ..gear }, action: Action::Settings, drag: false });
-    kit::rule(p, full.x + SIDE, full.y + TAB_ROW_HEIGHT - 1.0, full.w - 2.0 * SIDE);
-    let top = full.y + TAB_ROW_HEIGHT + UNDER_TABS;
+    hits.push(HitRegion { rect: RectF { y: full.y, h: all, ..gear }, action: Action::Settings, drag: false });
+    kit::rule(p, full.x + SIDE, full.y + all - 1.0, full.w - 2.0 * SIDE);
+    let top = full.y + all + UNDER_TABS;
     RectF { x: full.x + PANEL_INSET, y: top, w: full.w - 2.0 * PANEL_INSET, h: full.y + full.h - PANEL_INSET - top }
 }
 
@@ -251,8 +262,8 @@ mod tests {
     #[test]
     fn a_tabs_news_sits_on_its_icons_top_right_inside_the_tab() {
         let full = RectF { x: 0.0, y: 0.0, w: 560.0, h: 260.0 };
-        let (x, step) = row(full, 15);
-        let icon = RectF { x, y: 6.5, w: step, h: TAB_SIZE };
+        let (x, step) = row(full, 15, TAB_ICON);
+        let icon = RectF { x, y: 6.5, w: step, h: TAB_ICON + AROUND };
         let one = news_place(icon, 14.0);
         assert!(one.x > icon.x + icon.w / 2.0, "right of the icon's middle");
         assert!(one.y >= 0.0 && one.y + one.h <= icon.y + icon.h, "within the row");
@@ -286,7 +297,7 @@ mod tests {
 
     #[test]
     fn a_tabs_name_waits_for_the_pointer_to_rest_and_then_follows_it() {
-        let cell = |x: f32, id| HitRegion { rect: RectF { x, y: 8.0, w: 30.0, h: TAB_SIZE }, action: Action::SelectTab(id), drag: false };
+        let cell = |x: f32, id| HitRegion { rect: RectF { x, y: 8.0, w: 30.0, h: 32.0 }, action: Action::SelectTab(id), drag: false };
         let hits = [cell(100.0, PanelId::Music), cell(130.0, PanelId::Controls)];
         let (music, controls) = (Named::Tab(PanelId::Music), Named::Tab(PanelId::Controls));
         assert_eq!(tab_at(&hits, Some((135.0, 20.0))), Some((controls, hits[1].rect)));
@@ -304,11 +315,12 @@ mod tests {
     #[test]
     fn many_tabs_move_together_and_few_dont_spread() {
         let full = RectF { x: 10.0, y: 0.0, w: 520.0, h: 260.0 };
-        let (x, step) = row(full, 14);
-        assert!(step > 28.0 && step < TAB_W && x == 10.0 + SIDE);
-        assert!(x + 14.0 * step + GEAR_GAP <= full.x + full.w - SIDE - TAB_W + 0.01, "clear of the gear");
-        assert_eq!(row(full, 4), (10.0 + SIDE, TAB_W));
-        assert_eq!(row(RectF { x: 0.0, y: 0.0, w: 560.0, h: 270.0 }, 13).1, TAB_W);
+        let cell = TAB_ICON + BESIDE;
+        let (x, step) = row(full, 14, TAB_ICON);
+        assert!(step > 28.0 && step < cell && x == 10.0 + SIDE);
+        assert!(x + 14.0 * step + GEAR_GAP <= full.x + full.w - SIDE - cell + 0.01, "clear of the gear");
+        assert_eq!(row(full, 4, TAB_ICON), (10.0 + SIDE, cell));
+        assert_eq!(row(RectF { x: 0.0, y: 0.0, w: 560.0, h: 270.0 }, 13, TAB_ICON).1, cell);
     }
 
     #[test]

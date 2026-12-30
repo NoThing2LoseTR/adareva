@@ -64,7 +64,7 @@ pub fn short(name: &str) -> String {
     rest.to_string()
 }
 
-fn cpu_name() -> String {
+pub fn cpu_name() -> String {
     let mut buf = [0u16; 256];
     let mut len = size_of_val(&buf) as u32;
     let r = unsafe { RegGetValueW(HKEY_LOCAL_MACHINE, w!(r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"), w!("ProcessorNameString"), RRF_RT_REG_SZ, None, Some(buf.as_mut_ptr().cast()), Some(&mut len)) };

@@ -474,7 +474,7 @@ QQC2.ApplicationWindow {
             QQC2.Button {
                 Layout.alignment: Qt.AlignHCenter
                 visible: win.reached && !win.noting
-                text: Dil.t("Aç")
+                text: Dil.t("Kaydı aç")
                 onClicked: win.turnOn()
             }
             Item {
@@ -721,8 +721,9 @@ QQC2.ApplicationWindow {
                 Layout.fillHeight: true
                 readonly property int cell: Math.round(win.unit * (Dil.en ? 5.4 : 4.8))
                 readonly property int barW: tableBar.visible ? tableBar.width : 0
-                readonly property int timeW: win.moment || width < win.unit * 34 ? 0 : Math.round(win.unit * 5)
-                readonly property var figures: [{id: "islemci", ad: Dil.t("İşlemci"), renk: Gecmis.RENK.islemci}, {id: "bellek", ad: Dil.t("Bellek"), renk: Gecmis.RENK.bellek}].concat(win.card ? [{id: "ekran", ad: Dil.t("Ekran kartı"), renk: Gecmis.RENK.ekran}] : [], [{id: "disk", ad: Dil.t("Disk"), renk: Gecmis.RENK.disk}])
+                readonly property int timeW: win.moment || width < win.unit * 15 + cell * figures.length ? 0 : Math.round(win.unit * 5)
+                readonly property bool two: width >= win.unit * 14 + cell * 5 && Gecmis.ayri(win.seen, win.then, win.moment)
+                readonly property var figures: [{id: "islemci", ad: Dil.t("İşlemci"), renk: Gecmis.RENK.islemci}, {id: "bellek", ad: Dil.t("Bellek"), renk: Gecmis.RENK.bellek}].concat(win.card ? [{id: "ekran", ad: Dil.t("Ekran kartı"), renk: Gecmis.RENK.ekran}] : [], two ? [{id: "okunan", ad: Dil.t("Okunan"), renk: Gecmis.RENK.disk}, {id: "yazilan", ad: Dil.t("Yazılan"), renk: Gecmis.RENK.disk}] : [{id: "disk", ad: Dil.t("Disk"), renk: Gecmis.RENK.disk}])
                 readonly property var rows: Dil.en, Gecmis.satirlar(win.words, win.seen, win.then, win.order, win.moment, win.card)
                 onRowsChanged: {
                     const y = table.contentY;
@@ -750,7 +751,7 @@ QQC2.ApplicationWindow {
                             Quiet {
                                 Layout.fillWidth: true
                                 readonly property var k: win.then && win.then.kare
-                                text: !win.moment ? Dil.t("Bütün işin payı; bellek ortalama, disk okunan ve yazılanın toplamı") : k ? Dil.t("Disk") + ": " + Gecmis.hiz(win.words, k[Gecmis.DISK]) + " · " + Dil.t("Ağ") + ": ↓ " + Gecmis.hiz(win.words, k[Gecmis.INEN]) + " ↑ " + Gecmis.hiz(win.words, k[Gecmis.GIDEN]) : ""
+                                text: !win.moment ? (Dil.en, Gecmis.altYazi(win.words, win.seen, apps.two)) : k ? Dil.t("Disk") + ": " + Gecmis.diskSozu(win.words, k) + " · " + Dil.t("Ağ") + ": ↓ " + Gecmis.hiz(win.words, k[Gecmis.INEN]) + " ↑ " + Gecmis.hiz(win.words, k[Gecmis.GIDEN]) : ""
                             }
                         }
                         QQC2.Button {
@@ -997,7 +998,7 @@ QQC2.ApplicationWindow {
             }
             QQC2.Button {
                 visible: !win.noting
-                text: Dil.t("Aç")
+                text: Dil.t("Kaydı aç")
                 onClicked: win.turnOn()
             }
             QQC2.Button {
@@ -1009,7 +1010,6 @@ QQC2.ApplicationWindow {
         }
     }
     function turnOn() {
-        const old = any && clock() - seen.ilk > 366 * Gecmis.GUN;
-        servis.sor("POST", "/api/ayarlar", {gecmis: old ? "forever" : "1 year"}, () => {});
+        servis.sor("POST", "/api/ayarlar", {gecmis: "ac"}, () => {});
     }
 }

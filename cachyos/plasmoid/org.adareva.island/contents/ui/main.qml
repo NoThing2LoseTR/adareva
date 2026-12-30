@@ -1006,11 +1006,11 @@ PlasmoidItem {
     property double batterySince: 0
     onOnBatteryChanged: batterySince = onBattery ? Date.now() : 0
     function videoState(cb) {
-        const js = "var hepsi = 0, duran = 0, pilde = 0, son = 0; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.screen < 0 || d.wallpaperPlugin != '" + videoPlugin + "') continue; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; hepsi++; if (String(d.readConfig('Durdu', false)) == 'true') duran++; if (String(d.readConfig('PildeDur', true)) != 'false') pilde++; son = Math.max(son, Number(d.readConfig('Istendi', '')) || 0); } print(hepsi + ' ' + duran + ' ' + pilde + ' ' + son);";
+        const js = "var hepsi = 0, duran = 0, pilde = 0, son = 0, dinlenen = 0; var ds = desktops(); for (var i = 0; i < ds.length; i++) { var d = ds[i]; if (d.screen < 0 || d.wallpaperPlugin != '" + videoPlugin + "') continue; d.currentConfigGroup = ['Wallpaper', '" + videoPlugin + "', 'General']; hepsi++; if (String(d.readConfig('Durdu', false)) == 'true') duran++; if (String(d.readConfig('PildeDur', true)) != 'false') pilde++; son = Math.max(son, Number(d.readConfig('Istendi', '')) || 0); if ((Number(d.readConfig('Dinlen', '')) || 0) > (Number(d.readConfig('Istendi', '')) || 0)) dinlenen++; } print(hepsi + ' ' + duran + ' ' + pilde + ' ' + son + ' ' + dinlenen);";
         plasmaScript(js, out => {
             const n = String(out || "").trim().split(" ").map(Number);
             const any = n[0] > 0;
-            cb(any, any && n[1] === n[0], any && root.onBattery && n[2] === n[0] && n[3] < root.batterySince - 60000);
+            cb(any, any && n[1] === n[0], !any ? "" : n[4] === n[0] ? "mod" : root.onBattery && n[2] === n[0] && n[3] < root.batterySince - 60000 ? "pil" : "");
         });
     }
     function stopVideos(stop, cb) {

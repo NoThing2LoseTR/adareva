@@ -11,6 +11,7 @@ use crate::config::{IslandCfg, Rgba, Theme};
 use crate::events::AppEvent;
 use crate::i18n::{percent, tr, trf};
 use crate::layout::{OPEN_EXTRA_MOST, RectF};
+use crate::mode::{self, Mode};
 use crate::monitors::ScreenName;
 use crate::panels::{Ctx, Panel, PanelId};
 use crate::ui::app_icons;
@@ -36,6 +37,7 @@ pub enum TileId {
     Lock,
     Sleep,
     Airplane,
+    Mode,
     EnergySaver,
     Hotspot,
     Nearby,
@@ -67,6 +69,7 @@ pub enum CtlAction {
     AccessRow(AccessItem),
     ProjectRow(ProjectMode),
     CastRow,
+    ModeRow(Mode),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -179,6 +182,10 @@ fn cast_rows(st: &ControlsState) -> Vec<DetailRow> {
     st.cast_targets.iter().map(|n| row(Sign::Line(LineIcon::Cast), n, None, false, RowControl::None, Some(CtlAction::CastRow))).collect()
 }
 
+fn mode_rows(now: Mode) -> Vec<DetailRow> {
+    mode::ALL.into_iter().map(|m| row(Sign::Line(m.icon()), m.name(), Some(m.says().into()), m == now, RowControl::None, Some(CtlAction::ModeRow(m)))).collect()
+}
+
 pub fn detail_rows(kind: DetailKind, st: &ControlsState, pending: Option<&str>) -> Vec<DetailRow> {
     match kind {
         DetailKind::Wifi => wifi_rows(st, pending),
@@ -186,6 +193,7 @@ pub fn detail_rows(kind: DetailKind, st: &ControlsState, pending: Option<&str>) 
         DetailKind::Accessibility => access_rows(st),
         DetailKind::Project => project_rows(st),
         DetailKind::Cast => cast_rows(st),
+        DetailKind::Mode => mode_rows(mode::now()),
     }
 }
 
@@ -196,6 +204,7 @@ fn detail_title(kind: DetailKind) -> &'static str {
         DetailKind::Accessibility => tr("Accessibility"),
         DetailKind::Project => tr("Project"),
         DetailKind::Cast => tr("Cast"),
+        DetailKind::Mode => tr("Mode"),
     }
 }
 
@@ -205,6 +214,7 @@ fn detail_link(kind: DetailKind) -> (&'static str, &'static str) {
         DetailKind::Bluetooth => (tr("More Bluetooth settings"), "ms-settings:bluetooth"),
         DetailKind::Accessibility => (tr("More accessibility settings"), "ms-settings:easeofaccess"),
         DetailKind::Project | DetailKind::Cast => (tr("More display settings"), "ms-settings:display"),
+        DetailKind::Mode => (tr("More power settings"), "ms-settings:powersleep"),
     }
 }
 
@@ -221,7 +231,7 @@ fn detail_empty(kind: DetailKind, st: &ControlsState) -> &'static str {
         DetailKind::Bluetooth if st.bluetooth == Some(false) => tr("Bluetooth is off"),
         DetailKind::Bluetooth => tr("No paired devices"),
         DetailKind::Cast => tr("No wireless displays found"),
-        DetailKind::Accessibility | DetailKind::Project => tr("Not available"),
+        DetailKind::Accessibility | DetailKind::Project | DetailKind::Mode => tr("Not available"),
     }
 }
 
@@ -248,6 +258,7 @@ fn detail_kind_of(id: TileId) -> Option<DetailKind> {
         TileId::Accessibility => DetailKind::Accessibility,
         TileId::Project => DetailKind::Project,
         TileId::Cast => DetailKind::Cast,
+        TileId::Mode => DetailKind::Mode,
         _ => return None,
     })
 }
@@ -278,7 +289,7 @@ pub struct TileSpec {
     pub kind: TileKind,
 }
 
-const PAGES: [(LineIcon, &str, &str); 8] = [
+const PAGES: [(LineIcon, &str, &str); 9] = [
     (LineIcon::Screen, k!("Screen layout"), "ms-settings:display"),
     (LineIcon::Globe, k!("Network"), "ms-settings:network-status"),
     (LineIcon::Speaker, k!("Sound"), "ms-settings:sound"),
@@ -286,6 +297,7 @@ const PAGES: [(LineIcon, &str, &str); 8] = [
     (LineIcon::Printer, k!("Printers"), "ms-settings:printers"),
     (LineIcon::Power, k!("Power"), "ms-settings:powersleep"),
     (LineIcon::Refresh, k!("Updates"), "ms-settings:windowsupdate"),
+    (LineIcon::Chip, k!("Device Manager"), "devmgmt.msc"),
     (LineIcon::Gear, k!("Windows settings"), "ms-settings:"),
 ];
 
@@ -307,11 +319,11 @@ const NAMES_PART: f32 = 0.32;
 const NAMES_GAP: f32 = 8.0;
 const PERCENT_W: f32 = 36.0;
 const CHIP_GAP: f32 = 6.0;
-const CHIP_ROWS: usize = 3;
+const CHIP_ROWS: usize = 4;
 const ERROR_H: f32 = 16.0;
 const TILE_H: f32 = 45.0;
 const TILE_GAP: f32 = 6.0;
-const TILE_ROWS: usize = 7;
+const TILE_ROWS: usize = 8;
 const TILE_R: f32 = 10.0;
 const ARROW_W: f32 = 24.0;
 const BAR_ROOM: f32 = 9.0;
@@ -376,16 +388,18 @@ pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
     let does = |id, icon, title, note: &str, kind| says(id, icon, title, Some(false), note.into(), kind);
     let network = st.wifi_name.clone().filter(|n| st.wifi == Some(true) && !n.is_empty()).unwrap_or(stands(st.wifi).into());
     let (device, battery) = bluetooth::tile_label(st.bluetooth, st.bt_connected.as_ref(), stands(st.bluetooth));
+    let mode = mode::now();
     let help = format!("{}, {}", tr("Magnifier"), tr("Narrator"));
     vec![
         says(TileId::Wifi, LineIcon::Wifi, tr("Wi-Fi"), st.wifi, network, TileKind::Split),
         TileSpec { suffix: battery, ..says(TileId::Bluetooth, LineIcon::Bluetooth, tr("Bluetooth"), st.bluetooth, device, TileKind::Split) },
         t(TileId::NightLight, LineIcon::Moon, tr("Night light"), st.night_light),
         t(TileId::Quiet, if st.quiet == Some(true) { LineIcon::BellOff } else { LineIcon::Bell }, tr("Do not disturb"), st.quiet),
+        says(TileId::Mode, mode.icon(), tr("Mode"), Some(mode != Mode::Balanced), mode.name().into(), TileKind::Open),
+        t(TileId::EnergySaver, LineIcon::Leaf, tr("Energy saver"), st.energy_saver),
         does(TileId::Lock, LineIcon::Lock, tr("Lock the screen"), "Win + L", TileKind::Press),
         does(TileId::Sleep, LineIcon::Sleep, tr("Sleep"), tr("Puts the PC to sleep"), TileKind::Press),
         t(TileId::Airplane, LineIcon::Plane, tr("Airplane mode"), st.airplane),
-        t(TileId::EnergySaver, LineIcon::Leaf, tr("Energy saver"), st.energy_saver),
         t(TileId::Hotspot, LineIcon::Hotspot, tr("Mobile hotspot"), st.hotspot),
         t(TileId::Nearby, LineIcon::Share, tr("Nearby sharing"), st.nearby),
         does(TileId::Project, LineIcon::Screens, tr("Project"), st.project.map_or("Win + P", project::label), TileKind::Open),
@@ -421,7 +435,7 @@ fn flip(st: &mut ControlsState, id: TileId) -> Option<ControlAction> {
         }
         TileId::Lock => ControlAction::Lock,
         TileId::Sleep => ControlAction::Sleep,
-        TileId::Accessibility | TileId::Cast | TileId::Project => return None,
+        TileId::Accessibility | TileId::Cast | TileId::Project | TileId::Mode => return None,
     })
 }
 
@@ -670,6 +684,10 @@ impl ControlsPanel {
                 Some(ControlAction::Project(*m))
             }
             CtlAction::CastRow => Some(ControlAction::Keys(KEYS_CAST)),
+            CtlAction::ModeRow(m) => {
+                mode::take(*m);
+                return true;
+            }
             _ => None,
         };
         match out {
@@ -689,7 +707,9 @@ impl ControlsPanel {
         y += HEAD_LINE_H;
         draw_volume(p, line(y, LINE_H), st, hits);
         y += LINE_H;
-        y += self.draw_mixer(p, line(y, APP_H), st, names, hits);
+        let pages = place_pages(p, r.w);
+        let shown = self.apps_shown(st, pages.last().map_or(0, |(_, _, row)| row + 1));
+        y += self.draw_mixer(p, line(y, APP_H), st, shown, names, hits);
         if !st.screens.is_empty() {
             y += BLOCK_GAP;
             kit::caption(p, line(y, CAPTION_H), tr("Brightness"));
@@ -703,7 +723,7 @@ impl ControlsPanel {
             draw_battery(p, line(y, CAPTION_H), pct, charging);
         }
         y += CAPTION_H + UNDER_CAPTION;
-        y += draw_pages(p, line(y, kit::CHIP_H), hits);
+        y += draw_pages(p, line(y, kit::CHIP_H), &pages, hits);
         if let Some(e) = &st.error {
             y += UNDER_CAPTION;
             let t = TextStyle { size: 11.0, color: DANGER, ..TextStyle::default() };
@@ -713,8 +733,15 @@ impl ControlsPanel {
         y - r.y
     }
 
-    fn draw_mixer(&mut self, p: &mut Painter, first: RectF, st: &ControlsState, names: f32, hits: &mut Vec<HitRegion>) -> f32 {
-        let (all, shown) = (st.apps.len(), st.apps.len().min(APPS_SHOWN));
+    fn apps_shown(&self, st: &ControlsState, chip_rows: usize) -> usize {
+        let error = if st.error.is_some() { UNDER_CAPTION + ERROR_H } else { 0.0 };
+        let room = self.usual + OPEN_EXTRA_MOST - error;
+        let most = st.apps.len().min(APPS_SHOWN);
+        (1..=most).rev().find(|n| left_height(*n, st.screens.len(), chip_rows).ceil() <= room).unwrap_or(most.min(1))
+    }
+
+    fn draw_mixer(&mut self, p: &mut Painter, first: RectF, st: &ControlsState, shown: usize, names: f32, hits: &mut Vec<HitRegion>) -> f32 {
+        let all = st.apps.len();
         let view = RectF { h: shown as f32 * APP_H, ..first };
         let total = all as f32 * APP_H;
         self.apps_scroll = self.apps_scroll.clamp(0.0, total - view.h);
@@ -969,15 +996,19 @@ fn draw_battery(p: &mut Painter, r: RectF, pct: u8, charging: bool) {
     p.icon(battery_glyph(pct, charging), RectF { x: r.x + r.w - w - 24.0, w: 20.0, ..r }, 14.0, battery_color(charging, &theme));
 }
 
-fn draw_pages(p: &mut Painter, first: RectF, hits: &mut Vec<HitRegion>) -> f32 {
-    let widths: Vec<f32> = PAGES.iter().map(|(_, name, _)| kit::chip_w(p, true, tr(name)).min(first.w)).collect();
-    let places = kit::flow(&widths, first.w, CHIP_GAP);
-    for (((icon, name, page), w), (x, row)) in PAGES.iter().zip(&widths).zip(&places) {
+fn place_pages(p: &Painter, w: f32) -> Vec<(f32, f32, usize)> {
+    let widths: Vec<f32> = PAGES.iter().map(|(_, name, _)| kit::chip_w(p, true, tr(name)).min(w)).collect();
+    let places = kit::flow(&widths, w, CHIP_GAP);
+    widths.into_iter().zip(places).map(|(w, (x, row))| (w, x, row)).collect()
+}
+
+fn draw_pages(p: &mut Painter, first: RectF, places: &[(f32, f32, usize)], hits: &mut Vec<HitRegion>) -> f32 {
+    for ((icon, name, page), (w, x, row)) in PAGES.iter().zip(places) {
         let r = RectF { x: first.x + x, y: first.y + *row as f32 * (kit::CHIP_H + CHIP_GAP), w: *w, h: kit::CHIP_H };
         kit::chip(p, r, Some(*icon), tr(name), false);
         hits.push(HitRegion { rect: r, action: Action::Ctl(CtlAction::Page(page)), drag: false });
     }
-    chips_height(places.last().map_or(0, |(_, row)| row + 1))
+    chips_height(places.last().map_or(0, |(_, _, row)| row + 1))
 }
 
 fn list_head(p: &mut Painter, r: RectF, words: &str, close: CtlAction, hits: &mut Vec<HitRegion>) -> RectF {
@@ -1230,7 +1261,7 @@ impl Panel for ControlsPanel {
                 }
                 false
             }
-            CtlAction::WifiRow(_) | CtlAction::BtRow(_) | CtlAction::AccessRow(_) | CtlAction::ProjectRow(_) | CtlAction::CastRow => {
+            CtlAction::WifiRow(_) | CtlAction::BtRow(_) | CtlAction::AccessRow(_) | CtlAction::ProjectRow(_) | CtlAction::CastRow | CtlAction::ModeRow(_) => {
                 self.row_action(a)
             }
             CtlAction::Page(page) => {
@@ -1441,9 +1472,9 @@ mod tests {
     }
 
     #[test]
-    fn the_first_six_tiles_are_those_of_the_kde_island() {
-        let ids: Vec<TileId> = tiles(&state()).iter().map(|t| t.id).take(6).collect();
-        assert_eq!(ids, [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::Lock, TileId::Sleep]);
+    fn the_first_tiles_are_those_of_the_kde_island() {
+        let ids: Vec<TileId> = tiles(&state()).iter().map(|t| t.id).take(8).collect();
+        assert_eq!(ids, [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::Mode, TileId::EnergySaver, TileId::Lock, TileId::Sleep]);
     }
 
     #[test]
@@ -1612,6 +1643,8 @@ mod tests {
         });
         c.detail = Some(DetailKind::Bluetooth);
         pictured("tab-controls-bluetooth", &mut c);
+        c.detail = Some(DetailKind::Mode);
+        pictured("tab-controls-mode", &mut c);
     }
 
     #[test]
@@ -1627,7 +1660,7 @@ mod tests {
         assert!(!hits.iter().any(|h| matches!(&h.action, Action::Ctl(CtlAction::Slider(Slider::Brightness(_))))));
         let order = present_first(tiles(c.state.as_ref().unwrap()));
         let ids: Vec<TileId> = order.iter().take(6).map(|t| t.id).collect();
-        assert_eq!(ids, [TileId::Lock, TileId::Sleep, TileId::Project, TileId::Cast, TileId::LiveCaptions, TileId::Accessibility]);
+        assert_eq!(ids, [TileId::Mode, TileId::Lock, TileId::Sleep, TileId::Project, TileId::Cast, TileId::LiveCaptions]);
     }
 
     #[test]
@@ -1645,6 +1678,33 @@ mod tests {
     }
 
     #[test]
+    fn every_shortcut_opens_a_page_or_a_tool_of_windows() {
+        for (_, name, target) in PAGES {
+            assert!(target.starts_with("ms-settings:") || crate::search::pages::at(target).is_some_and(|p| p.name == name), "{name}: {target}");
+        }
+        let mut c = ControlsPanel::new();
+        c.state = Some(state());
+        assert!(has(&drawn("controls-shortcuts", &mut c, RectF { h: 400.0, ..AREA }), &CtlAction::Page("devmgmt.msc")));
+    }
+
+    #[test]
+    fn the_last_shortcut_is_in_sight_in_every_language() {
+        for lang in crate::i18n::Lang::ALL {
+            crate::i18n::set(lang);
+            let mut c = ControlsPanel::new();
+            let apps: Vec<AppVolume> = (0..9).map(|i| app(&format!("App {i}"), 0.5)).collect();
+            c.state = Some(ControlsState { apps, screens: vec![(ScreenName::Main, 0.5), (ScreenName::Other, 0.9), (ScreenName::Other, 0.4)], ..state() });
+            let most = RectF { h: c.usual + OPEN_EXTRA_MOST, ..AREA };
+            let hits = drawn("controls-shortcuts-last", &mut c, most);
+            let last = hits.iter().filter(|h| matches!(h.action, Action::Ctl(CtlAction::Page(_)))).map(|h| h.rect).collect::<Vec<_>>();
+            assert_eq!(last.len(), PAGES.len(), "{lang:?}");
+            assert!(last.iter().all(|r| (r.h - kit::CHIP_H).abs() < 0.01), "{lang:?}: none is cut");
+            assert!(c.apps_view.h >= APP_H, "{lang:?}: an app is there, the others scroll");
+        }
+        crate::i18n::set(crate::i18n::Lang::En);
+    }
+
+    #[test]
     fn the_island_opens_as_tall_as_the_left_column() {
         let mut c = ControlsPanel::new();
         c.state = Some(ControlsState { apps: vec![app("Alpha", 0.5), app("Beta", 0.5)], ..state() });
@@ -1655,22 +1715,26 @@ mod tests {
         assert!(tiles_height(TILE_ROWS) - c.usual <= OPEN_EXTRA_MOST);
         let all = tiles(&state());
         assert!(all.len() >= 2 * TILE_ROWS - 1, "no empty rows");
-        assert!(all[..2 * TILE_ROWS].iter().any(|t| t.id == TileId::Accessibility), "it is in sight");
+        assert!(all.iter().take(2 * TILE_ROWS).any(|t| t.id == TileId::Accessibility), "it is in sight");
         let before = c.tall;
         c.state = Some(ControlsState { apps: vec![app("Alpha", 0.5)], ..state() });
         drawn("controls-tall", &mut c, AREA);
         assert_eq!(c.tall, before);
         c.state = Some(ControlsState { apps: (0..9).map(|i| app(&format!("App {i}"), 0.5)).collect(), ..state() });
         drawn("controls-tall", &mut c, AREA);
-        assert_eq!(c.tall, before + (APPS_SHOWN - 2) as f32 * APP_H, "more than fit scroll");
-        assert!(left_height(APPS_SHOWN, 3, 3) - c.usual <= OPEN_EXTRA_MOST);
+        let shown = c.apps_shown(c.state.as_ref().unwrap(), rows);
+        assert!(shown > 2 && shown <= APPS_SHOWN);
+        assert_eq!(c.tall, before + (shown - 2) as f32 * APP_H, "more than fit scroll");
+        assert!(c.tall - c.usual <= OPEN_EXTRA_MOST);
+        let one = ControlsState { screens: vec![(ScreenName::Main, 0.5)], ..c.state.clone().unwrap() };
+        assert_eq!(c.apps_shown(&one, rows), APPS_SHOWN);
     }
 
     #[test]
     fn tiles_out_of_sight_scroll_into_reach() {
         let mut c = ControlsPanel::new();
         c.state = Some(state());
-        let low = RectF { h: 140.0, ..AREA };
+        let low = RectF { h: 192.0, ..AREA };
         let hits = drawn("controls-low", &mut c, low);
         assert!(has(&hits, &CtlAction::Toggle(TileId::Lock)) && !has(&hits, &CtlAction::More(TileId::Accessibility)));
         assert!(hits.iter().all(|h| h.rect.y + h.rect.h <= low.h + 0.01));

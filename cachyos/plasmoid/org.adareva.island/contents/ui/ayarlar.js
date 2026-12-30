@@ -1,6 +1,6 @@
 .pragma library
 .import "dil.js" as Dil
-var ortak = ["hoverAcar", "acilmaGecikmesi", "sekmeler", "ilkSekme", "yzGizli", "yzSira", "port", "sayacDakika", "ekranSuresiAcik", "ekranSuresiSakla", "sekmeSurumu", "adaSekli", "kartBoyutu", "sekmeSimgesi", "dockYukseklik", "dockGorunum", "dockTepsi", "yanDock", "dockEkranlar", "adaTarih", "adaTarihBicimi", "adaSaatBoyutu", "sozler", "adadaSoz", "muzikCizgisi", "uygulamalar", "uygulamaOnerisi", "kisayollar", "kisayolSurumu"];
+var ortak = ["hoverAcar", "acilmaGecikmesi", "sekmeler", "ilkSekme", "yzGizli", "yzSira", "yzSor", "port", "sayacDakika", "ekranSuresiAcik", "ekranSuresiSakla", "sekmeSurumu", "adaSekli", "kartBoyutu", "sekmeSimgesi", "dockYukseklik", "dockGorunum", "dockTepsi", "yanDock", "dockEkranlar", "adaTarih", "adaTarihBicimi", "adaSaatBoyutu", "sozler", "adadaSoz", "muzikCizgisi", "uygulamalar", "uygulamaOnerisi", "kisayollar", "kisayolSurumu"];
 
 var sekmeAdlari = {
     muzik: "Müzik", ara: "Ara ve yapay zekâ", takvim: "Takvim", notlar: "Notlar ve yapılacaklar", ogeler: "Pencere öğeleri",

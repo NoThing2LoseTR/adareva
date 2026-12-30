@@ -2,7 +2,7 @@
 var SAAT = 3600, GUN = 24 * SAAT, SUTUN = 360;
 var UZUNLUKLAR = [3 * SAAT, GUN, 7 * GUN, 30 * GUN, 365 * GUN];
 var RENK = {islemci: "#3DAEE9", bellek: "#A78BFA", ekran: "#F472B6", disk: "#F5B942", isi: "#FB923C"};
-var CPU = 0, CPU_EN = 1, BELLEK = 2, EKRAN = 3, EKRAN_EN = 4, CPU_ISI = 5, EKRAN_ISI = 6, DISK = 7, INEN = 8, GIDEN = 9, UYG = 10, UYG_MB = 11;
+var CPU = 0, CPU_EN = 1, BELLEK = 2, EKRAN = 3, EKRAN_EN = 4, CPU_ISI = 5, EKRAN_ISI = 6, DISK = 7, INEN = 8, GIDEN = 9, YAZILAN = 10, UYG = 11, UYG_MB = 12;
 var EN_SICAK = 110;
 var TEPELER = [5, 10, 25, 50];
 
@@ -142,11 +142,28 @@ function encok(sutunlar, i) {
     }
     return en;
 }
+function ayriTutulan(s) {
+    return s[YAZILAN] !== null && s[YAZILAN] !== undefined;
+}
+function ayriMi(sutunlar) {
+    let ayri = 0, bir = 0;
+    for (const s of sutunlar) {
+        if (s && ayriTutulan(s)) {
+            ayri += s[DISK] || 0;
+        } else if (s) {
+            bir += s[DISK] || 0;
+        }
+    }
+    return ayri >= bir;
+}
 function hepsi(sutunlar) {
-    const out = [];
+    const out = [], ayri = ayriMi(sutunlar) && sutunlar.some(s => s && ayriTutulan(s));
     for (let i = 0; i <= UYG_MB; i++) {
         let top = 0, n = 0;
         for (const s of sutunlar) {
+            if (i === DISK && ayri && s && !ayriTutulan(s)) {
+                continue;
+            }
             if (s && s[i] !== null && s[i] !== undefined) {
                 top += s[i];
                 n++;
@@ -181,8 +198,21 @@ function seritler(D, sutunlar) {
             ikinci: cpu !== null && ekran !== null ? {renk: RENK.ekran, orta: al(EKRAN_ISI, EN_SICAK)} : null
         });
     } else {
-        const en = encok(sutunlar, DISK) || 0, d = al(DISK, Math.max(1024, en));
-        out.push({ad: D.t("Disk"), renk: RENK.disk, orta: d, tepe: d, de: s => hiz(D, s[DISK] || 0), en: hiz(D, en), sicak: false, ikinci: null});
+        const okunan = s => s && s[YAZILAN] !== null && s[YAZILAN] !== undefined ? Math.max(0, s[DISK] - s[YAZILAN]) : null;
+        const yazilan = s => s && s[YAZILAN] !== undefined ? s[YAZILAN] : null;
+        const enCok = kac => Math.max(0, ...sutunlar.map(s => kac(s) || 0));
+        const cizelge = (ad, kac, tepe) => {
+            const d = sutunlar.map(s => kac(s) === null ? null : Math.min(1, kac(s) / Math.max(1024, tepe)));
+            out.push({ad: ad, renk: RENK.disk, orta: d, tepe: d, de: s => kac(s) === null ? "" : hiz(D, kac(s)), en: hiz(D, enCok(kac)), sicak: false, ikinci: null});
+        };
+        if (ayriMi(sutunlar) && sutunlar.some(s => yazilan(s) !== null)) {
+            const tepe = Math.max(enCok(okunan), enCok(yazilan));
+            cizelge(D.t("Diskten okunan"), okunan, tepe);
+            cizelge(D.t("Diske yazılan"), yazilan, tepe);
+        } else {
+            const disk = s => s ? s[DISK] || 0 : null;
+            cizelge(D.t("Disk"), disk, enCok(disk));
+        }
     }
     return out;
 }
@@ -210,6 +240,24 @@ function dolgular(cizgiler, taban) {
 function azalan(f) {
     return (a, b) => f(b) - f(a);
 }
+function ayri(gorulen, o, buAn) {
+    if (buAn) {
+        return !o || o.uygulamalar.every(a => a.disk === 0 || a.yazilan !== null);
+    }
+    const top = k => gorulen ? gorulen.alanlar.reduce((t, a) => t + a[k], 0) : 0;
+    return top("disk") === 0 || top("ayrisiz") < top("disk");
+}
+function altYazi(D, gorulen, ikiSutun) {
+    if (!ikiSutun) {
+        return D.t("Bütün işin payı; bellek ortalama, disk okunan ve yazılanın toplamı");
+    }
+    const bilinmeyen = gorulen ? gorulen.alanlar.reduce((t, a) => t + a.ayrisiz, 0) : 0;
+    return D.t("Bütün işin payı; bellek ortalama") + (bilinmeyen > 0 ? " · " + D.t("okunan mı yazılan mı bilinmeyen: {}").replace("{}", tasinan(D, bilinmeyen)) : "");
+}
+function diskSozu(D, s) {
+    const y = s[YAZILAN];
+    return y === null || y === undefined ? hiz(D, s[DISK]) : D.t("{} okunan, {} yazılan").replace("{}", hiz(D, Math.max(0, s[DISK] - y))).replace("{}", hiz(D, y));
+}
 function satirlar(D, gorulen, o, sira, buAn, ekranVar) {
     const adla = (a, b) => D.karsilastir(a.ad, b.ad);
     if (buAn) {
@@ -217,21 +265,25 @@ function satirlar(D, gorulen, o, sira, buAn, ekranVar) {
             return [];
         }
         const bellek = Math.max(1, o.bellek || 2 * Math.max(0, ...o.uygulamalar.map(a => a.bellek)));
-        const kiyas = {ad: adla, islemci: azalan(a => a.islemci), bellek: azalan(a => a.bellek), ekran: azalan(a => a.ekran || 0), disk: azalan(a => a.disk)}[sira];
+        const kiyas = {ad: adla, islemci: azalan(a => a.islemci), bellek: azalan(a => a.bellek), ekran: azalan(a => a.ekran || 0), disk: azalan(a => a.disk), okunan: azalan(a => a.yazilan === null ? -1 : a.disk - a.yazilan), yazilan: azalan(a => a.yazilan === null ? -1 : a.yazilan)}[sira];
+        const hizla = kb => kb === null ? ["–", 0] : [hiz(D, kb), Math.min(1, kb / 102400)];
         return o.uygulamalar.slice().sort(kiyas).map(a => ({
             ad: a.ad, simge: a.simge, sure: "",
             islemci: [yuzde1(D, a.islemci / 10), a.islemci / 1000],
             bellek: [mb(D, a.bellek), a.bellek / bellek],
             ekran: ekranVar ? [a.ekran === null ? "–" : D.yuzde(a.ekran), (a.ekran || 0) / 100] : ["", 0],
-            disk: [hiz(D, a.disk), Math.min(1, a.disk / 102400)]
+            disk: hizla(a.disk),
+            okunan: hizla(a.yazilan === null ? null : Math.max(0, a.disk - a.yazilan)),
+            yazilan: hizla(a.yazilan)
         }));
     }
     if (!gorulen) {
         return [];
     }
-    const hep = gorulen.alanlar, kiyas = {ad: adla, islemci: azalan(a => a.islemci), bellek: azalan(a => a.bellek), ekran: azalan(a => a.ekran), disk: azalan(a => a.disk)}[sira];
+    const hep = gorulen.alanlar, kiyas = {ad: adla, islemci: azalan(a => a.islemci), bellek: azalan(a => a.bellek), ekran: azalan(a => a.ekran), disk: azalan(a => a.disk), okunan: azalan(a => a.okunan), yazilan: azalan(a => a.yazilan)}[sira];
     const en = k => Math.max(1, ...hep.map(a => a[k]));
-    const enBellek = en("bellek"), enDisk = en("disk");
+    const enBellek = en("bellek"), enDisk = en("disk"), enYon = Math.max(en("okunan"), en("yazilan"));
+    const yon = (a, kb) => a.ayrisiz > 0 && a.ayrisiz === a.disk ? ["–", 0] : [tasinan(D, kb), kb / enYon * 0.4];
     const pay = (v, tum) => {
         const p = tum > 0 ? v / tum : 0;
         return [yuzde1(D, p * 100), p];
@@ -241,7 +293,9 @@ function satirlar(D, gorulen, o, sira, buAn, ekranVar) {
         islemci: pay(a.islemci, gorulen.hepsi[0]),
         bellek: [mb(D, a.bellek), a.bellek / enBellek * 0.4],
         ekran: ekranVar ? pay(a.ekran, gorulen.hepsi[1]) : ["", 0],
-        disk: [tasinan(D, a.disk), a.disk / enDisk * 0.4]
+        disk: [tasinan(D, a.disk), a.disk / enDisk * 0.4],
+        okunan: yon(a, a.okunan),
+        yazilan: yon(a, a.yazilan)
     }));
 }
 function anlar(D, gorulen, uygulama) {

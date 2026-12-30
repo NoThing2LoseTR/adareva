@@ -1,5 +1,47 @@
 # Sürümler · Releases
 
+## 0.0.5
+
+**TR**
+- Hızlı Denetimler'de Mod: Dengeli, Oyun, İş, Ekonomi. Güç, bildirimler ve videolar ona göre değişir, mod bitince eski hâline döner.
+- Dizüstü bilgisayar pile geçince Ekonomi modu açılsın mı diye sorar. Bu soru ayarlardan kapatılır.
+- Arama satırındaki yazı yapay zekâya da sorulur. Hangisine sorulacağını satırın kenarından seçersin.
+- Görev Yöneticisi'nin Geçmiş'inde diskten okunan ile diske yazılan ayrı görünür. Önceki günlerde yalnız toplamı vardır.
+- Adanın üstündeki simgelerin boyu ayarlardan büyütülüp küçültülür (Windows).
+- Canlı duvar kağıdı MPG, TS, VOB, FLV, 3GP ve OGV videoları da alır. Windows'un oynatamadığını kendisi çevirir (Windows).
+- Hızlı Denetimler'in altındaki kısayollarda Aygıt Yöneticisi de var (Windows).
+- Görev Yöneticisi'nin Geçmiş'i süresiz saklanabilir. Ayarda Kapalı'nın ne yaptığı da yazar: yenisi kaydedilmez, eskisi silinmez (Windows).
+- Düzeltildi: Geçmiş kapatılıp kendi düğmesiyle yeniden açılınca "Süresiz" seçimi 1 yıla dönebiliyordu.
+- Düzeltildi: Dokunmatik yüzeyle sağa sola kaydırınca sekmeler ters yöne ve çok hızlı gidiyordu (Windows).
+- Düzeltildi: Windows'un animasyonları kapalıyken dosya çevirme sekmesi aşağı yukarı kaymıyordu (Windows).
+- Düzeltildi: Bir video MP4 yapılamayınca ek paket gerektiği söylenmiyordu. Artık sorar, paket inince iş sürer (Windows).
+- Düzeltildi: Bir ek paket inerken Filee kaldırılamıyordu. Artık Kaldır'a basınca sıraya girer, inen bitince kendiliğinden kalkar (Windows).
+- Düzeltildi: Ayarlarda ve notlarda Türkçeye çevrilmemiş birkaç söz kalmıştı (Windows).
+- Düzeltildi: Bakım, tanınmayan USB aygıtı için sürücü aramayı öneriyordu; artık kabloya ve girişe bakmanı söyler (Windows).
+- Düzeltildi: Program güncellenmek için kapanırken Windows bunu bazen çökme sayıyordu (NVIDIA kartlarda, Windows).
+- Düzeltildi: Canlı duvar kağıdı yapılan DVD ve televizyon videolarında görüntü çizgili ya da basık çıkabiliyordu.
+- Düzeltildi: Ayarlarda yapay zekâ bağlantısı yapıştırırken panoda Türkçe harfli başka bir yazı varsa program kapanabiliyordu (Windows).
+
+**EN**
+- Mode in Quick Controls: Balanced, Game, Work, Saver. Power, notifications and videos follow it and go back once it ends.
+- When a laptop goes on battery, it asks whether to turn Saver mode on. The question can be turned off in the settings.
+- What you type in the search row can be asked of an AI too. Choose which one at the end of the row.
+- The Task Manager's History shows what was read from disk and what was written to it apart. Earlier days have only the two together.
+- The icons at the top of the island can be made larger or smaller in the settings (Windows).
+- Live wallpapers take MPG, TS, VOB, FLV, 3GP and OGV videos too. What Windows can't play is converted by itself (Windows).
+- The shortcuts at the bottom of Quick Controls have Device Manager too (Windows).
+- The Task Manager's History can be kept for ever. The setting also says what Off does: nothing new is noted, what there is stays (Windows).
+- Fixed: Turned off and on again with its own button, the History could forget "Forever" and keep a year.
+- Fixed: Two fingers sideways on a touchpad took the tabs the wrong way, and too fast (Windows).
+- Fixed: With Windows' animations off, the file conversion tab didn't scroll up and down (Windows).
+- Fixed: When a video couldn't be made into MP4, nothing said that an extra package was needed. Now it asks, and carries on once it's there (Windows).
+- Fixed: Filee couldn't be removed while an extra package was downloading. Now it waits its turn and goes by itself once that is done (Windows).
+- Fixed: A few words in the settings and the notes had stayed untranslated in Turkish (Windows).
+- Fixed: Maintenance suggested looking for a driver for a USB device that isn't recognized; now it points to the cable and the port (Windows).
+- Fixed: As the program closed for an update, Windows sometimes counted that as a crash (NVIDIA cards, Windows).
+- Fixed: DVD and television videos made into live wallpapers could look combed or squeezed.
+- Fixed: Pasting an AI's link in the settings could close the program when the clipboard held other text with Turkish letters (Windows).
+
 ## 0.0.4.2
 
 **TR**
