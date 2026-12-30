@@ -344,6 +344,7 @@ fn main() {
             let _ = ask_service("POST", "/api/ada", &serde_json::json!({"sekme": "yenilikler", "ekran": ""}));
         }
         Some(bakim::isci::WORKER) => std::process::exit(bakim::isci::main(&args[2..])),
+        Some(bakim::saat::BACK) => bakim::saat::back(std::path::Path::new(bakim::saat::RECORD)),
         Some(bakim::kisi::PERSONAL) => std::process::exit(bakim::kisi::main(&args[2..])),
         Some("--video-hazirla") => prepare_for_installer(&args[2..]),
         Some("--depolar") => std::process::exit(bakim::depo::main(&args[2..])),

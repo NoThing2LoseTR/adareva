@@ -13,7 +13,7 @@ use super::isci::{self, DIR, Order, State};
 use super::isler::read_old;
 use super::silinen::{self, Gone};
 use super::zaman::{self, ago, ago_short, clock, span};
-use super::{End, Group, JOBS, Preset, coz, name_of, rapor, size, virus};
+use super::{End, Group, JOBS, Preset, coz, name_of, rapor, saat, size, virus};
 use crate::{ada, dil, jobs, log, t, tn};
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -111,6 +111,10 @@ fn unit(order: &Order, exe: &Path) -> Vec<String> {
     .map(String::from)
     .to_vec();
     args.insert(0, format!("--description={}", t!("Adareva: bakım")));
+    let exe_is_plain = exe.to_str().is_some_and(|p| p.bytes().all(|b| b.is_ascii_alphanumeric() || b"/._-".contains(&b)));
+    if exe_is_plain {
+        args.insert(0, format!("--property=ExecStopPost=-{} {}", exe.display(), saat::BACK));
+    }
     args.push(exe.to_string_lossy().into_owned());
     args.extend(order.arguments());
     args
@@ -572,6 +576,8 @@ mod tests {
         let at = args.iter().position(|a| a == "--").unwrap();
         assert_eq!(&args[at + 1..], ["/usr/local/bin/adareva-sensors", "--bakim-isci", "1000", "tam-bakim", "acik", "paket,trim", "/run/user/1000/adareva-bakim-dur", "tr"]);
         assert!(args[..at].iter().any(|a| a == "--unit=adareva-bakim"));
+        assert!(args[..at].iter().any(|a| a == "--property=ExecStopPost=-/usr/local/bin/adareva-sensors --bakim-saat-geri"));
+        assert!(!unit(&order, Path::new("/home/a b/adareva-sensors")).iter().any(|a| a.contains("ExecStopPost")), "systemd would take it apart");
         let s = |x: &str| x.to_string();
         assert!(start(&[s("rm")], "acik", "x").is_err());
         assert!(start(&[s("paket")], "simdi", "x").is_err());

@@ -960,7 +960,10 @@ kendi kapandı	it closed by itself
 ClamAV kapandı: {}	ClamAV ended: {}
 ClamAV kapandı, yeniden açılıyor	ClamAV ended, starting it again
 ; işlemci {} °C, soğuması bekleniyor	; processor {} °C, waiting for it to cool down
-; işlemci {} °C, yavaşlatıldı	; processor {} °C, slowed down
+; işlemci {} °C	; processor {} °C
+Çekirdeklerin hızı ayarlanamıyor; işlemci ısınınca ara verilir	The cores' speed can't be set; it pauses when the processor gets hot
+Tararken işlemci ortalama {} °C, en çok {} °C	The processor while it scanned: {} °C on average, {} °C at most
+Tarayan çekirdekler: {}; hızları {}–{} GHz arasında tutuldu	Cores that scanned: {}; their speed was kept between {} and {} GHz
 Virüs taraması yarıda kaldı: ClamAV kapandı ({}). {} dosyaya bakılmıştı.	The virus scan broke off: ClamAV ended ({}). {} files had been looked at.
 Çalışan programlar, açılışta başlayanlar, indirilenler, masaüstü ve geçici dosyalar; bulduğunu silmez, haber verir. ClamAV ile tarar: menüde görünmez, yalnız tararken çalışır	The programs running, what starts at boot, downloads, the desktop and temporary files; it deletes nothing, it tells you. It scans with ClamAV, which isn't in the menu and runs only while scanning
 Bağlı disklerdeki bütün dosyalar. İşlemcinin en çok üçte birini kullanır, işlemci ısınınca yavaşlar; sürerken bilgisayarı kullanabilirsin (yaklaşık 1,5 GB bellek ister)	Every file on the disks connected. It uses a third of the processor at most and slows down when that gets hot; you can use the PC meanwhile (it takes about 1.5 GB of memory)

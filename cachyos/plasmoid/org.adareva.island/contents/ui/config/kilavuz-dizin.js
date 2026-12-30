@@ -114,7 +114,7 @@ var SAYFALAR = {
 [
 25,
 "Virüs taraması",
-"Windows'ta Microsoft Defender, CachyOS'ta ClamAV tarar. 1 Bakım penceresinde Virüs taraması 'nı seç. 2 Hızlı : kötü şeylerin girdiği yerlere bakar, birkaç dakika sürer. Bütün diskler saatler sürebilir. 3 AUR paketleri : ele geçirilmiş bir paket kurulu mu? (CachyOS) CachyOS'ta İlk taramada ClamAV kurulur, 200 MB iner. Tararken 1,5 GB bellek ve işlemcinin en çok üçte birini kullanır. Bulunan dosya silinmez , sana söylenir. Düzelt onu karantinaya alır, artık açılamaz. Yanlış alarmsa: Bakım penceresi → Sorun giderme → Karantinadakileri geri koy . Windows'ta Bulduğunu Defender kendisi engeller; sonucu raporda ve Windows Güvenliği 'nde yazar."
+"Windows'ta Microsoft Defender, CachyOS'ta ClamAV tarar. 1 Bakım penceresinde Virüs taraması 'nı seç. 2 Hızlı : kötü şeylerin girdiği yerlere bakar, birkaç dakika sürer. Bütün diskler saatler sürebilir. 3 AUR paketleri : ele geçirilmiş bir paket kurulu mu? (CachyOS) CachyOS'ta İlk taramada ClamAV kurulur, 200 MB iner. Tararken 1,5 GB bellek kullanır, hızını işlemcinin sıcaklığına göre ayarlar. Bulunan dosya silinmez , sana söylenir. Düzelt onu karantinaya alır, artık açılamaz. Yanlış alarmsa: Bakım penceresi → Sorun giderme → Karantinadakileri geri koy . Windows'ta Bulduğunu Defender kendisi engeller; sonucu raporda ve Windows Güvenliği 'nde yazar."
 ],
 [
 26,
@@ -361,7 +361,7 @@ var SAYFALAR = {
 [
 25,
 "Virus scan",
-"Microsoft Defender scans on Windows, ClamAV on CachyOS. 1 Choose Virus scan in the maintenance window. 2 Quick looks where bad things get in: minutes. All disks : hours. 3 AUR packages : is one installed that was taken over? (CachyOS) On CachyOS The first scan installs ClamAV and downloads about 200 MB. It runs only while it scans: 1.5 GB of memory, a third of the processor at most. A found file isn't deleted ; you are told. Fix puts it in quarantine, where it can't run. If it was a false alarm: maintenance window → Troubleshooting → Put back what is in quarantine . On Windows Defender blocks what it finds by itself; the result is in the report and in Windows Security ."
+"Microsoft Defender scans on Windows, ClamAV on CachyOS. 1 Choose Virus scan in the maintenance window. 2 Quick looks where bad things get in: minutes. All disks : hours. 3 AUR packages : is one installed that was taken over? (CachyOS) On CachyOS The first scan installs ClamAV and downloads about 200 MB. While it scans it takes 1.5 GB of memory and sets its speed by the processor's heat. A found file isn't deleted ; you are told. Fix puts it in quarantine, where it can't run. If it was a false alarm: maintenance window → Troubleshooting → Put back what is in quarantine . On Windows Defender blocks what it finds by itself; the result is in the report and in Windows Security ."
 ],
 [
 26,

@@ -7,7 +7,7 @@ use std::os::unix::net::UnixStream;
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, sync_channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
@@ -17,6 +17,7 @@ use serde_json::json;
 use super::isci::{Heard, Work, stop_asked, write_whole};
 use super::isler::{packages_free, pacman};
 use super::karantina::NOFOLLOW;
+use super::saat::{self, Clock};
 use super::some_of;
 use crate::jobs::{end_group, which};
 use crate::linux::{self, Roots};
@@ -322,7 +323,8 @@ fn user_ids(name: &str) -> Option<(u32, u32)> {
     Some((f.next()?.parse().ok()?, f.next()?.parse().ok()?))
 }
 
-fn start(w: &mut Work, threads: usize) -> Result<Clamd, String> {
+fn start(w: &mut Work, threads: usize, clock: &Clock) -> Result<Clamd, String> {
+    clock.set(MOST);
     let whose = user_ids(USER).ok_or(t!("ClamAV'ın kullanıcısı bulunamadı"))?;
     let (run, unpack) = (PathBuf::from(RUN), PathBuf::from(UNPACK));
     let files = made(&run, 0o755, None).and_then(|_| made(&run.join("s"), 0o700, Some(whose))).and_then(|_| made(&unpack, 0o700, Some(whose))).and_then(|_| std::fs::write(run.join("clamd.conf"), config(&run, &unpack, Path::new(LISTS), threads)));
@@ -331,6 +333,13 @@ fn start(w: &mut Work, threads: usize) -> Result<Clamd, String> {
     let errors = words.try_clone().map_err(|e| e.to_string())?;
     let mut c = Command::new("nice");
     c.args(["-n", "19", "ionice", "-c", "2", "-n", "7", "clamd", "--config-file"]).arg(run.join("clamd.conf")).env("LC_ALL", "C.UTF-8").stdin(Stdio::null()).stdout(words).stderr(errors).process_group(0);
+    let mask = saat::mask(&clock.cpus);
+    unsafe {
+        c.pre_exec(move || {
+            saat::stay_on(&mask);
+            Ok(())
+        });
+    }
     w.log("$ clamd");
     let child = c.spawn().map_err(|e| format!("clamd: {e}"))?;
     let mut clamd = Clamd { child, run, unpack };
@@ -374,6 +383,7 @@ struct Tally {
     gone: AtomicBool,
     stop: AtomicBool,
     at_once: AtomicUsize,
+    share: AtomicU32,
     ended: AtomicBool,
     found: Mutex<Vec<(PathBuf, String)>>,
 }
@@ -402,42 +412,81 @@ impl Tally {
         }
         true
     }
+
+    fn rest(&self, worked: &mut Duration) {
+        if *worked < Duration::from_millis(10) {
+            return;
+        }
+        let begun = Instant::now();
+        loop {
+            let share = f64::from(self.share.load(Relaxed)) / 1000.0;
+            let left = if share > 0.0 { worked.mul_f64(1.0 / share - 1.0).min(Duration::from_secs(10)).saturating_sub(begun.elapsed()) } else { Duration::from_millis(200) };
+            if left.is_zero() || self.over() {
+                break;
+            }
+            std::thread::sleep(left.min(Duration::from_millis(200)));
+        }
+        *worked = Duration::ZERO;
+    }
 }
 
-const COOL: f64 = 74.0;
+const COOL: f64 = 64.0;
+const WARM: f64 = 70.0;
 const HOT: f64 = 80.0;
 const TOO_HOT: f64 = 87.0;
 const PATIENCE: u32 = 60;
+const LEAST: f64 = 0.3;
+const MOST: f64 = 0.8;
+const STEP: f64 = 0.05;
+const SHARE: f64 = 0.125;
 
 struct Pace {
-    most: usize,
-    now: usize,
+    steers: bool,
+    clock: f64,
+    share: f64,
+    felt: Option<f64>,
+    cool: u32,
     waited: u32,
 }
 
 impl Pace {
-    fn new(most: usize) -> Pace {
-        Pace { most, now: most.div_ceil(2), waited: 0 }
+    fn new(steers: bool) -> Pace {
+        Pace { steers, clock: 0.5, share: if steers { 1.0 } else { 0.5 }, felt: None, cool: 0, waited: 0 }
     }
 
-    fn step(&mut self, heat: Option<f64>) -> usize {
-        let Some(t) = heat else { return self.most.div_ceil(2) };
+    fn step(&mut self, heat: Option<f64>) {
+        let Some(t) = heat else { return };
+        let t = self.felt.map_or(t, |was| was + (t - was) * 0.4);
+        self.felt = Some(t);
+        self.cool = if t < COOL { self.cool + 1 } else { 0 };
         if t < HOT {
             self.waited = 0;
-        }
-        self.now = if t >= HOT && self.waited >= PATIENCE {
-            1
-        } else if t >= TOO_HOT || (t >= HOT && self.now == 0) {
-            self.waited += 1;
-            0
-        } else if t >= HOT {
-            (self.now - 1).max(1)
-        } else if t >= COOL {
-            self.now.max(1)
         } else {
-            (self.now + 1).min(self.most)
-        };
-        self.now
+            self.clock = LEAST;
+        }
+        if t >= HOT && self.waited >= PATIENCE {
+            self.share = SHARE;
+        } else if t >= TOO_HOT || (t >= HOT && self.share == 0.0) {
+            self.waited += 1;
+            self.share = 0.0;
+        } else if t >= HOT {
+            self.share = (self.share / 2.0).max(SHARE);
+        } else if t >= WARM && self.steers {
+            self.clock = (self.clock - STEP).max(LEAST);
+            self.share = self.share.max(SHARE);
+        } else if t >= WARM {
+            self.share = (self.share * 0.85).max(SHARE);
+        } else if t >= COOL || self.cool % 3 != 0 {
+            self.share = self.share.max(SHARE);
+        } else if self.share < 1.0 {
+            self.share = (self.share * 1.5).clamp(SHARE, 1.0);
+        } else {
+            self.clock = (self.clock + STEP).min(MOST);
+        }
+    }
+
+    fn thousandths(&self) -> u32 {
+        (self.share * 1000.0) as u32
     }
 }
 
@@ -524,7 +573,8 @@ pub fn run(w: &mut Work) -> bool {
         return false;
     }
     w.say(t!("Virüs tanımları belleğe alınıyor"));
-    let clamd = match start(w, threads) {
+    let clock = Clock::take(&Roots::real().sys, Path::new(saat::RECORD), threads);
+    let clamd = match start(w, threads, &clock) {
         Ok(c) => c,
         Err(why) => {
             if !w.stopped() {
@@ -537,7 +587,8 @@ pub fn run(w: &mut Work) -> bool {
     let table = mounts(&std::fs::read_to_string("/proc/self/mountinfo").unwrap_or_default());
     let mut roots = if whole { disks(&table) } else { likely(&w.user.home, running()) };
     roots.retain(|r| whole || mount_of(&table, r).is_some_and(|m| local(m) || m.kind == "tmpfs"));
-    let done = go(w, clamd, &table, &roots, threads);
+    let done = go(w, clamd, &table, &roots, threads, &clock);
+    drop(clock);
     told(w, whole, &roots, done)
 }
 
@@ -553,6 +604,10 @@ fn install(w: &mut Work) -> bool {
     }
     w.did(t!("Virüs tarayıcısı ClamAV kuruldu."));
     true
+}
+
+fn ghz(n: f64) -> String {
+    format!("{n:.1}").replace('.', if crate::dil::turkish() { "," } else { "." })
 }
 
 struct Done {
@@ -586,14 +641,16 @@ fn ended_of(clamd: &mut Clamd) -> String {
 
 const AGAIN: usize = 5;
 
-fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: usize) -> Done {
+fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: usize, clock: &Clock) -> Done {
     let run = &clamd.run.clone();
     let mut clamd = Some(clamd);
     let mut why = None;
-    let mut pace = Pace::new(threads);
+    let mut pace = Pace::new(clock.steers());
+    let mut most = threads;
+    let mask = &saat::mask(&clock.cpus);
     let sensors = Roots::real();
     let stop_file = w.stop_file();
-    let tally = Tally { at_once: AtomicUsize::new(pace.now), ..Tally::default() };
+    let tally = Tally { at_once: AtomicUsize::new(most), share: AtomicU32::new(pace.thousandths()), ..Tally::default() };
     let asked = || tally.over() || stop_asked(&stop_file);
     w.say(t!("Taranacak dosyalar sayılıyor"));
     let (mut count, mut weight) = (0u64, 0u64);
@@ -609,6 +666,10 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
     }
     let large = walk.large;
     w.log(&t!("{} dosya, en çok {} çekirdekte taranıyor", count, threads));
+    if !clock.steers() {
+        w.log(t!("Çekirdeklerin hızı ayarlanamıyor; işlemci ısınınca ara verilir"));
+    }
+    clock.set(pace.clock);
     let (to, from) = sync_channel::<(PathBuf, u64)>(4096);
     let from: Arc<Mutex<Receiver<(PathBuf, u64)>>> = Arc::new(Mutex::new(from));
     std::thread::scope(|s| {
@@ -616,15 +677,20 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
             .map(|nth| {
                 let (from, tally) = (from.clone(), &tally);
                 s.spawn(move || {
+                    saat::stay_on(mask);
+                    let mut worked = Duration::ZERO;
                     while tally.turn(nth) || tally.over() {
                         let next = from.lock().unwrap_or_else(|e| e.into_inner()).recv();
                         let Ok((path, size)) = next else { break };
                         if tally.over() {
                             continue;
                         }
+                        let begun = Instant::now();
                         if let Some(says) = settled(run, &path, tally) {
                             tally.take(&path, size, says);
                         }
+                        worked += begun.elapsed();
+                        tally.rest(&mut worked);
                     }
                     tally.ended.store(true, Relaxed);
                 })
@@ -632,6 +698,7 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
             .collect();
         let asked = &asked;
         s.spawn(move || {
+            saat::stay_on(mask);
             let mut walk = Walk::new(table, roots, asked);
             for r in roots {
                 if !walk.go(r, &mut |path, size| to.send((path, size)).is_ok()) {
@@ -640,7 +707,8 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
             }
         });
         let mut looked = Instant::now();
-        let mut heat = None;
+        let (mut heat, mut sum, mut times, mut top) = (None, 0.0, 0u32, 0.0f64);
+        let (mut slowest, mut fastest) = (pace.clock, pace.clock);
         while !working.iter().all(|t| t.is_finished()) {
             std::thread::sleep(Duration::from_millis(250));
             if stop_asked(&stop_file) {
@@ -649,7 +717,16 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
             if looked.elapsed() >= Duration::from_secs(1) {
                 looked = Instant::now();
                 heat = linux::cpu_heat(&sensors);
-                tally.at_once.store(pace.step(heat), Relaxed);
+                if let Some(t) = heat {
+                    (sum, times, top) = (sum + t, times + 1, top.max(t));
+                }
+                let was = pace.clock;
+                pace.step(heat);
+                if pace.clock != was {
+                    clock.set(pace.clock);
+                    (slowest, fastest) = (slowest.min(pace.clock), fastest.max(pace.clock));
+                }
+                tally.share.store(pace.thousandths(), Relaxed);
             }
             if tally.lost.load(Relaxed) && !tally.over() {
                 let round = tally.round.load(Relaxed);
@@ -662,16 +739,17 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
                 w.log(&t!("ClamAV kapandı: {}", of));
                 drop(clamd.take());
                 if round < AGAIN {
-                    pace = Pace::new((pace.most / 2).max(1));
+                    most = (most / 2).max(1);
                     w.now.show(t!("ClamAV kapandı, yeniden açılıyor"));
-                    clamd = start(w, threads).inspect_err(|e| w.log(e)).ok();
+                    clamd = start(w, threads, clock).inspect_err(|e| w.log(e)).ok();
+                    clock.set(pace.clock);
                 }
                 if clamd.is_none() {
                     why = Some(of);
                     tally.gone.store(true, Relaxed);
                     continue;
                 }
-                tally.at_once.store(pace.now, Relaxed);
+                tally.at_once.store(most, Relaxed);
                 tally.lost.store(false, Relaxed);
                 tally.round.store(round + 1, Relaxed);
             }
@@ -679,10 +757,16 @@ fn go(w: &mut Work, clamd: Clamd, table: &[Mount], roots: &[PathBuf], threads: u
             w.now.percent(Some((100 * part / weight.max(1)).min(99) as u8));
             let bad = tally.found.lock().unwrap_or_else(|e| e.into_inner()).len();
             let mut words = t!("{} / {} dosya tarandı", grouped(files.min(count)), grouped(count));
-            if let Some(t) = heat.filter(|t| *t >= HOT) {
-                words += &if pace.now == 0 { t!("; işlemci {} °C, soğuması bekleniyor", t.round()) } else { t!("; işlemci {} °C, yavaşlatıldı", t.round()) };
+            if let Some(t) = heat {
+                words += &if pace.share == 0.0 { t!("; işlemci {} °C, soğuması bekleniyor", t.round()) } else { t!("; işlemci {} °C", t.round()) };
             }
             w.now.show(&if bad > 0 { t!("{}, {} şüpheli", words, bad) } else { words });
+        }
+        if times > 0 {
+            w.log(&t!("Tararken işlemci ortalama {} °C, en çok {} °C", (sum / f64::from(times)).round(), top.round()));
+        }
+        if clock.steers() {
+            w.log(&t!("Tarayan çekirdekler: {}; hızları {}–{} GHz arasında tutuldu", clock.cpus.len(), ghz(clock.ghz(slowest)), ghz(clock.ghz(fastest))));
         }
     });
     let mut found = tally.found.into_inner().unwrap_or_else(|e| e.into_inner());
@@ -779,26 +863,75 @@ mod tests {
     }
 
     #[test]
-    fn it_works_less_while_the_processor_is_hot() {
-        let mut p = Pace::new(8);
-        assert_eq!(p.now, 4);
-        let mut go = |heat: f64, n: usize| (0..n).map(|_| p.step(Some(heat))).last().unwrap();
-        assert_eq!(go(60.0, 2), 6);
-        assert_eq!(go(60.0, 9), 8, "no more than it may");
-        assert_eq!(go(77.0, 5), 8, "warm: it stays as it is");
-        assert_eq!(go(82.0, 3), 5);
-        assert_eq!(go(82.0, 20), 1, "it goes on, slowly");
-        assert_eq!(go(90.0, 1), 0);
-        assert_eq!(go(84.0, 5), 0, "it waits until it has cooled");
-        assert_eq!(go(79.0, 1), 1);
-        assert_eq!(go(70.0, 3), 4);
-        assert_eq!(go(95.0, 30), 0);
-        assert_eq!(go(95.0, 60), 1, "others keep it hot: the scan must end some day");
-        assert_eq!(go(95.0, 5), 1);
-        assert_eq!((go(75.0, 1), go(95.0, 1)), (1, 0), "it had cooled: it waits again");
-        let mut blind = Pace::new(8);
-        assert_eq!((blind.step(None), blind.step(None)), (4, 4));
-        assert_eq!(Pace::new(1).step(None), 1);
+    fn its_speed_follows_the_heat() {
+        let mut p = Pace::new(true);
+        let mut go = |heat: f64, n: usize| {
+            for _ in 0..n {
+                p.step(Some(heat));
+            }
+            ((p.clock * 100.0).round() as i32, p.thousandths())
+        };
+        assert_eq!(go(50.0, 2), (50, 1000));
+        assert_eq!(go(50.0, 4), (60, 1000), "a step in three seconds");
+        assert_eq!(go(50.0, 60), (80, 1000), "no faster than it may");
+        assert_eq!(go(67.0, 30), (80, 1000), "warm: it stays as it is");
+        assert_eq!(go(95.0, 1), (75, 1000), "a jump isn't taken for the heat itself");
+        go(67.0, 10);
+        assert_eq!(go(74.0, 30), (30, 1000), "slower, without a pause");
+        assert_eq!(go(83.0, 30), (30, 125), "then pauses");
+        assert_eq!(go(67.0, 20), (30, 125));
+        assert_eq!(go(50.0, 23), (35, 1000), "first without pauses again, then faster");
+        assert_eq!(go(95.0, 20), (30, 0), "it waits");
+        assert_eq!(go(84.0, 20).1, 0, "until it has cooled");
+        assert_eq!(go(75.0, 10).1, 125);
+        assert_eq!(go(95.0, 100).1, 125, "others keep it hot: the scan must end some day");
+        let mut p = Pace::new(false);
+        assert_eq!(p.thousandths(), 500);
+        p.step(None);
+        assert_eq!(p.thousandths(), 500, "no sensor: half of the time");
+        (0..40).for_each(|_| p.step(Some(74.0)));
+        assert_eq!(p.thousandths(), 125);
+        (0..40).for_each(|_| p.step(Some(50.0)));
+        assert_eq!(p.thousandths(), 1000);
+    }
+
+    #[test]
+    fn it_settles_below_the_heat_that_is_too_much() {
+        for (busy, idle, steers) in [(110.0, 45.0, true), (85.0, 55.0, true), (150.0, 40.0, true), (62.0, 40.0, true), (110.0, 45.0, false)] {
+            let mut p = Pace::new(steers);
+            let (mut t, mut last, mut done) = (idle, Vec::new(), 0.0);
+            for second in 0..900 {
+                let speed: f64 = if steers { p.clock } else { 1.0 };
+                t += (idle + (busy - idle) * speed.powi(3) * p.share - t) / 20.0;
+                p.step(Some(t));
+                if second >= 300 {
+                    last.push(t);
+                    done += speed * p.share;
+                }
+            }
+            let (low, high) = last.iter().fold((f64::MAX, 0.0f64), |(l, h), t| (l.min(*t), h.max(*t)));
+            assert!(high < 74.0 && (high - low) < 15.0, "{busy} {idle} {steers}: {low:.0}-{high:.0} °C");
+            assert!(done / 600.0 > 0.3, "{busy} {idle} {steers}: it hardly works ({:.2})", done / 600.0);
+        }
+    }
+
+    #[test]
+    fn a_pause_is_as_long_as_its_share_says() {
+        let t = Tally { share: AtomicU32::new(250), ..Tally::default() };
+        let rest = |t: &Tally, ms: u64| {
+            let begun = Instant::now();
+            let mut worked = Duration::from_millis(ms);
+            t.rest(&mut worked);
+            (begun.elapsed().as_millis(), worked.as_millis())
+        };
+        let (long, left) = rest(&t, 40);
+        assert!((115..400).contains(&long) && left == 0, "{long} {left}");
+        assert_eq!(rest(&t, 5).1, 5, "small ones are put together");
+        t.share.store(1000, Relaxed);
+        assert!(rest(&t, 500).0 < 50);
+        t.share.store(0, Relaxed);
+        t.stop.store(true, Relaxed);
+        assert!(rest(&t, 500).0 < 100, "stopped, it doesn't wait");
     }
 
     const TABLE: &str = "22 1 0:21 /@ / rw,noatime shared:1 - btrfs /dev/sda2 rw,subvol=/@

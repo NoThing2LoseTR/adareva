@@ -1,5 +1,15 @@
 # Sürümler · Releases
 
+## 0.0.4.2
+
+**TR**
+- Virüs taraması sürerken işlemcinin sıcaklığı da yazar; ortalaması ve en yükseği raporda durur (CachyOS).
+- Düzeltildi: Virüs taraması işlemciyi 80 °C'ye çıkarabiliyordu. Artık tutumlu çekirdeklerde, hızını sıcaklığa göre ayarlayarak çalışır (CachyOS).
+
+**EN**
+- The virus scan shows the processor's temperature as it goes; the report has the average and the highest (CachyOS).
+- Fixed: The virus scan could take the processor to 80 °C. It now works on the thriftiest cores and sets its speed by the heat (CachyOS).
+
 ## 0.0.4.1
 
 **TR**

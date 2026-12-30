@@ -10,6 +10,7 @@ pub mod karantina;
 pub mod kisi;
 pub mod kos;
 pub mod rapor;
+pub mod saat;
 pub mod silinen;
 pub mod virus;
 pub mod zaman;
