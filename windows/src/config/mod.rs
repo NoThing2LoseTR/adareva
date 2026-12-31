@@ -133,6 +133,7 @@ pub enum SortBy {
 pub struct General {
     pub start_with_windows: bool,
     pub updates: bool,
+    pub updates_by_hand: bool,
     pub show_tray_icon: bool,
     pub follow: FollowMode,
     pub fixed_monitor: Option<String>,
@@ -141,9 +142,20 @@ pub struct General {
     pub gpu: Gpu,
 }
 
+impl General {
+    pub fn updates_how(&self) -> crate::update::How {
+        use crate::update::How;
+        match (self.updates, self.updates_by_hand) {
+            (false, _) => How::Off,
+            (true, true) => How::ByHand,
+            (true, false) => How::Itself,
+        }
+    }
+}
+
 impl Default for General {
     fn default() -> Self {
-        Self { start_with_windows: true, updates: true, show_tray_icon: true, follow: FollowMode::default(), fixed_monitor: None, language: crate::i18n::SYSTEM.to_string(), windows_accent: false, gpu: Gpu::Auto }
+        Self { start_with_windows: true, updates: true, updates_by_hand: false, show_tray_icon: true, follow: FollowMode::default(), fixed_monitor: None, language: crate::i18n::SYSTEM.to_string(), windows_accent: false, gpu: Gpu::Auto }
     }
 }
 

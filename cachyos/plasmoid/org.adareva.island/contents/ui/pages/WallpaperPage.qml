@@ -302,7 +302,7 @@ Item {
                         text: film.wrong || (film.job && film.job.oran >= 0 ? Ui.Dil.t("Ekrana göre hazırlanıyor: %1").arg(Ui.Dil.yuzde(Math.round(film.job.oran * 100)))
                             : !film.has ? film.modelData.piksel[0] + " × " + film.modelData.piksel[1]
                             : page.walls.videosStopped ? Ui.Dil.t("Durdu: Oynat'ı açınca oynar")
-                            : page.walls.videosRest === "pil" ? Ui.Dil.t("Pilde durdu") : page.walls.videosRest === "mod" ? Ui.Dil.t("Seçilen modda durur") : film.modelData.piksel[0] + " × " + film.modelData.piksel[1])
+                            : page.walls.videosRest ? Ui.Dil.t("Pilde durdu") : film.modelData.piksel[0] + " × " + film.modelData.piksel[1])
                         elide: Text.ElideRight
                         color: film.wrong !== "" ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
                         opacity: film.wrong !== "" ? 1 : 0.65

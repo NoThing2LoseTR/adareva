@@ -11,7 +11,6 @@ use crate::config::{IslandCfg, Rgba, Theme};
 use crate::events::AppEvent;
 use crate::i18n::{percent, tr, trf};
 use crate::layout::{OPEN_EXTRA_MOST, RectF};
-use crate::mode::{self, Mode};
 use crate::monitors::ScreenName;
 use crate::panels::{Ctx, Panel, PanelId};
 use crate::ui::app_icons;
@@ -37,7 +36,6 @@ pub enum TileId {
     Lock,
     Sleep,
     Airplane,
-    Mode,
     EnergySaver,
     Hotspot,
     Nearby,
@@ -69,7 +67,6 @@ pub enum CtlAction {
     AccessRow(AccessItem),
     ProjectRow(ProjectMode),
     CastRow,
-    ModeRow(Mode),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -182,10 +179,6 @@ fn cast_rows(st: &ControlsState) -> Vec<DetailRow> {
     st.cast_targets.iter().map(|n| row(Sign::Line(LineIcon::Cast), n, None, false, RowControl::None, Some(CtlAction::CastRow))).collect()
 }
 
-fn mode_rows(now: Mode) -> Vec<DetailRow> {
-    mode::ALL.into_iter().map(|m| row(Sign::Line(m.icon()), m.name(), Some(m.says().into()), m == now, RowControl::None, Some(CtlAction::ModeRow(m)))).collect()
-}
-
 pub fn detail_rows(kind: DetailKind, st: &ControlsState, pending: Option<&str>) -> Vec<DetailRow> {
     match kind {
         DetailKind::Wifi => wifi_rows(st, pending),
@@ -193,7 +186,6 @@ pub fn detail_rows(kind: DetailKind, st: &ControlsState, pending: Option<&str>) 
         DetailKind::Accessibility => access_rows(st),
         DetailKind::Project => project_rows(st),
         DetailKind::Cast => cast_rows(st),
-        DetailKind::Mode => mode_rows(mode::now()),
     }
 }
 
@@ -204,7 +196,6 @@ fn detail_title(kind: DetailKind) -> &'static str {
         DetailKind::Accessibility => tr("Accessibility"),
         DetailKind::Project => tr("Project"),
         DetailKind::Cast => tr("Cast"),
-        DetailKind::Mode => tr("Mode"),
     }
 }
 
@@ -214,7 +205,6 @@ fn detail_link(kind: DetailKind) -> (&'static str, &'static str) {
         DetailKind::Bluetooth => (tr("More Bluetooth settings"), "ms-settings:bluetooth"),
         DetailKind::Accessibility => (tr("More accessibility settings"), "ms-settings:easeofaccess"),
         DetailKind::Project | DetailKind::Cast => (tr("More display settings"), "ms-settings:display"),
-        DetailKind::Mode => (tr("More power settings"), "ms-settings:powersleep"),
     }
 }
 
@@ -231,7 +221,7 @@ fn detail_empty(kind: DetailKind, st: &ControlsState) -> &'static str {
         DetailKind::Bluetooth if st.bluetooth == Some(false) => tr("Bluetooth is off"),
         DetailKind::Bluetooth => tr("No paired devices"),
         DetailKind::Cast => tr("No wireless displays found"),
-        DetailKind::Accessibility | DetailKind::Project | DetailKind::Mode => tr("Not available"),
+        DetailKind::Accessibility | DetailKind::Project => tr("Not available"),
     }
 }
 
@@ -258,7 +248,6 @@ fn detail_kind_of(id: TileId) -> Option<DetailKind> {
         TileId::Accessibility => DetailKind::Accessibility,
         TileId::Project => DetailKind::Project,
         TileId::Cast => DetailKind::Cast,
-        TileId::Mode => DetailKind::Mode,
         _ => return None,
     })
 }
@@ -323,7 +312,7 @@ const CHIP_ROWS: usize = 4;
 const ERROR_H: f32 = 16.0;
 const TILE_H: f32 = 45.0;
 const TILE_GAP: f32 = 6.0;
-const TILE_ROWS: usize = 8;
+const TILE_ROWS: usize = 7;
 const TILE_R: f32 = 10.0;
 const ARROW_W: f32 = 24.0;
 const BAR_ROOM: f32 = 9.0;
@@ -388,14 +377,12 @@ pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
     let does = |id, icon, title, note: &str, kind| says(id, icon, title, Some(false), note.into(), kind);
     let network = st.wifi_name.clone().filter(|n| st.wifi == Some(true) && !n.is_empty()).unwrap_or(stands(st.wifi).into());
     let (device, battery) = bluetooth::tile_label(st.bluetooth, st.bt_connected.as_ref(), stands(st.bluetooth));
-    let mode = mode::now();
     let help = format!("{}, {}", tr("Magnifier"), tr("Narrator"));
     vec![
         says(TileId::Wifi, LineIcon::Wifi, tr("Wi-Fi"), st.wifi, network, TileKind::Split),
         TileSpec { suffix: battery, ..says(TileId::Bluetooth, LineIcon::Bluetooth, tr("Bluetooth"), st.bluetooth, device, TileKind::Split) },
         t(TileId::NightLight, LineIcon::Moon, tr("Night light"), st.night_light),
         t(TileId::Quiet, if st.quiet == Some(true) { LineIcon::BellOff } else { LineIcon::Bell }, tr("Do not disturb"), st.quiet),
-        says(TileId::Mode, mode.icon(), tr("Mode"), Some(mode != Mode::Balanced), mode.name().into(), TileKind::Open),
         t(TileId::EnergySaver, LineIcon::Leaf, tr("Energy saver"), st.energy_saver),
         does(TileId::Lock, LineIcon::Lock, tr("Lock the screen"), "Win + L", TileKind::Press),
         does(TileId::Sleep, LineIcon::Sleep, tr("Sleep"), tr("Puts the PC to sleep"), TileKind::Press),
@@ -428,14 +415,22 @@ fn flip(st: &mut ControlsState, id: TileId) -> Option<ControlAction> {
         TileId::Quiet => ControlAction::Quiet(toggle(&mut st.quiet)?),
         TileId::Hotspot => ControlAction::Hotspot(toggle(&mut st.hotspot)?),
         TileId::Nearby => ControlAction::Nearby(toggle(&mut st.nearby)?),
-        TileId::EnergySaver => ControlAction::EnergySaver(toggle(&mut st.energy_saver)?),
+        TileId::EnergySaver => {
+            let on = toggle(&mut st.energy_saver)?;
+            if let Some(there) = &mut st.across
+                && let Some((_, level)) = st.screens.iter_mut().find(|(name, _)| *name == ScreenName::BuiltIn)
+            {
+                std::mem::swap(there, level);
+            }
+            ControlAction::EnergySaver(on)
+        }
         TileId::LiveCaptions => {
             st.live_captions = !st.live_captions;
             ControlAction::LiveCaptions(st.live_captions)
         }
         TileId::Lock => ControlAction::Lock,
         TileId::Sleep => ControlAction::Sleep,
-        TileId::Accessibility | TileId::Cast | TileId::Project | TileId::Mode => return None,
+        TileId::Accessibility | TileId::Cast | TileId::Project => return None,
     })
 }
 
@@ -524,6 +519,7 @@ pub struct ControlsPanel {
     usual: f32,
     measured: bool,
     fresh: bool,
+    crossing: bool,
     detail: Option<DetailKind>,
     detail_scroll: f32,
     pending: Option<String>,
@@ -548,6 +544,7 @@ impl ControlsPanel {
             usual: content_height(IslandCfg::default().expanded_h),
             measured: false,
             fresh: false,
+            crossing: false,
             detail: None,
             detail_scroll: 0.0,
             pending: None,
@@ -684,10 +681,6 @@ impl ControlsPanel {
                 Some(ControlAction::Project(*m))
             }
             CtlAction::CastRow => Some(ControlAction::Keys(KEYS_CAST)),
-            CtlAction::ModeRow(m) => {
-                mode::take(*m);
-                return true;
-            }
             _ => None,
         };
         match out {
@@ -1155,6 +1148,7 @@ impl Panel for ControlsPanel {
     fn on_close(&mut self, _ctx: &mut Ctx) {
         self.service = None;
         self.dragging = None;
+        self.crossing = false;
         self.last_send = None;
         self.picking = None;
         self.outputs_scroll = 0.0;
@@ -1231,8 +1225,7 @@ impl Panel for ControlsPanel {
                 true
             }
             CtlAction::Toggle(id) => {
-                let Some(st) = &mut self.state else { return false };
-                let Some(a) = flip(st, *id) else { return false };
+                let Some(a) = self.toggle(*id) else { return false };
                 self.act(a);
                 if matches!(id, TileId::Lock | TileId::Sleep) {
                     ctx.tx.send(AppEvent::CloseIsland);
@@ -1261,7 +1254,7 @@ impl Panel for ControlsPanel {
                 }
                 false
             }
-            CtlAction::WifiRow(_) | CtlAction::BtRow(_) | CtlAction::AccessRow(_) | CtlAction::ProjectRow(_) | CtlAction::CastRow | CtlAction::ModeRow(_) => {
+            CtlAction::WifiRow(_) | CtlAction::BtRow(_) | CtlAction::AccessRow(_) | CtlAction::ProjectRow(_) | CtlAction::CastRow => {
                 self.row_action(a)
             }
             CtlAction::Page(page) => {
@@ -1297,17 +1290,7 @@ impl Panel for ControlsPanel {
 
     fn on_event(&mut self, e: &AppEvent, _ctx: &mut Ctx) -> bool {
         match e {
-            AppEvent::Controls(s) => {
-                if self.service.as_ref().is_some_and(|v| v.is_old(s)) {
-                    return false;
-                }
-                self.pending = None;
-                self.state = Some(merged(s.clone(), self.dragging));
-                if !std::mem::replace(&mut self.fresh, true) {
-                    self.measured = false;
-                }
-                true
-            }
+            AppEvent::Controls(s) => self.answered(s.clone()),
             AppEvent::Volume { level, muted, .. } => {
                 let Some(st) = &mut self.state else { return false };
                 if !matches!(self.dragging, Some((Slider::Volume, _))) {
@@ -1320,20 +1303,50 @@ impl Panel for ControlsPanel {
                 st.mic_muted = Some(*m);
                 true
             }
-            AppEvent::Brightness(b) => {
-                let Some(st) = &mut self.state else { return false };
-                let Some(i) = st.screens.iter().position(|(name, _)| *name == ScreenName::BuiltIn) else { return false };
-                if !matches!(self.dragging, Some((Slider::Brightness(d), _)) if d == i) {
-                    st.screens[i].1 = f32::from(*b) / 100.0;
-                }
-                true
-            }
+            AppEvent::Brightness(b) => self.screen_told(*b),
             _ => false,
         }
     }
 }
 
 impl ControlsPanel {
+    fn toggle(&mut self, id: TileId) -> Option<ControlAction> {
+        let st = self.state.as_mut()?;
+        let a = flip(st, id)?;
+        self.crossing |= id == TileId::EnergySaver && st.across.is_some();
+        Some(a)
+    }
+
+    fn answered(&mut self, s: ControlsState) -> bool {
+        let s = match &self.service {
+            Some(v) if v.is_old(&s) => return false,
+            Some(v) => v.latest(s),
+            None => s,
+        };
+        self.pending = None;
+        self.crossing = false;
+        self.state = Some(merged(s, self.dragging));
+        if !std::mem::replace(&mut self.fresh, true) {
+            self.measured = false;
+        }
+        true
+    }
+
+    fn screen_told(&mut self, pct: u8) -> bool {
+        if let Some(s) = &self.service {
+            s.screen_told(pct);
+        }
+        if self.crossing {
+            return false;
+        }
+        let Some(st) = &mut self.state else { return false };
+        let Some(i) = st.screens.iter().position(|(name, _)| *name == ScreenName::BuiltIn) else { return false };
+        if !matches!(self.dragging, Some((Slider::Brightness(d), _)) if d == i) {
+            st.screens[i].1 = f32::from(pct) / 100.0;
+        }
+        true
+    }
+
     fn zone(&self) -> Zone {
         if self.detail.is_some() {
             Zone::Detail
@@ -1405,6 +1418,62 @@ mod tests {
     }
 
     #[test]
+    fn the_energy_saver_dims_the_slider_at_once_and_it_doesnt_jump_back() {
+        let at = |level, heard, answered| ControlsState { screens: vec![(ScreenName::BuiltIn, level), (ScreenName::Other, 0.9)], energy_saver: Some(answered > 0), heard, answered, ..state() };
+        let own = |c: &ControlsPanel| c.state.as_ref().unwrap().screens[0].1;
+        let mut c = ControlsPanel::new();
+        let (service, asked) = Service::still();
+        c.service = Some(service);
+        assert!(c.answered(at(1.0, 0, 0)));
+        let click = c.toggle(TileId::EnergySaver).unwrap();
+        c.act(click);
+        assert_eq!(asked.try_recv(), Ok(ControlAction::EnergySaver(true)));
+        assert!(!c.answered(at(1.0, 0, 0)), "from before the click");
+        assert!(c.screen_told(70));
+        assert_eq!(own(&c), 0.7);
+        assert!(c.answered(at(1.0, 0, 1)));
+        assert_eq!(own(&c), 0.7, "the service had asked before Windows said it");
+        assert_eq!(c.state.as_ref().unwrap().screens[1].1, 0.9, "only the laptop's own");
+        assert!(c.answered(at(0.4, 1, 1)));
+        assert_eq!(own(&c), 0.4);
+        assert!(c.slide(Slider::Brightness(0), 0.2, false));
+        assert!(c.screen_told(35));
+        assert_eq!(own(&c), 0.2);
+        assert!(c.answered(at(0.4, 1, 2)));
+        assert_eq!(own(&c), 0.2);
+    }
+
+    #[test]
+    fn the_energy_savers_click_puts_the_slider_where_it_was_left() {
+        let at = |level, saver, across, heard, answered| ControlsState { screens: vec![(ScreenName::BuiltIn, level), (ScreenName::Other, 0.9)], energy_saver: Some(saver), across, heard, answered, ..state() };
+        let own = |c: &ControlsPanel| c.state.as_ref().unwrap().screens[0].1;
+        let mut c = ControlsPanel::new();
+        let (service, asked) = Service::still();
+        c.service = Some(service);
+        assert!(c.answered(at(0.3, true, Some(1.0), 0, 0)));
+        let click = c.toggle(TileId::EnergySaver).unwrap();
+        c.act(click);
+        assert_eq!((own(&c), asked.try_recv()), (1.0, Ok(ControlAction::EnergySaver(false))));
+        assert!(!c.screen_told(43));
+        assert_eq!(own(&c), 1.0);
+        let click = c.toggle(TileId::EnergySaver).unwrap();
+        c.act(click);
+        assert_eq!(own(&c), 0.3);
+        assert!(!c.screen_told(100) && !c.screen_told(70));
+        assert!(!c.answered(at(1.0, false, Some(0.3), 2, 1)), "the first click's");
+        assert_eq!(own(&c), 0.3);
+        assert!(c.screen_told(30) == false && c.answered(at(0.3, true, Some(1.0), 3, 2)));
+        assert_eq!(own(&c), 0.3);
+        assert!(c.screen_told(55));
+        assert_eq!(own(&c), 0.55);
+        assert!(c.answered(at(1.0, false, None, 5, 2)));
+        assert!(c.toggle(TileId::EnergySaver).is_some());
+        assert_eq!(own(&c), 1.0);
+        assert!(c.screen_told(70));
+        assert_eq!(own(&c), 0.7);
+    }
+
+    #[test]
     fn a_bluetooth_list_windows_never_gives_offers_its_troubleshooter() {
         let asked = ControlsState { list_ready: false, ..state() };
         assert_eq!(detail_empty(DetailKind::Bluetooth, &asked), "Looking…");
@@ -1473,8 +1542,8 @@ mod tests {
 
     #[test]
     fn the_first_tiles_are_those_of_the_kde_island() {
-        let ids: Vec<TileId> = tiles(&state()).iter().map(|t| t.id).take(8).collect();
-        assert_eq!(ids, [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::Mode, TileId::EnergySaver, TileId::Lock, TileId::Sleep]);
+        let ids: Vec<TileId> = tiles(&state()).iter().map(|t| t.id).take(7).collect();
+        assert_eq!(ids, [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::EnergySaver, TileId::Lock, TileId::Sleep]);
     }
 
     #[test]
@@ -1643,8 +1712,6 @@ mod tests {
         });
         c.detail = Some(DetailKind::Bluetooth);
         pictured("tab-controls-bluetooth", &mut c);
-        c.detail = Some(DetailKind::Mode);
-        pictured("tab-controls-mode", &mut c);
     }
 
     #[test]
@@ -1660,7 +1727,7 @@ mod tests {
         assert!(!hits.iter().any(|h| matches!(&h.action, Action::Ctl(CtlAction::Slider(Slider::Brightness(_))))));
         let order = present_first(tiles(c.state.as_ref().unwrap()));
         let ids: Vec<TileId> = order.iter().take(6).map(|t| t.id).collect();
-        assert_eq!(ids, [TileId::Mode, TileId::Lock, TileId::Sleep, TileId::Project, TileId::Cast, TileId::LiveCaptions]);
+        assert_eq!(ids, [TileId::Lock, TileId::Sleep, TileId::Project, TileId::Cast, TileId::LiveCaptions, TileId::Accessibility]);
     }
 
     #[test]
@@ -1734,7 +1801,7 @@ mod tests {
     fn tiles_out_of_sight_scroll_into_reach() {
         let mut c = ControlsPanel::new();
         c.state = Some(state());
-        let low = RectF { h: 192.0, ..AREA };
+        let low = RectF { h: 140.0, ..AREA };
         let hits = drawn("controls-low", &mut c, low);
         assert!(has(&hits, &CtlAction::Toggle(TileId::Lock)) && !has(&hits, &CtlAction::More(TileId::Accessibility)));
         assert!(hits.iter().all(|h| h.rect.y + h.rect.h <= low.h + 0.01));

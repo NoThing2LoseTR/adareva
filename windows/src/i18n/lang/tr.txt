@@ -107,7 +107,6 @@ As it fits	Sığdığı kadar
 As it was before	Önceki hâline dön
 As the panel shows them. An empty field keeps the name that was found.	Panelde göründüğü gibi. Boş bırakırsanız bulunan ad kalır.
 Ask {}: “{}”	{} yardımcısına sor: “{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Dizüstü fişten çıkınca sorar. Modlar Hızlı Denetimler'dedir: Dengeli, Oyun, İş, Ekonomi.
 Asleep	Uykuda
 Assistants	Asistanlar
 Auto	Otomatik
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Otomatik seçilince
 Back	Geri
 Background	Arka plan
 Backup	Yedek
-Balanced	Dengeli
 Battery opens	Pil simgesi şunu açar
 Begin	Başlat
 Behaviour	Davranış
@@ -146,6 +144,8 @@ Built-in screen	Dahili ekran
 Busy	Meşgul
 Busy for	Etkin süre
 By USB or Wi-Fi, laid out by itself for what this PC has	USB ya da Wi-Fi ile; bu bilgisayarda ne varsa ona göre kendisi dizilir
+By hand	Elle
+By itself	Kendiliğinden
 Calendar	Takvim
 Call it off, stay on	Vazgeç, açık kalsın
 Calling it off…	Vazgeçiliyor…
@@ -168,6 +168,7 @@ Choose an app	Bir uygulama seç
 Choose files	Dosya seçin
 Choose one only if you have that problem	Yalnız o sorunu yaşıyorsanız seçin
 Choose that job	O işi seç
+Choose the file of the new version	Yeni sürümün dosyasını seç
 Choose the parts	Parçaları seçin
 Choosing the values the panel shows…	Panelin gösterdiği değerler seçiliyor…
 Chosen jobs	Seçilen işler
@@ -216,7 +217,6 @@ Colours of the island	Adanın renkleri
 Connect	Bağlan
 Connected	Bağlı
 Connected, secured	Bağlı, güvenli
-Constant recording in the background is turned off too	Arka planda sürekli oyun kaydı da kapatılır
 Convert	Dönüştür
 Convert a file	Dosya dönüştürme
 Converted	Dönüştürüldü
@@ -331,7 +331,6 @@ Equaliser	Ekolayzır
 Events from the calendars you use	Kullandığınız takvimlerdeki etkinlikler
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva'nın her parçası resimlerle, okla gösterilerek. PDF olarak açılır
 Every screen	Tüm ekranlar
-Everything as you have set it yourself	Her şey sizin ayarladığınız gibi
 Export	Dışa aktar
 Extend	Genişlet
 Extensions	Eklentiler
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	Duvar kağıtla
 From the top	Üstte
 Full maintenance	Tam bakım
 Full over maximised windows	Ekranı kaplayan pencerelerde tam
-Full power and Windows' Game Mode; notifications and videos wait	Tam güç ve Windows Oyun Modu; bildirimler ve videolar bekler
 Full width	Tam genişlik
 GPU scheduling	GPU zamanlaması
-Game	Oyun
 Game Mode	Oyun Modu
-Game Mode is turned on	Oyun Modu açılır
-Game Mode on	Oyun Modu açık
 Game and power settings	Oyun ve güç ayarları
 Game launcher and Discord caches	Oyun başlatıcı ve Discord önbellekleri
 Game recording	Oyun kaydı
@@ -520,6 +515,7 @@ Install again	Yeniden yükle
 Install and restart	Yükle ve yeniden başlat
 Install and set up HWiNFO	HWiNFO'yu kur ve ayarla
 Install anyway	Yine de yükle
+Install from a file	Dosyadan kur
 Install update	Güncellemeyi yükle
 Installed apps	Yüklü uygulamalar
 Installed, {} MB on the drive	Kurulu, diskte {} MB
@@ -552,6 +548,7 @@ It is in Search already.	Zaten Ara sekmesinde.
 It is in {}	Konumu: {}
 It is on the Apps tab now	Artık Uygulamalar sekmesinde
 It is time	Zamanı geldi
+It keeps the graphics card busy; recording by hand still works	Sürekli kayıt ekran kartını yorar; elle kayıt yine çalışır
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Bilgisayarda çalan sese göre oynar. Adareva yalnızca Müzik sekmesi açıkken dinler, hiçbir şey saklamaz.
 It starts with Windows, for this account only.	Yalnızca bu hesap için Windows ile başlar.
 It stays on your PC. Off in Settings, Tabs.	Veriler bilgisayarınızda kalır. Takibi Ayarlar › Sekmeler bölümünden kapatabilirsiniz.
@@ -590,7 +587,6 @@ Last time: {}.	En son {}.
 Last: {}	Son çalan: {}
 Last: {} · {}	Son çalan: {} · {}
 Latest records	Son kayıtlar
-Least power; the videos and what only decorates rest	En az güç; videolar ve yalnız süs olanlar durur
 Leaves alone what was used in the last 24 hours	Son 24 saatte kullanılanlara dokunmaz
 Leaves your documents, passwords and browser history alone	Belgelerine, şifrelerine ve tarayıcı geçmişine dokunmaz
 Left	Sol
@@ -618,6 +614,7 @@ Lock screen	Kilit ekranı
 Lock the screen	Ekranı kilitle
 Lock when it ends	Bitince kilitle
 Look closer	Yakından bak
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	Günde bir kez bakılır. Kendiliğinden: bilgisayar boştayken kurulur. Elle: Adareva haber verir, sen Yükle'ye basarsın.
 Looking at what this PC measures. It takes a minute…	Bu bilgisayarın neleri ölçtüğüne bakılıyor. Bir dakika sürer…
 Looking for apps on this PC…	Bu bilgisayardaki uygulamalar aranıyor…
 Looking outside…	Hava durumu alınıyor…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	Diskler taranıyor: {} · {} dosya
 Looking…	Aranıyor…
 Looking… Windows may ask for your location first	Aranıyor… Windows önce konumunuzu sorabilir
 Looks for what may be behind blue screens, freezes and games that crash	Mavi ekran, donma ve oyun çökmelerinin olası sebebini arar
-Looks once a day, and puts it in place when nobody is at the PC	Günde bir kez bakar, bilgisayar boştayken kurar
 Low	Düşük
 Lower shows more of what is behind the island and the dock	Düşürdükçe adanın ve görev çubuğunun arkası daha çok görünür
 Lyrics and colours while something plays	Bir şey çalarken şarkı sözleri ve renkler
@@ -664,7 +660,6 @@ Mirror	Aynala
 Mirror Windows notifications in the island	Windows bildirimlerini adada göster
 Mobile hotspot	Mobil etkin nokta
 Mobile hotspot isn't available on this connection	Bu bağlantıda mobil etkin nokta kullanılamıyor
-Mode	Mod
 Mono	Tek renk
 Mono audio	Mono ses
 Month	Ay
@@ -676,7 +671,6 @@ More accessibility settings	Diğer erişilebilirlik ayarları
 More apps	Diğer uygulamalar
 More display settings	Diğer ekran ayarları
 More files	Diğer dosyalar
-More power settings	Diğer güç ayarları
 More tools	Ek araçlar
 Mostly clear	Çoğunlukla açık
 Mouse	Fare
@@ -708,6 +702,7 @@ New	Yeni gelenler
 New note	Yeni not
 New notifications drop down from the island	Yeni bildirimler adadan aşağı açılır
 New notifications from your apps show up here	Uygulamalarınızdan gelen yeni bildirimler burada görünür
+New versions	Yeni sürümler
 New wallpaper every day	Her gün yeni duvar kağıdı
 Next	İleri
 Next to the original, which is unchanged	Orijinal dosya değişmez. Yeni dosya yanına kaydedilir
@@ -718,6 +713,7 @@ No AI apps found on this PC.	Bu bilgisayarda yapay zekâ uygulaması bulunamadı
 No Wi-Fi adapter	Wi-Fi bağdaştırıcısı yok
 No app has an icon there now.	Şu anda orada simgesi olan bir uygulama yok.
 No app matches	Eşleşen uygulama yok
+No constant recording of games	Arka planda sürekli oyun kaydı kapalı
 No cookies to delete	Silinecek çerez yok
 No dock here	Burada görev çubuğu olmasın
 No file larger than 1 MB here	Burada 1 MB'tan büyük dosya yok
@@ -751,7 +747,6 @@ Not connected	Bağlı değil
 Not converted	Dönüştürülmedi
 Not converted: {}	Dönüştürülmedi: {}
 Not converted: {} and {} more	Dönüştürülmedi: {} ve {} tane daha
-Not now	Şimdi değil
 Not on this PC	Bu bilgisayarda yok
 Not read yet	Henüz okunmadı
 Not saved. Adareva can't write to its folder: {}	Kaydedilmedi. Adareva kendi klasörüne yazamıyor: {}
@@ -792,7 +787,6 @@ Ocean	Okyanus
 Of the time on the small island	Küçük adadaki saatin büyüklüğü
 Of the words in the island, the dock and Settings	Ada, görev çubuğu ve Ayarlar'daki metinlerin dili
 Off	Kapalı
-Off, with background recording	Kapalı, arka planda kayıt açık
 Off: it opens a new window, as on Windows' taskbar	Kapalı: Windows görev çubuğundaki gibi yeni bir pencere açar
 Off: nothing is counted. It never leaves your PC.	Kapalıyken süre kaydedilmez. Veriler yalnızca bilgisayarınızda kalır.
 Off: switch Play on to see it	Kapalı: görmek için Oynat'ı aç
@@ -806,11 +800,9 @@ Old update components	Eski güncelleme bileşenleri
 Older days go at the next start or the next day	Daha eski günler sonraki açılışta veya ertesi gün silinir
 On	Açık
 On average	Ortalama
-On the battery	Pile geçildi
 On the closed island, between the cover and the bars	Küçük adada, kapak ile çubukların arasında
 On the island, 10 minutes before each one starts	Adada, her biri başlamadan 10 dakika önce
 On the left, under “Settings for my calendars”, pick a calendar.	Solda, “Takvimlerimin ayarları” altında bir takvim seçin.
-On, with background recording	Açık, arka planda kayıt da açık
 On: {}	Açık: {}
 One PDF	Tek PDF
 One long picture	Tek uzun resim
@@ -886,7 +878,6 @@ Paused	Duraklatıldı
 Paused: a program is fullscreen	Durdu: tam ekran bir program açık
 Paused: a window is in front of it	Durdu: önünde bir pencere var
 Paused: the PC is on its battery	Durdu: bilgisayar pille çalışıyor
-Paused: the videos rest in the mode you chose	Durdu: seçtiğiniz modda videolar oynamaz
 Performance settings	Performans ayarları
 Permission wasn't given	İzin verilmedi
 Permission wasn't given; nothing was done.	Yönetici izni verilmedi, hiçbir şey yapılmadı.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} önce kaydedildi
 Saved. Anyone who has the file can read the notes in it.	Kaydedildi. Dosyaya sahip olan herkes içindeki notları okuyabilir.
 Saved: {}	Kaydedildi: {}
-Saver	Ekonomi
-Saver mode on the battery	Pilde Ekonomi modu
 Say Yes when Windows asks	Windows sorduğunda Evet deyin
 Scan again	Yeniden tara
 Scanned today	Bugün tarandı
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Bu b
 That picture couldn't be written	Bu resim yazılamadı
 That time is over	Bu saat geçti
 The AI apps on this PC are all in the AI tab.	Bu bilgisayardaki yapay zekâ uygulamalarının hepsi zaten yapay zekâ sekmesinde.
-The PC is at its charger	Bilgisayar fişe takıldı
 The PC is on for {}	Bilgisayar {} önce açıldı
 The PC needs it: it can't be ended	Bilgisayara gerekli: sonlandırılamaz
 The PC restarts in {}	Bilgisayar {} sonra yeniden başlayacak
@@ -1244,10 +1232,10 @@ The strong one	Güçlü
 The subtitles inside the video are saved.	Videonun içindeki altyazı kaydedilir.
 The update couldn't be put in place. Nothing has changed.	Güncelleme uygulanamadı. Hiçbir değişiklik yapılmadı.
 The update is being fetched again	Güncelleme yeniden indiriliyor
+The version in this file ({}) isn't newer	Bu dosyadaki sürüm ({}) daha yeni değil
 The video can't be read	Video okunamıyor
 The video couldn't be saved	Video kaydedilemedi
 The video is fine already, send it as it is.	Video zaten uygun, olduğu gibi gönderilebilir.
-The videos on the desktop rest; notifications come	Masaüstündeki videolar durur, bildirimler gelir
 The weather service didn't answer	Hava durumu hizmeti yanıt vermedi
 The window couldn't be opened.	Pencere açılamadı.
 Their copies stay out of the history	Bu uygulamalardan kopyaladıklarınız pano geçmişine kaydedilmez.
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	Kendi v
 There are games in it, which won't work without it.	İçinde oyun var: silersen o oyunlar çalışmaz.
 There are no black bars in it	Bu videoda siyah şerit yok
 There are no tables in that file	Bu dosyada tablo yok
+There is no Adareva setup in this file	Bu dosyada Adareva'nın kurulumu yok
 There is no room for the download	İndirilecek dosya için yer yok
 There is no room for the pictures	Resimler için yer yok
 There is no room to work in	Geçici çalışma klasörü oluşturulamadı
@@ -1277,6 +1266,7 @@ This PC	Bu bilgisayar
 This PC doesn't measure: {}.	Bu bilgisayarın ölçmediği: {}.
 This PC has no winget	winget bu bilgisayarda yok
 This PC's temperatures, load and fans on a phone or tablet	Bu bilgisayarın sıcaklıkları, yükü ve fanları telefonda ya da tablette
+This Windows saves energy only on the battery	Bu Windows yalnız pildeyken enerji tasarrufu yapar
 This file can't be made into that format	Bu dosya o biçime dönüştürülemez
 This file can't be read: {}	Bu dosya okunamıyor: {}
 This file couldn't be converted	Bu dosya dönüştürülemedi
@@ -1315,13 +1305,11 @@ Troubleshooting	Sorun giderme
 Try again	Yeniden dene
 Try another word, or another tab	Başka bir sözcük veya başka bir sekme deneyin
 Try another word. The user guide shows how everything is done.	Başka bir sözcük deneyin. Kullanım kılavuzu her şeyin nasıl yapıldığını gösterir.
-Turn Saver mode on?	Ekonomi modu açılsın mı?
 Turn auto-hide off	Otomatik gizlemeyi kapat
 Turn auto-hide on	Otomatik gizlemeyi aç
 Turn into	Neye dönüşsün
 Turn it on	Aç
 Turn left	Sola döndür
-Turn on	Aç
 Turn on Adareva's taskbar to choose them here.	Buradan seçmek için Adareva'nın görev çubuğunu açın.
 Turn on location for desktop apps to see networks	Ağları görmek için masaüstü uygulamalarında konumu açın
 Turn right	Sağa döndür
@@ -1345,7 +1333,6 @@ Until {}	{} saatine kadar
 Untitled window	Adsız pencere
 Up to 8 calendars can be followed.	En fazla 8 takvim izlenebilir.
 Update	Güncelle
-Update by itself	Kendiliğinden güncelle
 Update programs (winget)	Programları güncelle (winget)
 Updated	Güncellendi
 Updated. Here is what changed:	Güncellendi. Bu sürümle değişenler:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	Kapalıyken Ayarlar ve 
 Without it, the strip lights up only under the pointer	Bu kapalıyken şerit yalnızca işaretçinin altında yanar
 Without sound	Sessiz
 Without the mouse or the keyboard	Fare ve klavye kullanılmadan geçen süre
-Work	İş
 Working on it…	Üzerinde çalışılıyor…
 Write something down…	Bir şeyler yazın…
 Write the report	Bildirimi yaz
@@ -1536,7 +1522,7 @@ add a calendar,events	takvim ekle,etkinlikler
 all	hepsi
 at most {} min	en çok {} dakika
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	otomatik gizle,görev çubuğu kayboluyor,görev çubuğu hep görünsün,gizlemeyi kapat,sürekli açık kalsın
-automatic update,new version	otomatik güncelleme,yeni sürüm
+automatic update,update by itself,install by hand,new version	otomatik güncelleme,kendiliğinden güncelle,elle kur,elle güncelleme,yeni sürüm
 autostart,open at startup,when the PC starts	otomatik başlat,açılışta başlasın,bilgisayar açılınca
 background picture	arka plan resmi
 best quality	en iyi kalite
@@ -1546,7 +1532,7 @@ black and white	siyah beyaz
 bug,error,crash,records	hata,arıza,çöküyor,kayıtlar
 cable	kablo
 change the language	dili değiştir,ingilizce,türkçe yap
-check for updates,what is new	güncelleme denetle,yenilikler
+check for updates,what is new,install from a file	güncelleme denetle,yenilikler,dosyadan kur
 clean	temiz
 closes too quickly	çok çabuk kapanıyor
 colour,dark mode,light mode,black,white	renk,rengini değiştir,karanlık mod,koyu tema,açık tema,siyah,beyaz
@@ -1594,7 +1580,6 @@ pages	sayfalar
 permission wasn't given	izin verilmedi
 phone panel,temperatures on the phone,tablet	telefon paneli,telefonda sıcaklık,tablet
 picture on the lock screen	kilit ekranındaki resim
-power saving,economy mode,game mode,work mode,laptop	güç tasarrufu,ekonomi modu,oyun modu,iş modu,dizüstü,pil
 print screen,snipping tool,capture the screen,shortcut	print screen,ekran alıntısı,ekranı yakala,kısayol
 read or written, not noted which: {}	okunan mı yazılan mı bilinmeyen: {}
 screensaver,when the PC is idle	ekran koruyucu,bilgisayar boştayken
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget kuramad
 {} items, {}	{} öğe, {}
 {} min	{} dk
 {} min – {} h	{} dakika – {} saat
-{} mode again	Yeniden {} modu
 {} months	{} ay
 {} months ago	{} ay önce
 {} more, scroll here	{} tane daha, buradan kaydırın

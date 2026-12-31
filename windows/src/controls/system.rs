@@ -3,12 +3,12 @@ use std::path::PathBuf;
 use std::sync::Once;
 use std::sync::atomic::{AtomicI32, Ordering};
 
-use windows::Win32::Foundation::{CloseHandle, HANDLE, HWND, LPARAM, WPARAM};
+use windows::Win32::Foundation::{CloseHandle, ERROR_SUCCESS, HANDLE, HLOCAL, HWND, LPARAM, LocalFree, WPARAM};
 use windows::Win32::Security::{
     AdjustTokenPrivileges, LUID_AND_ATTRIBUTES, LookupPrivilegeValueW, SE_PRIVILEGE_ENABLED, SE_SHUTDOWN_NAME, TOKEN_ADJUST_PRIVILEGES, TOKEN_PRIVILEGES, TOKEN_QUERY,
 };
 use windows::Win32::System::Power::{
-    DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS, GetSystemPowerStatus, POWERBROADCAST_SETTING, PowerSettingRegisterNotification, SYSTEM_POWER_STATUS, SetSuspendState,
+    DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS, GetSystemPowerStatus, POWERBROADCAST_SETTING, PowerGetActiveScheme, PowerSettingRegisterNotification, SYSTEM_POWER_STATUS, SetSuspendState,
 };
 use windows::Win32::System::Shutdown::LockWorkStation;
 use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
@@ -139,7 +139,24 @@ fn watch_saver_status() {
 
 pub fn energy_saver() -> Option<bool> {
     watch_saver_status();
-    saver_on(SAVER_STATUS.load(Ordering::Relaxed))
+    let power = crate::power::now();
+    saver_on(SAVER_STATUS.load(Ordering::Relaxed)).or(power.battery.map(|_| power.saving))
+}
+
+pub fn saver_needs_battery() -> bool {
+    SAVER_STATUS.load(Ordering::Relaxed) < 0 && !crate::power::on_battery()
+}
+
+pub fn power_plan() -> Option<GUID> {
+    let mut active: *mut GUID = std::ptr::null_mut();
+    unsafe {
+        if PowerGetActiveScheme(None, &mut active) != ERROR_SUCCESS || active.is_null() {
+            return None;
+        }
+        let is = *active;
+        let _ = LocalFree(Some(HLOCAL(active.cast())));
+        Some(is)
+    }
 }
 
 #[link(name = "ntdll", kind = "raw-dylib")]

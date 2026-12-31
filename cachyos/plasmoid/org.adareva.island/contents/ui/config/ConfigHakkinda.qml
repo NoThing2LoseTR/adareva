@@ -64,12 +64,13 @@ KCM.SimpleKCM {
             }
         });
     }
-    function askUpdate(what) {
-        h.api("POST", "/api/guncelleme", {"is": what}, () => root.lookAtUpdate());
+    function askUpdate(what, path) {
+        h.api("POST", "/api/guncelleme", {"is": what, "yol": path}, () => root.lookAtUpdate());
     }
     function keepUpdate(change) {
         h.api("POST", "/api/guncelleme/ayar", change, () => root.askUpdate("bak"));
     }
+    readonly property bool updating: ["bakiliyor", "aciliyor", "iniyor", "kuruluyor"].includes(update.durum)
     readonly property string updateText: {
         const u = update;
         switch (u.durum) {
@@ -79,6 +80,8 @@ KCM.SimpleKCM {
             return Ui.Dil.t("En yeni sürüm kurulu.");
         case "hazir":
             return u.yeni ? (u.yeni.calismadi ? Ui.Dil.t("Adareva %1 bu bilgisayarda çalışmamıştı; önceki sürüm geri konmuştu.") : Ui.Dil.t("Adareva %1 hazır.")).arg(u.yeni.surum) : "";
+        case "aciliyor":
+            return Ui.Dil.t("Dosyaya bakılıyor…");
         case "iniyor":
             return Ui.Dil.t("İndiriliyor… %%1").arg(Math.round((u.pay || 0) * 100));
         case "kuruluyor":
@@ -91,7 +94,7 @@ KCM.SimpleKCM {
     Timer {
         interval: 1000
         repeat: true
-        running: ["bakiliyor", "iniyor", "kuruluyor"].includes(root.update.durum)
+        running: root.updating
         onTriggered: root.lookAtUpdate()
     }
 
@@ -202,6 +205,13 @@ KCM.SimpleKCM {
         nameFilters: [Ui.Dil.t("Adareva yedeği") + " (*.adareva)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
         onAccepted: root.lookAt(root.pathOf(selectedFile))
     }
+    FileDialog {
+        id: packer
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
+        title: Ui.Dil.t("Yeni sürümün dosyasını seç")
+        nameFilters: [Ui.Dil.t("Adareva paketi") + " (*.tar.gz *.tgz)", Ui.Dil.t("Bütün dosyalar") + " (*)"]
+        onAccepted: root.askUpdate("dosya", root.pathOf(selectedFile))
+    }
 
     Kirigami.FormLayout {
         RowLayout {
@@ -288,10 +298,16 @@ KCM.SimpleKCM {
                 onClicked: root.askUpdate("kur")
             }
             QQC2.Button {
-                enabled: !["bakiliyor", "iniyor", "kuruluyor"].includes(root.update.durum)
+                enabled: !root.updating
                 icon.name: "view-refresh"
                 text: Ui.Dil.t("Şimdi bak")
                 onClicked: root.askUpdate("bak")
+            }
+            QQC2.Button {
+                enabled: !root.updating
+                icon.name: "document-open"
+                text: Ui.Dil.t("Dosyadan kur…")
+                onClicked: packer.open()
             }
             QQC2.Button {
                 icon.name: "internet-web-browser"
@@ -302,7 +318,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: autoUpdate
             visible: root.update["var"] === true
-            text: Ui.Dil.t("Günde bir kez yeni sürüme bak, varsa haber ver")
+            text: Ui.Dil.t("Günde bir kez yeni sürüme bak, varsa haber ver (kendiliğinden kurmaz)")
             onToggled: root.keepUpdate({"kendisi": checked})
         }
 

@@ -15,12 +15,11 @@ const DEFENDER: What = What::Open("windowsdefender://threat", "");
 const FIREWALL: What = What::Open("windowsdefender://network", "");
 const PAGE_FILE: What = What::Open("SystemPropertiesPerformance.exe", "");
 
-const SAID: [(&str, &str, What); 24] = [
+const SAID: [(&str, &str, What); 23] = [
     ("/spotfix", "/spotfix", What::Jobs(&["chkdsk", "disk-onar"], k!("The disk is checked again, and its repair planned for the next start"))),
     ("Hızlı Başlangıç açık", "Fast Startup is on", FAST_START),
     ("Hızlı Başlangıç'ı kapat", "Turn Fast Startup off", FAST_START),
-    ("Oyun Modu kapalı", "Game Mode is off", What::Jobs(&["oyun-modu"], k!("Game Mode is turned on"))),
-    ("sürekli oyun kaydı açık", "Constant recording of games in the background is on", What::Jobs(&["oyun-modu"], k!("Recording in the background is turned off; recording by hand still works"))),
+    ("sürekli oyun kaydı açık", "Constant recording of games in the background is on", What::Jobs(&["kayit"], k!("Recording in the background is turned off; recording by hand still works"))),
     ("Mavi ekran döküm kaydını aç", "Turn blue screen dumps on", What::Jobs(&["dokum"], k!("Dumps are turned on, so that the cause of a crash can be found afterwards"))),
     ("Çökme analizi işini", "run Crash analysis", What::Jobs(&["cokme"], k!("The crash logs are read, and likely causes told"))),
     ("Programları güncelle işini", "run Update programs", What::Jobs(&["programlar"], k!("Open ones are closed, updated and opened again; save your work first"))),
@@ -151,9 +150,9 @@ mod tests {
 
     #[test]
     fn all_of_them_are_done_at_once_and_the_rest_stays() {
-        let lines = ["Hızlı Başlangıç açık: risk", "Hızlı Başlangıç'ı kapat", "Oyun Modu kapalı.", "Sorun giderme > Ağ ayarlarını sıfırlama işini çalıştır.", "Tek RAM modülü takılı."].map(|t| Line { text: t.into(), ..Line::default() });
-        assert_eq!(all(&lines, &[]), ["hizli-baslangic", "oyun-modu"]);
-        assert_eq!(still_open(&lines, &[], &["hizli-baslangic", "oyun-modu"]), lines[3..]);
+        let lines = ["Hızlı Başlangıç açık: risk", "Hızlı Başlangıç'ı kapat", "Arka planda sürekli oyun kaydı açık.", "Sorun giderme > Ağ ayarlarını sıfırlama işini çalıştır.", "Tek RAM modülü takılı."].map(|t| Line { text: t.into(), ..Line::default() });
+        assert_eq!(all(&lines, &[]), ["hizli-baslangic", "kayit"]);
+        assert_eq!(still_open(&lines, &[], &["hizli-baslangic", "kayit"]), lines[3..]);
         assert_eq!(still_open(&lines, &[], &["ag-sifirla"]).len(), 4);
     }
 }

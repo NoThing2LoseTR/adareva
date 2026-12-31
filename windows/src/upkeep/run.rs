@@ -548,11 +548,11 @@ mod tests {
 
     #[test]
     fn deleted_lines_are_gone_from_all_that_tells_of_the_result() {
-        let mut r = Run { stage: Stage::Over, progress: Progress { yapilanlar: vec!["a".into()], uyarilar: vec![line("mavi ekran", 50), line("Oyun Modu kapalı.", 0)], oneriler: vec![line("b", 0)], ..Progress::default() }, left: vec![line("kapanma", 40), line("b", 0)], ..Run::default() };
+        let mut r = Run { stage: Stage::Over, progress: Progress { yapilanlar: vec!["a".into()], uyarilar: vec![line("mavi ekran", 50), line("Arka planda sürekli oyun kaydı açık.", 0)], oneriler: vec![line("b", 0)], ..Progress::default() }, left: vec![line("kapanma", 40), line("b", 0)], ..Run::default() };
         let texts = |l: Vec<&Line>| l.iter().map(|l| l.text.clone()).collect::<Vec<_>>();
-        assert_eq!(texts(r.found()), ["mavi ekran", "Oyun Modu kapalı.", "b", "kapanma"], "what it says again is there once");
-        assert_eq!((r.mendable(), r.counts().words()), (vec!["oyun-modu"], "Done: 1 · Warnings: 2 · Advice: 1".into()));
-        let (off, records) = r.delete(&["mavi ekran".into(), "Oyun Modu kapalı.".into()]);
+        assert_eq!(texts(r.found()), ["mavi ekran", "Arka planda sürekli oyun kaydı açık.", "b", "kapanma"], "what it says again is there once");
+        assert_eq!((r.mendable(), r.counts().words()), (vec!["kayit"], "Done: 1 · Warnings: 2 · Advice: 1".into()));
+        let (off, records) = r.delete(&["mavi ekran".into(), "Arka planda sürekli oyun kaydı açık.".into()]);
         assert_eq!((off.len(), records), (2, true), "the shutdowns are records too");
         assert_eq!((texts(r.found()), r.mendable().len(), r.counts().words()), (vec!["b".into(), "kapanma".into()], 0, "Done: 1 · Advice: 1".into()));
         assert_eq!(mend::still_open(r.found(), &[], &["dokum"]).len(), 2);
@@ -562,8 +562,8 @@ mod tests {
 
     #[test]
     fn a_fix_that_doesnt_begin_leaves_the_result_as_it_was() {
-        let result = Run { stage: Stage::Over, progress: Progress { uyarilar: vec![line("Oyun Modu kapalı.", 0), line("x", 0)], yeniden_baslat: true, rapor: folder().join("r.txt").to_string_lossy().into(), ..Progress::default() }, ..Run::default() };
-        assert_eq!(result.mendable(), ["oyun-modu"]);
+        let result = Run { stage: Stage::Over, progress: Progress { uyarilar: vec![line("Arka planda sürekli oyun kaydı açık.", 0), line("x", 0)], yeniden_baslat: true, rapor: folder().join("r.txt").to_string_lossy().into(), ..Progress::default() }, ..Run::default() };
+        assert_eq!(result.mendable(), ["kayit"]);
         assert_eq!(result.report(), Some(folder().join("r.txt")));
         assert_eq!(Run { progress: Progress { rapor: r"C:\Users\x\r.exe".into(), ..Progress::default() }, ..result.clone() }.report(), None);
         let asking = Run { stage: Stage::Asking, before: Some(Box::new(result.clone())), ..Run::default() };

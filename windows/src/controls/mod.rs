@@ -9,6 +9,7 @@ pub mod project;
 pub mod quiet;
 pub mod radios;
 pub(crate) mod registry;
+pub mod saver;
 pub mod service;
 pub mod system;
 pub mod wifi;

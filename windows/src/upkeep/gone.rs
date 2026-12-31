@@ -121,7 +121,7 @@ mod tests {
 
     #[test]
     fn what_was_put_right_is_said_when_it_is_wrong_again() {
-        let lines = [line("Oyun Modu kapalı", 0, "saglik"), line("Tek RAM", 0, "saglik"), line("x", 0, "cokme"), line("mavi ekran", 5_000, "cokme")];
+        let lines = [line("Hızlı Başlangıç açık", 0, "saglik"), line("Tek RAM", 0, "saglik"), line("x", 0, "cokme"), line("mavi ekran", 5_000, "cokme")];
         let mut g = Gone::default();
         g.take(&lines, false);
         let left = |g: &Gone| g.satirlar.iter().map(|e| e.ne.clone()).collect::<Vec<_>>();

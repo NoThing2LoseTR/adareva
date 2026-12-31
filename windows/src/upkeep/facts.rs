@@ -4,10 +4,10 @@ use std::process::{Command, Stdio};
 use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
-use windows::Win32::Foundation::{ERROR_SUCCESS, HLOCAL, LocalFree};
+use windows::Win32::Foundation::ERROR_SUCCESS;
 use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance, CoSetProxyBlanket, EOAC_NONE, RPC_C_AUTHN_LEVEL_CALL, RPC_C_IMP_LEVEL_IMPERSONATE};
-use windows::Win32::System::Power::{GetSystemPowerStatus, PowerGetActiveScheme, PowerReadFriendlyName, SYSTEM_POWER_STATUS};
+use windows::Win32::System::Power::{GetSystemPowerStatus, PowerReadFriendlyName, SYSTEM_POWER_STATUS};
 use windows::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, RRF_RT_REG_DWORD, RRF_RT_REG_SZ, RegCloseKey, RegGetValueW, RegOpenKeyExW};
 use windows::Win32::System::Rpc::{RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE};
 use windows::Win32::System::Threading::CREATE_NO_WINDOW;
@@ -57,7 +57,6 @@ pub struct Facts {
     pub known: bool,
     pub laptop: bool,
     pub plan: (String, bool),
-    pub game_mode: bool,
     pub background_capture: bool,
     pub hags: Option<u32>,
     pub windowed: Option<bool>,
@@ -193,15 +192,7 @@ impl Facts {
             "dism" | "sfc" | "winsxs" if self.reboot_pending => Says(tr("Better restart first").into()),
             "guc" if self.laptop => Says(tr("Best performance when plugged in").into()),
             "guc" => setting(self.plan.1, self.plan.0.clone()),
-            "oyun-modu" => setting(
-                self.game_mode && !self.background_capture,
-                match (self.game_mode, self.background_capture) {
-                    (true, false) => tr("On").into(),
-                    (true, true) => tr("On, with background recording").into(),
-                    (false, false) => tr("Off").into(),
-                    (false, true) => tr("Off, with background recording").into(),
-                },
-            ),
+            "kayit" => setting(!self.background_capture, if self.background_capture { tr("On") } else { tr("Off") }.into()),
             "hags" => setting(self.hags == Some(2), if self.hags == Some(2) { tr("On") } else if self.hags == Some(1) { tr("Off") } else { tr("Not set") }.into()),
             "pencereli" => setting(self.windowed == Some(true), match self.windowed { Some(true) => tr("On"), Some(false) => tr("Off"), None => tr("Not set") }.into()),
             "fare" => setting(!self.mouse_accel, if self.mouse_accel { tr("On") } else { tr("Off") }.into()),
@@ -293,26 +284,18 @@ fn graphics_value(all: &str, name: &str) -> Option<String> {
 }
 
 fn power_plan() -> (String, bool) {
-    unsafe {
-        let mut active: *mut GUID = std::ptr::null_mut();
-        if PowerGetActiveScheme(None, &mut active) != ERROR_SUCCESS || active.is_null() {
-            return (String::new(), false);
-        }
-        let id = *active;
-        let mut buf = [0u8; 512];
-        let mut len = buf.len() as u32;
-        let named = PowerReadFriendlyName(None, Some(active), None, None, Some(buf.as_mut_ptr()), &mut len) == ERROR_SUCCESS;
-        let _ = LocalFree(Some(HLOCAL(active.cast())));
-        let wide: Vec<u16> = buf[..(len as usize).min(buf.len())].chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).take_while(|c| *c != 0).collect();
-        (if named { String::from_utf16_lossy(&wide) } else { String::new() }, id == OUR_PLAN)
-    }
+    let Some(id) = crate::controls::system::power_plan() else { return (String::new(), false) };
+    let mut buf = [0u8; 512];
+    let mut len = buf.len() as u32;
+    let named = unsafe { PowerReadFriendlyName(None, Some(&id), None, None, Some(buf.as_mut_ptr()), &mut len) } == ERROR_SUCCESS;
+    let wide: Vec<u16> = buf[..(len as usize).min(buf.len())].chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).take_while(|c| *c != 0).collect();
+    (if named { String::from_utf16_lossy(&wide) } else { String::new() }, id == OUR_PLAN)
 }
 
 fn quick() -> Facts {
     const CV: &str = r"Software\Microsoft\Windows\CurrentVersion";
     const LM: HKEY = HKEY_LOCAL_MACHINE;
     const CU: HKEY = HKEY_CURRENT_USER;
-    const BAR: &str = r"Software\Microsoft\GameBar";
     const ADVANCED: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced";
     let content = format!(r"{CV}\ContentDeliveryManager");
     let more = [
@@ -330,7 +313,6 @@ fn quick() -> Facts {
         known: true,
         laptop: laptop(),
         plan: power_plan(),
-        game_mode: number(CU, BAR, "AutoGameModeEnabled") != Some(0) && number(CU, BAR, "AllowAutoGameMode") != Some(0),
         background_capture: number(CU, &format!(r"{CV}\GameDVR"), "HistoricalCaptureEnabled") == Some(1),
         hags: number(LM, r"SYSTEM\CurrentControlSet\Control\GraphicsDrivers", "HwSchMode"),
         windowed: text(CU, r"Software\Microsoft\DirectX\UserGpuPreferences", "DirectXUserGlobalSettings").and_then(|t| graphics_value(&t, "SwapEffectUpgradeEnable")).map(|v| v == "1"),
@@ -570,7 +552,6 @@ mod tests {
         Facts {
             known: true,
             plan: ("Oyun - Nihai Performans".into(), true),
-            game_mode: true,
             hags: Some(2),
             windowed: Some(true),
             menu_ms: 100,

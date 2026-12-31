@@ -874,7 +874,6 @@ impl Engine {
         }
         self.quiet = quiet;
         self.why = match () {
-            _ if rests && crate::mode::videos_rest() => Why::Mode,
             _ if rests => Why::Battery,
             _ if self.full => Why::Fullscreen,
             _ if quiet => Why::Away,

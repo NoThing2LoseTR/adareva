@@ -10,7 +10,6 @@ pub struct Config {
     pub fans: Vec<usize>,
     pub updates: bool,
     pub heat: bool,
-    pub ask_saver: bool,
     pub past: PastTime,
     pub language: dil::Choice,
     pub own: Own,
@@ -73,7 +72,7 @@ pub struct Own {
 
 impl Default for Config {
     fn default() -> Self {
-        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, heat: true, ask_saver: true, past: PastTime::OneYear, language: dil::Choice::Auto, own: Own::default() }
+        Config { port: 8642, wifi: brand::ALL_ON, usb: brand::ALL_ON, fans: Vec::new(), updates: true, heat: true, past: PastTime::OneYear, language: dil::Choice::Auto, own: Own::default() }
     }
 }
 
@@ -90,8 +89,6 @@ usb = evet
 guncelleme = evet
 # İşlemci ya da ekran kartı kırmızı sınırda kalınca haber verilsin mi: evet / hayır
 isi_uyarisi = evet
-# Dizüstü fişten çıkınca Ekonomi modu sorulsun mu: evet / hayır
-pilde_sor = evet
 # Bilgisayarı neyin yorduğu ne kadar saklansın (Görev Yöneticisi'nin Geçmiş penceresi için; bu bilgisayardan çıkmaz):
 # kapalı / 1 hafta / 3 ay / 1 yıl / 2 yıl / süresiz
 gecmis = 1 yıl
@@ -124,8 +121,6 @@ usb = yes
 updates = yes
 # Whether to say when the processor or the graphics card stays over its red limit: yes / no
 heat_warning = yes
-# Whether to ask for the Saver mode when a laptop leaves its charger: yes / no
-ask_on_battery = yes
 # How long to keep what the PC was busy with (for the Task Manager's History window; it stays on this PC):
 # off / 1 week / 3 months / 1 year / 2 years / forever
 history = 1 year
@@ -145,8 +140,8 @@ history = 1 year
 # ram = 6000 MT/s
 ";
 
-const KEYS: [(&str, &str); 12] =
-    [("guncelleme", "updates"), ("isi_uyarisi", "heat_warning"), ("pilde_sor", "ask_on_battery"), ("gecmis", "history"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
+const KEYS: [(&str, &str); 11] =
+    [("guncelleme", "updates"), ("isi_uyarisi", "heat_warning"), ("gecmis", "history"), ("dil", "language"), ("ad", "name"), ("guc", "psu"), ("islemci", "cpu"), ("ekran", "gpu"), ("isik", "light"), ("bellek", "ram"), ("fanlar", "fans")];
 
 fn in_english(text: &str) -> bool {
     text.contains("\n# After a change:")
@@ -188,7 +183,6 @@ pub fn parse(text: &str) -> Config {
             "fanlar" | "fans" => c.fans = numbers(value).into_iter().filter(|n| (1..=16).contains(n)).collect(),
             "guncelleme" | "updates" => c.updates = yes(value).unwrap_or(c.updates),
             "isi_uyarisi" | "heat_warning" => c.heat = yes(value).unwrap_or(c.heat),
-            "pilde_sor" | "ask_on_battery" => c.ask_saver = yes(value).unwrap_or(c.ask_saver),
             "gecmis" | "history" => c.past = PastTime::from_name(value).unwrap_or(PastTime::Forever),
             "dil" | "language" => c.language = dil::Choice::from_name(value).unwrap_or(c.language),
             "ad" | "name" => {
@@ -219,7 +213,8 @@ pub fn render(text: &str, c: &Config) -> String {
     };
     let both = |key: &str| KEYS.iter().find(|(tr, _)| *tr == key).copied();
     let called = |key: &'static str| both(key).map_or(key, |(tr, en)| if english { en } else { tr });
-    let mut lines: Vec<String> = text.lines().map(str::to_string).collect();
+    let gone = |l: &&str| !["pilde_sor =", "ask_on_battery =", "# Dizüstü fişten çıkınca Ekonomi", "# Whether to ask for the Saver"].iter().any(|g| l.starts_with(g));
+    let mut lines: Vec<String> = text.lines().filter(gone).map(str::to_string).collect();
     let key_of = |l: &str| (!l.trim_start().starts_with('#')).then(|| l.split_once('=').map(|(k, _)| k.trim().to_string())).flatten();
     let usual = Config::default();
     let set = [("port", c.port.to_string(), true), ("wifi", yes_no(c.wifi).to_string(), true), ("usb", yes_no(c.usb).to_string(), true)];
@@ -228,7 +223,6 @@ pub fn render(text: &str, c: &Config) -> String {
     let more = [
         ("guncelleme", yes_no(c.updates).to_string(), c.updates != usual.updates),
         ("isi_uyarisi", yes_no(c.heat).to_string(), c.heat != usual.heat),
-        ("pilde_sor", yes_no(c.ask_saver).to_string(), c.ask_saver != usual.ask_saver),
         ("gecmis", if english { c.past.names().1 } else { c.past.names().0 }.to_string(), c.past != usual.past),
         ("dil", c.language.name().to_string(), c.language != usual.language),
         ("guc", watts(c.own.psu), c.own.psu > 0),

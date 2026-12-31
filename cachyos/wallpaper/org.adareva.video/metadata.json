@@ -13,7 +13,7 @@
         "License": "MIT",
         "Name": "Adareva Video",
         "Name[tr]": "Adareva Video",
-        "Version": "0.0.5"
+        "Version": "0.0.6"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

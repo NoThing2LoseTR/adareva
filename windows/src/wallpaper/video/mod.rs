@@ -92,7 +92,6 @@ pub enum Why {
     Covered,
     Fullscreen,
     Battery,
-    Mode,
     Away,
 }
 
@@ -102,7 +101,6 @@ impl Why {
             Why::Covered => Some(tr("Paused: a window is in front of it")),
             Why::Fullscreen => Some(tr("Paused: a program is fullscreen")),
             Why::Battery => Some(tr("Paused: the PC is on its battery")),
-            Why::Mode => Some(tr("Paused: the videos rest in the mode you chose")),
             Why::Away => None,
         }
     }

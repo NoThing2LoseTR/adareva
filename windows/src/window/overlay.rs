@@ -93,7 +93,6 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
             if BUSY.get() {
                 PENDING_QUIT.set(true);
             } else {
-                crate::mode::rest();
                 let _ = DestroyWindow(hwnd);
             }
             return LRESULT(0);
@@ -122,7 +121,6 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
                 }
                 BUSY.set(false);
                 if PENDING_QUIT.replace(false) {
-                    crate::mode::rest();
                     let _ = DestroyWindow(hwnd);
                     return handled.unwrap_or_default();
                 }

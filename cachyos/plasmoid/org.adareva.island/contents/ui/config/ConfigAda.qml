@@ -77,7 +77,6 @@ KCM.SimpleKCM {
     }
 
     readonly property var languages: ["otomatik", "tr", "en"]
-    property bool portable: false
     function askService() {
         h.api("GET", "/api/ayarlar", null, v => {
             if (v) {
@@ -85,8 +84,6 @@ KCM.SimpleKCM {
                 language.enabled = true;
                 past.currentIndex = past.model.findIndex(m => m.id === v.gecmis);
                 past.enabled = past.currentIndex >= 0;
-                root.portable = v.pil === true;
-                asks.checked = v.pil_sor !== false;
             }
         });
     }
@@ -226,18 +223,6 @@ KCM.SimpleKCM {
                 font: Kirigami.Theme.smallFont
                 opacity: 0.7
             }
-        }
-
-        QQC2.CheckBox {
-            id: asks
-            visible: root.portable
-            Kirigami.FormData.label: Ui.Dil.t("Pilde Ekonomi modu:")
-            text: Ui.Dil.t("Dizüstü fişten çıkınca sorulsun")
-            onToggled: h.api("POST", "/api/ayarlar", {pil_sor: checked}, v => {
-                if (!v) {
-                    root.askService();
-                }
-            })
         }
 
         Item {

@@ -30,7 +30,6 @@ use crate::panels::{Ctx, Panel, PanelId, panel_order};
 use crate::popups::sources::{self, AudioWatch, BluetoothWatch, WifiWatch};
 use crate::popups::volume_keys::{self, VolumeKeys};
 use crate::setup::identity::Outcome;
-use crate::mode::Turn;
 use crate::popups::{self as popup, PopupKind, PopupQueue};
 use crate::preview::{Preview, Signal};
 use crate::presence::{HoverDwell, Presence, ToggleDecision, catch_zone, closed_click_through, hover_zone, opens_on_hover, out_of_the_way, presence, rest_size, toggle_action, unseen};
@@ -64,7 +63,6 @@ const TIMER_DAILY: usize = 7;
 const TIMER_PREVIEW: usize = 8;
 const TIMER_SHOT: usize = 9;
 const SHOT_WAIT_MS: u32 = 450;
-const GLYPH_CHARGER: char = '\u{E83E}';
 const GLYPH_BELL_OFF: char = '\u{E7ED}';
 const TIMER_SETTLE: usize = 11;
 const SETTLE_MS: u32 = 400;
@@ -488,11 +486,7 @@ fn tab_on_open(popup: Option<&PopupKind>, ids: &[PanelId], active: usize) -> usi
 }
 
 fn popup_allowed(popup: &PopupKind, quiet: impl FnOnce() -> bool) -> bool {
-    match popup {
-        PopupKind::Notification { .. } => !quiet(),
-        PopupKind::Saver => crate::power::on_battery() && crate::mode::now() != crate::mode::Mode::Saver,
-        _ => true,
-    }
+    !matches!(popup, PopupKind::Notification { .. }) || !quiet()
 }
 
 fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
@@ -503,7 +497,7 @@ fn app_of_popup(popup: Option<&PopupKind>) -> Option<(&str, &str)> {
 }
 
 fn takes_click(popup: Option<&PopupKind>) -> bool {
-    app_of_popup(popup).is_some() || matches!(popup, Some(PopupKind::Update { .. } | PopupKind::Saver))
+    app_of_popup(popup).is_some() || matches!(popup, Some(PopupKind::Update { .. }))
 }
 
 fn panel_ids(cfg: &Config) -> Vec<PanelId> {
@@ -646,8 +640,7 @@ impl App {
         app.redraw();
         app.apply_visibility();
         app.sync_clocks();
-        crate::mode::start();
-        app.on_charger();
+        crate::mode::end();
         app.sync_saver();
         app.update_sources();
         popup::osd::watch();
@@ -694,13 +687,9 @@ impl App {
                 self.caps_registered = false;
             }
         }
-        if p.brightness && self.brightness.is_none() {
+        if self.brightness.is_none() {
             self.brightness_primed = false;
             self.brightness = sources::register_brightness(hwnd);
-        } else if !p.brightness {
-            if let Some(h) = self.brightness.take() {
-                sources::unregister_brightness(h);
-            }
         }
         if p.bluetooth || p.bluetooth_gone {
             if self.bluetooth.is_none() {
@@ -729,7 +718,7 @@ impl App {
         self.update_daily();
         self.rest_later();
         let g = &self.cfg.current.general;
-        update::sync(g.updates, &self.tx);
+        update::sync(g.updates_how(), &self.tx);
         self.update_hotkeys();
         if !self.cfg.current.preview.enabled {
             self.preview = None;
@@ -822,25 +811,6 @@ impl App {
 
     fn note(&mut self, glyph: char, title: &str, detail: &str) {
         self.push_popup(PopupKind::Note { glyph, title: title.into(), detail: detail.into() });
-    }
-
-    fn on_charger(&mut self) {
-        match crate::mode::on_power() {
-            Some(Turn::Ask) if self.cfg.current.popups.saver => self.push_popup(PopupKind::Saver),
-            Some(Turn::Back(mode)) => self.note(GLYPH_CHARGER, &trf("{} mode again", &[&mode.name()]), tr("The PC is at its charger")),
-            _ => {}
-        }
-        if self.popups.showing() == Some(&PopupKind::Saver) && !popup_allowed(&PopupKind::Saver, || false) {
-            self.end_popups();
-        }
-    }
-
-    fn end_popups(&mut self) {
-        self.waiting.extend(self.popups.clear());
-        unsafe {
-            let _ = KillTimer(Some(self.hwnd()), TIMER_POPUP);
-        }
-        self.close_popup();
     }
 
     fn tabs_height(&self) -> f32 {
@@ -1763,6 +1733,7 @@ impl App {
             AppEvent::Run(cmd) => self.run_tray(cmd),
             AppEvent::Update(s) => self.on_update(s),
             AppEvent::QuietUpdate => self.on_quiet_update(),
+            AppEvent::FileUpdate => crate::settings::window::refresh(),
             AppEvent::UpdateFailed => self.push_popup(PopupKind::Error(tr("The update couldn't be put in place. Nothing has changed.").into())),
             AppEvent::OpenControls => self.open_controls(),
             AppEvent::OpenTab(id) => {
@@ -2260,8 +2231,7 @@ impl App {
             let on = self.target_rect.contains(pt.x, pt.y);
             overlay::set_click_through(self.hwnd(), !(on && self.takes_clicks()));
         }
-        let asks = self.size.is_popup() && self.popups.showing() == Some(&PopupKind::Saver);
-        if !asks && opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
+        if opens_on_hover(self.cfg.current.island.open_on) && self.dwell.update(inside, now, delay) {
             self.open_from_closed();
             return;
         }
@@ -2358,7 +2328,7 @@ impl App {
             _ => String::new(),
         };
         if update::note(s) {
-            let by_itself = self.cfg.current.general.updates && update::goes_in_by_itself(&version);
+            let by_itself = self.cfg.current.general.updates_how() == update::How::Itself && update::goes_in_by_itself(&version);
             self.push_popup(PopupKind::Update { version, by_itself });
         }
         crate::settings::window::refresh();
@@ -2380,7 +2350,6 @@ impl App {
 
     fn restart_with(&mut self, args: &[&str]) {
         crate::sensors::stop();
-        crate::mode::hand_over();
         unsafe {
             let _ = CloseHandle(self.mutex);
         }
@@ -2948,7 +2917,6 @@ impl App {
                         crate::sensors::wake_phones();
                     }
                     PBT_APMPOWERSTATUSCHANGE => {
-                        self.on_charger();
                         self.update_tick();
                         self.update_bars();
                         self.redraw();
@@ -2981,15 +2949,6 @@ impl App {
                     self.dwell.block_until_leave();
                     self.close_popup();
                     self.install_update();
-                } else if matches!(popup, Some(PopupKind::Saver)) {
-                    let (x, y) = self.dip_from_lparam(lparam);
-                    if let Some(yes) = popup::answer_at(x, y) {
-                        self.dwell.block_until_leave();
-                        self.end_popups();
-                        if yes {
-                            crate::mode::save_on_battery();
-                        }
-                    }
                 }
                 Some(LRESULT(0))
             }

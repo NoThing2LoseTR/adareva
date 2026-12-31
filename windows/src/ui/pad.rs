@@ -8,12 +8,21 @@ use crate::log;
 
 const NOTCH: i32 = 120;
 const SWIPE_MS: u64 = 400;
-const SLOWER: i32 = 2;
+const FIRST: i32 = 100;
+const EACH: i32 = 180;
+
+#[derive(Clone, Copy)]
+struct Swipe {
+    at: u64,
+    turned: bool,
+    way: i32,
+    gone: i32,
+    next: i32,
+}
 
 #[derive(Default)]
 pub struct Sideways {
-    last: Option<(u64, bool)>,
-    rest: i32,
+    swipe: Option<Swipe>,
 }
 
 impl Sideways {
@@ -22,20 +31,32 @@ impl Sideways {
     }
 
     fn turned(&mut self, delta: i32, now: u64, touchpad: bool, turns: impl FnOnce() -> Option<bool>) -> i32 {
-        let going = self.last.filter(|(at, _)| now.saturating_sub(*at) < SWIPE_MS);
+        let going = self.swipe.filter(|s| now.saturating_sub(s.at) < SWIPE_MS);
         if !touchpad && delta % NOTCH == 0 && going.is_none() {
             return delta;
         }
-        let Some(turned) = going.map_or_else(turns, |(_, turned)| Some(turned)) else { return delta };
-        if going.is_none() {
-            self.rest = 0;
-            log::debug(&format!("touchpad: sideways {delta}, said to be one: {touchpad}, turned round: {turned}"));
+        let mut swipe = match going {
+            Some(s) => s,
+            None => {
+                let Some(turned) = turns() else { return delta };
+                log::debug(&format!("touchpad: sideways {delta}, said to be one: {touchpad}, turned round: {turned}"));
+                Swipe { at: now, turned, way: 0, gone: 0, next: FIRST }
+            }
+        };
+        let by = if swipe.turned { -delta } else { delta };
+        if by != 0 && by.signum() != swipe.way {
+            (swipe.way, swipe.gone, swipe.next) = (by.signum(), 0, FIRST);
         }
-        self.last = Some((now, turned));
-        self.rest += if turned { -delta } else { delta };
-        let steps = self.rest / SLOWER;
-        self.rest %= SLOWER;
-        steps
+        swipe.at = now;
+        swipe.gone += by.abs();
+        let mut tabs = 0;
+        while swipe.gone >= swipe.next {
+            swipe.gone -= swipe.next;
+            swipe.next = EACH;
+            tabs += 1;
+        }
+        self.swipe = Some(swipe);
+        swipe.way * tabs * NOTCH
     }
 }
 
@@ -85,21 +106,42 @@ mod tests {
         is_there();
     }
 
+    fn tabs(s: &mut Sideways, from: u64, steps: &[i32]) -> Vec<i32> {
+        steps.iter().enumerate().map(|(k, d)| s.turned(*d, from + 10 * k as u64, false, || Some(true)) / NOTCH).collect()
+    }
+
     #[test]
     fn a_touchpad_goes_the_way_the_fingers_go() {
+        assert_eq!(tabs(&mut Sideways::default(), 0, &[-13, -120, -40]), [0, 1, 0], "a whole notch in a swipe is part of it");
+        assert_eq!(Sideways::default().turned(-120, 0, true, || Some(true)), NOTCH);
+        assert_eq!(Sideways::default().turned(130, 0, true, || Some(false)), NOTCH);
+    }
+
+    #[test]
+    fn the_first_tab_comes_early_and_the_next_ones_dont_run_away() {
         let mut s = Sideways::default();
-        let steps: Vec<i32> = [-13, -120, -40].iter().zip([0, 10, 20]).map(|(d, at)| s.turned(*d, at, false, || Some(true))).collect();
-        assert_eq!(steps, [6, 60, 20], "a whole notch in a swipe is part of it");
-        assert_eq!(Sideways::default().turned(-120, 0, true, || Some(true)), 60);
-        assert_eq!(Sideways::default().turned(13, 0, true, || Some(false)), 6);
+        let moved = tabs(&mut s, 0, &[-20; 24]);
+        let at: Vec<usize> = moved.iter().enumerate().filter(|(_, t)| **t != 0).map(|(k, _)| (k + 1) * 20).collect();
+        assert_eq!(at, [100, 280, 460], "480, four tabs at a notch each");
+        assert!(moved.iter().all(|t| (0..=1).contains(t)));
+        assert_eq!(tabs(&mut s, 5_000, &[-90, -9]), [0, 0]);
+        assert_eq!(tabs(&mut s, 9_000, &[-90, -10]), [0, 1]);
+        assert_eq!(tabs(&mut Sideways::default(), 0, &[-300]), [2]);
+    }
+
+    #[test]
+    fn turning_back_starts_afresh() {
+        let mut s = Sideways::default();
+        assert_eq!(tabs(&mut s, 0, &[-60, -60, 50, 50, 0, 60]), [0, 1, 0, -1, 0, 0]);
+        assert_eq!(tabs(&mut Sideways::default(), 0, &[-60, 60, -60, 60]), [0; 4]);
     }
 
     #[test]
     fn the_setting_is_read_once_a_swipe() {
         let mut s = Sideways::default();
-        s.turned(-10, 0, true, || Some(true));
-        assert_eq!(s.turned(-10, 300, true, || panic!("read again")), 5);
-        assert_eq!(s.turned(-10, 1_000, true, || Some(false)), -5);
+        s.turned(-50, 0, true, || Some(true));
+        assert_eq!(s.turned(-50, 300, true, || panic!("read again")), NOTCH);
+        assert_eq!(s.turned(-100, 1_000, true, || Some(false)), -NOTCH);
         assert_eq!(s.turned(120, 2_000, false, || Some(true)), 120);
     }
 }

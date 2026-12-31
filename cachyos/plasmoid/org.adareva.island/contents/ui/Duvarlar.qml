@@ -33,8 +33,8 @@ Item {
 
     readonly property bool hasVideos: screens.some(s => isVideo(s))
     property bool videosStopped: false
-    property string videosRest: ""
-    readonly property bool videosPlay: hasVideos && !videosStopped && videosRest === ""
+    property bool videosRest: false
+    readonly property bool videosPlay: hasVideos && !videosStopped && !videosRest
 
     function isVideo(s) {
         return s.eklenti === island.videoPlugin;
@@ -281,7 +281,7 @@ Item {
         island.stopVideos(!on, ok => {
             if (ok) {
                 videosStopped = !on;
-                videosRest = "";
+                videosRest = false;
             }
         });
     }

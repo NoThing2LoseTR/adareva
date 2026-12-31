@@ -54,9 +54,16 @@ enum Stage {
     Looking,
     Latest,
     Ready,
+    Opening,
     Fetching(f64),
     Installing,
     Trouble(String),
+}
+
+impl Stage {
+    fn busy(&self) -> bool {
+        matches!(self, Stage::Opening | Stage::Fetching(_) | Stage::Installing)
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -194,7 +201,7 @@ pub fn start() {
     let _ = std::thread::Builder::new().name("guncelle".into()).spawn(|| {
         let _ = std::fs::remove_file(result_file());
         std::thread::sleep(FIRST);
-        if with(|n| !matches!(n.stage, Stage::Fetching(_) | Stage::Installing)) {
+        if with(|n| !n.stage.busy()) {
             let _ = std::fs::remove_dir_all(home());
         }
         if broken_off().is_some() {
@@ -240,14 +247,31 @@ fn home() -> PathBuf {
 
 pub fn install() -> Result<(), String> {
     let offer = with(|n| {
-        if matches!(n.stage, Stage::Fetching(_) | Stage::Installing) {
+        if n.stage.busy() {
             return Err(t!("Güncelleme zaten sürüyor").to_string());
         }
         let o = n.offer.clone().ok_or(t!("Yeni bir sürüm yok"))?;
         n.stage = Stage::Fetching(0.0);
         Ok(o)
     })?;
-    let _ = std::thread::Builder::new().name("guncelle-kur".into()).spawn(move || match fetch(&offer, &home()).and_then(|dir| run_installer(&dir, &offer.sha256)) {
+    put(move || Ok((fetch(&offer, &home())?, offer.sha256)));
+    Ok(())
+}
+
+pub fn install_file(file: PathBuf) -> Result<(), String> {
+    with(|n| {
+        if n.stage.busy() {
+            return Err(t!("Güncelleme zaten sürüyor").to_string());
+        }
+        n.stage = Stage::Opening;
+        Ok(())
+    })?;
+    put(move || open(&file, &home()));
+    Ok(())
+}
+
+fn put(ready: impl FnOnce() -> Result<(PathBuf, String), String> + Send + 'static) {
+    let _ = std::thread::Builder::new().name("guncelle-kur".into()).spawn(move || match ready().and_then(|(dir, sum)| run_installer(&dir, &sum)) {
         Ok(()) => with(|n| n.stage = Stage::Installing),
         Err(e) => {
             log(&format!("güncelleme: {e}"));
@@ -255,7 +279,43 @@ pub fn install() -> Result<(), String> {
             with(|n| n.stage = Stage::Trouble(e));
         }
     });
-    Ok(())
+}
+
+fn sum_of(packed: &Path) -> Result<String, String> {
+    let mut sum = Command::new("sha256sum");
+    sum.arg("--").arg(packed);
+    let said = jobs::run(sum, &Progress::quiet(), Duration::from_secs(300))?;
+    Ok(said.trim_start_matches('\\').split_whitespace().next().unwrap_or_default().to_ascii_lowercase())
+}
+
+fn unpack(packed: &Path, home: &Path) -> Result<PathBuf, String> {
+    let into = home.join("paket");
+    std::fs::create_dir_all(&into).map_err(|e| e.to_string())?;
+    let mut tar = Command::new("tar");
+    tar.arg("-xzf").arg(packed).arg("-C").arg(&into).args(["--strip-components=1", "--no-same-owner"]);
+    jobs::run(tar, &Progress::quiet(), Duration::from_secs(300))?;
+    Ok(into)
+}
+
+fn open(file: &Path, home: &Path) -> Result<(PathBuf, String), String> {
+    let none = |_: String| t!("Bu dosyada Adareva'nın kurulumu yok").to_string();
+    let size = std::fs::metadata(file).map_err(|e| none(e.to_string()))?.len();
+    if size > MAX_SIZE {
+        return Err(none(String::new()));
+    }
+    let _ = std::fs::remove_dir_all(home);
+    std::fs::create_dir_all(home).map_err(|e| e.to_string())?;
+    let packed = home.join(PACKED);
+    std::fs::copy(file, &packed).map_err(|e| e.to_string())?;
+    let into = unpack(&packed, home).map_err(none)?;
+    let there = ["kur.sh", "kok.sh"].iter().all(|f| into.join(f).is_file());
+    let says = Command::new(into.join("bin/adareva-sensors")).arg("--version").stdin(Stdio::null()).output().map_err(|e| none(e.to_string()))?;
+    let version = String::from_utf8_lossy(&says.stdout).trim().strip_prefix("adareva-sensors ").filter(|v| there && numbers(v).is_some()).ok_or_else(|| none(String::new()))?.to_string();
+    if compare(&version, broken_off().as_deref().unwrap_or(env!("ADAREVA_VERSION"))) != Some(Ordering::Greater) {
+        return Err(t!("Bu dosyadaki sürüm ({}) daha yeni değil", version));
+    }
+    log(&format!("güncelleme: {version}, from a file"));
+    Ok((into, sum_of(&packed)?))
 }
 
 fn fetch(o: &Offer, home: &Path) -> Result<PathBuf, String> {
@@ -269,19 +329,12 @@ fn fetch(o: &Offer, home: &Path) -> Result<PathBuf, String> {
         log(&format!("güncelleme: {e}"));
         dil::word(NOT_ASKED).to_string()
     })?;
-    let mut sum = Command::new("sha256sum");
-    sum.arg("--").arg(&packed);
-    let said = jobs::run(sum, &Progress::quiet(), Duration::from_secs(300))?;
-    let right = said.trim_start_matches('\\').split_whitespace().next().is_some_and(|s| s.eq_ignore_ascii_case(&o.sha256));
+    let right = sum_of(&packed)?.eq_ignore_ascii_case(&o.sha256);
     if arrived() != o.size || !right {
         let _ = std::fs::remove_dir_all(home);
         return Err(dil::word(NOT_OURS).into());
     }
-    let into = home.join("paket");
-    std::fs::create_dir_all(&into).map_err(|e| e.to_string())?;
-    let mut tar = Command::new("tar");
-    tar.arg("-xzf").arg(&packed).arg("-C").arg(&into).args(["--strip-components=1", "--no-same-owner"]);
-    jobs::run(tar, &Progress::quiet(), Duration::from_secs(300))?;
+    let into = unpack(&packed, home)?;
     if into.join("kur.sh").is_file() { Ok(into) } else { Err(dil::word(NOT_OURS).into()) }
 }
 
@@ -349,6 +402,7 @@ pub fn json() -> Value {
         Stage::Looking => ("bakiliyor", 0.0, String::new()),
         Stage::Latest => ("guncel", 0.0, String::new()),
         Stage::Ready => ("hazir", 0.0, String::new()),
+        Stage::Opening => ("aciliyor", 0.0, String::new()),
         Stage::Fetching(p) => ("iniyor", *p, String::new()),
         Stage::Installing => ("kuruluyor", 0.0, String::new()),
         Stage::Trouble(w) => ("olmadi", 0.0, w.clone()),
@@ -361,19 +415,20 @@ pub fn json() -> Value {
     })
 }
 
-pub fn ask(what: &str) -> Result<(), String> {
+pub fn ask(what: &str, file: Option<&str>) -> Result<(), String> {
     if feed().is_none() {
         return Err(t!("Bu kopyanın yayın sayfası yok").into());
     }
     match what {
         "bak" => {
-            if !with(|n| matches!(n.stage, Stage::Looking | Stage::Fetching(_) | Stage::Installing)) {
+            if !with(|n| n.stage == Stage::Looking || n.stage.busy()) {
                 with(|n| n.stage = Stage::Looking);
                 std::thread::spawn(look);
             }
             Ok(())
         }
         "kur" => install(),
+        "dosya" => install_file(file.map(PathBuf::from).filter(|f| f.is_absolute()).ok_or(t!("Bilinmeyen iş"))?),
         _ => Err(t!("Bilinmeyen iş").into()),
     }
 }
@@ -448,6 +503,39 @@ mod tests {
         for other in [json!([]), json!({}), json!({"cachyos": []})] {
             assert!(read(&other, "1.0.0", PAGE).is_err(), "{other}");
         }
+    }
+
+    #[test]
+    fn a_package_of_the_users_must_be_adareva_and_newer() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("adareva-dosyadan-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let pack = |name: &str, says: &str, parts: &[&str]| {
+            let app = dir.join(name).join("App");
+            std::fs::create_dir_all(app.join("bin")).unwrap();
+            for p in parts {
+                std::fs::write(app.join(p), "exit 0\n").unwrap();
+            }
+            std::fs::write(app.join("bin/adareva-sensors"), format!("#!/bin/sh\necho '{says}'\n")).unwrap();
+            std::fs::set_permissions(app.join("bin/adareva-sensors"), std::fs::Permissions::from_mode(0o755)).unwrap();
+            let file = dir.join(format!("{name}.tar.gz"));
+            assert!(Command::new("tar").arg("-czf").arg(&file).arg("App").current_dir(dir.join(name)).status().unwrap().success());
+            file
+        };
+        let home = dir.join("home");
+        let whole = ["kur.sh", "kok.sh"];
+        let (into, sum) = open(&pack("new", "adareva-sensors 99.0", &whole), &home).unwrap();
+        assert!(into.join("kur.sh").is_file());
+        assert_eq!(sum, sum_of(&home.join(PACKED)).unwrap());
+        assert_eq!(sum.len(), 64);
+        let none = t!("Bu dosyada Adareva'nın kurulumu yok");
+        assert_eq!(open(&pack("same", &format!("adareva-sensors {}", env!("ADAREVA_VERSION")), &whole), &home), Err(t!("Bu dosyadaki sürüm ({}) daha yeni değil", env!("ADAREVA_VERSION"))));
+        assert_eq!(open(&pack("other", "something 99.0", &whole), &home).unwrap_err(), none);
+        assert_eq!(open(&pack("half", "adareva-sensors 99.0", &["kur.sh"]), &home).unwrap_err(), none);
+        std::fs::write(dir.join("text.tar.gz"), "no package").unwrap();
+        assert_eq!(open(&dir.join("text.tar.gz"), &home).unwrap_err(), none);
+        assert_eq!(open(&dir.join("not there"), &home).unwrap_err(), none);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

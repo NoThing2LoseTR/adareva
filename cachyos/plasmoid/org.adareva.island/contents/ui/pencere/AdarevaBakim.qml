@@ -233,8 +233,9 @@ QQC2.ApplicationWindow {
         if (!toFirst || !row || !choosing || view !== "isler") {
             return;
         }
-        const top = row.index === 0 ? row.parent : row;
-        const y = top.mapToItem(all, 0, 0).y - (row.index === 0 ? 0 : Kirigami.Units.smallSpacing);
+        const head = row.index === 0 || jobs[first].grup === "ayarlar";
+        const top = head ? row.parent : row;
+        const y = top.mapToItem(all, 0, 0).y - (head ? 0 : Kirigami.Units.smallSpacing);
         const list = scroll.contentItem;
         list.contentY = Math.max(0, Math.min(y, list.contentHeight - list.height));
     }

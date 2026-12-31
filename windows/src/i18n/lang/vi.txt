@@ -107,7 +107,6 @@ As it fits	Vừa bao nhiêu thì bấy nhiêu
 As it was before	Như trước đây
 As the panel shows them. An empty field keeps the name that was found.	Như bảng hiển thị. Để trống thì giữ tên tìm được.
 Ask {}: “{}”	Hỏi {}: “{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Hỏi khi rút sạc máy tính xách tay. Các chế độ ở Điều khiển nhanh: Cân bằng, Chơi game, Làm việc, Tiết kiệm.
 Asleep	Đang ngủ
 Assistants	Trợ lý
 Auto	Tự động
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Tự động để 
 Back	Quay lại
 Background	Nền
 Backup	Bản sao lưu
-Balanced	Cân bằng
 Battery opens	Nhấp vào pin để mở
 Begin	Bắt đầu
 Behaviour	Hành vi
@@ -146,6 +144,8 @@ Built-in screen	Màn hình tích hợp
 Busy	Bận
 Busy for	Bận trong
 By USB or Wi-Fi, laid out by itself for what this PC has	Qua USB hoặc Wi-Fi, tự sắp xếp theo những gì PC này có
+By hand	Thủ công
+By itself	Tự động
 Calendar	Lịch
 Call it off, stay on	Hủy, để máy bật
 Calling it off…	Đang hủy…
@@ -168,6 +168,7 @@ Choose an app	Chọn một ứng dụng
 Choose files	Chọn tệp
 Choose one only if you have that problem	Chỉ chọn khi bạn gặp vấn đề đó
 Choose that job	Chọn việc đó
+Choose the file of the new version	Chọn tệp của phiên bản mới
 Choose the parts	Chọn các phần
 Choosing the values the panel shows…	Đang chọn các giá trị bảng hiển thị…
 Chosen jobs	Việc đã chọn
@@ -216,7 +217,6 @@ Colours of the island	Màu sắc của island
 Connect	Kết nối
 Connected	Đã kết nối
 Connected, secured	Đã kết nối, có bảo mật
-Constant recording in the background is turned off too	Cũng tắt việc ghi liên tục trong nền
 Convert	Chuyển đổi
 Convert a file	Chuyển đổi tệp
 Converted	Đã chuyển đổi
@@ -331,7 +331,6 @@ Equaliser	Bộ cân bằng âm
 Events from the calendars you use	Sự kiện từ các lịch bạn dùng
 Every part of Adareva with pictures and arrows. It opens as a PDF	Mọi phần của Adareva với hình ảnh và mũi tên. Mở dưới dạng PDF
 Every screen	Mọi màn hình
-Everything as you have set it yourself	Mọi thứ như bạn đã đặt
 Export	Xuất
 Extend	Mở rộng
 Extensions	Tiện ích mở rộng
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	Từ mục bạ
 From the top	Từ trên xuống
 Full maintenance	Bảo trì toàn bộ
 Full over maximised windows	Toàn bộ khi có cửa sổ phóng to
-Full power and Windows' Game Mode; notifications and videos wait	Toàn bộ sức mạnh và Chế độ trò chơi của Windows; thông báo và video chờ
 Full width	Toàn chiều rộng
 GPU scheduling	Lập lịch GPU
-Game	Chơi game
 Game Mode	Chế độ trò chơi
-Game Mode is turned on	Bật Chế độ trò chơi
-Game Mode on	Bật Chế độ trò chơi
 Game and power settings	Cài đặt trò chơi và nguồn điện
 Game launcher and Discord caches	Bộ nhớ đệm của trình khởi chạy trò chơi và Discord
 Game recording	Ghi hình trò chơi
@@ -520,6 +515,7 @@ Install again	Cài đặt lại
 Install and restart	Cài đặt và khởi động lại
 Install and set up HWiNFO	Cài và thiết lập HWiNFO
 Install anyway	Vẫn cài đặt
+Install from a file	Cài từ tệp
 Install update	Cài đặt bản cập nhật
 Installed apps	Ứng dụng đã cài đặt
 Installed, {} MB on the drive	Đã cài, chiếm {} MB trên ổ đĩa
@@ -552,6 +548,7 @@ It is in Search already.	Đã có trong Tìm kiếm.
 It is in {}	Nó ở trong {}
 It is on the Apps tab now	Hiện đã có trên thẻ Ứng dụng
 It is time	Đã đến lúc
+It keeps the graphics card busy; recording by hand still works	Nó làm card đồ họa luôn bận; ghi thủ công vẫn dùng được
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Chuyển động theo âm thanh PC đang phát. Adareva chỉ nghe khi tab Nhạc đang mở và không lưu gì.
 It starts with Windows, for this account only.	Chạy cùng Windows, chỉ cho tài khoản này.
 It stays on your PC. Off in Settings, Tabs.	Dữ liệu chỉ lưu trên máy. Bạn có thể tắt tính năng này trong Cài đặt › Tab.
@@ -590,7 +587,6 @@ Last time: {}.	Lần gần nhất: {}.
 Last: {}	Gần nhất: {}
 Last: {} · {}	Gần nhất: {} · {}
 Latest records	Bản ghi mới nhất
-Least power; the videos and what only decorates rest	Ít điện nhất; video và phần trang trí nghỉ
 Leaves alone what was used in the last 24 hours	Không động đến những gì dùng trong 24 giờ qua
 Leaves your documents, passwords and browser history alone	Không động đến tài liệu, mật khẩu và lịch sử trình duyệt
 Left	Trái
@@ -618,6 +614,7 @@ Lock screen	Màn hình khóa
 Lock the screen	Khóa màn hình
 Lock when it ends	Khóa khi kết thúc
 Look closer	Xem gần hơn
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	Kiểm tra mỗi ngày một lần. Tự động: cài khi không ai dùng PC. Thủ công: Adareva báo cho bạn và bạn nhấn Cài đặt.
 Looking at what this PC measures. It takes a minute…	Đang xem PC này đo những gì. Mất khoảng một phút…
 Looking for apps on this PC…	Đang tìm ứng dụng trên máy này…
 Looking outside…	Đang tải thông tin thời tiết…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	Đang xem các ổ đĩa: {} · Tệp
 Looking…	Đang tìm…
 Looking… Windows may ask for your location first	Đang tìm… Windows có thể hỏi vị trí của bạn trước
 Looks for what may be behind blue screens, freezes and games that crash	Tìm điều có thể gây ra màn hình xanh, treo máy và trò chơi bị văng
-Looks once a day, and puts it in place when nobody is at the PC	Kiểm tra mỗi ngày một lần và cài khi không ai dùng PC
 Low	Thấp
 Lower shows more of what is behind the island and the dock	Càng thấp càng thấy rõ những gì phía sau island và dock
 Lyrics and colours while something plays	Lời bài hát và màu sắc khi đang phát nhạc
@@ -664,7 +660,6 @@ Mirror	Lật gương
 Mirror Windows notifications in the island	Phản chiếu thông báo Windows trong island
 Mobile hotspot	Điểm phát sóng di động
 Mobile hotspot isn't available on this connection	Điểm phát sóng di động không khả dụng trên kết nối này
-Mode	Chế độ
 Mono	Đơn sắc
 Mono audio	Âm thanh đơn âm
 Month	Tháng
@@ -676,7 +671,6 @@ More accessibility settings	Thêm cài đặt hỗ trợ tiếp cận
 More apps	Thêm ứng dụng
 More display settings	Thêm cài đặt hiển thị
 More files	Thêm tệp
-More power settings	Cài đặt nguồn khác
 More tools	Công cụ khác
 Mostly clear	Phần lớn trời quang
 Mouse	Chuột
@@ -708,6 +702,7 @@ New	Mới
 New note	Ghi chú mới
 New notifications drop down from the island	Thông báo mới trượt xuống từ island
 New notifications from your apps show up here	Thông báo mới từ ứng dụng của bạn sẽ hiện ở đây
+New versions	Phiên bản mới
 New wallpaper every day	Hình nền mới mỗi ngày
 Next	Tiếp
 Next to the original, which is unchanged	Lưu cạnh tệp gốc và giữ nguyên tệp gốc
@@ -718,6 +713,7 @@ No AI apps found on this PC.	Không tìm thấy ứng dụng AI nào trên máy 
 No Wi-Fi adapter	Không có bộ điều hợp Wi-Fi
 No app has an icon there now.	Hiện không có ứng dụng nào có biểu tượng ở đó.
 No app matches	Không có ứng dụng nào khớp
+No constant recording of games	Tắt ghi liên tục trò chơi
 No cookies to delete	Không có cookie để xóa
 No dock here	Không có dock ở đây
 No file larger than 1 MB here	Không có tệp nào lớn hơn 1 MB ở đây
@@ -751,7 +747,6 @@ Not connected	Chưa kết nối
 Not converted	Chưa chuyển đổi
 Not converted: {}	Chưa chuyển đổi: {}
 Not converted: {} and {} more	Chưa chuyển đổi: {} và {} tệp khác
-Not now	Để sau
 Not on this PC	Không có trên PC này
 Not read yet	Chưa đọc
 Not saved. Adareva can't write to its folder: {}	Chưa lưu. Adareva không thể ghi vào thư mục của nó: {}
@@ -792,7 +787,6 @@ Ocean	Đại dương
 Of the time on the small island	Của giờ trên island nhỏ
 Of the words in the island, the dock and Settings	Ngôn ngữ của island, dock và Cài đặt
 Off	Tắt
-Off, with background recording	Tắt, có ghi trong nền
 Off: it opens a new window, as on Windows' taskbar	Tắt: mở một cửa sổ mới, như trên thanh tác vụ của Windows
 Off: nothing is counted. It never leaves your PC.	Khi tắt, thời gian sử dụng không được ghi lại. Dữ liệu chỉ lưu trên máy.
 Off: switch Play on to see it	Đang tắt: bật “Phát” để xem
@@ -806,11 +800,9 @@ Old update components	Thành phần cập nhật cũ
 Older days go at the next start or the next day	Ngày cũ hơn bị xóa khi khởi động lại hoặc sang ngày mới
 On	Bật
 On average	Trung bình
-On the battery	Đang dùng pin
 On the closed island, between the cover and the bars	Trên đảo khi đóng, giữa ảnh bìa và các thanh nhạc
 On the island, 10 minutes before each one starts	Trên island, 10 phút trước khi mỗi sự kiện bắt đầu
 On the left, under “Settings for my calendars”, pick a calendar.	Ở bên trái, dưới “Cài đặt cho lịch của tôi” (“Settings for my calendars”), hãy chọn một lịch.
-On, with background recording	Bật, có ghi trong nền
 On: {}	Đang bật: {}
 One PDF	Một PDF
 One long picture	Một ảnh dài
@@ -886,7 +878,6 @@ Paused	Đã tạm dừng
 Paused: a program is fullscreen	Đã tạm dừng: có chương trình đang toàn màn hình
 Paused: a window is in front of it	Đã tạm dừng: có cửa sổ che phía trước
 Paused: the PC is on its battery	Đã tạm dừng: máy tính đang dùng pin
-Paused: the videos rest in the mode you chose	Tạm dừng: video nghỉ ở chế độ bạn chọn
 Performance settings	Cài đặt hiệu suất
 Permission wasn't given	Chưa được cấp quyền
 Permission wasn't given; nothing was done.	Chưa được cấp quyền; chưa làm gì cả.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Đã lưu {} trước
 Saved. Anyone who has the file can read the notes in it.	Đã lưu. Ai có tệp này cũng đọc được ghi chú bên trong.
 Saved: {}	Đã lưu: {}
-Saver	Tiết kiệm
-Saver mode on the battery	Chế độ Tiết kiệm khi dùng pin
 Say Yes when Windows asks	Chọn Có khi Windows hỏi
 Scan again	Quét lại
 Scanned today	Đã quét hôm nay
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Liê
 That picture couldn't be written	Không thể ghi ảnh đó
 That time is over	Thời điểm đó đã qua
 The AI apps on this PC are all in the AI tab.	Mọi ứng dụng AI trên máy này đã có trong thẻ AI.
-The PC is at its charger	Máy tính đang cắm sạc
 The PC is on for {}	Máy đã bật được {}
 The PC needs it: it can't be ended	Máy cần nó: không thể kết thúc
 The PC restarts in {}	PC khởi động lại sau {}
@@ -1244,10 +1232,10 @@ The strong one	Card mạnh
 The subtitles inside the video are saved.	Lưu phụ đề có sẵn trong video.
 The update couldn't be put in place. Nothing has changed.	Không thể áp dụng bản cập nhật. Không có gì thay đổi.
 The update is being fetched again	Bản cập nhật đang được tải lại
+The version in this file ({}) isn't newer	Phiên bản trong tệp này ({}) không mới hơn
 The video can't be read	Không đọc được video
 The video couldn't be saved	Không lưu được video
 The video is fine already, send it as it is.	Video đã phù hợp, cứ gửi nguyên như vậy.
-The videos on the desktop rest; notifications come	Video trên màn hình nền nghỉ; thông báo vẫn đến
 The weather service didn't answer	Dịch vụ thời tiết không phản hồi
 The window couldn't be opened.	Không thể mở cửa sổ.
 Their copies stay out of the history	Nội dung sao chép từ các ứng dụng này sẽ không được lưu vào lịch sử.
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	Giao di
 There are games in it, which won't work without it.	Bên trong có trò chơi, xóa đi thì chúng không chạy được.
 There are no black bars in it	Không có viền đen
 There are no tables in that file	Tệp đó không có bảng nào
+There is no Adareva setup in this file	Tệp này không có bộ cài Adareva
 There is no room for the download	Không đủ chỗ để tải về
 There is no room for the pictures	Không đủ chỗ cho các ảnh
 There is no room to work in	Không thể tạo thư mục tạm
@@ -1277,6 +1266,7 @@ This PC	PC này
 This PC doesn't measure: {}.	PC này không đo: {}.
 This PC has no winget	PC này không có winget
 This PC's temperatures, load and fans on a phone or tablet	Nhiệt độ, tải và quạt của PC này trên điện thoại hoặc máy tính bảng
+This Windows saves energy only on the battery	Windows này chỉ tiết kiệm năng lượng khi dùng pin
 This file can't be made into that format	Không thể chuyển tệp này sang định dạng đó
 This file can't be read: {}	Không đọc được tệp này: {}
 This file couldn't be converted	Không thể chuyển đổi tệp này
@@ -1315,13 +1305,11 @@ Troubleshooting	Khắc phục sự cố
 Try again	Thử lại
 Try another word, or another tab	Thử từ khác, hoặc tab khác
 Try another word. The user guide shows how everything is done.	Hãy thử từ khác. Hướng dẫn sử dụng chỉ cách làm mọi thứ.
-Turn Saver mode on?	Bật Tiết kiệm?
 Turn auto-hide off	Tắt tự động ẩn
 Turn auto-hide on	Bật tự động ẩn
 Turn into	Chuyển thành
 Turn it on	Bật
 Turn left	Xoay trái
-Turn on	Bật
 Turn on Adareva's taskbar to choose them here.	Bật thanh tác vụ của Adareva để chọn chúng tại đây.
 Turn on location for desktop apps to see networks	Bật vị trí cho ứng dụng máy tính để xem các mạng
 Turn right	Xoay phải
@@ -1345,7 +1333,6 @@ Until {}	Đến {}
 Untitled window	Cửa sổ không có tiêu đề
 Up to 8 calendars can be followed.	Có thể theo dõi tối đa 8 lịch.
 Update	Cập nhật
-Update by itself	Tự động cập nhật
 Update programs (winget)	Cập nhật chương trình (winget)
 Updated	Đã cập nhật
 Updated. Here is what changed:	Đã cập nhật. Những thay đổi:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	Khi tắt, nhấp chu�
 Without it, the strip lights up only under the pointer	Nếu không bật, dải chỉ sáng lên dưới con trỏ
 Without sound	Không tiếng
 Without the mouse or the keyboard	Không dùng chuột hay bàn phím
-Work	Làm việc
 Working on it…	Đang xử lý…
 Write something down…	Ghi gì đó xuống…
 Write the report	Viết báo cáo
@@ -1536,7 +1522,7 @@ add a calendar,events	thêm lịch,sự kiện
 all	tất cả
 at most {} min	tối đa {} phút
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	tự động ẩn,thanh tác vụ biến mất,luôn thấy thanh tác vụ,luôn hiển thị
-automatic update,new version	tự động cập nhật,phiên bản mới
+automatic update,update by itself,install by hand,new version	cập nhật tự động,tự động cập nhật,tự cài đặt,phiên bản mới
 autostart,open at startup,when the PC starts	tự khởi động,mở khi khởi động,khi bật máy tính
 background picture	ảnh nền
 best quality	chất lượng tốt nhất
@@ -1546,7 +1532,7 @@ black and white	đen trắng
 bug,error,crash,records	lỗi,sự cố,treo,nhật ký
 cable	cáp
 change the language	đổi ngôn ngữ
-check for updates,what is new	kiểm tra cập nhật,có gì mới
+check for updates,what is new,install from a file	kiểm tra cập nhật,có gì mới,cài từ tệp
 clean	sạch
 closes too quickly	đóng quá nhanh
 colour,dark mode,light mode,black,white	màu,chế độ tối,chế độ sáng,đen,trắng
@@ -1594,7 +1580,6 @@ pages	trang
 permission wasn't given	chưa được cấp quyền
 phone panel,temperatures on the phone,tablet	bảng trên điện thoại,nhiệt độ trên điện thoại,máy tính bảng
 picture on the lock screen	ảnh trên màn hình khóa
-power saving,economy mode,game mode,work mode,laptop	tiết kiệm điện,chế độ tiết kiệm,chế độ chơi game,chế độ làm việc,máy tính xách tay
 print screen,snipping tool,capture the screen,shortcut	print screen,công cụ cắt,chụp màn hình,phím tắt
 read or written, not noted which: {}	đọc hay ghi, không ghi rõ: {}
 screensaver,when the PC is idle	bảo vệ màn hình,khi máy tính không dùng
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget không 
 {} items, {}	{} mục, {}
 {} min	{} phút
 {} min – {} h	{} phút – {} giờ
-{} mode again	Lại ở chế độ {}
 {} months	{} tháng
 {} months ago	{} tháng trước
 {} more, scroll here	{} mục nữa, cuộn ở đây

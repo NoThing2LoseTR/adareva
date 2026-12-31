@@ -107,7 +107,6 @@ As it fits	כמה שנכנס
 As it was before	כפי שהיה
 As the panel shows them. An empty field keeps the name that was found.	כפי שהלוח מציג אותם. שדה ריק משאיר את השם שנמצא.
 Ask {}: “{}”	לשאול את {}: „{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	שואל כשהמחשב הנייד מתנתק מהמטען. המצבים נמצאים בפקדים המהירים: מאוזן, משחק, עבודה, חיסכון.
 Asleep	במצב שינה
 Assistants	עוזרים
 Auto	אוטומטי
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	במצב אוטומ
 Back	הקודם
 Background	רקע
 Backup	גיבוי
-Balanced	מאוזן
 Battery opens	לחיצה על הסוללה פותחת
 Begin	התחל
 Behaviour	התנהגות
@@ -146,6 +144,8 @@ Built-in screen	מסך מובנה
 Busy	תפוס
 Busy for	פעילה במשך
 By USB or Wi-Fi, laid out by itself for what this PC has	דרך USB או Wi-Fi, מסתדר מעצמו לפי מה שיש במחשב הזה
+By hand	ידני
+By itself	אוטומטי
 Calendar	לוח שנה
 Call it off, stay on	בטל, השאר דלוק
 Calling it off…	מבטל…
@@ -168,6 +168,7 @@ Choose an app	בחירת אפליקציה
 Choose files	בחר קבצים
 Choose one only if you have that problem	בחר רק אם יש לך את הבעיה הזאת
 Choose that job	בחירת המשימה
+Choose the file of the new version	בחרו את הקובץ של הגרסה החדשה
 Choose the parts	בחירת החלקים
 Choosing the values the panel shows…	בחירת הערכים שהלוח מציג…
 Chosen jobs	משימות שנבחרו
@@ -216,7 +217,6 @@ Colours of the island	צבעי האי
 Connect	התחבר
 Connected	מחובר
 Connected, secured	מחובר, מאובטח
-Constant recording in the background is turned off too	גם ההקלטה הקבועה ברקע נכבית
 Convert	המר
 Convert a file	המרת קובץ
 Converted	הומר
@@ -331,7 +331,6 @@ Equaliser	אקולייזר
 Events from the calendars you use	אירועים מלוחות השנה שבהם אתה משתמש
 Every part of Adareva with pictures and arrows. It opens as a PDF	כל חלק של Adareva בתמונות ובחצים. נפתח כ-PDF
 Every screen	כל המסכים
-Everything as you have set it yourself	הכול כפי שהגדרת
 Export	ייצוא
 Extend	הרחב
 Extensions	תוספים
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	מהקטגור�
 From the top	מלמעלה
 Full maintenance	תחזוקה מלאה
 Full over maximised windows	מלא מעל חלונות מוגדלים
-Full power and Windows' Game Mode; notifications and videos wait	עוצמה מלאה ומצב המשחק של Windows; התראות וסרטונים ממתינים
 Full width	רוחב מלא
 GPU scheduling	תזמון GPU
-Game	משחק
 Game Mode	מצב משחק
-Game Mode is turned on	מצב משחק מופעל
-Game Mode on	מצב משחק פעיל
 Game and power settings	הגדרות משחק וחשמל
 Game launcher and Discord caches	מטמוני מפעילי משחקים ו-Discord
 Game recording	הקלטת משחקים
@@ -520,6 +515,7 @@ Install again	התקן שוב
 Install and restart	התקן והפעל מחדש
 Install and set up HWiNFO	התקנה והגדרה של HWiNFO
 Install anyway	התקן בכל זאת
+Install from a file	התקנה מקובץ
 Install update	התקן עדכון
 Installed apps	יישומים מותקנים
 Installed, {} MB on the drive	מותקן, {} MB בכונן
@@ -552,6 +548,7 @@ It is in Search already.	הוא כבר נמצא בחיפוש.
 It is in {}	הוא נמצא ב-{}
 It is on the Apps tab now	הוא נמצא כעת בכרטיסייה יישומים
 It is time	הגיע הזמן
+It keeps the graphics card busy; recording by hand still works	היא מעסיקה את כרטיס המסך; הקלטה ידנית עדיין עובדת
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	הוא נע לפי מה שהמחשב מנגן. Adareva מקשיבה רק כשכרטיסיית המוזיקה פתוחה, ולא שומרת דבר.
 It starts with Windows, for this account only.	הוא מופעל עם Windows, בחשבון זה בלבד.
 It stays on your PC. Off in Settings, Tabs.	הוא נשאר במחשב שלך. ניתן לכבות בהגדרות, כרטיסיות.
@@ -590,7 +587,6 @@ Last time: {}.	פעם אחרונה: {}.
 Last: {}	אחרון: {}
 Last: {} · {}	אחרון: {} · {}
 Latest records	רישומים אחרונים
-Least power; the videos and what only decorates rest	צריכה מזערית; הסרטונים והקישוטים נחים
 Leaves alone what was used in the last 24 hours	לא נוגע במה שהיה בשימוש ב-24 השעות האחרונות
 Leaves your documents, passwords and browser history alone	לא נוגע במסמכים, בסיסמאות ובהיסטוריית הדפדפן שלך
 Left	שמאל
@@ -618,6 +614,7 @@ Lock screen	מסך נעילה
 Lock the screen	נעילת המסך
 Lock when it ends	נעל בסיום
 Look closer	להתקרב
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	נבדק פעם ביום. אוטומטי: מותקן כשאף אחד לא משתמש במחשב. ידני: Adareva מודיעה, ואתם לוחצים על התקנה.
 Looking at what this PC measures. It takes a minute…	בדיקה מה המחשב הזה מודד. זה לוקח דקה…
 Looking for apps on this PC…	מחפש יישומים במחשב זה…
 Looking outside…	בודק מה קורה בחוץ…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	סורק את הכוננים: {} · �
 Looking…	מחפש…
 Looking… Windows may ask for your location first	מחפש… ייתכן ש-Windows יבקש קודם את המיקום שלך
 Looks for what may be behind blue screens, freezes and games that crash	מחפש מה עלול לעמוד מאחורי מסכים כחולים, קיפאונות ומשחקים שקורסים
-Looks once a day, and puts it in place when nobody is at the PC	מחפש פעם ביום ומתקין כשאף אחד לא משתמש במחשב
 Low	נמוכה
 Lower shows more of what is behind the island and the dock	ערך נמוך יותר מראה יותר ממה שמאחורי האי ותחנת העגינה
 Lyrics and colours while something plays	מילים וצבעים בזמן שמשהו מתנגן
@@ -664,7 +660,6 @@ Mirror	היפוך מראה
 Mirror Windows notifications in the island	שיקוף הודעות Windows באי
 Mobile hotspot	נקודה חמה לנייד
 Mobile hotspot isn't available on this connection	נקודה חמה לנייד אינה זמינה בחיבור זה
-Mode	מצב
 Mono	מונוכרום
 Mono audio	שמע מונו
 Month	חודש
@@ -676,7 +671,6 @@ More accessibility settings	הגדרות נגישות נוספות
 More apps	יישומים נוספים
 More display settings	הגדרות תצוגה נוספות
 More files	קבצים נוספים
-More power settings	הגדרות צריכת חשמל נוספות
 More tools	כלים נוספים
 Mostly clear	בהיר ברובו
 Mouse	עכבר
@@ -708,6 +702,7 @@ New	חדש
 New note	פתק חדש
 New notifications drop down from the island	הודעות חדשות יורדות מהאי
 New notifications from your apps show up here	הודעות חדשות מהיישומים שלך יופיעו כאן
+New versions	גרסאות חדשות
 New wallpaper every day	תמונת רקע חדשה בכל יום
 Next	הבא
 Next to the original, which is unchanged	ליד המקור, שנשאר ללא שינוי
@@ -718,6 +713,7 @@ No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכות�
 No Wi-Fi adapter	אין מתאם Wi-Fi
 No app has an icon there now.	לאף יישום אין שם סמל כרגע.
 No app matches	אין יישום מתאים
+No constant recording of games	ללא הקלטה קבועה של משחקים
 No cookies to delete	אין קובצי Cookie למחיקה
 No dock here	בלי תחנת עגינה כאן
 No file larger than 1 MB here	אין כאן קובץ גדול מ-1 MB
@@ -751,7 +747,6 @@ Not connected	לא מחובר
 Not converted	לא הומר
 Not converted: {}	לא הומר: {}
 Not converted: {} and {} more	לא הומרו: {} ועוד {}
-Not now	לא עכשיו
 Not on this PC	לא במחשב הזה
 Not read yet	עדיין לא נקרא
 Not saved. Adareva can't write to its folder: {}	לא נשמר. Adareva לא יכול לכתוב לתיקייה שלו: {}
@@ -792,7 +787,6 @@ Ocean	אוקיינוס
 Of the time on the small island	של השעה על האי הקטן
 Of the words in the island, the dock and Settings	של המילים באי, בתחנת העגינה ובהגדרות
 Off	כבוי
-Off, with background recording	כבוי, עם הקלטה ברקע
 Off: it opens a new window, as on Windows' taskbar	כבוי: היא פותחת חלון חדש, כמו בשורת המשימות של Windows
 Off: nothing is counted. It never leaves your PC.	כבוי: שום דבר לא נספר. המידע לעולם לא יוצא מהמחשב שלך.
 Off: switch Play on to see it	כבוי: הפעילו את "נגן" כדי לראות אותו
@@ -806,11 +800,9 @@ Old update components	רכיבי עדכון ישנים
 Older days go at the next start or the next day	ימים ישנים יותר נמחקים בהפעלה הבאה או למחרת
 On	מופעל
 On average	בממוצע
-On the battery	עבודה על סוללה
 On the closed island, between the cover and the bars	באי הסגור, בין העטיפה לפסים
 On the island, 10 minutes before each one starts	באי, 10 דקות לפני תחילת כל אחד
 On the left, under “Settings for my calendars”, pick a calendar.	בצד שמאל, תחת "Settings for my calendars", בחר לוח שנה.
-On, with background recording	פעיל, עם הקלטה ברקע
 On: {}	פעילים: {}
 One PDF	קובץ PDF אחד
 One long picture	תמונה ארוכה אחת
@@ -886,7 +878,6 @@ Paused	מושהה
 Paused: a program is fullscreen	מושהה: תוכנה פועלת במסך מלא
 Paused: a window is in front of it	מושהה: חלון מסתיר אותו
 Paused: the PC is on its battery	מושהה: המחשב פועל על סוללה
-Paused: the videos rest in the mode you chose	מושהה: הסרטונים נחים במצב שבחרת
 Performance settings	הגדרות ביצועים
 Permission wasn't given	ההרשאה לא ניתנה
 Permission wasn't given; nothing was done.	ההרשאה לא ניתנה; לא נעשה דבר.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	נשמר לפני {}
 Saved. Anyone who has the file can read the notes in it.	נשמר. כל מי שהקובץ אצלו יכול לקרוא את הפתקים שבו.
 Saved: {}	נשמר: {}
-Saver	חיסכון
-Saver mode on the battery	מצב חיסכון בסוללה
 Say Yes when Windows asks	לחץ "כן" כש-Windows ישאל
 Scan again	סריקה מחדש
 Scanned today	נסרק היום
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	הק
 That picture couldn't be written	לא ניתן היה לשמור את התמונה
 That time is over	הזמן הזה כבר עבר
 The AI apps on this PC are all in the AI tab.	כל יישומי הבינה המלאכותית במחשב זה כבר נמצאים בכרטיסיית הבינה המלאכותית.
-The PC is at its charger	המחשב מחובר למטען
 The PC is on for {}	המחשב דולק כבר {}
 The PC needs it: it can't be ended	המחשב צריך את זה: אי אפשר לסיים
 The PC restarts in {}	המחשב יופעל מחדש בעוד {}
@@ -1244,10 +1232,10 @@ The strong one	החזק
 The subtitles inside the video are saved.	הכתוביות שבתוך הסרטון נשמרות.
 The update couldn't be put in place. Nothing has changed.	לא ניתן היה להתקין את העדכון. לא שונה דבר.
 The update is being fetched again	העדכון מורד שוב
+The version in this file ({}) isn't newer	הגרסה בקובץ הזה ({}) אינה חדשה יותר
 The video can't be read	לא ניתן לקרוא את הסרטון
 The video couldn't be saved	לא ניתן היה לשמור את הסרטון
 The video is fine already, send it as it is.	הסרטון כבר מתאים, אפשר לשלוח אותו כמו שהוא.
-The videos on the desktop rest; notifications come	הסרטונים בשולחן העבודה נחים; ההתראות מגיעות
 The weather service didn't answer	שירות מזג האוויר לא הגיב
 The window couldn't be opened.	לא ניתן היה לפתוח את החלון.
 Their copies stay out of the history	ההעתקות שלהם לא נשמרות בהיסטוריה
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	ערכ�
 There are games in it, which won't work without it.	יש בתוכה משחקים, שלא יפעלו בלעדיה.
 There are no black bars in it	אין בו פסים שחורים
 There are no tables in that file	אין טבלאות בקובץ הזה
+There is no Adareva setup in this file	אין בקובץ הזה התקנה של Adareva
 There is no room for the download	אין מקום להורדה
 There is no room for the pictures	אין מקום לתמונות
 There is no room to work in	אין מספיק מקום פנוי לעבודה
@@ -1277,6 +1266,7 @@ This PC	המחשב הזה
 This PC doesn't measure: {}.	המחשב הזה לא מודד: {}.
 This PC has no winget	במחשב הזה אין winget
 This PC's temperatures, load and fans on a phone or tablet	הטמפרטורות, העומס והמאווררים של המחשב הזה בטלפון או בטאבלט
+This Windows saves energy only on the battery	ב-Windows הזה חיסכון באנרגיה פועל רק על סוללה
 This file can't be made into that format	לא ניתן להמיר את הקובץ לפורמט הזה
 This file can't be read: {}	לא ניתן לקרוא את הקובץ: {}
 This file couldn't be converted	לא ניתן היה להמיר את הקובץ
@@ -1315,13 +1305,11 @@ Troubleshooting	פתרון בעיות
 Try again	נסה שוב
 Try another word, or another tab	נסה מילה אחרת, או כרטיסייה אחרת
 Try another word. The user guide shows how everything is done.	נסו מילה אחרת. המדריך למשתמש מראה איך עושים הכול.
-Turn Saver mode on?	להפעיל מצב חיסכון?
 Turn auto-hide off	בטל הסתרה אוטומטית
 Turn auto-hide on	הפעל הסתרה אוטומטית
 Turn into	המרה אל
 Turn it on	להפעיל
 Turn left	סיבוב שמאלה
-Turn on	הפעלה
 Turn on Adareva's taskbar to choose them here.	הפעל את שורת המשימות של Adareva כדי לבחור אותם כאן.
 Turn on location for desktop apps to see networks	הפעל מיקום עבור יישומי שולחן עבודה כדי לראות רשתות
 Turn right	סיבוב ימינה
@@ -1345,7 +1333,6 @@ Until {}	עד {}
 Untitled window	חלון ללא כותרת
 Up to 8 calendars can be followed.	ניתן לעקוב אחר עד 8 לוחות שנה.
 Update	עדכן
-Update by itself	עדכון אוטומטי
 Update programs (winget)	עדכן תוכניות (winget)
 Updated	עודכן
 Updated. Here is what changed:	עודכן. הנה מה שהשתנה:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	בלעדיו, לחץ ל
 Without it, the strip lights up only under the pointer	בלעדיו, הפס מואר רק מתחת למצביע
 Without sound	ללא קול
 Without the mouse or the keyboard	בלי עכבר ומקלדת
-Work	עבודה
 Working on it…	עובד על זה…
 Write something down…	רשום משהו…
 Write the report	כתוב את הדיווח
@@ -1536,7 +1522,7 @@ add a calendar,events	להוסיף יומן,אירועים
 all	הכול
 at most {} min	לכל היותר {} דק'
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	הסתרה אוטומטית,להסתיר את שורת המשימות,שורת המשימות נעלמת,שורת המשימות תמיד גלויה,להציג תמיד
-automatic update,new version	עדכון אוטומטי,גרסה חדשה
+automatic update,update by itself,install by hand,new version	עדכון אוטומטי,התקנה ידנית,גרסה חדשה
 autostart,open at startup,when the PC starts	הפעלה אוטומטית,פתיחה בהפעלה,כשהמחשב עולה
 background picture	תמונת רקע
 best quality	האיכות הטובה ביותר
@@ -1546,7 +1532,7 @@ black and white	שחור-לבן
 bug,error,crash,records	באג,שגיאה,קריסה,יומנים
 cable	כבל
 change the language	לשנות שפה
-check for updates,what is new	לבדוק עדכונים,מה חדש
+check for updates,what is new,install from a file	בדיקת עדכונים,מה חדש,התקנה מקובץ
 clean	נקי
 closes too quickly	נסגר מהר מדי
 colour,dark mode,light mode,black,white	צבע,מצב כהה,מצב בהיר,שחור,לבן
@@ -1594,7 +1580,6 @@ pages	עמודים
 permission wasn't given	ההרשאה לא ניתנה
 phone panel,temperatures on the phone,tablet	לוח בטלפון,טמפרטורות בטלפון,טאבלט
 picture on the lock screen	תמונה במסך הנעילה
-power saving,economy mode,game mode,work mode,laptop	חיסכון בחשמל,מצב חיסכון,מצב משחק,מצב עבודה,מחשב נייד
 print screen,snipping tool,capture the screen,shortcut	print screen,כלי החיתוך,לצלם את המסך,קיצור דרך
 read or written, not noted which: {}	נקרא או נכתב, לא נרשם מה: {}
 screensaver,when the PC is idle	שומר מסך,כשהמחשב לא בשימוש
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget לא ה
 {} items, {}	{} פריטים, {}
 {} min	{} דק'
 {} min – {} h	{} דק' – {} שע'
-{} mode again	שוב במצב {}
 {} months	{} חודשים
 {} months ago	לפני {} חודשים
 {} more, scroll here	עוד {}, גלול כאן

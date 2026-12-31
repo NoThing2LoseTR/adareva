@@ -7,12 +7,13 @@ use std::time::{Duration, Instant};
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
 
 use super::audio::{AppVolume, Audio, Output, set_default_output};
-use super::display::Display;
+use super::display::{Display, Told};
 use super::radios::{Kind, Radios};
 use super::access::{self, AccessItem, AccessState};
 use super::bluetooth::{self, BtDevice};
 use super::project::{self, ProjectMode};
 use super::wifi::{LOCATION_OFF, NEEDS_PASSWORD, Wifi, WifiNet};
+use super::saver::{self, Left};
 use super::{network, nightlight, quiet, radios, system};
 use crate::i18n::{tr, trf};
 use crate::events::{AppEvent, EventSender};
@@ -60,7 +61,6 @@ pub enum DetailKind {
     Accessibility,
     Project,
     Cast,
-    Mode,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -70,12 +70,14 @@ pub struct ControlsState {
     pub apps: Vec<AppVolume>,
     pub mic_muted: Option<bool>,
     pub screens: Vec<(ScreenName, f32)>,
+    pub heard: u64,
     pub wifi: Option<bool>,
     pub wifi_name: Option<String>,
     pub bluetooth: Option<bool>,
     pub bt_connected: Option<(String, Option<u8>)>,
     pub airplane: Option<bool>,
     pub energy_saver: Option<bool>,
+    pub across: Option<f32>,
     pub live_captions: bool,
     pub night_light: Option<bool>,
     pub quiet: Option<bool>,
@@ -133,21 +135,30 @@ const RESCAN_SECS: u64 = 10;
 pub struct Service {
     cmd: Sender<ControlAction>,
     sent: Cell<u64>,
+    told: Arc<Told>,
 }
 
 impl Service {
     pub fn start(tx: EventSender) -> Service {
         let (cmd, rx) = channel();
+        let told = Arc::new(Told::default());
+        let heard = told.clone();
         let spawned = std::thread::Builder::new().name("controls".into()).spawn(move || {
             unsafe {
                 let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
             }
-            run(&tx, &rx);
+            run(&tx, &rx, heard);
         });
         if let Err(e) = spawned {
             log::debug(&format!("controls thread failed to start: {e}"));
         }
-        Service { cmd, sent: Cell::new(0) }
+        Service { cmd, sent: Cell::new(0), told }
+    }
+
+    #[cfg(test)]
+    pub fn still() -> (Service, Receiver<ControlAction>) {
+        let (cmd, rx) = channel();
+        (Service { cmd, sent: Cell::new(0), told: Arc::default() }, rx)
     }
 
     pub fn act(&self, a: ControlAction) {
@@ -159,11 +170,26 @@ impl Service {
     pub fn is_old(&self, s: &ControlsState) -> bool {
         s.answered < self.sent.get()
     }
+
+    pub fn screen_told(&self, pct: u8) {
+        self.told.tell(pct);
+    }
+
+    pub fn latest(&self, mut s: ControlsState) -> ControlsState {
+        if let Some(v) = self.told.after(s.heard)
+            && let Some((_, level)) = s.screens.iter_mut().find(|(name, _)| *name == ScreenName::BuiltIn)
+        {
+            *level = v;
+        }
+        s
+    }
 }
 
 struct Devices {
     audio: Option<Audio>,
     display: Display,
+    told: Arc<Told>,
+    left: Left,
     radios: Radios,
     procs: ProcReader,
     detail: Option<DetailKind>,
@@ -222,7 +248,6 @@ impl Devices {
         match self.detail {
             Some(DetailKind::Accessibility) => self.access = access::read(&mut self.procs),
             Some(DetailKind::Project) => self.project = project::current(),
-            Some(DetailKind::Mode) => {}
             Some(kind) => {
                 if let Some(list) = self.ask(kind, force) {
                     self.take(list);
@@ -280,7 +305,7 @@ impl Devices {
                 List::Bluetooth(bluetooth::devices())
             })),
             DetailKind::Cast => Some(Box::new(|| List::Cast(network::cast_targets()))),
-            DetailKind::Accessibility | DetailKind::Project | DetailKind::Mode => None,
+            DetailKind::Accessibility | DetailKind::Project => None,
         }
     }
 
@@ -324,10 +349,12 @@ impl List {
     }
 }
 
-fn run(tx: &EventSender, rx: &Receiver<ControlAction>) {
+fn run(tx: &EventSender, rx: &Receiver<ControlAction>, told: Arc<Told>) {
     let mut d = Devices {
         audio: Audio::new().ok(),
-        display: Display::new(),
+        display: Display::new(told.clone()),
+        told,
+        left: Left::load(),
         radios: Radios::new(),
         procs: ProcReader::default(),
         detail: None,
@@ -424,7 +451,7 @@ fn apply(d: &mut Devices, a: &ControlAction) -> Result<(), String> {
         }
         ControlAction::Hotspot(on) => network::set_hotspot(*on),
         ControlAction::Nearby(on) => system::set_nearby(*on),
-        ControlAction::EnergySaver(on) => set_energy_saver(*on),
+        ControlAction::EnergySaver(on) => switch_saver(d, *on),
         ControlAction::LiveCaptions(on) => {
             system::set_live_captions(*on, &mut d.procs);
             Ok(())
@@ -487,9 +514,27 @@ fn apply(d: &mut Devices, a: &ControlAction) -> Result<(), String> {
     }
 }
 
+fn switch_saver(d: &mut Devices, on: bool) -> Result<(), String> {
+    let (was, own, before) = (system::energy_saver(), d.display.own(), d.told.times());
+    set_energy_saver(on)?;
+    if was == Some(!on)
+        && let Some((at, level)) = own
+        && let Some(back) = d.left.switched(on, level)
+    {
+        let told = d.told.clone();
+        saver::bring(back, &told, before, saver::WAITS, |v| d.display.set(at, v));
+    }
+    Ok(())
+}
+
 fn set_energy_saver(on: bool) -> Result<(), String> {
+    if on && system::saver_needs_battery() {
+        return Err(tr("This Windows saves energy only on the battery").into());
+    }
     system::set_energy_saver(on)?;
-    until(k!("Energy saver"), on, system::energy_saver)
+    let done = until(k!("Energy saver"), on, system::energy_saver);
+    log::debug(&format!("energy saver {on}: {}", done.as_ref().map_or_else(|e| e.as_str(), |_| "done")));
+    done
 }
 
 fn set_radio(r: &Radios, k: Kind, on: bool) -> Result<(), String> {
@@ -518,18 +563,21 @@ fn until(name: &str, on: bool, state: impl Fn() -> Option<bool>) -> Result<(), S
 
 fn read(d: &mut Devices, answered: u64, error: Option<String>) -> ControlsState {
     let (wifi, bluetooth) = d.radios.states();
+    let energy_saver = system::energy_saver();
     ControlsState {
         volume: d.audio.as_ref().and_then(|a| a.volume()),
         outputs: d.audio.as_ref().map(|a| a.list_outputs()).unwrap_or_default(),
         apps: d.audio.as_ref().map(|a| a.mixer()).unwrap_or_default(),
         mic_muted: d.audio.as_ref().and_then(|a| a.mic_muted()),
         screens: d.display.levels(),
+        heard: d.display.heard,
         wifi,
         wifi_name: wifi.filter(|on| *on).and_then(|_| network::wifi_name()),
         bluetooth,
         bt_connected: bluetooth.filter(|on| *on).and_then(|_| d.connected_device()),
         airplane: radios::airplane(),
-        energy_saver: system::energy_saver(),
+        energy_saver,
+        across: energy_saver.filter(|_| d.display.own().is_some()).and_then(|on| d.left.of(!on)),
         live_captions: system::live_captions(&mut d.procs),
         night_light: nightlight::read(),
         quiet: quiet::read(),
@@ -671,8 +719,7 @@ mod tests {
 
     #[test]
     fn a_state_from_before_the_last_click_is_old() {
-        let (cmd, _rx) = channel();
-        let s = Service { cmd, sent: Cell::new(0) };
+        let (s, _rx) = Service::still();
         let state = |answered| ControlsState { answered, ..Default::default() };
         assert!(!s.is_old(&state(0)));
         s.act(ControlAction::NightLight(true));

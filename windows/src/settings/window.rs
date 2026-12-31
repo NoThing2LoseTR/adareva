@@ -60,6 +60,7 @@ use crate::ui::painter::{Align, Painter, TextCache, TextStyle, draw_on};
 use crate::tools::filee::packs;
 use crate::ui::touch;
 use crate::update::Status;
+use crate::update::file::State as FileUpdate;
 
 const CLASS: PCWSTR = w!("AdarevaSettings");
 const START_W: f32 = 940.0;
@@ -140,6 +141,7 @@ enum Hit {
     Restore,
     ForgetBackup,
     CheckUpdate,
+    UpdateFile,
     InstallUpdate,
     Project,
     Cal(CalHit),
@@ -888,6 +890,7 @@ impl Win {
             }
             Hit::ForgetBackup => backup::forget(),
             Hit::CheckUpdate => crate::update::check_now(),
+            Hit::UpdateFile => crate::update::from_file(),
             Hit::InstallUpdate => crate::update::ask_install(),
             Hit::Project => {
                 if let Some(page) = crate::update::page_to_read() {
@@ -2305,6 +2308,15 @@ fn update_words(s: &Status) -> Option<String> {
     }
 }
 
+fn file_words(s: &FileUpdate) -> Option<String> {
+    match s {
+        FileUpdate::Idle => None,
+        FileUpdate::Choosing => Some(tr("Choose the file of the new version").into()),
+        FileUpdate::Working => Some(tr("Installing…").into()),
+        FileUpdate::Trouble(why) => Some(why.clone()),
+    }
+}
+
 fn news(s: &Status) -> &[String] {
     if let Status::Ready(o) = s { &o.notes } else { &[] }
 }
@@ -2339,7 +2351,7 @@ fn draw_version(p: &mut Painter, ptr: &Pointer, r: RectF, s: &Status, hits: &mut
         p.text(&version, RectF { x: r.x + INSET, y: r.y + 40.0, w: r.w - 2.0 * INSET, h: 18.0 }, &st);
         return;
     }
-    let line = match update_words(s) {
+    let line = match file_words(&crate::update::file::state()).or_else(|| update_words(s)) {
         Some(w) => format!("{version} · {w}"),
         None => version,
     };
@@ -2354,7 +2366,7 @@ fn draw_version(p: &mut Painter, ptr: &Pointer, r: RectF, s: &Status, hits: &mut
         y += 4.0;
     }
     let first = if matches!(s, Status::Ready(_)) { (tr("Install and restart"), Hit::InstallUpdate) } else { (tr("Check for updates"), Hit::CheckUpdate) };
-    draw_buttons(p, ptr, r.x + INSET, y + 4.0, [first, (tr("Project page"), Hit::Project)], hits);
+    draw_buttons(p, ptr, r.x + INSET, y + 4.0, [first, (tr("Install from a file"), Hit::UpdateFile), (tr("Project page"), Hit::Project)], hits);
 }
 
 fn theme_name(name: &str) -> String {

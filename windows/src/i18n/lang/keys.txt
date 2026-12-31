@@ -107,7 +107,6 @@ As it fits
 As it was before
 As the panel shows them. An empty field keeps the name that was found.
 Ask {}: “{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.
 Asleep
 Assistants
 Auto
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.
 Back
 Background
 Backup
-Balanced
 Battery opens
 Begin
 Behaviour
@@ -146,6 +144,8 @@ Built-in screen
 Busy
 Busy for
 By USB or Wi-Fi, laid out by itself for what this PC has
+By hand
+By itself
 Calendar
 Call it off, stay on
 Calling it off…
@@ -168,6 +168,7 @@ Choose an app
 Choose files
 Choose one only if you have that problem
 Choose that job
+Choose the file of the new version
 Choose the parts
 Choosing the values the panel shows…
 Chosen jobs
@@ -216,7 +217,6 @@ Colours of the island
 Connect
 Connected
 Connected, secured
-Constant recording in the background is turned off too
 Convert
 Convert a file
 Converted
@@ -331,7 +331,6 @@ Equaliser
 Events from the calendars you use
 Every part of Adareva with pictures and arrows. It opens as a PDF
 Every screen
-Everything as you have set it yourself
 Export
 Extend
 Extensions
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab
 From the top
 Full maintenance
 Full over maximised windows
-Full power and Windows' Game Mode; notifications and videos wait
 Full width
 GPU scheduling
-Game
 Game Mode
-Game Mode is turned on
-Game Mode on
 Game and power settings
 Game launcher and Discord caches
 Game recording
@@ -520,6 +515,7 @@ Install again
 Install and restart
 Install and set up HWiNFO
 Install anyway
+Install from a file
 Install update
 Installed apps
 Installed, {} MB on the drive
@@ -552,6 +548,7 @@ It is in Search already.
 It is in {}
 It is on the Apps tab now
 It is time
+It keeps the graphics card busy; recording by hand still works
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.
 It starts with Windows, for this account only.
 It stays on your PC. Off in Settings, Tabs.
@@ -590,7 +587,6 @@ Last time: {}.
 Last: {}
 Last: {} · {}
 Latest records
-Least power; the videos and what only decorates rest
 Leaves alone what was used in the last 24 hours
 Leaves your documents, passwords and browser history alone
 Left
@@ -618,6 +614,7 @@ Lock screen
 Lock the screen
 Lock when it ends
 Look closer
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.
 Looking at what this PC measures. It takes a minute…
 Looking for apps on this PC…
 Looking outside…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}
 Looking…
 Looking… Windows may ask for your location first
 Looks for what may be behind blue screens, freezes and games that crash
-Looks once a day, and puts it in place when nobody is at the PC
 Low
 Lower shows more of what is behind the island and the dock
 Lyrics and colours while something plays
@@ -664,7 +660,6 @@ Mirror
 Mirror Windows notifications in the island
 Mobile hotspot
 Mobile hotspot isn't available on this connection
-Mode
 Mono
 Mono audio
 Month
@@ -676,7 +671,6 @@ More accessibility settings
 More apps
 More display settings
 More files
-More power settings
 More tools
 Mostly clear
 Mouse
@@ -708,6 +702,7 @@ New
 New note
 New notifications drop down from the island
 New notifications from your apps show up here
+New versions
 New wallpaper every day
 Next
 Next to the original, which is unchanged
@@ -718,6 +713,7 @@ No AI apps found on this PC.
 No Wi-Fi adapter
 No app has an icon there now.
 No app matches
+No constant recording of games
 No cookies to delete
 No dock here
 No file larger than 1 MB here
@@ -751,7 +747,6 @@ Not connected
 Not converted
 Not converted: {}
 Not converted: {} and {} more
-Not now
 Not on this PC
 Not read yet
 Not saved. Adareva can't write to its folder: {}
@@ -792,7 +787,6 @@ Ocean
 Of the time on the small island
 Of the words in the island, the dock and Settings
 Off
-Off, with background recording
 Off: it opens a new window, as on Windows' taskbar
 Off: nothing is counted. It never leaves your PC.
 Off: switch Play on to see it
@@ -806,11 +800,9 @@ Old update components
 Older days go at the next start or the next day
 On
 On average
-On the battery
 On the closed island, between the cover and the bars
 On the island, 10 minutes before each one starts
 On the left, under “Settings for my calendars”, pick a calendar.
-On, with background recording
 On: {}
 One PDF
 One long picture
@@ -886,7 +878,6 @@ Paused
 Paused: a program is fullscreen
 Paused: a window is in front of it
 Paused: the PC is on its battery
-Paused: the videos rest in the mode you chose
 Performance settings
 Permission wasn't given
 Permission wasn't given; nothing was done.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago
 Saved. Anyone who has the file can read the notes in it.
 Saved: {}
-Saver
-Saver mode on the battery
 Say Yes when Windows asks
 Scan again
 Scanned today
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.
 That picture couldn't be written
 That time is over
 The AI apps on this PC are all in the AI tab.
-The PC is at its charger
 The PC is on for {}
 The PC needs it: it can't be ended
 The PC restarts in {}
@@ -1244,10 +1232,10 @@ The strong one
 The subtitles inside the video are saved.
 The update couldn't be put in place. Nothing has changed.
 The update is being fetched again
+The version in this file ({}) isn't newer
 The video can't be read
 The video couldn't be saved
 The video is fine already, send it as it is.
-The videos on the desktop rest; notifications come
 The weather service didn't answer
 The window couldn't be opened.
 Their copies stay out of the history
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes
 There are games in it, which won't work without it.
 There are no black bars in it
 There are no tables in that file
+There is no Adareva setup in this file
 There is no room for the download
 There is no room for the pictures
 There is no room to work in
@@ -1277,6 +1266,7 @@ This PC
 This PC doesn't measure: {}.
 This PC has no winget
 This PC's temperatures, load and fans on a phone or tablet
+This Windows saves energy only on the battery
 This file can't be made into that format
 This file can't be read: {}
 This file couldn't be converted
@@ -1315,13 +1305,11 @@ Troubleshooting
 Try again
 Try another word, or another tab
 Try another word. The user guide shows how everything is done.
-Turn Saver mode on?
 Turn auto-hide off
 Turn auto-hide on
 Turn into
 Turn it on
 Turn left
-Turn on
 Turn on Adareva's taskbar to choose them here.
 Turn on location for desktop apps to see networks
 Turn right
@@ -1345,7 +1333,6 @@ Until {}
 Untitled window
 Up to 8 calendars can be followed.
 Update
-Update by itself
 Update programs (winget)
 Updated
 Updated. Here is what changed:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit
 Without it, the strip lights up only under the pointer
 Without sound
 Without the mouse or the keyboard
-Work
 Working on it…
 Write something down…
 Write the report
@@ -1536,7 +1522,7 @@ add a calendar,events
 all
 at most {} min
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show
-automatic update,new version
+automatic update,update by itself,install by hand,new version
 autostart,open at startup,when the PC starts
 background picture
 best quality
@@ -1546,7 +1532,7 @@ black and white
 bug,error,crash,records
 cable
 change the language
-check for updates,what is new
+check for updates,what is new,install from a file
 clean
 closes too quickly
 colour,dark mode,light mode,black,white
@@ -1594,7 +1580,6 @@ pages
 permission wasn't given
 phone panel,temperatures on the phone,tablet
 picture on the lock screen
-power saving,economy mode,game mode,work mode,laptop
 print screen,snipping tool,capture the screen,shortcut
 read or written, not noted which: {}
 screensaver,when the PC is idle
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?
 {} items, {}
 {} min
 {} min – {} h
-{} mode again
 {} months
 {} months ago
 {} more, scroll here

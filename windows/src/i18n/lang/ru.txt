@@ -107,7 +107,6 @@ As it fits	Сколько поместится
 As it was before	Как было раньше
 As the panel shows them. An empty field keeps the name that was found.	Как их показывает панель. Пустое поле оставляет найденное имя.
 Ask {}: “{}”	Спросить {}: «{}»
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Спрашивает, когда ноутбук отключают от зарядки. Режимы находятся в «Быстром управлении»: Сбалансированный, Игра, Работа, Экономия.
 Asleep	Сон
 Assistants	Ассистенты
 Auto	Авто
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	В режиме «�
 Back	Назад
 Background	Фон
 Backup	Резервная копия
-Balanced	Сбалансированный
 Battery opens	Щелчок по батарее открывает
 Begin	Начать
 Behaviour	Поведение
@@ -146,6 +144,8 @@ Built-in screen	Встроенный экран
 Busy	Занят
 Busy for	Работало
 By USB or Wi-Fi, laid out by itself for what this PC has	По USB или Wi-Fi, сама складывается из того, что есть в этом ПК
+By hand	Вручную
+By itself	Сами
 Calendar	Календарь
 Call it off, stay on	Отменить, оставить включённым
 Calling it off…	Отмена…
@@ -168,6 +168,7 @@ Choose an app	Выберите приложение
 Choose files	Выбрать файлы
 Choose one only if you have that problem	Выбирайте, только если есть такая проблема
 Choose that job	Выбрать эту задачу
+Choose the file of the new version	Выберите файл новой версии
 Choose the parts	Выберите нужное
 Choosing the values the panel shows…	Выбираем значения для панели…
 Chosen jobs	Выбранные задачи
@@ -216,7 +217,6 @@ Colours of the island	Цвета острова
 Connect	Подключиться
 Connected	Подключено
 Connected, secured	Подключено, защищено
-Constant recording in the background is turned off too	Постоянная запись в фоне тоже выключается
 Convert	Преобразовать
 Convert a file	Преобразовать файл
 Converted	Преобразовано
@@ -331,7 +331,6 @@ Equaliser	Эквалайзер
 Events from the calendars you use	События из ваших календарей
 Every part of Adareva with pictures and arrows. It opens as a PDF	Все части Adareva с картинками и стрелками. Открывается как PDF
 Every screen	Все экраны
-Everything as you have set it yourself	Всё так, как вы настроили
 Export	Экспорт
 Extend	Расширить
 Extensions	Расширения
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	Из разде
 From the top	Сверху
 Full maintenance	Полное обслуживание
 Full over maximised windows	Во всю ширину над развёрнутыми окнами
-Full power and Windows' Game Mode; notifications and videos wait	Полная мощность и игровой режим Windows; уведомления и видео ждут
 Full width	Во всю ширину
 GPU scheduling	Планирование GPU
-Game	Игра
 Game Mode	Игровой режим
-Game Mode is turned on	Включается игровой режим
-Game Mode on	Игровой режим включён
 Game and power settings	Настройки игр и питания
 Game launcher and Discord caches	Кэши игровых лаунчеров и Discord
 Game recording	Запись игр
@@ -520,6 +515,7 @@ Install again	Установить снова
 Install and restart	Установить и перезапустить
 Install and set up HWiNFO	Установить и настроить HWiNFO
 Install anyway	Всё равно установить
+Install from a file	Установить из файла
 Install update	Установить обновление
 Installed apps	Установленные приложения
 Installed, {} MB on the drive	Установлено, на диске {} МБ
@@ -552,6 +548,7 @@ It is in Search already.	Этот ассистент уже есть в поис
 It is in {}	Расположение: {}
 It is on the Apps tab now	Теперь на вкладке «Приложения»
 It is time	Пора
+It keeps the graphics card busy; recording by hand still works	Она всё время нагружает видеокарту; вручную записывать по-прежнему можно
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Движется под звук ПК. Adareva слушает, только пока открыта вкладка «Музыка», и ничего не сохраняет.
 It starts with Windows, for this account only.	Запускается вместе с Windows, только для этой учетной записи.
 It stays on your PC. Off in Settings, Tabs.	Данные хранятся на ПК. Отключить учёт можно в разделе «Параметры › Вкладки».
@@ -590,7 +587,6 @@ Last time: {}.	В последний раз: {}.
 Last: {}	Последнее: {}
 Last: {} · {}	Последнее: {} · {}
 Latest records	Последние записи
-Least power; the videos and what only decorates rest	Минимум энергии; видео и украшения отдыхают
 Leaves alone what was used in the last 24 hours	Не трогает то, чем пользовались за последние 24 часа
 Leaves your documents, passwords and browser history alone	Не трогает ваши документы, пароли и историю браузера
 Left	Слева
@@ -618,6 +614,7 @@ Lock screen	Экран блокировки
 Lock the screen	Заблокировать экран
 Lock when it ends	Блокировать по окончании
 Look closer	Приблизить
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	Проверяются раз в день. Сами: ставятся, когда за ПК никого нет. Вручную: Adareva сообщит, а вы нажмёте «Установить».
 Looking at what this PC measures. It takes a minute…	Смотрим, что измеряет этот ПК. Это займёт минуту…
 Looking for apps on this PC…	Поиск приложений на этом ПК…
 Looking outside…	Смотрим в окно…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	Просмотр дисков: {} · 
 Looking…	Поиск…
 Looking… Windows may ask for your location first	Поиск… Windows может сначала запросить ваше расположение
 Looks for what may be behind blue screens, freezes and games that crash	Ищет, что может стоять за синими экранами, зависаниями и вылетами игр
-Looks once a day, and puts it in place when nobody is at the PC	Проверяет раз в день и устанавливает, когда за ПК никого нет
 Low	Низкий
 Lower shows more of what is behind the island and the dock	Чем ниже, тем лучше видно то, что за островом и доком
 Lyrics and colours while something plays	Текст песни и цвета во время воспроизведения
@@ -664,7 +660,6 @@ Mirror	Отразить
 Mirror Windows notifications in the island	Дублировать уведомления Windows на острове
 Mobile hotspot	Мобильный хот-спот
 Mobile hotspot isn't available on this connection	Мобильный хот-спот недоступен для этого подключения
-Mode	Режим
 Mono	Серый
 Mono audio	Монозвук
 Month	Месяц
@@ -676,7 +671,6 @@ More accessibility settings	Другие специальные возможно
 More apps	Другие приложения
 More display settings	Другие параметры дисплея
 More files	Другие файлы
-More power settings	Другие параметры питания
 More tools	Другие средства
 Mostly clear	Преимущественно ясно
 Mouse	Мышь
@@ -708,6 +702,7 @@ New	Новое
 New note	Новая заметка
 New notifications drop down from the island	Новые уведомления выпадают из острова
 New notifications from your apps show up here	Здесь появляются новые уведомления от приложений
+New versions	Новые версии
 New wallpaper every day	Новые обои каждый день
 Next	Далее
 Next to the original, which is unchanged	Рядом с оригиналом, который не изменяется
@@ -718,6 +713,7 @@ No AI apps found on this PC.	ИИ-приложения на этом ПК не �
 No Wi-Fi adapter	Нет адаптера Wi-Fi
 No app has an icon there now.	Сейчас там нет значков приложений.
 No app matches	Нет подходящих приложений
+No constant recording of games	Постоянная запись игр выключена
 No cookies to delete	Нет файлов cookie для удаления
 No dock here	Здесь без дока
 No file larger than 1 MB here	Здесь нет файлов больше 1 МБ
@@ -751,7 +747,6 @@ Not connected	Нет подключения
 Not converted	Не преобразовано
 Not converted: {}	Не преобразовано: {}
 Not converted: {} and {} more	Не преобразовано: {} и еще {}
-Not now	Не сейчас
 Not on this PC	Нет на этом ПК
 Not read yet	Еще не прочитано
 Not saved. Adareva can't write to its folder: {}	Не сохранено. Adareva не может записать в свою папку: {}
@@ -792,7 +787,6 @@ Ocean	Океан
 Of the time on the small island	Времени на маленьком острове
 Of the words in the island, the dock and Settings	Текста на острове, в доке и в параметрах
 Off	Откл.
-Off, with background recording	Выкл., с записью в фоне
 Off: it opens a new window, as on Windows' taskbar	Выкл.: он открывает новое окно, как на панели задач Windows
 Off: nothing is counted. It never leaves your PC.	Если отключить вкладку, учёт экранного времени остановится. Данные останутся на ПК.
 Off: switch Play on to see it	Выключено: включите «Воспроизвести», чтобы увидеть
@@ -806,11 +800,9 @@ Old update components	Старые компоненты обновлений
 Older days go at the next start or the next day	Старое удаляется при запуске или с новым днём
 On	Вкл.
 On average	В среднем
-On the battery	От батареи
 On the closed island, between the cover and the bars	На закрытом острове, между обложкой и полосками
 On the island, 10 minutes before each one starts	На острове, за 10 минут до начала каждого
 On the left, under “Settings for my calendars”, pick a calendar.	Слева в разделе «Настройки моих календарей» выберите календарь.
-On, with background recording	Вкл., с записью в фоне
 On: {}	Вкл.: {}
 One PDF	Один PDF
 One long picture	Одна длинная картинка
@@ -886,7 +878,6 @@ Paused	Пауза
 Paused: a program is fullscreen	На паузе: программа во весь экран
 Paused: a window is in front of it	На паузе: его закрывает окно
 Paused: the PC is on its battery	На паузе: компьютер работает от батареи
-Paused: the videos rest in the mode you chose	Пауза: в выбранном режиме видео отдыхают
 Performance settings	Настройки производительности
 Permission wasn't given	Разрешение не получено
 Permission wasn't given; nothing was done.	Разрешение не дано; ничего не сделано.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Сохранено {} назад
 Saved. Anyone who has the file can read the notes in it.	Сохранено. Любой, у кого есть этот файл, может прочитать заметки в нём.
 Saved: {}	Сохранено: {}
-Saver	Экономия
-Saver mode on the battery	Режим экономии от батареи
 Say Yes when Windows asks	Нажмите «Да», когда Windows спросит
 Scan again	Просканировать снова
 Scanned today	Проверено сегодня
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Эт
 That picture couldn't be written	Не удалось записать изображение
 That time is over	Это время уже прошло
 The AI apps on this PC are all in the AI tab.	Все ИИ-приложения на этом ПК уже на вкладке ИИ.
-The PC is at its charger	ПК подключён к зарядке
 The PC is on for {}	Компьютер включён {}
 The PC needs it: it can't be ended	Он нужен компьютеру: завершить нельзя
 The PC restarts in {}	ПК перезапустится через {}
@@ -1244,10 +1232,10 @@ The strong one	Мощная
 The subtitles inside the video are saved.	Сохраняются субтитры, которые есть в видео.
 The update couldn't be put in place. Nothing has changed.	Не удалось установить обновление. Ничего не изменилось.
 The update is being fetched again	Обновление загружается повторно
+The version in this file ({}) isn't newer	Версия в этом файле ({}) не новее
 The video can't be read	Не удаётся прочитать видео
 The video couldn't be saved	Не удалось сохранить видео
 The video is fine already, send it as it is.	Видео уже подходит, отправляйте как есть.
-The videos on the desktop rest; notifications come	Видео на рабочем столе отдыхают; уведомления приходят
 The weather service didn't answer	Сервис погоды не ответил
 The window couldn't be opened.	Не удалось открыть окно.
 Their copies stay out of the history	Содержимое, скопированное из этих приложений, не попадает в журнал.
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	Тем�
 There are games in it, which won't work without it.	Внутри игры: без этого они не запустятся.
 There are no black bars in it	В нём нет чёрных полос
 There are no tables in that file	В этом файле нет таблиц
+There is no Adareva setup in this file	В этом файле нет установщика Adareva
 There is no room for the download	Нет места для загрузки
 There is no room for the pictures	Недостаточно места для изображений
 There is no room to work in	Не удалось создать временную папку
@@ -1277,6 +1266,7 @@ This PC	Этот ПК
 This PC doesn't measure: {}.	Этот ПК не измеряет: {}.
 This PC has no winget	На этом ПК нет winget
 This PC's temperatures, load and fans on a phone or tablet	Температуры, нагрузка и вентиляторы этого ПК на телефоне или планшете
+This Windows saves energy only on the battery	Эта Windows экономит энергию только от батареи
 This file can't be made into that format	Этот файл нельзя преобразовать в этот формат
 This file can't be read: {}	Не удается прочитать этот файл: {}
 This file couldn't be converted	Не удалось преобразовать этот файл
@@ -1315,13 +1305,11 @@ Troubleshooting	Устранение неполадок
 Try again	Повторить
 Try another word, or another tab	Попробуйте другое слово или другую вкладку
 Try another word. The user guide shows how everything is done.	Попробуйте другое слово. В руководстве показано, как всё делается.
-Turn Saver mode on?	Включить экономию?
 Turn auto-hide off	Выключить автоскрытие
 Turn auto-hide on	Включить автоскрытие
 Turn into	Превратить в
 Turn it on	Включить
 Turn left	Повернуть влево
-Turn on	Включить
 Turn on Adareva's taskbar to choose them here.	Включите панель задач Adareva, чтобы выбрать их здесь.
 Turn on location for desktop apps to see networks	Включите доступ к расположению для классических приложений, чтобы видеть сети
 Turn right	Повернуть вправо
@@ -1345,7 +1333,6 @@ Until {}	До {}
 Untitled window	Окно без названия
 Up to 8 calendars can be followed.	Можно подписаться не более чем на 8 календарей.
 Update	Обновить
-Update by itself	Обновлять автоматически
 Update programs (winget)	Обновить программы (winget)
 Updated	Обновлено
 Updated. Here is what changed:	Обновлено. Вот что изменилось:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	Без него щёл�
 Without it, the strip lights up only under the pointer	Без неё полоса подсвечивается только под указателем
 Without sound	Без звука
 Without the mouse or the keyboard	Без мыши и клавиатуры
-Work	Работа
 Working on it…	Выполняется…
 Write something down…	Запишите что-нибудь…
 Write the report	Написать сообщение
@@ -1536,7 +1522,7 @@ add a calendar,events	добавить календарь,события
 all	всё
 at most {} min	не больше {} мин
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	автоматически скрывать,панель задач пропадает,панель задач всегда видна,всегда показывать
-automatic update,new version	автоматическое обновление,новая версия
+automatic update,update by itself,install by hand,new version	автоматическое обновление,обновлять автоматически,установить вручную,новая версия
 autostart,open at startup,when the PC starts	автозапуск,открывать при запуске,при включении компьютера
 background picture	фоновая картинка
 best quality	лучшее качество
@@ -1546,7 +1532,7 @@ black and white	чёрно-белое
 bug,error,crash,records	ошибка,сбой,вылетает,журналы
 cable	кабель
 change the language	сменить язык
-check for updates,what is new	проверить обновления,что нового
+check for updates,what is new,install from a file	проверить обновления,что нового,установить из файла
 clean	чистый
 closes too quickly	закрывается слишком быстро
 colour,dark mode,light mode,black,white	цвет,тёмная тема,светлая тема,чёрный,белый
@@ -1594,7 +1580,6 @@ pages	страницы
 permission wasn't given	разрешение не получено
 phone panel,temperatures on the phone,tablet	панель на телефоне,температура на телефоне,планшет
 picture on the lock screen	картинка на экране блокировки
-power saving,economy mode,game mode,work mode,laptop	энергосбережение,режим экономии,игровой режим,рабочий режим,ноутбук
 print screen,snipping tool,capture the screen,shortcut	print screen,ножницы,снимок экрана,сочетание клавиш
 read or written, not noted which: {}	чтение или запись, не различалось: {}
 screensaver,when the PC is idle	заставка,когда компьютер простаивает
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget не с
 {} items, {}	Объектов: {}, {}
 {} min	{} мин
 {} min – {} h	{} мин – {} ч
-{} mode again	Снова режим «{}»
 {} months	{} мес.
 {} months ago	{} мес. назад
 {} more, scroll here	Еще {}, прокрутите

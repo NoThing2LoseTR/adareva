@@ -107,7 +107,6 @@ As it fits	맞는 만큼
 As it was before	이전 상태로
 As the panel shows them. An empty field keeps the name that was found.	패널에 표시되는 이름입니다. 비워 두면 찾은 이름을 씁니다.
 Ask {}: “{}”	{}에게 묻기: “{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	노트북 충전기를 빼면 묻습니다. 모드는 빠른 컨트롤에 있습니다: 균형, 게임, 업무, 절전.
 Asleep	절전 상태
 Assistants	어시스턴트
 Auto	자동
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	자동이면 고성
 Back	뒤로
 Background	배경
 Backup	백업
-Balanced	균형
 Battery opens	배터리 클릭 시
 Begin	시작
 Behaviour	동작
@@ -146,6 +144,8 @@ Built-in screen	내장 화면
 Busy	바쁨
 Busy for	사용 시간
 By USB or Wi-Fi, laid out by itself for what this PC has	USB 또는 Wi-Fi로, 이 PC에 있는 것에 맞춰 저절로 배치됩니다
+By hand	직접
+By itself	자동
 Calendar	캘린더
 Call it off, stay on	취소하고 켜 두기
 Calling it off…	취소하는 중…
@@ -168,6 +168,7 @@ Choose an app	앱 선택
 Choose files	파일 선택
 Choose one only if you have that problem	해당 문제가 있을 때만 선택하세요
 Choose that job	그 작업 선택
+Choose the file of the new version	새 버전의 파일을 선택하세요
 Choose the parts	사용할 기능 선택
 Choosing the values the panel shows…	패널에 표시할 값을 고르는 중…
 Chosen jobs	선택한 작업
@@ -216,7 +217,6 @@ Colours of the island	아일랜드 색상
 Connect	연결
 Connected	연결됨
 Connected, secured	연결됨, 보안
-Constant recording in the background is turned off too	백그라운드 상시 녹화도 꺼집니다
 Convert	변환
 Convert a file	파일 변환
 Converted	변환됨
@@ -331,7 +331,6 @@ Equaliser	이퀄라이저
 Events from the calendars you use	사용하는 캘린더의 일정
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva의 모든 부분을 그림과 화살표로 설명합니다. PDF로 열립니다
 Every screen	모든 화면
-Everything as you have set it yourself	모두 직접 설정한 그대로
 Export	내보내기
 Extend	확장
 Extensions	확장 프로그램
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	배경 화면 �
 From the top	위에서
 Full maintenance	전체 유지 관리
 Full over maximised windows	최대화된 창 위에서 전체 너비
-Full power and Windows' Game Mode; notifications and videos wait	최대 성능과 Windows 게임 모드, 알림과 동영상은 대기
 Full width	전체 너비
 GPU scheduling	GPU 일정 예약
-Game	게임
 Game Mode	게임 모드
-Game Mode is turned on	게임 모드를 켭니다
-Game Mode on	게임 모드 켜기
 Game and power settings	게임 및 전원 설정
 Game launcher and Discord caches	게임 실행기와 Discord 캐시
 Game recording	게임 녹화
@@ -520,6 +515,7 @@ Install again	다시 설치
 Install and restart	설치 후 다시 시작
 Install and set up HWiNFO	HWiNFO 설치 및 설정
 Install anyway	그래도 설치
+Install from a file	파일에서 설치
 Install update	업데이트 설치
 Installed apps	설치된 앱
 Installed, {} MB on the drive	설치됨, 드라이브에서 {} MB
@@ -552,6 +548,7 @@ It is in Search already.	이미 검색에 있는 어시스턴트입니다.
 It is in {}	위치: {}
 It is on the Apps tab now	이제 앱 탭에 있습니다
 It is time	때가 되었습니다
+It keeps the graphics card busy; recording by hand still works	그래픽 카드를 계속 쓰게 합니다. 직접 녹화는 계속 됩니다
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	PC에서 나는 소리에 맞춰 움직입니다. Adareva는 음악 탭이 열려 있을 때만 듣고, 아무것도 저장하지 않습니다.
 It starts with Windows, for this account only.	이 계정에서만 Windows와 함께 시작됩니다.
 It stays on your PC. Off in Settings, Tabs.	데이터는 이 PC에만 저장됩니다. 설정 › 탭에서 기록을 끌 수 있습니다.
@@ -590,7 +587,6 @@ Last time: {}.	마지막: {}.
 Last: {}	마지막: {}
 Last: {} · {}	마지막: {} · {}
 Latest records	최근 기록
-Least power; the videos and what only decorates rest	최소 전력, 동영상과 장식은 쉽니다
 Leaves alone what was used in the last 24 hours	최근 24시간 동안 쓴 것은 건드리지 않습니다
 Leaves your documents, passwords and browser history alone	문서, 암호, 브라우저 기록은 건드리지 않습니다
 Left	왼쪽
@@ -618,6 +614,7 @@ Lock screen	잠금 화면
 Lock the screen	화면 잠그기
 Lock when it ends	끝나면 잠그기
 Look closer	자세히 보기
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	하루에 한 번 확인합니다. 자동: PC를 쓰지 않을 때 설치합니다. 직접: Adareva가 알려 주면 설치를 누릅니다.
 Looking at what this PC measures. It takes a minute…	이 PC가 무엇을 측정하는지 확인하는 중입니다. 1분쯤 걸립니다…
 Looking for apps on this PC…	이 PC에서 앱을 찾는 중…
 Looking outside…	바깥 날씨 확인 중…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	드라이브 살펴보는 중: {} · 
 Looking…	찾는 중…
 Looking… Windows may ask for your location first	찾는 중… Windows에서 먼저 위치를 물을 수 있습니다
 Looks for what may be behind blue screens, freezes and games that crash	블루 스크린, 멈춤, 게임 충돌의 원인이 될 만한 것을 찾습니다
-Looks once a day, and puts it in place when nobody is at the PC	하루에 한 번 확인하고, PC를 쓰지 않을 때 설치합니다
 Low	낮음
 Lower shows more of what is behind the island and the dock	낮출수록 아일랜드와 독 뒤가 더 잘 보입니다
 Lyrics and colours while something plays	재생 중 가사와 색상
@@ -664,7 +660,6 @@ Mirror	좌우 반전
 Mirror Windows notifications in the island	아일랜드에 Windows 알림 표시
 Mobile hotspot	모바일 핫스팟
 Mobile hotspot isn't available on this connection	이 연결에서는 모바일 핫스팟을 사용할 수 없습니다
-Mode	모드
 Mono	모노
 Mono audio	모노 오디오
 Month	월간
@@ -676,7 +671,6 @@ More accessibility settings	추가 접근성 설정
 More apps	앱 더 보기
 More display settings	추가 디스플레이 설정
 More files	파일 더 보기
-More power settings	추가 전원 설정
 More tools	추가 도구
 Mostly clear	대체로 맑음
 Mouse	마우스
@@ -708,6 +702,7 @@ New	새로 추가됨
 New note	새 메모
 New notifications drop down from the island	새 알림이 아일랜드에서 내려옵니다
 New notifications from your apps show up here	앱의 새 알림이 여기에 표시됩니다
+New versions	새 버전
 New wallpaper every day	매일 새 배경 화면
 Next	다음
 Next to the original, which is unchanged	원본 옆에 저장(원본은 그대로)
@@ -718,6 +713,7 @@ No AI apps found on this PC.	이 PC에서 AI 앱을 찾지 못했습니다.
 No Wi-Fi adapter	Wi-Fi 어댑터 없음
 No app has an icon there now.	지금 그곳에 아이콘이 있는 앱이 없습니다.
 No app matches	일치하는 앱 없음
+No constant recording of games	게임 상시 녹화 끄기
 No cookies to delete	지울 쿠키가 없습니다
 No dock here	여기에는 독 없음
 No file larger than 1 MB here	여기에는 1MB보다 큰 파일이 없습니다
@@ -751,7 +747,6 @@ Not connected	연결되지 않음
 Not converted	변환되지 않음
 Not converted: {}	변환되지 않음: {}
 Not converted: {} and {} more	변환되지 않음: {} 외 {}개
-Not now	나중에
 Not on this PC	이 PC에 없음
 Not read yet	아직 읽지 않음
 Not saved. Adareva can't write to its folder: {}	저장되지 않았습니다. Adareva 폴더에 쓸 수 없습니다: {}
@@ -792,7 +787,6 @@ Ocean	바다
 Of the time on the small island	작은 아일랜드의 시간 크기
 Of the words in the island, the dock and Settings	아일랜드, 독, 설정에 표시되는 언어
 Off	끔
-Off, with background recording	꺼짐, 백그라운드 녹화 켜짐
 Off: it opens a new window, as on Windows' taskbar	끄기: Windows 작업 표시줄처럼 새 창을 엽니다
 Off: nothing is counted. It never leaves your PC.	탭을 끄면 화면 사용 시간을 기록하지 않습니다. 데이터는 이 PC에만 저장됩니다.
 Off: switch Play on to see it	꺼짐: 보려면 '재생'을 켜세요
@@ -806,11 +800,9 @@ Old update components	이전 업데이트 구성 요소
 Older days go at the next start or the next day	더 오래된 날은 다음 시작 때나 다음 날 삭제됩니다
 On	켬
 On average	평균
-On the battery	배터리 사용 중
 On the closed island, between the cover and the bars	닫힌 아일랜드에서 커버와 막대 사이에 표시
 On the island, 10 minutes before each one starts	각 일정 시작 10분 전에 아일랜드에 표시
 On the left, under “Settings for my calendars”, pick a calendar.	왼쪽의 “내 캘린더의 설정”에서 캘린더를 선택하세요.
-On, with background recording	켜짐, 백그라운드 녹화 켜짐
 On: {}	켜짐: {}
 One PDF	PDF 하나로
 One long picture	긴 그림 하나
@@ -886,7 +878,6 @@ Paused	일시 중지됨
 Paused: a program is fullscreen	일시 정지됨: 전체 화면 프로그램이 실행 중입니다
 Paused: a window is in front of it	일시 정지됨: 창이 앞에 있습니다
 Paused: the PC is on its battery	일시 정지됨: PC가 배터리로 작동 중입니다
-Paused: the videos rest in the mode you chose	일시 중지: 선택한 모드에서는 동영상이 쉽니다
 Performance settings	성능 설정
 Permission wasn't given	권한이 부여되지 않았습니다
 Permission wasn't given; nothing was done.	권한을 받지 못해 아무것도 하지 않았습니다.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} 전에 저장됨
 Saved. Anyone who has the file can read the notes in it.	저장했습니다. 이 파일이 있는 사람은 안의 메모를 읽을 수 있습니다.
 Saved: {}	저장함: {}
-Saver	절전
-Saver mode on the battery	배터리 사용 시 절전 모드
 Say Yes when Windows asks	Windows에서 물으면 예를 선택하세요
 Scan again	다시 검사
 Scanned today	오늘 검사함
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	이 
 That picture couldn't be written	이 사진을 저장할 수 없습니다
 That time is over	이미 지난 시간입니다
 The AI apps on this PC are all in the AI tab.	이 PC의 AI 앱이 모두 이미 AI 탭에 있습니다.
-The PC is at its charger	PC가 충전기에 연결되었습니다
 The PC is on for {}	PC 켜진 시간: {}
 The PC needs it: it can't be ended	PC에 필요해서 끝낼 수 없습니다
 The PC restarts in {}	{} 후 PC가 다시 시작됩니다
@@ -1244,10 +1232,10 @@ The strong one	고성능
 The subtitles inside the video are saved.	동영상 안에 있는 자막이 저장됩니다.
 The update couldn't be put in place. Nothing has changed.	업데이트를 적용할 수 없습니다. 변경된 내용은 없습니다.
 The update is being fetched again	업데이트를 다시 받는 중입니다
+The version in this file ({}) isn't newer	이 파일의 버전({})은 더 새롭지 않습니다
 The video can't be read	동영상을 읽을 수 없습니다
 The video couldn't be saved	동영상을 저장하지 못했습니다
 The video is fine already, send it as it is.	이미 알맞은 동영상입니다. 그대로 보내세요.
-The videos on the desktop rest; notifications come	바탕 화면 동영상은 쉬고 알림은 옵니다
 The weather service didn't answer	날씨 서비스가 응답하지 않습니다
 The window couldn't be opened.	창을 열 수 없습니다.
 Their copies stay out of the history	이 앱에서 복사한 내용은 기록에 남지 않습니다.
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	자체 
 There are games in it, which won't work without it.	안에 게임이 있습니다. 삭제하면 그 게임들은 실행되지 않습니다.
 There are no black bars in it	검은 띠가 없습니다
 There are no tables in that file	이 파일에는 표가 없습니다
+There is no Adareva setup in this file	이 파일에는 Adareva 설치 프로그램이 없습니다
 There is no room for the download	내려받을 공간이 없습니다
 There is no room for the pictures	사진을 저장할 공간이 없습니다
 There is no room to work in	임시 폴더를 만들 수 없습니다
@@ -1277,6 +1266,7 @@ This PC	이 PC
 This PC doesn't measure: {}.	이 PC가 측정하지 않는 것: {}.
 This PC has no winget	이 PC에는 winget이 없습니다
 This PC's temperatures, load and fans on a phone or tablet	이 PC의 온도, 사용률, 팬을 휴대폰이나 태블릿에 표시
+This Windows saves energy only on the battery	이 Windows는 배터리 사용 중에만 에너지를 절약합니다
 This file can't be made into that format	이 파일은 해당 형식으로 변환할 수 없습니다
 This file can't be read: {}	이 파일을 읽을 수 없습니다: {}
 This file couldn't be converted	이 파일을 변환할 수 없습니다
@@ -1315,13 +1305,11 @@ Troubleshooting	문제 해결
 Try again	다시 시도
 Try another word, or another tab	다른 단어나 다른 탭에서 찾아보세요
 Try another word. The user guide shows how everything is done.	다른 낱말로 찾아보세요. 사용 안내서에 모든 방법이 나와 있습니다.
-Turn Saver mode on?	절전 모드를 켤까요?
 Turn auto-hide off	자동 숨기기 끄기
 Turn auto-hide on	자동 숨기기 켜기
 Turn into	변환할 형식
 Turn it on	켜기
 Turn left	왼쪽으로 회전
-Turn on	켜기
 Turn on Adareva's taskbar to choose them here.	여기서 선택하려면 Adareva 작업 표시줄을 켜세요.
 Turn on location for desktop apps to see networks	네트워크를 보려면 데스크톱 앱의 위치 액세스를 켜세요
 Turn right	오른쪽으로 회전
@@ -1345,7 +1333,6 @@ Until {}	{}까지
 Untitled window	제목 없는 창
 Up to 8 calendars can be followed.	캘린더는 최대 8개까지 추가할 수 있습니다.
 Update	업데이트
-Update by itself	자동 업데이트
 Update programs (winget)	프로그램 업데이트(winget)
 Updated	업데이트됨
 Updated. Here is what changed:	업데이트되었습니다. 바뀐 점:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	없으면 아일랜드�
 Without it, the strip lights up only under the pointer	끄면 포인터를 올렸을 때만 표시됩니다
 Without sound	소리 없이
 Without the mouse or the keyboard	마우스나 키보드를 쓰지 않은 시간
-Work	업무
 Working on it…	처리 중…
 Write something down…	메모를 입력하세요…
 Write the report	신고 작성
@@ -1536,7 +1522,7 @@ add a calendar,events	캘린더 추가,일정
 all	전체
 at most {} min	최대 {}분
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	자동 숨기기,작업 표시줄이 사라짐,작업 표시줄 항상 보이기,항상 표시
-automatic update,new version	자동 업데이트,새 버전
+automatic update,update by itself,install by hand,new version	자동 업데이트,직접 설치,수동 업데이트,새 버전
 autostart,open at startup,when the PC starts	자동 시작,시작할 때 열기,PC가 켜질 때
 background picture	배경 사진
 best quality	최고 화질
@@ -1546,7 +1532,7 @@ black and white	흑백
 bug,error,crash,records	버그,오류,멈춤,기록
 cable	케이블
 change the language	언어 바꾸기,한국어로 바꾸기
-check for updates,what is new	업데이트 확인,새로운 기능
+check for updates,what is new,install from a file	업데이트 확인,새로운 기능,파일에서 설치
 clean	정리됨
 closes too quickly	너무 빨리 닫힘
 colour,dark mode,light mode,black,white	색,색상,다크 모드,라이트 모드,검정,흰색
@@ -1594,7 +1580,6 @@ pages	페이지
 permission wasn't given	권한이 부여되지 않음
 phone panel,temperatures on the phone,tablet	휴대폰 패널,휴대폰에서 온도 보기,태블릿
 picture on the lock screen	잠금 화면 사진
-power saving,economy mode,game mode,work mode,laptop	전력 절약,절전 모드,게임 모드,업무 모드,노트북
 print screen,snipping tool,capture the screen,shortcut	프린트 스크린,캡처 도구,화면 캡처,단축키
 read or written, not noted which: {}	읽기·쓰기 구분 없이 기록됨: {}
 screensaver,when the PC is idle	화면 보호기,PC를 쓰지 않을 때
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget으로 �
 {} items, {}	항목 {}개, {}
 {} min	{}분
 {} min – {} h	{}분~{}시간
-{} mode again	다시 {} 모드
 {} months	{}개월
 {} months ago	{}개월 전
 {} more, scroll here	{}개 더 있음, 여기서 스크롤

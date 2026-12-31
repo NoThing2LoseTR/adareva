@@ -1,5 +1,29 @@
 # Sürümler · Releases
 
+## 0.0.6
+
+**TR**
+- Yeni sürümün nasıl geleceği ayarlardan seçilir: Kendiliğinden, Elle, Kapalı. Elle'de ada yalnız haber verir, Yükle'ye sen basarsın (Windows).
+- İndirdiğin yeni sürümü ayarlardaki Dosyadan kur düğmesiyle de kurabilirsin.
+- Hızlı Denetimler'de bilgisayarın kendi düşük güç ayarının düğmesi: Windows'ta Enerji tasarrufu, CachyOS'ta Güç tasarrufu.
+- Enerji tasarrufunu açıp kapatınca ekranın parlaklığı, o hâlde en son bıraktığın yere gelir (Windows).
+- Bakım'da Nihai Performans artık işaretli gelmez, isteyen kendisi işaretler. CachyOS'ta Performans güç profili de öyle.
+- Bakım, Windows'un Oyun Modu ayarına artık dokunmaz (Windows).
+- Oyun, İş ve Ekonomi modları ile pile geçince çıkan soru kalktı. Bir mod açık kaldıysa değiştirdiği ayarlar eski hâline döner.
+- Düzeltildi: Dokunmatik yüzeyle sağa sola kaydırınca sekme geç değişiyordu (Windows).
+- Düzeltildi: Hızlı Denetimler'deki parlaklık çubuğu bazen eski yerine atlıyor, iki saniye sonra düzeliyordu (Windows).
+
+**EN**
+- You choose in the settings how a new version comes: by itself, by hand or not at all. By hand, the island only tells you, and you press Install (Windows).
+- A new version you have downloaded can also be installed with Install from a file in the settings.
+- Quick Controls has a button for the PC's own low power setting: Energy saver on Windows, Power saver on CachyOS.
+- Turning Energy saver on or off brings back the brightness you last left the screen at in that state (Windows).
+- Maintenance no longer ticks Ultimate Performance for you; tick it if you want it. The same goes for the Performance power profile on CachyOS.
+- Maintenance no longer touches Windows' Game Mode setting (Windows).
+- The Game, Work and Saver modes and the question on battery are gone. If a mode was still on, the settings it changed go back to what they were.
+- Fixed: swiping sideways on a touchpad changed the tab late (Windows).
+- Fixed: the brightness slider in Quick Controls could jump back to its old place for two seconds (Windows).
+
 ## 0.0.5
 
 **TR**

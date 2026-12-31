@@ -666,7 +666,7 @@ impl View {
     fn take(&mut self, p: Preset) {
         self.chosen = JOBS.iter().filter(|j| p.has(j)).map(|j| j.id).collect();
         self.groups = Group::ALL;
-        self.groups.sort_by_key(|g| !JOBS.iter().any(|j| j.group == *g && p.has(j)));
+        self.groups.sort_by_key(|g| (!JOBS.iter().any(|j| j.group == *g && p.has(j)), p == Preset::Settings && *g != Group::Settings));
         (self.scroll, self.to_first) = (0.0, true);
     }
 
@@ -878,7 +878,7 @@ impl View {
                 y += HEAD_H;
                 for (i, j) in shown.into_iter().enumerate() {
                     if first.is_none() && self.ticked(j) {
-                        first = Some(if i == 0 { head } else { y - ABOVE_FIRST });
+                        first = Some(if i == 0 || g == Group::Settings { head } else { y - ABOVE_FIRST });
                     }
                     self.draw_job(p, RectF { y, h: ROW_H, ..r }, j, hits);
                     y += ROW_H + ROW_GAP;
@@ -1327,7 +1327,6 @@ mod tests {
         Facts {
             known: true,
             plan: ("Dengeli".into(), false),
-            game_mode: true,
             hags: Some(2),
             windowed: None,
             mouse_accel: true,
@@ -1451,7 +1450,7 @@ mod tests {
         let hits = drawn("upkeep-mend", &mut v);
         let mends = |hits: &[(RectF, Hit)]| hits.iter().filter(|(_, h)| matches!(h, Hit::Mend(_))).count();
         assert_eq!(mends(&hits), 5, "all at once, and four lines");
-        assert!(hits.iter().any(|(_, h)| *h == Hit::Mend(vec!["hizli-baslangic", "oyun-modu"])) && hits.iter().any(|(_, h)| *h == Hit::Open("windowsdefender://coreisolation", "")));
+        assert!(hits.iter().any(|(_, h)| *h == Hit::Mend(vec!["hizli-baslangic", "kayit"])) && hits.iter().any(|(_, h)| *h == Hit::Open("windowsdefender://coreisolation", "")));
         v.size = (MIN_W, MIN_H - 44.0);
         drawn("upkeep-mend-narrow", &mut v);
         let was = v.run.clone();
@@ -1601,8 +1600,10 @@ mod tests {
                 let hits = drawn("upkeep-first", &mut v);
                 let (r, id) = hits.iter().find_map(|(r, h)| if let Hit::Job(id) = h { Some((*r, *id)) } else { None }).unwrap();
                 let ticked: Vec<&str> = v.groups.iter().flat_map(|g| JOBS.iter().filter(move |j| j.group == *g)).filter(|j| v.ticked(j)).map(|j| j.id).collect();
-                let first = if id == ticked[0] { r } else { hits.iter().find(|(_, h)| *h == Hit::Job(ticked[0])).unwrap().0 };
-                assert!(first.y >= TOP && first.y <= TOP + HEAD_H + 1.0, "{} at {size:?}: {} at {}", p.name(), ticked[0], first.y);
+                let begins = if p == Preset::Settings { "guc" } else { ticked[0] };
+                assert!(!ticked.contains(&"guc"));
+                let first = if id == begins { r } else { hits.iter().find(|(_, h)| *h == Hit::Job(begins)).unwrap().0 };
+                assert!(first.y >= TOP && first.y <= TOP + HEAD_H + 1.0, "{} at {size:?}: {begins} at {}", p.name(), first.y);
                 assert_eq!(first.h, ROW_H, "all of it shows");
             }
         }
@@ -1626,8 +1627,11 @@ mod tests {
         assert!(jobs.contains(&"gecici") && !jobs.contains(&"guc") && !jobs.contains(&"fare"), "a full one leaves the user's own settings");
         v.take(Preset::Settings);
         let (jobs, _) = v.order();
-        assert!(jobs.contains(&"guc") && jobs.contains(&"menu"));
-        for done in ["oyun-modu", "hags", "hizli-baslangic", "dokum", "windows-old", "gorsel"] {
+        assert!(!jobs.contains(&"guc") && jobs.contains(&"menu"), "the power plan is for whoever ticks it");
+        v.flip("guc");
+        assert!(v.order().0.contains(&"guc"));
+        v.flip("guc");
+        for done in ["kayit", "hags", "hizli-baslangic", "dokum", "windows-old", "gorsel"] {
             assert!(!jobs.contains(&done), "{done}");
         }
         v.take(Preset::Full);

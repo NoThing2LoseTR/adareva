@@ -107,7 +107,6 @@ As it fits	能放多大就多大
 As it was before	恢復原樣
 As the panel shows them. An empty field keeps the name that was found.	與面板上顯示的一致。留空則使用找到的名稱。
 Ask {}: “{}”	問 {}：“{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	筆記型電腦拔掉充電器時詢問。模式在快速控制中：平衡、遊戲、工作、省電。
 Asleep	睡眠中
 Assistants	助手
 Auto	自動
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自動模式會讓�
 Back	返回
 Background	背景
 Backup	備份
-Balanced	平衡
 Battery opens	按一下電池時開啟
 Begin	開始
 Behaviour	行為
@@ -146,6 +144,8 @@ Built-in screen	內建螢幕
 Busy	忙碌
 Busy for	忙碌時間
 By USB or Wi-Fi, laid out by itself for what this PC has	透過 USB 或 Wi-Fi，按這臺電腦的配置自動排列
+By hand	手動
+By itself	自動
 Calendar	行事曆
 Call it off, stay on	取消，保持開機
 Calling it off…	正在取消…
@@ -168,6 +168,7 @@ Choose an app	選擇應用程式
 Choose files	選擇檔案
 Choose one only if you have that problem	僅在遇到該問題時選擇
 Choose that job	選擇該工作
+Choose the file of the new version	選擇新版本的檔案
 Choose the parts	選擇功能
 Choosing the values the panel shows…	正在選擇面板顯示的數值…
 Chosen jobs	所選任務
@@ -216,7 +217,6 @@ Colours of the island	靈動島的顏色
 Connect	連線
 Connected	已連線
 Connected, secured	已連線，安全
-Constant recording in the background is turned off too	後臺持續錄製也會關閉
 Convert	轉換
 Convert a file	轉換檔案
 Converted	已轉換
@@ -331,7 +331,6 @@ Equaliser	均衡器
 Events from the calendars you use	來自你所用行事曆的活動
 Every part of Adareva with pictures and arrows. It opens as a PDF	用圖片和箭頭介紹 Adareva 的每個部分。以 PDF 開啟
 Every screen	所有螢幕
-Everything as you have set it yourself	一切按您自己的設定
 Export	匯出
 Extend	延伸
 Extensions	擴充功能
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	來自你在“
 From the top	頂部
 Full maintenance	全面維護
 Full over maximised windows	有最大化視窗時全寬
-Full power and Windows' Game Mode; notifications and videos wait	全效能和 Windows 遊戲模式；通知和影片暫停
 Full width	全寬
 GPU scheduling	GPU 計劃
-Game	遊戲
 Game Mode	遊戲模式
-Game Mode is turned on	開啟遊戲模式
-Game Mode on	開啟遊戲模式
 Game and power settings	遊戲和電源設定
 Game launcher and Discord caches	遊戲啟動器和 Discord 快取
 Game recording	遊戲錄製
@@ -520,6 +515,7 @@ Install again	重新安裝
 Install and restart	安裝並重新啟動
 Install and set up HWiNFO	安裝並設定 HWiNFO
 Install anyway	仍然安裝
+Install from a file	從檔案安裝
 Install update	安裝更新
 Installed apps	已安裝的應用程式
 Installed, {} MB on the drive	已安裝，佔用磁碟 {} MB
@@ -552,6 +548,7 @@ It is in Search already.	該助手已在搜尋中。
 It is in {}	位於 {}
 It is on the Apps tab now	已新增到“應用”選項卡
 It is time	該維護了
+It keeps the graphics card busy; recording by hand still works	它會一直占用顯示卡；仍可手動錄製
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	隨電腦播放的聲音而動。Adareva 只在“音樂”標籤頁開啟時聆聽，不儲存任何內容。
 It starts with Windows, for this account only.	僅對此帳戶隨 Windows 啟動。
 It stays on your PC. Off in Settings, Tabs.	資料僅儲存在本機。可在“設定 › 索引標籤”中關閉統計。
@@ -590,7 +587,6 @@ Last time: {}.	上次：{}。
 Last: {}	上次：{}
 Last: {} · {}	上次：{} · {}
 Latest records	最新記錄
-Least power; the videos and what only decorates rest	最低耗電；影片和裝飾暫停
 Leaves alone what was used in the last 24 hours	不動最近 24 小時內用過的內容
 Leaves your documents, passwords and browser history alone	不動你的文件、密碼和瀏覽記錄
 Left	左側
@@ -618,6 +614,7 @@ Lock screen	鎖定畫面
 Lock the screen	鎖定螢幕
 Lock when it ends	結束時鎖定
 Look closer	放大檢視
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	每天檢查一次。自動：在無人使用電腦時安裝。手動：Adareva 會通知你，由你按下安裝。
 Looking at what this PC measures. It takes a minute…	正在檢視這臺電腦能測量什麼，大約需要一分鐘…
 Looking for apps on this PC…	正在尋找此電腦上的應用程式…
 Looking outside…	正在取得天氣…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	正在查看磁碟：{} · 檔案：{
 Looking…	正在查詢…
 Looking… Windows may ask for your location first	正在查詢… Windows 可能會先請求你的位置
 Looks for what may be behind blue screens, freezes and games that crash	查詢藍色畫面、宕機和遊戲崩潰的可能原因
-Looks once a day, and puts it in place when nobody is at the PC	每天檢查一次，在無人使用電腦時安裝
 Low	低
 Lower shows more of what is behind the island and the dock	越低，越能看到靈動島和工作列後面的內容
 Lyrics and colours while something plays	播放時顯示歌詞和顏色
@@ -664,7 +660,6 @@ Mirror	鏡像
 Mirror Windows notifications in the island	在靈動島中同步顯示 Windows 通知
 Mobile hotspot	行動熱點
 Mobile hotspot isn't available on this connection	此連線無法使用行動熱點
-Mode	模式
 Mono	黑白
 Mono audio	單聲道音訊
 Month	月
@@ -676,7 +671,6 @@ More accessibility settings	更多協助工具設定
 More apps	更多應用程式
 More display settings	更多顯示設定
 More files	更多檔案
-More power settings	更多電源設定
 More tools	更多工具
 Mostly clear	大致晴朗
 Mouse	滑鼠
@@ -708,6 +702,7 @@ New	新增
 New note	新增筆記
 New notifications drop down from the island	新通知會從靈動島下拉顯示
 New notifications from your apps show up here	應用程式的新通知會顯示在這裡
+New versions	新版本
 New wallpaper every day	每天換新桌布
 Next	下一步
 Next to the original, which is unchanged	儲存在原檔案旁邊，原檔案不變
@@ -718,6 +713,7 @@ No AI apps found on this PC.	此電腦上未找到 AI 應用程式。
 No Wi-Fi adapter	沒有 Wi-Fi 介面卡
 No app has an icon there now.	目前沒有應用程式在那裡顯示圖示。
 No app matches	沒有相符的應用程式
+No constant recording of games	關閉遊戲持續錄製
 No cookies to delete	沒有可刪除的 Cookie
 No dock here	此處不顯示程式塢
 No file larger than 1 MB here	這裡沒有大於 1 MB 的檔案
@@ -751,7 +747,6 @@ Not connected	未連線
 Not converted	未轉換
 Not converted: {}	未轉換：{}
 Not converted: {} and {} more	未轉換：{} 及另外 {} 個
-Not now	暫不
 Not on this PC	這臺電腦上沒有
 Not read yet	尚未讀取
 Not saved. Adareva can't write to its folder: {}	未儲存。Adareva 無法寫入其資料夾：{}
@@ -792,7 +787,6 @@ Ocean	海洋
 Of the time on the small island	小靈動島上時間的大小
 Of the words in the island, the dock and Settings	靈動島、工作列和設定中的文字
 Off	關
-Off, with background recording	關，後臺錄製開啟
 Off: it opens a new window, as on Windows' taskbar	關閉：像 Windows 工作列一樣開啟新視窗
 Off: nothing is counted. It never leaves your PC.	關閉此索引標籤後將停止統計螢幕使用時間。資料僅儲存在本機。
 Off: switch Play on to see it	已關閉：開啟“播放”即可顯示
@@ -806,11 +800,9 @@ Old update components	舊的更新元件
 Older days go at the next start or the next day	更早的記錄會在下次啟動時或隔天刪除
 On	開
 On average	平均
-On the battery	使用電池中
 On the closed island, between the cover and the bars	在收起的靈動島上，位於封面和音柱之間
 On the island, 10 minutes before each one starts	在每個活動開始前 10 分鐘顯示在靈動島上
 On the left, under “Settings for my calendars”, pick a calendar.	在左側的「我的日曆設定」下，選擇一個日曆。
-On, with background recording	開，後臺錄製開啟
 On: {}	開啟：{}
 One PDF	一個 PDF
 One long picture	一張長圖
@@ -886,7 +878,6 @@ Paused	已暫停
 Paused: a program is fullscreen	已暫停：有程式正在全屏執行
 Paused: a window is in front of it	已暫停：前面有視窗
 Paused: the PC is on its battery	已暫停：電腦正在使用電池
-Paused: the videos rest in the mode you chose	已暫停：所選模式下影片不播放
 Performance settings	效能設定
 Permission wasn't given	未取得權限
 Permission wasn't given; nothing was done.	未獲得許可；沒有執行任何操作。
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{}前已儲存
 Saved. Anyone who has the file can read the notes in it.	已儲存。拿到這個檔案的人都能看到裡面的筆記。
 Saved: {}	已儲存：{}
-Saver	省電
-Saver mode on the battery	使用電池時的省電模式
 Say Yes when Windows asks	Windows 詢問時，請選擇“是”
 Scan again	重新掃描
 Scanned today	今天已掃描
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	該�
 That picture couldn't be written	無法寫入該圖片
 That time is over	該時間已過
 The AI apps on this PC are all in the AI tab.	此電腦上的 AI 應用程式都已在 AI 索引標籤中。
-The PC is at its charger	電腦已接通電源
 The PC is on for {}	電腦已開機 {}
 The PC needs it: it can't be ended	電腦需要它：無法結束
 The PC restarts in {}	電腦將在 {} 後重啟
@@ -1244,10 +1232,10 @@ The strong one	高效能顯示卡
 The subtitles inside the video are saved.	儲存影片中內含的字幕。
 The update couldn't be put in place. Nothing has changed.	無法套用更新。未做任何更改。
 The update is being fetched again	正在重新下載更新
+The version in this file ({}) isn't newer	此檔案中的版本（{}）並不更新
 The video can't be read	無法讀取該影片
 The video couldn't be saved	無法儲存該影片
 The video is fine already, send it as it is.	影片已經合適，直接傳送即可。
-The videos on the desktop rest; notifications come	桌面影片暫停；通知照常
 The weather service didn't answer	天氣服務沒有回應
 The window couldn't be opened.	無法開啟視窗。
 Their copies stay out of the history	從這些應用程式複製的內容不會儲存在歷程記錄中。
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	本身�
 There are games in it, which won't work without it.	裡面有遊戲，刪除後這些遊戲無法執行。
 There are no black bars in it	其中沒有黑邊
 There are no tables in that file	該檔案中沒有表格
+There is no Adareva setup in this file	此檔案中沒有 Adareva 安裝程式
 There is no room for the download	沒有空間可供下載
 There is no room for the pictures	沒有空間存放圖片
 There is no room to work in	無法建立臨時資料夾
@@ -1277,6 +1266,7 @@ This PC	這臺電腦
 This PC doesn't measure: {}.	這臺電腦不測量：{}。
 This PC has no winget	這臺電腦沒有 winget
 This PC's temperatures, load and fans on a phone or tablet	在手機或平板上顯示這臺電腦的溫度、負載和風扇
+This Windows saves energy only on the battery	此 Windows 僅在使用電池時節能
 This file can't be made into that format	此檔案無法轉換為該格式
 This file can't be read: {}	無法讀取此檔案：{}
 This file couldn't be converted	無法轉換此檔案
@@ -1315,13 +1305,11 @@ Troubleshooting	疑難解答
 Try again	重試
 Try another word, or another tab	換個詞，或換個索引標籤試試
 Try another word. The user guide shows how everything is done.	換個詞試試。使用指南裡有每項功能的操作方法。
-Turn Saver mode on?	開啟省電模式？
 Turn auto-hide off	關閉自動隱藏
 Turn auto-hide on	開啟自動隱藏
 Turn into	轉換成
 Turn it on	開啟
 Turn left	向左旋轉
-Turn on	開啟
 Turn on Adareva's taskbar to choose them here.	開啟 Adareva 的工作列後即可在此選擇。
 Turn on location for desktop apps to see networks	開啟桌面應用程式的位置存取權限以檢視網路
 Turn right	向右旋轉
@@ -1345,7 +1333,6 @@ Until {}	直到 {}
 Untitled window	無標題視窗
 Up to 8 calendars can be followed.	最多可追蹤 8 個行事曆。
 Update	更新
-Update by itself	自動更新
 Update programs (winget)	更新程式 (winget)
 Updated	已更新
 Updated. Here is what changed:	已更新。變更內容：
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	關閉後，在靈動�
 Without it, the strip lights up only under the pointer	關閉後，該區域僅在指標經過時亮起
 Without sound	去除聲音
 Without the mouse or the keyboard	不使用滑鼠和鍵盤的時間
-Work	工作
 Working on it…	正在處理…
 Write something down…	寫點什麼…
 Write the report	撰寫報告
@@ -1536,7 +1522,7 @@ add a calendar,events	新增行事曆,行程
 all	全部
 at most {} min	最多 {} 分鐘
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	自動隱藏,工作列消失,工作列一直顯示,永遠顯示
-automatic update,new version	自動更新,新版本
+automatic update,update by itself,install by hand,new version	自動更新,手動安裝,手動更新,新版本
 autostart,open at startup,when the PC starts	自動啟動,開機啟動,電腦啟動時
 background picture	背景圖片
 best quality	最佳畫質
@@ -1546,7 +1532,7 @@ black and white	黑白
 bug,error,crash,records	故障,錯誤,當機,記錄
 cable	傳輸線
 change the language	變更語言,切換中文
-check for updates,what is new	檢查更新,新功能
+check for updates,what is new,install from a file	檢查更新,新增內容,從檔案安裝
 clean	乾淨
 closes too quickly	關閉太快
 colour,dark mode,light mode,black,white	顏色,深色模式,淺色模式,黑色,白色
@@ -1594,7 +1580,6 @@ pages	頁面
 permission wasn't given	未取得權限
 phone panel,temperatures on the phone,tablet	手機面板,手機上看溫度,平板
 picture on the lock screen	鎖定畫面圖片
-power saving,economy mode,game mode,work mode,laptop	節能,省電模式,遊戲模式,工作模式,筆記型電腦
 print screen,snipping tool,capture the screen,shortcut	螢幕截圖,剪取工具,截圖,快速鍵
 read or written, not noted which: {}	未區分讀取或寫入：{}
 screensaver,when the PC is idle	螢幕保護程式,電腦閒置時
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget 無法�
 {} items, {}	{} 項，{}
 {} min	{} 分鐘
 {} min – {} h	{} 分鐘 – {} 小時
-{} mode again	已恢復{}模式
 {} months	{} 個月
 {} months ago	{} 個月前
 {} more, scroll here	還有 {} 項，在此捲動

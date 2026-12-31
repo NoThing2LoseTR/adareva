@@ -14,7 +14,7 @@
         "License": "MIT",
         "Name": "Adareva",
         "Name[tr]": "Adareva",
-        "Version": "0.0.5"
+        "Version": "0.0.6"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

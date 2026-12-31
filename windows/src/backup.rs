@@ -274,19 +274,30 @@ fn on_thread(work: impl FnOnce() -> State + Send + 'static) {
     }
 }
 
+pub fn pick_one(endings: &str) -> Option<PathBuf> {
+    ask_for(false, Some(endings))
+}
+
 fn pick(save: bool) -> Option<PathBuf> {
+    ask_for(save, None)
+}
+
+fn ask_for(save: bool, endings_of: Option<&str>) -> Option<PathBuf> {
     let ask = || -> windows::core::Result<PathBuf> {
         unsafe {
             let which = if save { &FileSaveDialog } else { &FileOpenDialog };
             let dialog: IFileDialog = CoCreateInstance(which, None, CLSCTX_INPROC_SERVER)?;
             dialog.SetOptions(dialog.GetOptions()? | FOS_FORCEFILESYSTEM)?;
-            let endings = match before::BACKUP.filter(|_| !save) {
-                Some(b) => format!("*.adareva;*.{b}"),
-                None => "*.adareva".into(),
+            let endings = match (endings_of, before::BACKUP.filter(|_| !save)) {
+                (Some(e), _) => e.into(),
+                (None, Some(b)) => format!("*.adareva;*.{b}"),
+                (None, None) => "*.adareva".into(),
             };
             let endings = HSTRING::from(endings);
             dialog.SetFileTypes(&[COMDLG_FILTERSPEC { pszName: w!("Adareva"), pszSpec: PCWSTR(endings.as_ptr()) }])?;
-            dialog.SetDefaultExtension(w!("adareva"))?;
+            if endings_of.is_none() {
+                dialog.SetDefaultExtension(w!("adareva"))?;
+            }
             if save {
                 let t = windows::Win32::System::SystemInformation::GetLocalTime();
                 dialog.SetFileName(&HSTRING::from(format!("Adareva {:04}-{:02}-{:02}", t.wYear, t.wMonth, t.wDay)))?;

@@ -172,7 +172,7 @@ impl Preset {
     }
 
     pub fn has(self, job: &Job) -> bool {
-        let never = matches!(job.id, "sahipsiz" | "cop" | "virus-tam") || job.group == Group::Trouble;
+        let never = matches!(job.id, "sahipsiz" | "cop" | "virus-tam" | "guc") || job.group == Group::Trouble;
         !never
             && match self {
                 Preset::Full => job.group != Group::Settings,

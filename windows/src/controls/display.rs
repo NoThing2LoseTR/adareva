@@ -1,6 +1,7 @@
 use std::cell::Cell;
 use std::collections::{BTreeMap, HashSet};
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 
 use windows::Win32::Devices::Display::{
     DestroyPhysicalMonitors, GetMonitorBrightness, GetNumberOfPhysicalMonitorsFromHMONITOR, GetPhysicalMonitorsFromHMONITOR,
@@ -33,6 +34,24 @@ pub fn screens(built_in: bool, externals: usize) -> Vec<Screen> {
     built_in.then_some(Screen::BuiltIn).into_iter().chain((0..externals).map(Screen::External)).collect()
 }
 
+#[derive(Default)]
+pub struct Told(AtomicU64);
+
+impl Told {
+    pub fn tell(&self, pct: u8) {
+        self.0.store((self.times() + 1) << 8 | u64::from(pct), Ordering::Release);
+    }
+
+    pub fn times(&self) -> u64 {
+        self.0.load(Ordering::Acquire) >> 8
+    }
+
+    pub fn after(&self, heard: u64) -> Option<f32> {
+        let told = self.0.load(Ordering::Acquire);
+        (told >> 8 > heard).then_some((told & 0xFF) as f32 / 100.0)
+    }
+}
+
 const UNKNOWN_LEVEL: f32 = 0.5;
 
 pub struct Display {
@@ -41,15 +60,17 @@ pub struct Display {
     ddc: Vec<Ddc>,
     levels: Vec<f32>,
     turn: usize,
+    told: Arc<Told>,
+    pub heard: u64,
     most: usize,
     monitors: Vec<MonitorKey>,
     looked: Option<std::time::Instant>,
 }
 
 impl Display {
-    pub fn new() -> Display {
+    pub fn new(told: Arc<Told>) -> Display {
         let wmi = connect().ok();
-        let mut d = Display { wmi, built_in: false, ddc: Vec::new(), levels: Vec::new(), turn: 0, most: 0, monitors: Vec::new(), looked: None };
+        let mut d = Display { wmi, built_in: false, ddc: Vec::new(), levels: Vec::new(), turn: 0, told, heard: 0, most: 0, monitors: Vec::new(), looked: None };
         d.find_screens();
         d
     }
@@ -59,6 +80,7 @@ impl Display {
         let list = connected_monitors();
         self.ddc = ddc_screens(&list);
         self.monitors = list.into_iter().map(|c| c.key).collect();
+        self.heard = self.told.times();
         self.levels = self.screens().into_iter().map(|s| self.ask(s).unwrap_or(UNKNOWN_LEVEL)).collect();
         self.most = self.most.max(self.levels.len());
         self.turn = 0;
@@ -92,8 +114,9 @@ impl Display {
         }
         let at = self.turn % all.len();
         self.turn = at + 1;
+        let told = self.told.times();
         match self.ask(all[at]) {
-            Some(v) => self.levels[at] = v,
+            Some(v) => self.took(at, v, told),
             None => {
                 self.look_again();
             }
@@ -122,9 +145,15 @@ impl Display {
         }
     }
 
+    pub fn own(&self) -> Option<(usize, f32)> {
+        let at = self.screens().iter().position(|s| *s == Screen::BuiltIn)?;
+        Some((at, self.told.after(self.heard).unwrap_or(*self.levels.get(at)?)))
+    }
+
     pub fn set(&mut self, at: usize, v: f32) -> bool {
+        let told = self.told.times();
         if self.tell(at, v) {
-            self.levels[at] = v;
+            self.took(at, v, told);
             return true;
         }
         let Some(meant) = self.target(at) else { return false };
@@ -132,11 +161,19 @@ impl Display {
             return false;
         }
         let Some(at) = (0..self.levels.len()).find(|i| self.target(*i).as_ref() == Some(&meant)) else { return false };
+        let told = self.told.times();
         let done = self.tell(at, v);
         if done {
-            self.levels[at] = v;
+            self.took(at, v, told);
         }
         done
+    }
+
+    fn took(&mut self, at: usize, v: f32, told: u64) {
+        self.levels[at] = v;
+        if self.screens().get(at) == Some(&Screen::BuiltIn) {
+            self.heard = told;
+        }
     }
 
     fn target(&self, at: usize) -> Option<Option<DdcTarget>> {
@@ -846,8 +883,27 @@ mod screen_tests {
         assert_eq!(d.levels()[1].1, 0.9);
     }
 
+    #[test]
+    fn what_windows_says_of_the_laptops_screen_counts_until_it_is_asked_again() {
+        let told = Told::default();
+        assert_eq!((told.times(), told.after(0)), (0, None));
+        told.tell(70);
+        assert_eq!((told.times(), told.after(0), told.after(1)), (1, Some(0.7), None));
+        told.tell(100);
+        assert_eq!((told.times(), told.after(1), told.after(2)), (2, Some(1.0), None));
+
+        let mut d = Display { built_in: true, ddc: vec![ddc(0.3, ScreenName::Other)], levels: vec![1.0, 0.3], ..two_screens() };
+        d.told.tell(70);
+        d.took(1, 0.2, d.told.times());
+        assert_eq!((d.levels.clone(), d.heard, d.own()), (vec![1.0, 0.2], 0, Some((0, 0.7))));
+        d.took(0, 0.7, d.told.times());
+        d.took(0, 0.6, d.told.times());
+        assert_eq!((d.levels.clone(), d.heard, d.own()), (vec![0.6, 0.2], 1, Some((0, 0.6))));
+        assert_eq!(two_screens().own(), None);
+    }
+
     fn two_screens() -> Display {
-        Display { wmi: None, built_in: false, ddc: vec![ddc(0.3, ScreenName::Main), ddc(0.7, ScreenName::Other)], levels: vec![0.3, 0.7], turn: 0, most: 2, monitors: Vec::new(), looked: None }
+        Display { wmi: None, built_in: false, ddc: vec![ddc(0.3, ScreenName::Main), ddc(0.7, ScreenName::Other)], levels: vec![0.3, 0.7], turn: 0, told: Arc::default(), heard: 0, most: 2, monitors: Vec::new(), looked: None }
     }
 
     fn ddc(v: f32, name: ScreenName) -> Ddc {
@@ -879,7 +935,7 @@ mod screen_tests {
         unsafe {
             let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_MULTITHREADED);
         }
-        let mut d = Display::new();
+        let mut d = Display::new(Arc::default());
         println!("{:?}: {:?}", d.screens(), d.levels());
         let first = d.levels();
         assert!(first.iter().all(|(_, v)| (0.0..=1.0).contains(v)));

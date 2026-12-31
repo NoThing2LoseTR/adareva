@@ -100,7 +100,6 @@ step "Adareva'nın servisi kaldırılıyor" "Removing Adareva's service"
 say "  Yönetici işlemleri için sudo şifreniz sorulabilir." "  Your sudo password may be asked for."
 sudo -v || die "sudo izni alınamadı." "sudo wasn't allowed."
 if [[ -x /usr/local/bin/adareva-sensors ]]; then
-    /usr/local/bin/adareva-sensors --mod dengeli >/dev/null 2>&1 || true
     /usr/local/bin/adareva-sensors --kisayollari-kaldir >/dev/null 2>&1 || true
 fi
 rm -f -- "${XDG_DATA_HOME:-$HOME/.local/share}"/applications/net.local.adareva-ada-*.desktop

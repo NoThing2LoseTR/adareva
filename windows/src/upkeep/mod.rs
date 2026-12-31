@@ -92,7 +92,7 @@ pub static JOBS: [Job; 38] = [
     job("disk-onar", Group::Repair, k!("Repair disk errors at the next start"), k!("If CHKDSK finds errors, they are repaired when the PC starts next"), (0, 0)),
     job("surucu", Group::Repair, k!("Drive optimisation"), k!("TRIM for an SSD; a hard disk is defragmented if it needs it"), (1, 15)),
     job("guc", Group::Settings, k!("Ultimate Performance power plan"), k!("The processor stays at its quickest; uses a little more electricity"), (0, 0)),
-    job("oyun-modu", Group::Settings, k!("Game Mode on"), k!("Constant recording in the background is turned off too"), (0, 0)),
+    job("kayit", Group::Settings, k!("No constant recording of games"), k!("It keeps the graphics card busy; recording by hand still works"), (0, 0)),
     job("hags", Group::Settings, k!("Hardware-accelerated GPU scheduling on"), k!("DLSS Frame Generation needs it; takes a restart"), (0, 0)),
     job("pencereli", Group::Settings, k!("Optimisations for windowed games on"), k!("Less delay in windowed and borderless games"), (0, 0)),
     job("fare", Group::Settings, k!("Mouse acceleration off"), k!("The same move of the mouse always goes the same distance"), (0, 0)),
@@ -173,7 +173,7 @@ impl Preset {
     }
 
     pub fn has(self, job: &Job) -> bool {
-        let never = matches!(job.id, "cerez" | "cop" | "windows-old") || job.group == Group::Trouble;
+        let never = matches!(job.id, "cerez" | "cop" | "windows-old" | "guc") || job.group == Group::Trouble;
         !never
             && match self {
                 Preset::Full => job.group != Group::Settings,

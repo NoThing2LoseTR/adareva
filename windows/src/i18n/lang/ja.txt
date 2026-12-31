@@ -107,7 +107,6 @@ As it fits	収まる大きさ
 As it was before	元に戻す
 As the panel shows them. An empty field keeps the name that was found.	パネルに表示される名前です。空欄なら見つかった名前のままです。
 Ask {}: “{}”	{} に聞く:「{}」
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	ノートPCの充電器が外れると確認します。モードはクイック コントロールにあります: バランス、ゲーム、仕事、節電。
 Asleep	スリープ中
 Assistants	アシスタント
 Auto	自動
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	自動では高性�
 Back	戻る
 Background	背景
 Backup	バックアップ
-Balanced	バランス
 Battery opens	バッテリーのクリックで開く
 Begin	開始
 Behaviour	動作
@@ -146,6 +144,8 @@ Built-in screen	内蔵ディスプレイ
 Busy	予定あり
 Busy for	動作時間
 By USB or Wi-Fi, laid out by itself for what this PC has	USB または Wi-Fi で。この PC にあるものに合わせて自動で並びます
+By hand	手動
+By itself	自動
 Calendar	カレンダー
 Call it off, stay on	取りやめて、つけたままにする
 Calling it off…	取りやめています…
@@ -168,6 +168,7 @@ Choose an app	アプリを選択
 Choose files	ファイルを選択
 Choose one only if you have that problem	その問題があるときだけ選んでください
 Choose that job	その作業を選ぶ
+Choose the file of the new version	新しいバージョンのファイルを選んでください
 Choose the parts	使う機能を選ぶ
 Choosing the values the panel shows…	パネルに表示する値を選んでいます…
 Chosen jobs	選んだ作業
@@ -216,7 +217,6 @@ Colours of the island	アイランドの色
 Connect	接続
 Connected	接続済み
 Connected, secured	接続済み、セキュリティ保護あり
-Constant recording in the background is turned off too	バックグラウンドでの常時録画もオフになります
 Convert	変換
 Convert a file	ファイルを変換する
 Converted	変換しました
@@ -331,7 +331,6 @@ Equaliser	イコライザー
 Events from the calendars you use	使っているカレンダーの予定
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva の各部を画像と矢印で説明します。PDF で開きます
 Every screen	すべての画面
-Everything as you have set it yourself	すべてご自身の設定のまま
 Export	エクスポート
 Extend	拡張
 Extensions	拡張機能
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	壁紙タブで
 From the top	上から
 Full maintenance	フル メンテナンス
 Full over maximised windows	最大化ウィンドウ上で全幅
-Full power and Windows' Game Mode; notifications and videos wait	最大性能と Windows のゲームモード。通知と動画は待機
 Full width	全幅
 GPU scheduling	GPU スケジューリング
-Game	ゲーム
 Game Mode	ゲーム モード
-Game Mode is turned on	ゲーム モードをオンにします
-Game Mode on	ゲーム モードをオン
 Game and power settings	ゲームと電源の設定
 Game launcher and Discord caches	ゲーム ランチャーと Discord のキャッシュ
 Game recording	ゲームの録画
@@ -520,6 +515,7 @@ Install again	もう一度インストール
 Install and restart	インストールして再起動
 Install and set up HWiNFO	HWiNFO をインストールして設定
 Install anyway	それでもインストール
+Install from a file	ファイルからインストール
 Install update	更新をインストール
 Installed apps	インストールされているアプリ
 Installed, {} MB on the drive	インストール済み、ドライブで {} MB
@@ -552,6 +548,7 @@ It is in Search already.	このアシスタントはすでに検索にありま�
 It is in {}	場所：{}
 It is on the Apps tab now	アプリ タブに追加しました
 It is time	時期です
+It keeps the graphics card busy; recording by hand still works	グラフィックカードに負荷をかけ続けます。手動の録画は使えます
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	PCで鳴っている音に合わせて動きます。Adarevaが聞くのは音楽タブを開いている間だけで、何も保存しません。
 It starts with Windows, for this account only.	このアカウントでのみ、Windows と一緒に起動します。
 It stays on your PC. Off in Settings, Tabs.	データはこの PC にのみ保存されます。記録は [設定] › [タブ] でオフにできます。
@@ -590,7 +587,6 @@ Last time: {}.	前回: {}。
 Last: {}	前回：{}
 Last: {} · {}	前回：{} · {}
 Latest records	最新の記録
-Least power; the videos and what only decorates rest	最小の電力。動画と飾りは停止
 Leaves alone what was used in the last 24 hours	過去 24 時間に使ったものには触れません
 Leaves your documents, passwords and browser history alone	ドキュメント、パスワード、閲覧履歴には触れません
 Left	左
@@ -618,6 +614,7 @@ Lock screen	ロック画面
 Lock the screen	画面をロック
 Lock when it ends	終了時にロック
 Look closer	詳しく見る
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	1日1回確認します。自動：PCを使っていないときにインストールします。手動：Adareva がお知らせし、インストールはご自身で行います。
 Looking at what this PC measures. It takes a minute…	この PC が測っているものを調べています。1 分ほどかかります…
 Looking for apps on this PC…	この PC のアプリを探しています…
 Looking outside…	天気を取得中…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	ドライブを確認中: {} · フ�
 Looking…	検索中…
 Looking… Windows may ask for your location first	検索中… 先に Windows から位置情報を求められる場合があります
 Looks for what may be behind blue screens, freezes and games that crash	ブルー スクリーン、フリーズ、ゲームのクラッシュの原因になりそうなものを探します
-Looks once a day, and puts it in place when nobody is at the PC	1日1回確認し、PCを使っていないときにインストールします
 Low	低
 Lower shows more of what is behind the island and the dock	下げるほど、アイランドとドックの後ろがよく見えます
 Lyrics and colours while something plays	再生中の歌詞と色
@@ -664,7 +660,6 @@ Mirror	左右反転
 Mirror Windows notifications in the island	Windows の通知をアイランドにも表示
 Mobile hotspot	モバイル ホットスポット
 Mobile hotspot isn't available on this connection	この接続ではモバイル ホットスポットを使用できません
-Mode	モード
 Mono	モノクロ
 Mono audio	モノラル オーディオ
 Month	月
@@ -676,7 +671,6 @@ More accessibility settings	その他のアクセシビリティ設定
 More apps	その他のアプリ
 More display settings	その他のディスプレイ設定
 More files	その他のファイル
-More power settings	その他の電源設定
 More tools	その他のツール
 Mostly clear	おおむね晴れ
 Mouse	マウス
@@ -708,6 +702,7 @@ New	新しいもの
 New note	新しいメモ
 New notifications drop down from the island	新しい通知がアイランドから表示されます
 New notifications from your apps show up here	アプリからの新しい通知がここに表示されます
+New versions	新しいバージョン
 New wallpaper every day	毎日新しい壁紙
 Next	次へ
 Next to the original, which is unchanged	元のファイルの隣に保存（元のファイルはそのまま）
@@ -718,6 +713,7 @@ No AI apps found on this PC.	この PC に AI アプリは見つかりません�
 No Wi-Fi adapter	Wi-Fi アダプターがありません
 No app has an icon there now.	今そこにアイコンのあるアプリはありません。
 No app matches	一致するアプリはありません
+No constant recording of games	ゲームの常時録画をオフ
 No cookies to delete	削除する Cookie はありません
 No dock here	ここにはドックを出さない
 No file larger than 1 MB here	ここには 1 MB を超えるファイルはありません
@@ -751,7 +747,6 @@ Not connected	接続されていません
 Not converted	変換できませんでした
 Not converted: {}	変換できませんでした：{}
 Not converted: {} and {} more	変換できませんでした：{} ほか {} 件
-Not now	後で
 Not on this PC	この PC にありません
 Not read yet	まだ読み込まれていません
 Not saved. Adareva can't write to its folder: {}	保存できませんでした。Adareva のフォルダーに書き込めません: {}
@@ -792,7 +787,6 @@ Ocean	オーシャン
 Of the time on the small island	小さいアイランドの時刻の大きさ
 Of the words in the island, the dock and Settings	アイランド、ドック、設定の表示言語
 Off	オフ
-Off, with background recording	オフ、バックグラウンド録画あり
 Off: it opens a new window, as on Windows' taskbar	オフ: Windows のタスクバーのように新しいウィンドウを開きます
 Off: nothing is counted. It never leaves your PC.	オフにするとスクリーン タイムの記録が停止します。データは PC 内にのみ保存されます。
 Off: switch Play on to see it	オフ：表示するには「再生」をオンにします
@@ -806,11 +800,9 @@ Old update components	古い更新コンポーネント
 Older days go at the next start or the next day	それより古い日は、次の起動時か翌日に削除されます
 On	オン
 On average	平均
-On the battery	バッテリー駆動
 On the closed island, between the cover and the bars	閉じたアイランドのジャケットとバーの間に表示
 On the island, 10 minutes before each one starts	各予定の 10 分前にアイランドに表示
 On the left, under “Settings for my calendars”, pick a calendar.	左側の「マイカレンダーの設定」でカレンダーを選びます。
-On, with background recording	オン、バックグラウンド録画あり
 On: {}	オン: {}
 One PDF	1 つの PDF
 One long picture	1 枚の長い画像
@@ -886,7 +878,6 @@ Paused	一時停止中
 Paused: a program is fullscreen	一時停止中：全画面のプログラムがあります
 Paused: a window is in front of it	一時停止中：ウィンドウが前にあります
 Paused: the PC is on its battery	一時停止中：PC はバッテリーで動作しています
-Paused: the videos rest in the mode you chose	一時停止: 選んだモードでは動画は止まります
 Performance settings	パフォーマンスの設定
 Permission wasn't given	許可されませんでした
 Permission wasn't given; nothing was done.	許可されなかったため、何もしていません。
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{}前に保存しました
 Saved. Anyone who has the file can read the notes in it.	保存しました。このファイルを持っている人は中のメモを読めます。
 Saved: {}	保存しました: {}
-Saver	節電
-Saver mode on the battery	バッテリー駆動時の節電モード
 Say Yes when Windows asks	Windows から確認されたら [はい] を選んでください
 Scan again	再スキャン
 Scanned today	今日スキャン済み
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	そ�
 That picture couldn't be written	その画像を書き込めませんでした
 That time is over	その時刻は過ぎています
 The AI apps on this PC are all in the AI tab.	この PC の AI アプリはすべて AI タブに追加済みです。
-The PC is at its charger	PC は充電器につながっています
 The PC is on for {}	PC の起動時間: {}
 The PC needs it: it can't be ended	PC に必要なため終了できません
 The PC restarts in {}	{} 後に PC が再起動します
@@ -1244,10 +1232,10 @@ The strong one	高性能なほう
 The subtitles inside the video are saved.	動画に含まれる字幕を保存します。
 The update couldn't be put in place. Nothing has changed.	更新を適用できませんでした。何も変更されていません。
 The update is being fetched again	更新を再取得しています
+The version in this file ({}) isn't newer	このファイルのバージョン ({}) は新しくありません
 The video can't be read	動画を読み込めません
 The video couldn't be saved	動画を保存できませんでした
 The video is fine already, send it as it is.	この動画はそのまま送れます。
-The videos on the desktop rest; notifications come	デスクトップの動画は停止、通知は届きます
 The weather service didn't answer	天気サービスから応答がありません
 The window couldn't be opened.	ウィンドウを開けませんでした。
 Their copies stay out of the history	これらのアプリからコピーした内容は履歴に残りません。
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	独自�
 There are games in it, which won't work without it.	中にゲームがあります。削除するとそれらは動きません。
 There are no black bars in it	黒帯はありません
 There are no tables in that file	そのファイルに表はありません
+There is no Adareva setup in this file	このファイルに Adareva のセットアップはありません
 There is no room for the download	ダウンロードする空き容量がありません
 There is no room for the pictures	画像を保存する空き容量がありません
 There is no room to work in	一時フォルダーを作成できませんでした
@@ -1277,6 +1266,7 @@ This PC	この PC
 This PC doesn't measure: {}.	この PC が測っていないもの: {}。
 This PC has no winget	この PC には winget がありません
 This PC's temperatures, load and fans on a phone or tablet	この PC の温度、負荷、ファンをスマートフォンやタブレットに表示
+This Windows saves energy only on the battery	この Windows の省エネはバッテリー使用時のみです
 This file can't be made into that format	このファイルはその形式に変換できません
 This file can't be read: {}	このファイルを読み取れません：{}
 This file couldn't be converted	このファイルを変換できませんでした
@@ -1315,13 +1305,11 @@ Troubleshooting	トラブルシューティング
 Try again	再試行
 Try another word, or another tab	別の言葉か、別のタブで試してください
 Try another word. The user guide shows how everything is done.	別の言葉で試してください。使い方ガイドで操作方法をすべて確認できます。
-Turn Saver mode on?	節電モードにする？
 Turn auto-hide off	自動的に隠すをオフ
 Turn auto-hide on	自動的に隠すをオン
 Turn into	変換先
 Turn it on	オンにする
 Turn left	左に回転
-Turn on	オン
 Turn on Adareva's taskbar to choose them here.	ここで選ぶには Adareva のタスクバーをオンにしてください。
 Turn on location for desktop apps to see networks	ネットワークを表示するには、デスクトップ アプリの位置情報をオンにしてください
 Turn right	右に回転
@@ -1345,7 +1333,6 @@ Until {}	{} まで
 Untitled window	無題のウィンドウ
 Up to 8 calendars can be followed.	フォローできるカレンダーは最大 8 個です。
 Update	更新
-Update by itself	自動で更新
 Update programs (winget)	プログラムを更新 (winget)
 Updated	更新しました
 Updated. Here is what changed:	更新しました。変更点:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	オフのときは、�
 Without it, the strip lights up only under the pointer	オフにすると、ポインターを合わせたときだけ光ります
 Without sound	音声なし
 Without the mouse or the keyboard	マウスとキーボードを使わない時間
-Work	仕事
 Working on it…	処理中…
 Write something down…	何か書き留めましょう…
 Write the report	報告を書く
@@ -1536,7 +1522,7 @@ add a calendar,events	カレンダーを追加,予定
 all	すべて
 at most {} min	最大 {} 分
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	自動的に隠す,タスクバーが消える,タスクバーを常に表示,常に表示
-automatic update,new version	自動更新,新しいバージョン
+automatic update,update by itself,install by hand,new version	自動更新,自動で更新,手動でインストール,新しいバージョン
 autostart,open at startup,when the PC starts	自動起動,スタートアップで開く,PCの起動時
 background picture	背景画像
 best quality	最高画質
@@ -1546,7 +1532,7 @@ black and white	白黒
 bug,error,crash,records	バグ,エラー,落ちる,記録
 cable	ケーブル
 change the language	言語を変更,日本語にする
-check for updates,what is new	更新を確認,新機能
+check for updates,what is new,install from a file	更新を確認,新機能,ファイルからインストール
 clean	クリーン
 closes too quickly	閉じるのが早すぎる
 colour,dark mode,light mode,black,white	色,ダークモード,ライトモード,黒,白
@@ -1594,7 +1580,6 @@ pages	ページ
 permission wasn't given	許可されませんでした
 phone panel,temperatures on the phone,tablet	スマホのパネル,スマホで温度,タブレット
 picture on the lock screen	ロック画面の画像
-power saving,economy mode,game mode,work mode,laptop	省電力,節電モード,ゲームモード,仕事モード,ノートパソコン
 print screen,snipping tool,capture the screen,shortcut	プリントスクリーン,切り取りツール,画面キャプチャ,スクショ
 read or written, not noted which: {}	読み書きの区別が記録されていない分: {}
 screensaver,when the PC is idle	スクリーンセーバー,PCを使っていないとき
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget でイ�
 {} items, {}	{} 項目、{}
 {} min	{} 分
 {} min – {} h	{} 分～{} 時間
-{} mode again	{}モードに戻りました
 {} months	{} か月
 {} months ago	{} か月前
 {} more, scroll here	あと {} 件、ここでスクロール

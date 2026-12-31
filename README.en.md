@@ -3,9 +3,9 @@
 <p align="center"><a href="https://github.com/NoThing2LoseTR/adareva"><img src="resimler/dil-tr.svg" alt="Türkçe oku" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.5.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.5.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.6.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
 
 <p align="center"><a href="kilavuz/Adareva-User-Guide.pdf"><img src="resimler/kilavuz-en.svg" alt="User guide (PDF)" height="58"></a></p>
@@ -41,8 +41,7 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Search and AI** | Apps, files, settings and sums in one field; ChatGPT, Claude, Gemini and others one click above it. What you type can be asked to them too: choose which one at the end of the field. |
 | **Files** | Drop a file on the island: it shows what it can become and what else can be done with it. About 200 formats; make it smaller, join, split into pages, turn, take the location out of a photo. It all happens on your own PC and the original never changes. A shelf for things on their way elsewhere, and screenshots. |
 | **Video editor** | Drop a video on the island: crop it, trim it, turn it, take its sound out, pick a size from 4K to 720p. There are ready settings for places like YouTube and e-mail, and it saves as MKV, WEBM, GIF, MP3 and some 80 other types. A video you only trim keeps its picture untouched. |
-| **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi networks, Bluetooth devices, night light. |
-| **Modes** | Game, Work and Saver: power, notifications and videos change with one press, and everything goes back when the mode ends. When a laptop goes on battery, it asks about Saver. |
+| **Quick controls** | Sound, each app's own volume, brightness of every monitor, Wi-Fi networks, Bluetooth devices, night light, the PC's own power saving. |
 | **Notes, tasks, calendar** | "Pay the bill tomorrow" goes to tomorrow by itself. |
 | **Task manager** | Processor, graphics card, memory, disks and network, and what uses them. It has a **history** too: go back to any day since you installed it and see what wore your PC out and what was written to its disk. On Windows it also opens in its own window. |
 | **Maintenance** | Cleaning, repairs, updates, a virus scan and settings; you choose what is done, and it ends in a single report. **Disk space** shows what filled your disk: the largest file on top, with a map of the folders. |
@@ -52,7 +51,7 @@ If something doesn't work on your PC, tell us from **Settings → Report a probl
 | **Settings** | Type what you need, in your own words, in the box on the left: it finds the setting, lights up its row and lists the guide's page too. |
 | **Phone sensor screen** | See below. |
 
-**[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 53 pages with pictures. Arrows show where to press.
+**[User guide (PDF)](kilavuz/Adareva-User-Guide.pdf):** everything from installing to the sensor panel in one document, 52 pages with pictures. Arrows show where to press.
 
 On CachyOS it is part of KDE Plasma 6: the island, the dock and the video wallpaper sit on your own desktop, and removing Adareva brings your old panels back.
 
@@ -76,18 +75,18 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.5.zip), open it and run `Adareva-Setup`.
+1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.zip), open it and run `Adareva-Setup`.
 2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
 3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
 
 **CachyOS** (Arch with KDE Plasma 6 should do too)
 
-1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.5.tar.gz) and unpack it.
+1. [Download the tar.gz](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.6.tar.gz) and unpack it.
 2. Right-click an empty place in its folder, choose **Open Terminal Here** and type `bash kur.sh`. It says what it will change and asks only for your password. Your panels are kept and come back if you remove it (`bash /usr/local/share/adareva/kaldir.sh`).
 
 The first start takes you through **four short steps**: the language, which parts you want, how it looks, and the keys. The settings open them again whenever you like.
 
-After that Adareva **keeps itself up to date**: it looks once a day. On Windows it updates while you are away from the PC, on CachyOS it tells you and asks for your password. **If a new version doesn't work on your PC, the one before comes back by itself.** You can turn it off in its settings.
+After that Adareva **keeps itself up to date**: it looks once a day. On Windows it updates while you are away from the PC, on CachyOS it tells you and asks for your password. **If a new version doesn't work on your PC, the one before comes back by itself.** Rather do it yourself? Choose **By hand** in the settings, or show it a downloaded file with **Install from a file**.
 
 ## What leaves your PC
 

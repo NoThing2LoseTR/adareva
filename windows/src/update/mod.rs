@@ -1,4 +1,5 @@
 pub mod feed;
+pub mod file;
 pub mod news;
 pub mod window;
 mod zip;
@@ -58,8 +59,15 @@ pub enum Status {
     Trouble,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum How {
+    Itself,
+    ByHand,
+    Off,
+}
+
 thread_local! {
-    static THREAD: RefCell<Option<(bool, Sender<()>)>> = const { RefCell::new(None) };
+    static THREAD: RefCell<Option<(How, Sender<()>)>> = const { RefCell::new(None) };
     static TO_APP: RefCell<Option<EventSender>> = const { RefCell::new(None) };
     static STATUS: RefCell<Status> = const { RefCell::new(Status::Unknown) };
     static WAS: RefCell<Option<String>> = const { RefCell::new(None) };
@@ -93,17 +101,17 @@ fn failed_file() -> PathBuf {
     data_dir().join("update-failed.txt")
 }
 
-pub fn sync(by_itself: bool, tx: &EventSender) {
+pub fn sync(how: How, tx: &EventSender) {
     TO_APP.set(Some(tx.clone()));
     let (Some(feed), false) = (FEED, STORE) else { return };
     THREAD.with_borrow_mut(|t| {
-        if t.as_ref().is_some_and(|(h, _)| *h == by_itself) {
+        if t.as_ref().is_some_and(|(h, _)| *h == how) {
             return;
         }
         let (ask, asked) = channel();
         let tx = tx.clone();
-        net::spawn("update", move || run(feed, &tx, &asked, by_itself));
-        *t = Some((by_itself, ask));
+        net::spawn("update", move || run(feed, &tx, &asked, how));
+        *t = Some((how, ask));
     });
 }
 
@@ -120,6 +128,12 @@ pub fn check_now() {
     let sent = THREAD.with_borrow(|t| t.as_ref().is_some_and(|(_, ask)| ask.send(()).is_ok()));
     if sent && !matches!(status(), Status::Ready(_)) {
         STATUS.set(Status::Looking);
+    }
+}
+
+pub fn from_file() {
+    if let Some(app) = TO_APP.with_borrow(Clone::clone) {
+        file::choose(app);
     }
 }
 
@@ -184,21 +198,22 @@ pub fn undisturbed(shown: bool, locked: impl FnOnce() -> bool, kept_on: impl FnO
     shown || locked() || !kept_on()
 }
 
-fn run(feed: &str, tx: &EventSender, asked: &Receiver<()>, by_itself: bool) {
+fn run(feed: &str, tx: &EventSender, asked: &Receiver<()>, how: How) {
     let mut ready: Option<Offer> = None;
     let mut next = Instant::now() + FIRST;
     loop {
         let left = next.saturating_duration_since(Instant::now());
-        let woken = match (by_itself, &ready) {
-            (true, Some(_)) => asked.recv_timeout(left.min(quiet_wait(crate::screentime::watch::idle_ms()))),
-            (true, None) => asked.recv_timeout(left),
-            (false, _) => asked.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        let woken = match (how, &ready) {
+            (How::Itself, Some(_)) => asked.recv_timeout(left.min(quiet_wait(crate::screentime::watch::idle_ms()))),
+            (How::Itself | How::ByHand, _) => asked.recv_timeout(left),
+            (How::Off, _) => asked.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
         if woken == Err(RecvTimeoutError::Disconnected) {
             return;
         }
         if woken.is_err() && Instant::now() < next {
-            if let Some(o) = &ready
+            if how == How::Itself
+                && let Some(o) = &ready
                 && may_try(&o.version)
                 && crate::screentime::watch::idle_ms() >= QUIET_MS
                 && !crate::power::on_battery()
@@ -251,27 +266,36 @@ pub fn install() -> Result<(), String> {
     };
     let program = zip::program(file, feed::MAX_SIZE as usize).ok_or_else(|| tr("There is no update").to_string())?;
     let (setup, _held) = install::stage_temp(SETUP, &program).map_err(|e| e.to_string())?;
-    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let dir = exe.parent().ok_or("no folder")?;
-    let _ = std::fs::remove_file(starts_file(&data_dir()));
-    let from = trial_file(&data_dir());
-    let _ = std::fs::write(&from, format!("{}\n{}\n", env!("ADAREVA_VERSION"), offer.version));
-    let mut setup = install::start_setup(&setup, crate::setup::UPDATE, dir).inspect_err(|_| {
-        let _ = std::fs::remove_file(&from);
-    })?;
+    let dir = begin(&offer.version)?;
+    let mut setup = install::start_setup(&setup, crate::setup::UPDATE, &dir).inspect_err(|_| not_done(&offer.version, false))?;
     AT_WORK.store(true, Ordering::Release);
     let app = TO_APP.with_borrow(Clone::clone);
     net::spawn("update-setup", move || {
         let _ = setup.wait();
-        log::debug(&format!("update: the setup of {} couldn't do it", offer.version));
-        let _ = std::fs::remove_file(&from);
-        failed(&offer.version, false);
-        AT_WORK.store(false, Ordering::Release);
+        not_done(&offer.version, true);
         if let Some(app) = app {
             app.send(AppEvent::UpdateFailed);
         }
     });
     Ok(())
+}
+
+fn begin(version: &str) -> Result<PathBuf, String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let dir = exe.parent().ok_or("no folder")?.to_path_buf();
+    let _ = std::fs::remove_file(starts_file(&data_dir()));
+    let _ = std::fs::create_dir_all(folder());
+    let _ = std::fs::write(trial_file(&data_dir()), format!("{}\n{version}\n", env!("ADAREVA_VERSION")));
+    Ok(dir)
+}
+
+fn not_done(version: &str, tried: bool) {
+    let _ = std::fs::remove_file(trial_file(&data_dir()));
+    if tried {
+        log::debug(&format!("update: the setup of {version} couldn't do it"));
+        failed(version, false);
+    }
+    AT_WORK.store(false, Ordering::Release);
 }
 
 fn told_file(data: &Path) -> PathBuf {

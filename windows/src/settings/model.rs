@@ -9,6 +9,7 @@ use crate::monitors::ScreenName;
 use crate::panels::PanelId;
 use crate::settings::edit::{toml_array, toml_string};
 use crate::tools::filee::packs::ALL;
+use crate::update::How;
 use crate::window::hotkeys::Hotkey;
 
 fn panel_words(id: PanelId) -> &'static str {
@@ -438,7 +439,6 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Wi-Fi"), k!("When a network connects or disconnects"), toggle("popups", "wifi", |c| c.popups.wifi)),
                 row(k!("Notifications"), k!("New notifications drop down from the island"), toggle("popups", "notifications", |c| c.popups.notifications)),
                 row(k!("Heat warning"), k!("When the processor or the graphics card stays over its red limit for a minute"), toggle("popups", "heat", |c| c.popups.heat)),
-                row(k!("Saver mode on the battery"), k!("Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver."), toggle("popups", "saver", |c| c.popups.saver)).when(|_| crate::power::portable()),
             ],
         },
         Page {
@@ -864,7 +864,20 @@ pub fn report_page_as_if() -> Page {
 fn about_rows() -> Vec<Row> {
     let mut rows = vec![row(k!("Data folder"), k!("Settings and clipboard history live here"), Control::DataFolder), row(k!("Backup"), k!("Settings, notes, tasks and reminders in one file"), Control::Backup)];
     if crate::update::has_feed() {
-        rows.push(row(k!("Update by itself"), k!("Looks once a day, and puts it in place when nobody is at the PC"), toggle("general", "updates", |c| c.general.updates)));
+        rows.push(row(
+            k!("New versions"),
+            k!("Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install."),
+            Control::Choice {
+                table: "general",
+                key: "updates",
+                options: &[("itself", k!("By itself")), ("hand", k!("By hand")), ("off", k!("Off"))],
+                get: |c| match c.general.updates_how() {
+                    How::Itself => "itself",
+                    How::ByHand => "hand",
+                    How::Off => "off",
+                },
+            },
+        ));
     }
     rows.push(row(k!("Version"), "", Control::Version));
     rows.push(row(k!("What it takes"), k!("Adareva's own share of this PC, as in Task Manager"), Control::Usage));
@@ -897,6 +910,7 @@ pub fn picked(table: &'static str, key: &'static str, v: &'static str) -> Vec<(&
     let is = |b: bool| b.to_string();
     match (table, key) {
         ("island", "fullscreen") => vec![("hide_in_fullscreen", is(v != "show")), ("fullscreen_clock", is(v == "clock"))],
+        ("general", "updates") => vec![("updates", is(v != "off")), ("updates_by_hand", is(v == "hand"))],
         ("island", "dodge") if v == "room" => vec![("reserve", is(true))],
         ("island", "dodge") => vec![("reserve", is(false)), ("dodge", toml_string(v))],
         ("island", "playing") => vec![("music_line", is(v == "line")), ("music_title", is(v == "title"))],

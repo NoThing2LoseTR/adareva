@@ -43,7 +43,6 @@ const SAID: &[(&str, &str, &str)] = &[
     ("Behaviour", "Close after leaving", k!("closes too quickly")),
     ("Behaviour", "Open island key", k!("shortcut,hotkey")),
     ("Popups", "Heat warning", k!("temperature,overheating,hot")),
-    ("Popups", "Saver mode on the battery", k!("power saving,economy mode,game mode,work mode,laptop")),
     ("Taskbar", "Use Adareva's taskbar", k!("dock,turn the dock off,bring back Windows' taskbar,two taskbars")),
     ("Taskbar", "When the dock hides", k!("auto-hide,the taskbar disappears,keep the taskbar in sight,always show")),
     ("Taskbar", "Side", k!("move the taskbar,position")),
@@ -73,8 +72,8 @@ const SAID: &[(&str, &str, &str)] = &[
     ("Sensor screen", "This PC", "HWiNFO"),
     ("User guide", "User guide", k!("help,manual,how to use")),
     ("Data & about", "Backup", k!("export,import,move to a new PC,reset Windows")),
-    ("Data & about", "Update by itself", k!("automatic update,new version")),
-    ("Data & about", "Version", k!("check for updates,what is new")),
+    ("Data & about", "New versions", k!("automatic update,update by itself,install by hand,new version")),
+    ("Data & about", "Version", k!("check for updates,what is new,install from a file")),
     ("Data & about", "What it takes", k!("RAM,memory use,processor use,slow")),
     ("Report a problem", "What goes along", k!("bug,error,crash,records")),
     ("Extra packages", "Filee", k!("file converter,convert files,change the format")),
@@ -472,7 +471,7 @@ mod tests {
     fn what_people_call_them_is_about_rows_there_are() {
         let all: Vec<Page> = pages().into_iter().chain([report_page_as_if()]).collect();
         for (page, label, words) in SAID {
-            let there = *label == "Update by itself" || all.iter().any(|p| p.title == *page && p.rows.iter().any(|r| r.label == *label));
+            let there = *label == "New versions" || all.iter().any(|p| p.title == *page && p.rows.iter().any(|r| r.label == *label));
             assert!(there, "{page}/{label}");
             assert!(words.split(',').all(|w| !w.is_empty() && w.trim() == w), "{page}/{label}: {words:?}");
         }

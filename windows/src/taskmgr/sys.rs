@@ -381,6 +381,10 @@ pub fn file_maker(path: &str) -> Option<String> {
     file_says(path, "CompanyName")
 }
 
+pub fn file_product(path: &str) -> Option<(String, String)> {
+    Some((file_says(path, "ProductName")?, file_says(path, "ProductVersion")?))
+}
+
 fn file_says(path: &str, what: &str) -> Option<String> {
     let p = HSTRING::from(path);
     let size = unsafe { GetFileVersionInfoSizeW(&p, None) };

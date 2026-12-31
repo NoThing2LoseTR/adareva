@@ -450,6 +450,7 @@ function AdarevaSatirAdi {
 
 function AdarevaSatir {
     param([string]$Metin, [bool]$Oneri)
+    if ($Metin.StartsWith('Oyun Modu kapalı')) { return $false }
     $ad = AdarevaSatirAdi $Metin $Oneri
     $zaman = AdarevaSonZaman $Metin
     if ($ad -and $ADAREVA.Silinen.ContainsKey($ad) -and ($zaman -eq 0 -or $zaman -le $ADAREVA.Silinen[$ad])) {
@@ -653,6 +654,13 @@ function AdarevaDokumKaydi {
     Tamam 'Mavi ekran döküm kaydı açıldı (Windows varsayılanı). Bilgisayar bir sonraki yeniden başlatılışında devreye girer.'
 }
 
+function AdarevaOyunKaydi {
+    OrijinalleriYukle
+    RegYaz 'HKCU:\Software\Microsoft\Windows\CurrentVersion\GameDVR' 'HistoricalCaptureEnabled' 0
+    OrijinalleriKaydet
+    Tamam 'Arka planda sürekli oyun kaydı kapalı (elle kayıt ve ekran görüntüsü çalışır).'
+}
+
 function AdarevaAgSifirla {
     DnsTemizle
     & netsh.exe winsock reset | Out-Null
@@ -725,13 +733,13 @@ function AdarevaPlani {
         return $plan
     }
     $ayar = @{ GeriDonusum = $false; WindowsOld = (AdarevaSecili 'windows-old'); DiskPlanla = (AdarevaSecili 'disk-onar'); Virus = $false
-               Guc = ((AdarevaSecili 'guc') -and -not $Dizustu); GucModu = ((AdarevaSecili 'guc') -and $Dizustu); Oyun = (AdarevaSecili 'oyun-modu'); Hags = (AdarevaSecili 'hags')
+               Guc = ((AdarevaSecili 'guc') -and -not $Dizustu); GucModu = ((AdarevaSecili 'guc') -and $Dizustu); Oyun = $false; Hags = (AdarevaSecili 'hags')
                Pencereli = (AdarevaSecili 'pencereli'); Fare = (AdarevaSecili 'fare'); Menu = (AdarevaSecili 'menu'); GorselGeri = (AdarevaSecili 'gorsel')
                HizliBaslangic = (AdarevaSecili 'hizli-baslangic'); Oneriler = (AdarevaSecili 'oneriler'); Depolama = (AdarevaSecili 'depolama'); Programlar = $false; Cerezler = $false }
     $ADAREVA.Ayar = $ayar
-    $ayarlar = @('guc', 'oyun-modu', 'hags', 'pencereli', 'fare', 'menu', 'gorsel', 'hizli-baslangic', 'oneriler', 'depolama')
+    $ayarlar = @('guc', 'hags', 'pencereli', 'fare', 'menu', 'gorsel', 'hizli-baslangic', 'oneriler', 'depolama')
     $ayarVar = @($ayarlar | Where-Object { AdarevaSecili $_ }).Count -gt 0
-    $degistiren = $ayarVar -or @(@('dokum', 'dism', 'sfc', 'winsxs', 'ag-sifirla', 'update-sifirla') | Where-Object { AdarevaSecili $_ }).Count -gt 0
+    $degistiren = $ayarVar -or @(@('kayit', 'dokum', 'dism', 'sfc', 'winsxs', 'ag-sifirla', 'update-sifirla') | Where-Object { AdarevaSecili $_ }).Count -gt 0
 
     if ($degistiren) { $plan.Add(@{ Ad = 'Geri yükleme noktası'; Is = {
         if (-not (GeriYuklemeNoktasi)) { Bilgi 'Bakım geri yükleme noktası olmadan sürüyor; değişen ayarlar yine de Bakım penceresinden geri alınabilir.' }
@@ -755,6 +763,7 @@ function AdarevaPlani {
     if (AdarevaSecili 'winsxs')    { $plan.Add(@{ No = @('winsxs'); Ad = 'Eski güncelleme bileşenleri (WinSxS)'; Yuzde = $true; Is = { BilesenTemizligi } }) }
     if (AdarevaSecili 'chkdsk')    { $plan.Add(@{ No = @('chkdsk', 'disk-onar'); Ad = 'Disk denetimi (CHKDSK)'; Yuzde = $true; Is = { DiskleriDenetle $ADAREVA.Ayar.DiskPlanla } }) }
     if ($ayarVar)               { $plan.Add(@{ No = $ayarlar; Ad = 'Oyun, güç ve gizlilik ayarları'; Is = { AyarlariUygula $ADAREVA.Ayar } }) }
+    if (AdarevaSecili 'kayit')     { $plan.Add(@{ No = @('kayit'); Ad = 'Arka planda oyun kaydı'; Is = { AdarevaOyunKaydi } }) }
     if (AdarevaSecili 'dokum')     { $plan.Add(@{ No = @('dokum'); Ad = 'Mavi ekran döküm kaydı'; Is = { AdarevaDokumKaydi } }) }
     if (AdarevaSecili 'programlar') { $plan.Add(@{ No = @('programlar'); Ad = 'Programların güncellenmesi (winget)'; Is = { ProgramGuncellemeAdimi } }) }
     if (AdarevaSecili 'surucu')    { $plan.Add(@{ No = @('surucu'); Ad = 'Sürücü optimizasyonu (TRIM / birleştirme)'; Yuzde = $true; Is = { SuruculeriOptimizeEt } }) }

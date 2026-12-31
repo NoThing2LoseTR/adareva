@@ -107,7 +107,6 @@ As it fits	जितना आ सके
 As it was before	पहले जैसा
 As the panel shows them. An empty field keeps the name that was found.	जैसे पैनल दिखाता है। ख़ाली छोड़ने पर मिला हुआ नाम रहता है।
 Ask {}: “{}”	{} से पूछें: “{}”
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	लैपटॉप चार्जर से हटते ही पूछता है। मोड त्वरित नियंत्रण में हैं: संतुलित, गेम, काम, बचत।
 Asleep	स्लीप में
 Assistants	असिस्टेंट
 Auto	स्वतः
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	अपने-आप
 Back	वापस
 Background	पृष्ठभूमि
 Backup	बैकअप
-Balanced	संतुलित
 Battery opens	बैटरी क्लिक पर खुले
 Begin	शुरू करें
 Behaviour	व्यवहार
@@ -146,6 +144,8 @@ Built-in screen	बिल्ट-इन स्क्रीन
 Busy	व्यस्त
 Busy for	व्यस्त रहा
 By USB or Wi-Fi, laid out by itself for what this PC has	USB या Wi-Fi से, इस PC में जो है उसके अनुसार अपने-आप सजता है
+By hand	खुद
+By itself	अपने आप
 Calendar	कैलेंडर
 Call it off, stay on	रद्द करें, चालू रखें
 Calling it off…	रद्द हो रहा है…
@@ -168,6 +168,7 @@ Choose an app	ऐप चुनें
 Choose files	फ़ाइलें चुनें
 Choose one only if you have that problem	तभी चुनें जब आपको वह समस्या हो
 Choose that job	वह काम चुनें
+Choose the file of the new version	नए संस्करण की फ़ाइल चुनें
 Choose the parts	हिस्से चुनें
 Choosing the values the panel shows…	पैनल पर दिखने वाले मान चुने जा रहे हैं…
 Chosen jobs	चुने हुए काम
@@ -216,7 +217,6 @@ Colours of the island	आइलैंड के रंग
 Connect	कनेक्ट करें
 Connected	कनेक्ट है
 Connected, secured	कनेक्ट है, सुरक्षित
-Constant recording in the background is turned off too	बैकग्राउंड में लगातार रिकॉर्डिंग भी बंद होती है
 Convert	कन्वर्ट करें
 Convert a file	फ़ाइल बदलें
 Converted	कन्वर्ट हो गया
@@ -331,7 +331,6 @@ Equaliser	इक्वलाइज़र
 Events from the calendars you use	आपके कैलेंडर के इवेंट
 Every part of Adareva with pictures and arrows. It opens as a PDF	Adareva का हर हिस्सा तस्वीरों और तीरों के साथ। PDF में खुलती है
 Every screen	हर स्क्रीन
-Everything as you have set it yourself	सब कुछ जैसा आपने सेट किया है
 Export	निर्यात करें
 Extend	विस्तारित करें
 Extensions	एक्सटेंशन
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	वॉलपे
 From the top	ऊपर से
 Full maintenance	पूरा रखरखाव
 Full over maximised windows	बड़ी विंडो पर पूरी चौड़ाई
-Full power and Windows' Game Mode; notifications and videos wait	पूरी ताकत और Windows गेम मोड; सूचनाएँ और वीडियो रुकते हैं
 Full width	पूरी चौड़ाई
 GPU scheduling	GPU शेड्यूलिंग
-Game	गेम
 Game Mode	गेम मोड
-Game Mode is turned on	गेम मोड चालू होता है
-Game Mode on	गेम मोड चालू
 Game and power settings	गेम और पावर सेटिंग
 Game launcher and Discord caches	गेम लॉन्चर और Discord कैश
 Game recording	गेम रिकॉर्डिंग
@@ -520,6 +515,7 @@ Install again	फिर से इंस्टॉल करें
 Install and restart	इंस्टॉल करें और पुनः प्रारंभ करें
 Install and set up HWiNFO	HWiNFO इंस्टॉल और सेट करें
 Install anyway	फिर भी इंस्टॉल करें
+Install from a file	फ़ाइल से इंस्टॉल करें
 Install update	अपडेट इंस्टॉल करें
 Installed apps	इंस्टॉल किए गए ऐप्स
 Installed, {} MB on the drive	इंस्टॉल है, ड्राइव पर {} MB
@@ -552,6 +548,7 @@ It is in Search already.	यह असिस्टेंट पहले से 
 It is in {}	यह {} में है
 It is on the Apps tab now	यह अब ऐप्स टैब पर है
 It is time	समय हो गया
+It keeps the graphics card busy; recording by hand still works	यह ग्राफ़िक्स कार्ड को व्यस्त रखती है; हाथ से रिकॉर्डिंग चलती रहती है
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	यह PC पर बजती आवाज़ के साथ चलती है। Adareva केवल संगीत टैब खुला होने पर सुनता है और कुछ नहीं सहेजता।
 It starts with Windows, for this account only.	यह केवल इस खाते के लिए Windows के साथ शुरू होता है।
 It stays on your PC. Off in Settings, Tabs.	डेटा आपके PC पर ही रहता है। ट्रैकिंग बंद करने के लिए सेटिंग्स › टैब पर जाएँ।
@@ -590,7 +587,6 @@ Last time: {}.	पिछली बार: {}।
 Last: {}	पिछला: {}
 Last: {} · {}	पिछला: {} · {}
 Latest records	नवीनतम रिकॉर्ड
-Least power; the videos and what only decorates rest	सबसे कम बिजली; वीडियो और सजावट रुकते हैं
 Leaves alone what was used in the last 24 hours	पिछले 24 घंटों में इस्तेमाल हुई चीज़ों को नहीं छूता
 Leaves your documents, passwords and browser history alone	आपके दस्तावेज़, पासवर्ड और ब्राउज़र इतिहास को नहीं छूता
 Left	बाएँ
@@ -618,6 +614,7 @@ Lock screen	लॉक स्क्रीन
 Lock the screen	स्क्रीन लॉक करें
 Lock when it ends	ख़त्म होने पर लॉक करें
 Look closer	करीब से देखें
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	दिन में एक बार देखा जाता है। अपने आप: जब PC पर कोई न हो तब इंस्टॉल होता है। खुद: Adareva बताता है और आप इंस्टॉल दबाते हैं।
 Looking at what this PC measures. It takes a minute…	देखा जा रहा है कि यह PC क्या मापता है। एक मिनट लगता है…
 Looking for apps on this PC…	इस पीसी पर ऐप खोजे जा रहे हैं…
 Looking outside…	बाहर का मौसम देखा जा रहा है…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	डिस्क देखी जा �
 Looking…	खोजा जा रहा है…
 Looking… Windows may ask for your location first	खोजा जा रहा है… Windows पहले आपका स्थान पूछ सकता है
 Looks for what may be behind blue screens, freezes and games that crash	ब्लू स्क्रीन, फ़्रीज़ और गेम क्रैश के संभावित कारण खोजता है
-Looks once a day, and puts it in place when nobody is at the PC	दिन में एक बार देखता है और जब PC पर कोई न हो तब इंस्टॉल करता है
 Low	कम
 Lower shows more of what is behind the island and the dock	कम करने पर आइलैंड और डॉक के पीछे का ज़्यादा दिखता है
 Lyrics and colours while something plays	कुछ चलने पर बोल और रंग
@@ -664,7 +660,6 @@ Mirror	मिरर करें
 Mirror Windows notifications in the island	आइलैंड में Windows सूचनाएँ दिखाएँ
 Mobile hotspot	मोबाइल हॉटस्पॉट
 Mobile hotspot isn't available on this connection	इस कनेक्शन पर मोबाइल हॉटस्पॉट उपलब्ध नहीं है
-Mode	मोड
 Mono	मोनो
 Mono audio	मोनो ऑडियो
 Month	महीना
@@ -676,7 +671,6 @@ More accessibility settings	अधिक पहुँच-योग्यता �
 More apps	अधिक ऐप्स
 More display settings	अधिक डिस्प्ले सेटिंग्स
 More files	अधिक फ़ाइलें
-More power settings	और पावर सेटिंग
 More tools	और टूल
 Mostly clear	अधिकतर साफ़
 Mouse	माउस
@@ -708,6 +702,7 @@ New	नया
 New note	नया नोट
 New notifications drop down from the island	नई सूचनाएँ आइलैंड से नीचे आती हैं
 New notifications from your apps show up here	आपके ऐप्स की नई सूचनाएँ यहाँ दिखती हैं
+New versions	नए संस्करण
 New wallpaper every day	हर दिन नया वॉलपेपर
 Next	आगे
 Next to the original, which is unchanged	मूल फ़ाइल के बगल में, जो अपरिवर्तित रहती है
@@ -718,6 +713,7 @@ No AI apps found on this PC.	इस पीसी पर कोई AI ऐप न�
 No Wi-Fi adapter	कोई Wi-Fi एडैप्टर नहीं
 No app has an icon there now.	अभी वहाँ किसी ऐप का आइकन नहीं है।
 No app matches	कोई ऐप नहीं मिला
+No constant recording of games	गेम की लगातार रिकॉर्डिंग बंद
 No cookies to delete	हटाने के लिए कोई कुकी नहीं
 No dock here	यहाँ डॉक नहीं
 No file larger than 1 MB here	यहाँ 1 MB से बड़ी कोई फ़ाइल नहीं है
@@ -751,7 +747,6 @@ Not connected	कनेक्ट नहीं है
 Not converted	कन्वर्ट नहीं हुआ
 Not converted: {}	कन्वर्ट नहीं हुआ: {}
 Not converted: {} and {} more	कन्वर्ट नहीं हुए: {} और {} अन्य
-Not now	अभी नहीं
 Not on this PC	इस PC पर नहीं
 Not read yet	अभी पढ़ा नहीं गया
 Not saved. Adareva can't write to its folder: {}	सहेजा नहीं गया। Adareva अपने फ़ोल्डर में नहीं लिख सकता: {}
@@ -792,7 +787,6 @@ Ocean	समुद्र
 Of the time on the small island	छोटे आइलैंड पर समय का
 Of the words in the island, the dock and Settings	आइलैंड, डॉक और सेटिंग्स में दिखने वाले शब्दों की
 Off	बंद
-Off, with background recording	बंद, बैकग्राउंड रिकॉर्डिंग के साथ
 Off: it opens a new window, as on Windows' taskbar	बंद: Windows टास्कबार की तरह नई विंडो खुलती है
 Off: nothing is counted. It never leaves your PC.	टैब बंद होने पर स्क्रीन टाइम दर्ज नहीं होता। डेटा आपके PC पर ही रहता है।
 Off: switch Play on to see it	बंद है: देखने के लिए “चलाएँ” चालू करें
@@ -806,11 +800,9 @@ Old update components	पुराने अपडेट घटक
 Older days go at the next start or the next day	इससे पुराने दिन अगली शुरुआत या अगले दिन हट जाते हैं
 On	चालू
 On average	औसतन
-On the battery	बैटरी पर
 On the closed island, between the cover and the bars	बंद आइलैंड पर, कवर और बार के बीच
 On the island, 10 minutes before each one starts	आइलैंड पर, हर इवेंट शुरू होने से 10 मिनट पहले
 On the left, under “Settings for my calendars”, pick a calendar.	बाईं ओर, “Settings for my calendars” के नीचे एक कैलेंडर चुनें।
-On, with background recording	चालू, बैकग्राउंड रिकॉर्डिंग के साथ
 On: {}	चालू: {}
 One PDF	एक PDF
 One long picture	एक लंबी तस्वीर
@@ -886,7 +878,6 @@ Paused	रुका हुआ
 Paused: a program is fullscreen	रुका है: एक प्रोग्राम पूरी स्क्रीन पर है
 Paused: a window is in front of it	रुका है: इसके आगे एक विंडो है
 Paused: the PC is on its battery	रुका है: PC बैटरी पर चल रहा है
-Paused: the videos rest in the mode you chose	रुका हुआ: आपके चुने मोड में वीडियो रुकते हैं
 Performance settings	प्रदर्शन सेटिंग
 Permission wasn't given	अनुमति नहीं दी गई
 Permission wasn't given; nothing was done.	अनुमति नहीं मिली; कुछ नहीं किया गया।
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	{} पहले सहेजा गया
 Saved. Anyone who has the file can read the notes in it.	सहेजा गया। जिसके पास यह फ़ाइल है, वह इसके नोट्स पढ़ सकता है।
 Saved: {}	सेव हुआ: {}
-Saver	बचत
-Saver mode on the battery	बैटरी पर बचत मोड
 Say Yes when Windows asks	Windows पूछे तो हाँ चुनें
 Scan again	फिर से स्कैन करें
 Scanned today	आज स्कैन हुआ
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	व�
 That picture couldn't be written	वह चित्र लिखा नहीं जा सका
 That time is over	वह समय बीत चुका है
 The AI apps on this PC are all in the AI tab.	इस पीसी के सभी AI ऐप पहले से AI टैब में हैं।
-The PC is at its charger	PC चार्जर से जुड़ा है
 The PC is on for {}	PC {} से चालू है
 The PC needs it: it can't be ended	PC को इसकी ज़रूरत है: इसे बंद नहीं कर सकते
 The PC restarts in {}	PC {} में पुनः प्रारंभ होगा
@@ -1244,10 +1232,10 @@ The strong one	तेज़ वाला
 The subtitles inside the video are saved.	वीडियो के अंदर के उपशीर्षक सहेजे जाते हैं।
 The update couldn't be put in place. Nothing has changed.	अपडेट लागू नहीं किया जा सका। कुछ नहीं बदला।
 The update is being fetched again	अपडेट फिर से लाया जा रहा है
+The version in this file ({}) isn't newer	इस फ़ाइल का संस्करण ({}) नया नहीं है
 The video can't be read	वीडियो पढ़ा नहीं जा सकता
 The video couldn't be saved	वीडियो सहेजा नहीं जा सका
 The video is fine already, send it as it is.	वीडियो पहले से ठीक है, ऐसे ही भेजें।
-The videos on the desktop rest; notifications come	डेस्कटॉप के वीडियो रुकते हैं; सूचनाएँ आती हैं
 The weather service didn't answer	मौसम सेवा ने जवाब नहीं दिया
 The window couldn't be opened.	विंडो खोली नहीं जा सकी।
 Their copies stay out of the history	इन ऐप से कॉपी की गई सामग्री इतिहास में नहीं दिखेगी।
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	जि�
 There are games in it, which won't work without it.	इसमें गेम हैं: इसके बिना वे नहीं चलेंगे।
 There are no black bars in it	इसमें काली पट्टियाँ नहीं हैं
 There are no tables in that file	उस फ़ाइल में कोई तालिका नहीं है
+There is no Adareva setup in this file	इस फ़ाइल में Adareva का सेटअप नहीं है
 There is no room for the download	डाउनलोड के लिए जगह नहीं है
 There is no room for the pictures	चित्रों के लिए जगह नहीं है
 There is no room to work in	अस्थायी फ़ोल्डर नहीं बनाया जा सका
@@ -1277,6 +1266,7 @@ This PC	यह PC
 This PC doesn't measure: {}.	यह PC नहीं मापता: {}।
 This PC has no winget	इस PC पर winget नहीं है
 This PC's temperatures, load and fans on a phone or tablet	इस PC का तापमान, लोड और पंखे फ़ोन या टैबलेट पर
+This Windows saves energy only on the battery	यह Windows केवल बैटरी पर ऊर्जा बचाता है
 This file can't be made into that format	यह फ़ाइल उस फ़ॉर्मेट में नहीं बदली जा सकती
 This file can't be read: {}	यह फ़ाइल पढ़ी नहीं जा सकती: {}
 This file couldn't be converted	यह फ़ाइल कन्वर्ट नहीं हो सकी
@@ -1315,13 +1305,11 @@ Troubleshooting	समस्या निवारण
 Try again	फिर से प्रयास करें
 Try another word, or another tab	कोई दूसरा शब्द या दूसरा टैब आज़माएँ
 Try another word. The user guide shows how everything is done.	कोई और शब्द आज़माएँ। उपयोग गाइड दिखाती है कि सब कुछ कैसे होता है।
-Turn Saver mode on?	बचत मोड चालू करें?
 Turn auto-hide off	स्वतः छिपाना बंद करें
 Turn auto-hide on	स्वतः छिपाना चालू करें
 Turn into	इसमें बदलें
 Turn it on	चालू करें
 Turn left	बाएँ घुमाएँ
-Turn on	चालू करें
 Turn on Adareva's taskbar to choose them here.	इन्हें यहाँ चुनने के लिए Adareva का टास्कबार चालू करें।
 Turn on location for desktop apps to see networks	नेटवर्क देखने के लिए डेस्कटॉप ऐप्स के लिए स्थान चालू करें
 Turn right	दाएँ घुमाएँ
@@ -1345,7 +1333,6 @@ Until {}	{} तक
 Untitled window	बिना शीर्षक की विंडो
 Up to 8 calendars can be followed.	अधिकतम 8 कैलेंडर फ़ॉलो किए जा सकते हैं।
 Update	अपडेट करें
-Update by itself	अपने आप अपडेट करें
 Update programs (winget)	प्रोग्राम अपडेट करें (winget)
 Updated	अपडेट हो गया
 Updated. Here is what changed:	अपडेट हो गया। ये बदलाव हुए:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	इसके बिन�
 Without it, the strip lights up only under the pointer	इसके बिना पट्टी सिर्फ़ पॉइंटर के नीचे चमकती है
 Without sound	बिना आवाज़
 Without the mouse or the keyboard	माउस या कीबोर्ड के बिना
-Work	काम
 Working on it…	काम चल रहा है…
 Write something down…	कुछ लिखें…
 Write the report	रिपोर्ट लिखें
@@ -1536,7 +1522,7 @@ add a calendar,events	कैलेंडर जोड़ें,इवेंट
 all	सब
 at most {} min	अधिकतम {} मिनट
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	अपने आप छिपाएँ,टास्कबार गायब हो जाता है,टास्कबार हमेशा दिखे,हमेशा दिखाएँ
-automatic update,new version	अपने आप अपडेट,नया संस्करण
+automatic update,update by itself,install by hand,new version	स्वचालित अपडेट,अपने आप अपडेट,खुद इंस्टॉल करें,नया संस्करण
 autostart,open at startup,when the PC starts	अपने आप शुरू,स्टार्टअप पर खोलें,पीसी चालू होने पर
 background picture	बैकग्राउंड की तस्वीर
 best quality	सबसे अच्छी क्वालिटी
@@ -1546,7 +1532,7 @@ black and white	ब्लैक एंड व्हाइट
 bug,error,crash,records	बग,त्रुटि,क्रैश,रिकॉर्ड
 cable	केबल
 change the language	भाषा बदलें
-check for updates,what is new	अपडेट जाँचें,नया क्या है
+check for updates,what is new,install from a file	अपडेट जाँचें,नया क्या है,फ़ाइल से इंस्टॉल करें
 clean	साफ़
 closes too quickly	बहुत जल्दी बंद होता है
 colour,dark mode,light mode,black,white	रंग,डार्क मोड,लाइट मोड,काला,सफ़ेद
@@ -1594,7 +1580,6 @@ pages	पेज
 permission wasn't given	अनुमति नहीं दी गई
 phone panel,temperatures on the phone,tablet	फ़ोन पैनल,फ़ोन पर तापमान,टैबलेट
 picture on the lock screen	लॉक स्क्रीन की तस्वीर
-power saving,economy mode,game mode,work mode,laptop	बिजली की बचत,बचत मोड,गेम मोड,काम मोड,लैपटॉप
 print screen,snipping tool,capture the screen,shortcut	प्रिंट स्क्रीन,स्निपिंग टूल,स्क्रीन कैप्चर,शॉर्टकट
 read or written, not noted which: {}	पढ़ा या लिखा, अलग से दर्ज नहीं: {}
 screensaver,when the PC is idle	स्क्रीनसेवर,जब पीसी खाली हो
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget इस�
 {} items, {}	{} आइटम, {}
 {} min	{} मिनट
 {} min – {} h	{} मिनट – {} घंटे
-{} mode again	फिर से {} मोड
 {} months	{} महीने
 {} months ago	{} महीने पहले
 {} more, scroll here	{} और, यहाँ स्क्रॉल करें

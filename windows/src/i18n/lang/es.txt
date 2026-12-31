@@ -107,7 +107,6 @@ As it fits	Según quepa
 As it was before	Como estaba antes
 As the panel shows them. An empty field keeps the name that was found.	Tal como los muestra el panel. Un campo vacío conserva el nombre encontrado.
 Ask {}: “{}”	Preguntar a {}: «{}»
-Asks when the laptop leaves its charger. The modes are in Quick Controls: Balanced, Game, Work, Saver.	Pregunta cuando el portátil se desconecta del cargador. Los modos están en los Controles rápidos: Equilibrado, Juego, Trabajo, Ahorro.
 Asleep	En suspensión
 Assistants	Asistentes
 Auto	Automático
@@ -116,7 +115,6 @@ Automatic lets the strong one sleep. Saving: {}. Strong: {}.	Automático deja do
 Back	Atrás
 Background	Fondo
 Backup	Copia de seguridad
-Balanced	Equilibrado
 Battery opens	La batería abre
 Begin	Empezar
 Behaviour	Comportamiento
@@ -146,6 +144,8 @@ Built-in screen	Pantalla integrada
 Busy	Ocupado
 Busy for	Ocupada
 By USB or Wi-Fi, laid out by itself for what this PC has	Por USB o Wi-Fi, organizada sola según lo que tiene este PC
+By hand	A mano
+By itself	Automático
 Calendar	Calendario
 Call it off, stay on	Cancelar, dejar encendido
 Calling it off…	Cancelando…
@@ -168,6 +168,7 @@ Choose an app	Elige una aplicación
 Choose files	Elegir archivos
 Choose one only if you have that problem	Elige uno solo si tienes ese problema
 Choose that job	Elegir esa tarea
+Choose the file of the new version	Elige el archivo de la versión nueva
 Choose the parts	Elige las partes
 Choosing the values the panel shows…	Eligiendo los valores que muestra el panel…
 Chosen jobs	Tareas elegidas
@@ -216,7 +217,6 @@ Colours of the island	Colores de la isla
 Connect	Conectar
 Connected	Conectado
 Connected, secured	Conectado, segura
-Constant recording in the background is turned off too	También se desactiva la grabación constante en segundo plano
 Convert	Convertir
 Convert a file	Convertir un archivo
 Converted	Convertido
@@ -331,7 +331,6 @@ Equaliser	Ecualizador
 Events from the calendars you use	Eventos de los calendarios que usas
 Every part of Adareva with pictures and arrows. It opens as a PDF	Cada parte de Adareva con imágenes y flechas. Se abre como PDF
 Every screen	Todas las pantallas
-Everything as you have set it yourself	Todo como tú lo has configurado
 Export	Exportar
 Extend	Extender
 Extensions	Extensiones
@@ -397,13 +396,9 @@ From the section you switch "Daily" on for in the Wallpapers tab	De la sección 
 From the top	Arriba
 Full maintenance	Mantenimiento completo
 Full over maximised windows	Completo sobre ventanas maximizadas
-Full power and Windows' Game Mode; notifications and videos wait	Máxima potencia y Modo de juego de Windows; avisos y vídeos esperan
 Full width	Ancho completo
 GPU scheduling	Programación de GPU
-Game	Juego
 Game Mode	Modo de juego
-Game Mode is turned on	Se activa el Modo de juego
-Game Mode on	Modo de juego activado
 Game and power settings	Ajustes de juego y energía
 Game launcher and Discord caches	Cachés de lanzadores de juegos y de Discord
 Game recording	Grabación de juegos
@@ -520,6 +515,7 @@ Install again	Instalar de nuevo
 Install and restart	Instalar y reiniciar
 Install and set up HWiNFO	Instalar y configurar HWiNFO
 Install anyway	Instalar igualmente
+Install from a file	Instalar desde un archivo
 Install update	Instalar actualización
 Installed apps	Aplicaciones instaladas
 Installed, {} MB on the drive	Instalado, {} MB en el disco
@@ -552,6 +548,7 @@ It is in Search already.	Este asistente ya está en Buscar.
 It is in {}	Está en {}
 It is on the Apps tab now	Ya está en la pestaña Aplicaciones
 It is time	Ya toca
+It keeps the graphics card busy; recording by hand still works	Mantiene ocupada la tarjeta gráfica; grabar a mano sigue funcionando
 It moves to what the PC plays. Adareva only listens while the Music tab is open, and keeps nothing.	Se mueve con lo que suena en el PC. Adareva solo escucha con la pestaña Música abierta y no guarda nada.
 It starts with Windows, for this account only.	Se inicia con Windows, solo en esta cuenta.
 It stays on your PC. Off in Settings, Tabs.	Los datos se guardan en tu PC. Desactiva el registro en Configuración › Pestañas.
@@ -590,7 +587,6 @@ Last time: {}.	Última vez: {}.
 Last: {}	Última: {}
 Last: {} · {}	Última: {} · {}
 Latest records	Últimos registros
-Least power; the videos and what only decorates rest	Consumo mínimo; los vídeos y los adornos descansan
 Leaves alone what was used in the last 24 hours	No toca lo usado en las últimas 24 horas
 Leaves your documents, passwords and browser history alone	No toca tus documentos, contraseñas ni historial del navegador
 Left	Izquierda
@@ -618,6 +614,7 @@ Lock screen	Pantalla de bloqueo
 Lock the screen	Bloquear la pantalla
 Lock when it ends	Bloquear al terminar
 Look closer	Ver de cerca
+Looked for once a day. By itself: goes in when nobody is at the PC. By hand: Adareva tells you, and you press Install.	Se buscan una vez al día. Automático: se instalan cuando nadie usa el PC. A mano: Adareva te avisa y tú pulsas Instalar.
 Looking at what this PC measures. It takes a minute…	Mirando qué mide este PC. Tarda un minuto…
 Looking for apps on this PC…	Buscando apps en este PC…
 Looking outside…	Mirando fuera…
@@ -625,7 +622,6 @@ Looking through the disks: {} · Files: {}	Revisando los discos: {} · Archivos:
 Looking…	Buscando…
 Looking… Windows may ask for your location first	Buscando… Windows puede pedirte tu ubicación antes
 Looks for what may be behind blue screens, freezes and games that crash	Busca qué puede haber detrás de pantallas azules, bloqueos y juegos que se cierran
-Looks once a day, and puts it in place when nobody is at the PC	Busca una vez al día e instala cuando nadie usa el PC
 Low	Baja
 Lower shows more of what is behind the island and the dock	Más baja deja ver más lo que hay detrás de la isla y el dock
 Lyrics and colours while something plays	Letras y colores mientras suena algo
@@ -664,7 +660,6 @@ Mirror	Reflejar
 Mirror Windows notifications in the island	Reflejar las notificaciones de Windows en la isla
 Mobile hotspot	Punto de acceso móvil
 Mobile hotspot isn't available on this connection	El punto de acceso móvil no está disponible en esta conexión
-Mode	Modo
 Mono	Gris
 Mono audio	Audio mono
 Month	Mes
@@ -676,7 +671,6 @@ More accessibility settings	Más configuración de accesibilidad
 More apps	Más aplicaciones
 More display settings	Más configuración de pantalla
 More files	Más archivos
-More power settings	Más opciones de energía
 More tools	Más herramientas
 Mostly clear	Mayormente despejado
 Mouse	Mouse
@@ -708,6 +702,7 @@ New	Nuevo
 New note	Nueva nota
 New notifications drop down from the island	Las notificaciones nuevas bajan desde la isla
 New notifications from your apps show up here	Las notificaciones nuevas de tus aplicaciones aparecen aquí
+New versions	Versiones nuevas
 New wallpaper every day	Fondo de pantalla nuevo cada día
 Next	Siguiente
 Next to the original, which is unchanged	Junto al original, que no cambia
@@ -718,6 +713,7 @@ No AI apps found on this PC.	No se encontraron apps de IA en este PC.
 No Wi-Fi adapter	No hay adaptador Wi-Fi
 No app has an icon there now.	Ahora ninguna aplicación tiene un icono ahí.
 No app matches	Ninguna app coincide
+No constant recording of games	Sin grabación constante de juegos
 No cookies to delete	No hay cookies que borrar
 No dock here	Aquí sin dock
 No file larger than 1 MB here	Aquí no hay archivos de más de 1 MB
@@ -751,7 +747,6 @@ Not connected	Sin conexión
 Not converted	No convertido
 Not converted: {}	No convertido: {}
 Not converted: {} and {} more	No convertidos: {} y {} más
-Not now	Ahora no
 Not on this PC	No está en este PC
 Not read yet	Aún no leído
 Not saved. Adareva can't write to its folder: {}	No se guardó. Adareva no puede escribir en su carpeta: {}
@@ -792,7 +787,6 @@ Ocean	Océano
 Of the time on the small island	De la hora en la isla pequeña
 Of the words in the island, the dock and Settings	De los textos de la isla, el dock y Configuración
 Off	Desactivado
-Off, with background recording	Desactivado, con grabación en segundo plano
 Off: it opens a new window, as on Windows' taskbar	Desactivado: abre una ventana nueva, como en la barra de tareas de Windows
 Off: nothing is counted. It never leaves your PC.	Si desactivas la pestaña, no se registra el tiempo de pantalla. Los datos se quedan en tu PC.
 Off: switch Play on to see it	Desactivado: activa «Reproducir» para verlo
@@ -806,11 +800,9 @@ Old update components	Componentes antiguos de actualizaciones
 Older days go at the next start or the next day	Pasado el plazo, se borra al reiniciar o al otro día
 On	Activado
 On average	En promedio
-On the battery	Con batería
 On the closed island, between the cover and the bars	En la isla cerrada, entre la portada y las barras
 On the island, 10 minutes before each one starts	En la isla, 10 minutos antes de que empiece cada uno
 On the left, under “Settings for my calendars”, pick a calendar.	A la izquierda, en “Configuración de mis calendarios”, elige un calendario.
-On, with background recording	Activado, con grabación en segundo plano
 On: {}	Activado: {}
 One PDF	Un solo PDF
 One long picture	Una imagen larga
@@ -886,7 +878,6 @@ Paused	En pausa
 Paused: a program is fullscreen	En pausa: hay un programa a pantalla completa
 Paused: a window is in front of it	En pausa: hay una ventana delante
 Paused: the PC is on its battery	En pausa: el PC funciona con batería
-Paused: the videos rest in the mode you chose	En pausa: los vídeos descansan en el modo elegido
 Performance settings	Ajustes de rendimiento
 Permission wasn't given	No se concedió el permiso
 Permission wasn't given; nothing was done.	No se dio permiso; no se ha hecho nada.
@@ -1021,8 +1012,6 @@ Saved web pages, e-mails and Markdown files become a PDF that looks as it does i
 Saved {} ago	Guardado hace {}
 Saved. Anyone who has the file can read the notes in it.	Guardado. Quien tenga el archivo puede leer las notas que contiene.
 Saved: {}	Guardado: {}
-Saver	Ahorro
-Saver mode on the battery	Modo Ahorro con batería
 Say Yes when Windows asks	Di Sí cuando Windows pregunte
 Scan again	Analizar de nuevo
 Scanned today	Examinado hoy
@@ -1179,7 +1168,6 @@ That link gives a web page, not a calendar: copy the secret (iCal) address.	Ese 
 That picture couldn't be written	No se pudo escribir esa imagen
 That time is over	Esa hora ya pasó
 The AI apps on this PC are all in the AI tab.	Todas las apps de IA de este PC ya están en la pestaña IA.
-The PC is at its charger	El PC está enchufado
 The PC is on for {}	El PC lleva encendido {}
 The PC needs it: it can't be ended	El PC lo necesita: no se puede cerrar
 The PC restarts in {}	El PC se reinicia en {}
@@ -1244,10 +1232,10 @@ The strong one	La potente
 The subtitles inside the video are saved.	Se guardan los subtítulos que lleva el video.
 The update couldn't be put in place. Nothing has changed.	No se pudo aplicar la actualización. No ha cambiado nada.
 The update is being fetched again	Se está volviendo a descargar la actualización
+The version in this file ({}) isn't newer	La versión de este archivo ({}) no es más nueva
 The video can't be read	No se puede leer el vídeo
 The video couldn't be saved	No se pudo guardar el vídeo
 The video is fine already, send it as it is.	El vídeo ya está bien, envíalo tal cual.
-The videos on the desktop rest; notifications come	Los vídeos del escritorio descansan; los avisos llegan
 The weather service didn't answer	El servicio del tiempo no respondió
 The window couldn't be opened.	No se pudo abrir la ventana.
 Their copies stay out of the history	Lo que copies de estas apps no se guardará en el historial.
@@ -1258,6 +1246,7 @@ Themes without an accent of their own use it, and follow when it changes	Los tem
 There are games in it, which won't work without it.	Dentro hay juegos, que no funcionarán sin esto.
 There are no black bars in it	No tiene franjas negras
 There are no tables in that file	No hay tablas en ese archivo
+There is no Adareva setup in this file	Este archivo no contiene el instalador de Adareva
 There is no room for the download	No hay espacio para la descarga
 There is no room for the pictures	No hay espacio para las imágenes
 There is no room to work in	No se pudo crear la carpeta temporal
@@ -1277,6 +1266,7 @@ This PC	Este PC
 This PC doesn't measure: {}.	Este PC no mide: {}.
 This PC has no winget	Este PC no tiene winget
 This PC's temperatures, load and fans on a phone or tablet	Temperaturas, carga y ventiladores de este PC en un teléfono o tableta
+This Windows saves energy only on the battery	Este Windows solo ahorra energía con la batería
 This file can't be made into that format	Este archivo no se puede convertir a ese formato
 This file can't be read: {}	No se puede leer este archivo: {}
 This file couldn't be converted	No se pudo convertir este archivo
@@ -1315,13 +1305,11 @@ Troubleshooting	Solución de problemas
 Try again	Reintentar
 Try another word, or another tab	Prueba otra palabra u otra pestaña
 Try another word. The user guide shows how everything is done.	Prueba con otra palabra. La guía de uso muestra cómo se hace todo.
-Turn Saver mode on?	¿Activar Ahorro?
 Turn auto-hide off	Desactivar ocultación automática
 Turn auto-hide on	Activar ocultación automática
 Turn into	Convertir en
 Turn it on	Activar
 Turn left	Girar a la izquierda
-Turn on	Activar
 Turn on Adareva's taskbar to choose them here.	Activa la barra de tareas de Adareva para elegirlos aquí.
 Turn on location for desktop apps to see networks	Activa la ubicación para aplicaciones de escritorio para ver redes
 Turn right	Girar a la derecha
@@ -1345,7 +1333,6 @@ Until {}	Hasta {}
 Untitled window	Ventana sin título
 Up to 8 calendars can be followed.	Puedes seguir hasta 8 calendarios.
 Update	Actualizar
-Update by itself	Actualizar automáticamente
 Update programs (winget)	Actualizar programas (winget)
 Updated	Actualizado
 Updated. Here is what changed:	Actualizado. Esto es lo que cambia:
@@ -1508,7 +1495,6 @@ Without it, right-click the island for Settings and Quit	Sin él, haz clic derec
 Without it, the strip lights up only under the pointer	Sin ella, la franja solo se ilumina bajo el puntero
 Without sound	Sin sonido
 Without the mouse or the keyboard	Sin usar el ratón ni el teclado
-Work	Trabajo
 Working on it…	Trabajando en ello…
 Write something down…	Escribe algo…
 Write the report	Escribir el informe
@@ -1536,7 +1522,7 @@ add a calendar,events	añadir un calendario,eventos
 all	todo
 at most {} min	como mucho {} min
 auto-hide,the taskbar disappears,keep the taskbar in sight,always show	ocultar automáticamente,la barra de tareas desaparece,barra de tareas siempre visible,mostrar siempre
-automatic update,new version	actualización automática,versión nueva
+automatic update,update by itself,install by hand,new version	actualización automática,actualizar automáticamente,instalar a mano,versión nueva
 autostart,open at startup,when the PC starts	inicio automático,abrir al iniciar,cuando arranca el PC
 background picture	imagen de fondo
 best quality	la mejor calidad
@@ -1546,7 +1532,7 @@ black and white	blanco y negro
 bug,error,crash,records	fallo,error,se cierra solo,registros
 cable	cable
 change the language	cambiar el idioma
-check for updates,what is new	buscar actualizaciones,novedades
+check for updates,what is new,install from a file	buscar actualizaciones,novedades,instalar desde un archivo
 clean	limpio
 closes too quickly	se cierra demasiado rápido
 colour,dark mode,light mode,black,white	color,modo oscuro,modo claro,negro,blanco
@@ -1594,7 +1580,6 @@ pages	páginas
 permission wasn't given	no se concedió el permiso
 phone panel,temperatures on the phone,tablet	panel del teléfono,temperaturas en el móvil,tableta
 picture on the lock screen	imagen de la pantalla de bloqueo
-power saving,economy mode,game mode,work mode,laptop	ahorro de energía,modo económico,modo juego,modo trabajo,portátil
 print screen,snipping tool,capture the screen,shortcut	imprimir pantalla,recortes,capturar la pantalla,atajo
 read or written, not noted which: {}	leído o escrito, sin anotar cuál: {}
 screensaver,when the PC is idle	salvapantallas,cuando el PC está inactivo
@@ -1668,7 +1653,6 @@ winget couldn't install it ({}). Is there an internet connection?	winget no pudo
 {} items, {}	{} elementos, {}
 {} min	{} min
 {} min – {} h	{} min – {} h
-{} mode again	De nuevo en modo {}
 {} months	{} meses
 {} months ago	hace {} meses
 {} more, scroll here	{} más, desplázate aquí

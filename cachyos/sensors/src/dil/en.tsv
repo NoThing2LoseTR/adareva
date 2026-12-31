@@ -975,13 +975,6 @@ Ağ kaydedilemedi	The network couldn't be saved
 Bağlanılamadı: şifre yanlış olabilir	Couldn't connect: the password may be wrong
 Bağlanılamadı	Couldn't connect
 Geçmiş	History
-Oyun	Game
-İş	Work
-Ekonomi	Saver
-Yeniden {} modu	{} mode again
-Bilgisayar fişe takıldı	The PC is at its charger
-Pile geçildi	On the battery
-Ekonomi modu açılsın mı?	Turn Saver mode on?
-Şimdi değil	Not now
-kullanım: adareva-sensors --mod dengeli|oyun|is|ekonomi	usage: adareva-sensors --mod dengeli|oyun|is|ekonomi
 Zaten böyle: {}	Already set: {}
+Bu dosyada Adareva'nın kurulumu yok	There is no Adareva setup in this file
+Bu dosyadaki sürüm ({}) daha yeni değil	The version in this file ({}) isn't newer

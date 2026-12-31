@@ -63,6 +63,7 @@ pub enum AppEvent {
     Controls(crate::controls::service::ControlsState),
     Update(crate::update::Status),
     QuietUpdate,
+    FileUpdate,
     UpdateFailed,
     Run(crate::window::tray::TrayCommand),
     OpenControls,
