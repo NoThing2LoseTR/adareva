@@ -3,7 +3,7 @@
 <p align="center"><a href="https://github.com/NoThing2LoseTR/adareva"><img src="resimler/dil-tr.svg" alt="Türkçe oku" height="46"></a></p>
 
 <p align="center">
-<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
+<a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.1.zip"><img src="resimler/indir-windows-en.svg" alt="Download for Windows" height="58"></a>
 &nbsp;
 <a href="https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-CachyOS-0.0.6.tar.gz"><img src="resimler/indir-cachyos-en.svg" alt="Download for CachyOS" height="58"></a>
 </p>
@@ -75,7 +75,7 @@ On Windows load, clocks, power, the graphics card, memory and NVMe temperatures 
 
 **Windows 11** (Windows 10, version 2004 or later, works too, with a plainer glass and without other apps' notifications)
 
-1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.zip), open it and run `Adareva-Setup`.
+1. [Download the zip](https://github.com/NoThing2LoseTR/adareva/raw/indir/Adareva-Setup-0.0.6.1.zip), open it and run `Adareva-Setup`.
 2. Windows may say **"Windows protected your PC"**: the program isn't signed with a paid certificate yet. **More info → Run anyway** starts it.
 3. It asks for an administrator once, only to show other apps' notifications on the island. You can say no; everything else works.
 

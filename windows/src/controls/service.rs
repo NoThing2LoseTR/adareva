@@ -563,7 +563,7 @@ fn until(name: &str, on: bool, state: impl Fn() -> Option<bool>) -> Result<(), S
 
 fn read(d: &mut Devices, answered: u64, error: Option<String>) -> ControlsState {
     let (wifi, bluetooth) = d.radios.states();
-    let energy_saver = system::energy_saver();
+    let energy_saver = saver::offered(system::energy_saver(), crate::power::portable());
     ControlsState {
         volume: d.audio.as_ref().and_then(|a| a.volume()),
         outputs: d.audio.as_ref().map(|a| a.list_outputs()).unwrap_or_default(),

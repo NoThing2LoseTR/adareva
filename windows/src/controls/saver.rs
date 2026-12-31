@@ -41,6 +41,10 @@ impl Left {
     }
 }
 
+pub fn offered(saver: Option<bool>, battery: bool) -> Option<bool> {
+    saver.filter(|on| *on || battery)
+}
+
 pub fn bring(level: f32, told: &Told, before: u64, waits: (Duration, Duration), mut set: impl FnMut(f32) -> bool) {
     let end = Instant::now() + waits.0;
     while told.times() == before && Instant::now() < end {
@@ -78,6 +82,13 @@ mod tests {
         assert_eq!((kept, kept.of(true), kept.of(false)), (left, Some(0.45), Some(0.8)));
         assert_eq!(serde_json::from_str::<Left>("{}").unwrap(), Left::default());
         assert_eq!(serde_json::from_str::<Left>(r#"{"saving":250}"#).unwrap().of(true), Some(1.0));
+    }
+
+    #[test]
+    fn a_pc_without_a_battery_has_no_switch_unless_it_is_on() {
+        assert_eq!((offered(Some(false), true), offered(Some(true), true)), (Some(false), Some(true)));
+        assert_eq!((offered(Some(false), false), offered(Some(true), false)), (None, Some(true)));
+        assert_eq!((offered(None, true), offered(None, false)), (None, None));
     }
 
     fn brought(says: &'static [(u64, u8)]) -> (Vec<f32>, Option<f32>) {

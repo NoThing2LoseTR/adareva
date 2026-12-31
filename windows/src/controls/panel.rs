@@ -378,7 +378,7 @@ pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
     let network = st.wifi_name.clone().filter(|n| st.wifi == Some(true) && !n.is_empty()).unwrap_or(stands(st.wifi).into());
     let (device, battery) = bluetooth::tile_label(st.bluetooth, st.bt_connected.as_ref(), stands(st.bluetooth));
     let help = format!("{}, {}", tr("Magnifier"), tr("Narrator"));
-    vec![
+    let mut all = vec![
         says(TileId::Wifi, LineIcon::Wifi, tr("Wi-Fi"), st.wifi, network, TileKind::Split),
         TileSpec { suffix: battery, ..says(TileId::Bluetooth, LineIcon::Bluetooth, tr("Bluetooth"), st.bluetooth, device, TileKind::Split) },
         t(TileId::NightLight, LineIcon::Moon, tr("Night light"), st.night_light),
@@ -393,7 +393,9 @@ pub fn tiles(st: &ControlsState) -> Vec<TileSpec> {
         does(TileId::Cast, LineIcon::Cast, tr("Cast"), tr("To a wireless screen"), TileKind::Open),
         t(TileId::LiveCaptions, LineIcon::Captions, tr("Live captions"), Some(st.live_captions)),
         does(TileId::Accessibility, LineIcon::Person, tr("Accessibility"), &help, TileKind::Open),
-    ]
+    ];
+    all.retain(|t| t.id != TileId::EnergySaver || t.state != TileState::Missing);
+    all
 }
 
 fn present_first(mut all: Vec<TileSpec>) -> Vec<TileSpec> {
@@ -1542,8 +1544,11 @@ mod tests {
 
     #[test]
     fn the_first_tiles_are_those_of_the_kde_island() {
-        let ids: Vec<TileId> = tiles(&state()).iter().map(|t| t.id).take(7).collect();
-        assert_eq!(ids, [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::EnergySaver, TileId::Lock, TileId::Sleep]);
+        let ids = |saver| tiles(&ControlsState { energy_saver: saver, ..state() }).iter().map(|t| t.id).collect::<Vec<_>>();
+        assert_eq!(ids(Some(false))[..7], [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::EnergySaver, TileId::Lock, TileId::Sleep]);
+        let desktop = ids(None);
+        assert_eq!(desktop[..6], [TileId::Wifi, TileId::Bluetooth, TileId::NightLight, TileId::Quiet, TileId::Lock, TileId::Sleep]);
+        assert!(!desktop.contains(&TileId::EnergySaver));
     }
 
     #[test]

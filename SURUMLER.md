@@ -1,5 +1,13 @@
 # Sürümler · Releases
 
+## 0.0.6.1
+
+**TR**
+- Enerji tasarrufu düğmesi pili olmayan bilgisayarda görünmez, orada bir işe yaramıyordu. Açık kalmışsa kapatman için durur (Windows).
+
+**EN**
+- PCs without a battery no longer show the Energy saver button: it did next to nothing there. If it was left on, it stays so you can turn it off (Windows).
+
 ## 0.0.6
 
 **TR**
